@@ -1,4 +1,4 @@
-# Context pack · Greece (GR) · 2026-12-08 · daily fundamental model
+# Context pack · Greece (GR) · 2026-12-07 · daily fundamental model
 
 Price region: **Greece + Bulgaria** (GR is coupled to BG most hours, so the price follows the region's supply and demand). Residual load (RL) = Σ over both countries (load − solar − wind − hydro − nuclear − biomass), GW: the demand left for fossil plants and imports from outside the region. Model: price = f(gas, EUA, RL, gas×RL, solar share, weekday, holiday, gas×scarcity above RL 6.1 GW), fitted daily from 2023-01 with recent days weighted more (half-life 365 days). Each future month is simulated from the same month in 2024–2026 with solar and wind scaled by capacity growth (GR solar 20%/yr, wind 4%/yr, BG solar 20%/yr, wind 0%/yr). EEX forwards are only a benchmark. Your physical views shift **regional RL** against the **normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.
 
@@ -6,7 +6,7 @@ Price region: **Greece + Bulgaria** (GR is coupled to BG most hours, so the pric
 
 | Period | Model base | Opt–Cons | EEX fwd | TTF used (src) | TTF low–high | EUA | Region load | Region solar | Region wind | Region hydro | Nuclear+biomass | GR load | GR solar | GR wind | RL | €/MWh per GW |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12 | **241.96** | 228.14–269.12 | 249.97 | 76.56 (view) | 74.5–87.5 | 84.19 | 10.87 | 1.47 | 1.59 | 0.7 | 1.85 | 5.7 | 1.04 | 1.38 | 5.46 | 21.69 |
+| 2026-12 | **241.56** | 227.73–268.71 | 249.97 | 76.56 (view) | 74.5–87.5 | 84.19 | 10.87 | 1.47 | 1.59 | 0.7 | 1.85 | 5.7 | 1.04 | 1.38 | 5.46 | 21.69 |
 | 2027-Q1 | **200.12** | 151.11–248.59 | 180.34 | 82.0 (user) | 62.25–99.31 | 87.17 | 10.82 | 2.15 | 1.75 | 1.04 | 2.0 | 5.71 | 1.49 | 1.56 | 4.08 | 24.72 |
 | 2027-Q2 | **129.09** | 96.34–154.82 | 115.24 | 64.01 (user) | 47.54–72.96 | 87.17 | 9.0 | 3.42 | 1.32 | 1.02 | 1.5 | 5.35 | 2.17 | 1.2 | 1.95 | 21.16 |
 | 2027-Q3 | **130.72** | 104.48–162.46 | 122.84 | 56.0 (user) | 47.0–64.47 | 87.17 | 10.5 | 4.23 | 1.43 | 0.83 | 1.84 | 6.7 | 2.74 | 1.31 | 2.47 | 18.88 |
@@ -47,7 +47,7 @@ No gas cap applies here (the Italian cap is Italy only).
 | 2026-09 | 156.31 | 5.92 | 1.91 | 1.35 | 0.48 | 0.0 | 3.71 | 1.29 | 0.14 | 0.25 | 1.84 | 2.37 |
 | 2026-10 | 197.03 | 5.14 | 1.41 | 1.35 | 0.48 | 0.0 | 4.08 | 0.98 | 0.2 | 0.25 | 1.12 | 3.43 |
 | 2026-11 | 228.17 | 5.44 | 0.91 | 2.02 | 0.34 | 0.0 | 4.82 | 0.63 | 0.28 | 0.4 | 1.4 | 4.29 |
-| 2026-12 | 263.63 | 6.84 | 1.52 | 2.57 | 0.49 | 0.0 | 6.64 | 0.53 | 0.38 | 0.52 | 1.96 | 5.42 |
+| 2026-12 | 253.9 | 6.76 | 1.52 | 2.57 | 0.49 | 0.0 | 6.63 | 0.53 | 0.38 | 0.52 | 1.96 | 5.42 |
 
 Model fit: daily R² 0.757; monthly error ±9.64 €/MWh over the last 12 full months (in sample) and ±18.98 out of sample on 2026 (fit before 2026-01-01). Out-of-sample months: 2026-01 108.67/117.4, 2026-02 78.35/90.24, 2026-03 94.77/109.3, 2026-04 88.72/97.62, 2026-05 89.12/91.92, 2026-06 92.93/95.16, 2026-07 109.95/122.3, 2026-08 133.41/124.1, 2026-09 156.31/138.22, 2026-10 197.03/169.26, 2026-11 228.17/182.31 (actual/model).
 Load is ENTSO-E's day-ahead load forecast (actual load is not in Spotrank); solar is grid-visible ENTSO-E generation.
