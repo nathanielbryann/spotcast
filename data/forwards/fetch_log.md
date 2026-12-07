@@ -1,23 +1,47 @@
-# Forwards fetch · 2026-12-07T21:11:16Z · window 2026-11-25 to 2026-12-08
+# Forwards fetch · 2026-12-07T21:51:14Z · window 2026-10-08 to 2026-12-08
 - DE: product 'Base', 40 contracts (DEBM, DEBQ, DEBY)
-  - 356 settlement rows in 10s
+  - 1247 settlement rows in 16s
 - IT: product 'Base', 22 contracts (FDBM, FDBQ, FDBY)
   - FDBY 202701: failed HTTP Error 429: Too Many Requests
   - FDBY 202801: failed HTTP Error 429: Too Many Requests
   - FDBY 202901: failed HTTP Error 429: Too Many Requests
   - FDBY 203001: failed HTTP Error 429: Too Many Requests
-  - 158 settlement rows in 13s
+  - 543 settlement rows in 15s
 - FI: contract list failed: HTTP Error 429: Too Many Requests
 - NORDIC: contract list failed: HTTP Error 429: Too Many Requests
-- TTF: contract list failed: HTTP Error 429: Too Many Requests
-- PSV: contract list failed: HTTP Error 429: Too Many Requests
+- CZ: contract list failed: HTTP Error 429: Too Many Requests
+- GR: product 'Base', 18 contracts (FFBM, FFBQ, FFBY)
+  - 543 settlement rows in 6s
+- TTF: product 'Physical', 56 contracts (G3BM, G3BQ, G3BY)
+  - G3BQ 202704: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202707: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202710: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202801: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202804: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202807: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202810: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202901: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202904: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202907: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202910: failed HTTP Error 429: Too Many Requests
+  - G3BQ 203001: failed HTTP Error 429: Too Many Requests
+  - G3BY 202701: failed HTTP Error 429: Too Many Requests
+  - G3BY 202801: failed HTTP Error 429: Too Many Requests
+  - G3BY 202901: failed HTTP Error 429: Too Many Requests
+  - G3BY 203001: failed HTTP Error 429: Too Many Requests
+  - 1275 settlement rows in 48s
+- PSV: product 'Physical', 56 contracts (GCBM, GCBQ, GCBY)
+  - 1787 settlement rows in 19s
 - EUA: product 'EUA', 4 contracts (FEUA)
-  - 36 settlement rows in 1s
-- archive rows: 6736 -> 6736
+  - FEUA 202712: failed HTTP Error 429: Too Many Requests
+  - FEUA 202812: failed HTTP Error 429: Too Many Requests
+  - 64 settlement rows in 9s
+- archive rows: 6736 -> 7318
 - DE: latest trade date 2026-12-07, 40 contracts
 - IT: latest trade date 2026-12-07, 19 contracts
 - FI: latest trade date 2026-12-04, 18 contracts
 - NORDIC: latest trade date 2026-12-04, 22 contracts
-- TTF: latest trade date 2026-12-04, 55 contracts
+- GR: latest trade date 2026-12-07, 18 contracts
+- TTF: latest trade date 2026-12-07, 39 contracts
 - PSV: latest trade date 2026-12-07, 55 contracts
 - EUA: latest trade date 2026-12-07, 4 contracts
