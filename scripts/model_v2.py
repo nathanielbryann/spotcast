@@ -173,8 +173,9 @@ def nowcast(df, beta, today, ttf_now, eua_now):
     cur = f"{today.year}-{today.month:02d}"
     dim = calendar.monthrange(today.year, today.month)[1]
     days = pd.date_range(f"{cur}-01", periods=dim, freq="D")
-    actual = df["price"].reindex(days)
-    known = actual.dropna()
+    allp = bh.daily_prices()   # Spotrank has today's and, after the auction, tomorrow's prices
+    known = pd.Series({d: allp[d.strftime("%Y-%m-%d")]["IT-NORD"] for d in days
+                       if d.strftime("%Y-%m-%d") in allp and "IT-NORD" in allp[d.strftime("%Y-%m-%d")]})
     recent = df[df.index < pd.Timestamp(today)].dropna(subset=["hydro", "net_import_foreign", "net_import_cnor"]).tail(14)
     hist = df.dropna(subset=["load", "t_mean", "solar", "radiation_mj"])
     hist = hist[hist.index >= "2024-01-01"]
@@ -196,7 +197,7 @@ def nowcast(df, beta, today, ttf_now, eua_now):
         if d in known.index:
             out.append({"date": d.date().isoformat(), "price": round(float(known[d]), 2), "source": "actual"})
             continue
-        if pd.notna(w.loc[d, "t_mean"]) and d > pd.Timestamp(today) - pd.Timedelta(days=1):
+        if pd.notna(w.loc[d, "t_mean"]) and d >= pd.Timestamp(today):
             row = pd.DataFrame(index=[d])
             row["t_mean"] = w.loc[d, "t_mean"]
             load = float((lx(row) @ lb)[0]) + level

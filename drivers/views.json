@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-07",
  "zone": "IT-NORD",
- "composer_note": "Composer, 7 Dec 2026. All six specialists keep the base at the market: storage, Hormuz, French nuclear, the dry 2026 and the carbon reform are public and priced. The one structural change is Italy's 58.9 €/MWh cap on gas for power from 1 Jan 2027 (DL 207/2026, EU state-aid approval still pending). Above the cap, gas moves Italy North by less, so the gas upside is damped: the model keeps 40% of TTF above 58.9 out of the power price in H1-27 (roughly what the forward implies), 30% in H2-27 and 20% in H1-28, none after. Risks lean up: gas in winter, nuclear and hydro in summer.",
+ "composer_note": "Composer, 7 Dec 2026 (model v2). The base is now the fundamental model; the EEX forward is only a benchmark. Panel views shift residual load: hydro below a normal lifted by wet 2024 (+0.4 to +0.7 GW in 2027), lower imports in winter as Italy turns exporter in cold spells and Swiss hydro is low (+0.7 GW in Q1-27), faster solar growth in summer (−0.2 to −0.35 GW), flat demand. The statistician adds +3 €/MWh in Q3, where the model has under-predicted three years running. Gas from January is your own TTF forecast; Italy's 58.9 €/MWh gas cap is applied (40% of TTF above it kept out in H1-27, 30% H2-27, 20% H1-28). Risks lean up: gas and imports in winter, hydro and heat in summer, a late cap start.",
  "correlations": {},
  "gas_cap": {
   "level": 58.9,
@@ -45,9 +45,9 @@
    "unit": "EUR/MWh",
    "periods": {
     "2026-12": {
-     "low": 77.1,
-     "base": 83.08,
-     "high": 90.1
+     "low": 74.5,
+     "base": 80.5,
+     "high": 87.5
     },
     "2027-Q1": {
      "low": 67.5,
@@ -94,18 +94,18 @@
    "skew": "up",
    "confidence": "medium",
    "rating": 1,
-   "rating_reason": "TTF near 79 €/MWh, more than double pre-war levels, on record-low storage and Hormuz-curtailed Qatari LNG.",
-   "summary": "Europe's gas storage is at a record low and Qatari LNG is still half-blocked by the Hormuz closure, so gas costs more than double a normal winter. That keeps Italy North power prices very high through 2027.",
-   "changes": "First view.",
-   "headline": "Record-low EU storage (63%) and a still-shut Hormuz keep TTF high through 2027; base at the forward, risks skewed up for winter.",
-   "base_reason": "2027-Q1 to 2028-Q4 sit at the EEX forwards of 4 Dec. The storage deficit, the Hormuz closure, the Ras Laffan damage and the Russian LNG ban are all public and already priced, and I found no specific evidence that the curve is mispricing them. Only December is lowered, from 83.08 to 80.5. The Dec-26 contract settled during the late-November cold snap (TTF 96 on 23 Nov). Since then the front month fell to a two-month low of about 78.9 on 4 Dec, which matches the pack's own Q1-27 of 78.89. The first week of December traded around 83 (month-ahead 83.27 on 1 Dec), so with the remaining ~24 days near 79 the month averages about 80.5 (my estimate).",
+   "rating_reason": "TTF near 79-80 €/MWh, over double pre-war, on record-low EU storage and Hormuz-curtailed Qatari LNG.",
+   "summary": "Record-low EU storage and half-blocked Qatari LNG keep TTF near 80 this winter. The user's forecast tracks the forward for Cal-27 (65.4 vs 64.8) but sits 10.7 €/MWh above it for Cal-28, a defensible but bullish call.",
+   "changes": "My periods are unchanged from earlier today (4 Dec forwards; no newer data found). New: I review the user's TTF forecast. Q1-27 looks slightly high, Q3-27 slightly low, and 2028 high, with an optimistic band that does not include the forward.",
+   "headline": "Record-low EU storage and a still-shut Hormuz keep TTF near 80 into Q1-27. The user's forecast matches the forward for 2027 but is about 11 €/MWh above it in 2028.",
+   "base_reason": "2027-Q1 to 2028-Q4 sit at the EEX forwards of 4 Dec. The storage deficit, the Hormuz closure, the Ras Laffan damage and the Russian LNG ban are all public and already priced, and I found no specific evidence that the curve is mispricing them. Only December is lowered, from 83.08 to 80.5. The Dec-26 contract settled during the late-November cold snap (TTF 96 on 23 Nov). Since then the front month fell to a two-month low of about 78.9 on 4 Dec, which matches the pack's own Q1-27 of 78.89. The first week of December traded around 83 (month-ahead 83.27 on 1 Dec), so with the remaining ~24 days near 79 the month averages about 80.5 (my estimate). Review of the user's forecast (used from Jan-27): Q1-27 at 82 is 3.1 above the forward. That is justified only if storage is below about 50% on 1 Jan or the cold returns; with the front month at about 79 on 4 Dec, 78-80 is my central figure. Q3-27 at 56 vs 59.4 and Q4-27 at 59.7 vs 57.0 restore a normal summer-winter spread, which I think is reasonable, because the inverted forward spread discourages refill. In 2028 (Q2 47 vs 36.7, Q3 42.7 vs 34.2, Q4 53.3 vs 34.4), the forecast effectively assumes that Hormuz and the Ras Laffan losses do not normalise. That fits my upside, not my base, and the user's optimistic case (Q2-28 43.4, Q4-28 49.2) is above the forward, so the forward lies outside the user's range.",
    "key_points": [
+    "User forecast vs EEX TTF forward (4 Dec), quarterly base: Q1-27 82.0 vs 78.9 (+3.1); Q2-27 64.0 vs 63.8 (+0.2); Q3-27 56.0 vs 59.4 (-3.4); Q4-27 59.7 vs 57.0 (+2.7); Q1-28 59.0 vs 53.9 (+5.1); Q2-28 47.0 vs 36.7 (+10.3); Q3-28 42.7 vs 34.2 (+8.5); Q4-28 53.3 vs 34.4 (+19.0). Cal-27 65.4 vs 64.8 (+0.7); Cal-28 50.5 vs 39.8 (+10.7). The forecast is in line for 2027 and bullish for 2028; the Q4-28 gap is the largest (my calculation from drivers/gas_input.csv and EEX).",
     "Storage: EU stocks were 63% full on 3 Dec, against 74% a year earlier (GIE data via Oilprice, 4 Dec) and a five-year average of about 83% (Trading Economics, 4 Dec). They peaked at only 74.96% on 27 Oct, the lowest pre-winter level since records began in 2011 (S&P Global, 2 Dec). November net withdrawals were 114.8 TWh, the most for any November since 2015 (oEnergetice, 2 Dec). With normal weather I expect 15-23% by end-March. ENTSOG assumes 30%, while the IEA's cold-weather plus continued-Hormuz case goes below 10%.",
     "Middle East: Qatar exported about 3.3 Mt in November, against more than 6.5 Mt a month before the war. Ras Laffan trains 4 and 6 (12.8 Mtpa) need 3-5 years of repairs, and long-term force majeure covers buyers including Italy (The National, 27 Nov). An LNG tanker was hit in Hormuz on 2 Dec, the June US-Iran memorandum has collapsed, and Iran says the strait stays closed until its seven conditions are met (Al Jazeera, 4 Dec). The IEA expects global LNG supply to fall about 3% (around 20 bcm) in 2026.",
     "2027 refill: going from about 20% to 80% takes roughly 60 percentage points, or about 680 TWh (my calculation on ~1,130 TWh of capacity). In 2026 Europe managed only about 47 points (27.7% to 74.96%). The task gets harder from 1 Jan 2027, when Russian LNG under long-term contracts is banned; the EU took 1.30 Mt of it in November alone (Euronews, 2 Dec). ENTSOG finds that a 13% start reaches 86% only if LNG terminals run at full capacity, and 65% if LNG falls short. The 90% storage target lapses after 2027 (Euobserver, 2 Dec).",
     "Curve shape: TTF falls from 78.89 in Q1-27 to 56.96 in Q4-27 and 36.74 in Q2-28 (EEX, 4 Dec). The 2028 level is close to the pre-war 33.7 average of Jan-Feb 2026 (context pack), so it assumes Hormuz normalises and the LNG wave arrives. That is credible as a mean, but the risk is skewed up, because the IEA puts cumulative LNG losses for 2026-2030 at about 150 bcm. Q4-27 also prices below Q3-27, an inverted summer-winter spread. Backwardation is the same signal that weakened storage injections in 2026 (S&P, 2 Dec), so Q4-27 and Q1-28 carry upside if it persists.",
-    "PSV-TTF spread: +1.07 in Q1-27, +1.74 in Q2-27, +2.98 in Q3-27 and +1.6 to +2.4 in 2028 (EEX, 4 Dec), which is within the normal range. The narrow Q1 spread fits Italy's well-stocked storage: about 89% after a 91% peak, against an EU average of 73% (Snam via Teleborsa, 11 Nov). The slightly wide Q3 spread reflects Qatari force majeure on Italian contracts. Italian gas burn for power rose 10.6% in the first nine months of 2026, and LNG supplied 32% of gas injected into the grid (Snam).",
-    "Demand and competition: a strong El Niño (Niño 3.4 anomaly of about +3.7°C, peaking Dec-Jan) is forecast with high confidence (WMO, 1 Dec), but its winter temperature signal for Europe is weak. Asian demand is soft (Asia-Pacific -1.5% in 2026, IEA), and JKM trades only slightly above TTF (TTF $29.5/MMBtu on 13 Nov, Global LNG Hub, 16 Nov). As a result, US cargoes have been coming to Europe, and EU LNG imports in November were the highest since the war began (Trading Economics, 4 Dec)."
+    "PSV-TTF spread: +1.07 in Q1-27, +1.74 in Q2-27, +2.98 in Q3-27 and +1.6 to +2.4 in 2028 (EEX, 4 Dec), which is within the normal range. The narrow Q1 spread fits Italy's well-stocked storage: about 89% after a 91% peak, against an EU average of 73% (Snam via Teleborsa, 11 Nov). The slightly wide Q3 spread reflects Qatari force majeure on Italian contracts. Italian gas burn for power rose 10.6% in the first nine months of 2026, and LNG supplied 32% of gas injected into the grid (Snam)."
    ],
    "risks_up": [
     "Cold late winter or a mid-winter polar-vortex event while storage is below about 20%, when withdrawal capacity falls and price spikes follow (the IEA case goes below 10% by end-March).",
@@ -123,7 +123,7 @@
    "watch": [
     "EU storage (GIE AGSI+): below 50% on 1 Jan or below 35% on 1 Feb would raise my Q1-27 base toward 85-90; above 55% on 1 Jan would lower it.",
     "Qatari LNG exports (Kpler or Bloomberg): above 5 Mt a month, or a signed agreement to reopen Hormuz, would cut my 2027 base by about 10 €/MWh; below 2.5 Mt a month would raise it.",
-    "TTF Summer-27 versus Winter-27/28: if summer still prices above winter in March 2027, raise Q4-27 and Q1-28.",
+    "User-forecast check: if Cal-28 TTF still trades below 42 at end-Q1 2027 while Hormuz reopens, move the user's 2028 base toward the forward. If Qatari exports stay below 4 Mt a month, the user's 2028 holds. If Summer-27 still prices above Winter-27/28 in March, the user's Q4-27 premium is right.",
     "JKM premium over TTF: above $2/MMBtu for two weeks or more means Europe is losing cargoes, which puts upside on the next two quarters."
    ],
    "sources": [
@@ -229,8 +229,7 @@
      "date": "2026-12-01",
      "url": "https://wmo.int/ar/node/39321"
     }
-   ],
-   "composer_edit": "December base set back to the model's December gas reference (83.08). The agent's lower month estimate (80.5, after the front month fell to ~78.9) is already in the December PUN forward of 4 Dec, so moving it again would count it twice. Range kept at the agent's width."
+   ]
   },
   "carbon": {
    "agent": "carbon",
@@ -242,7 +241,7 @@
    "periods": {
     "2026-12": {
      "low": 81.0,
-     "base": 84.02,
+     "base": 84.19,
      "high": 87.0
     },
     "2027-Q1": {
@@ -290,7 +289,7 @@
    "skew": "down",
    "confidence": "medium",
    "headline": "EUA held at the forward: 2027 auctions fall about 12%, but energy-crisis politics put MSR intake at risk, widening 2027 downside.",
-   "base_reason": "Base equals the EEX forward (Dec-26 84.02, Dec-27 87.17, Dec-28 90.51; settlements of 4 Dec 2026). The known supply squeeze is public and priced: 2027 auctions of 492.8m against 559.9m in 2026, the 190.5m MSR intake, and the Council's 16 Nov compromise restoring the 24% intake rate. It is offset by political intervention risk and by 2028 supply loosening in the Commission proposal (400m Investment Booster, 12% intake). I found no specific mispricing. The carry of about 3.8%/yr is about 1.3 pp over the 2.50% ECB deposit rate, which is normal. The pack uses Dec contracts for whole years, so Q1-Q3 levels sit about 1-2.5 EUR/t above interpolated spot-equivalents. I left that unchanged so it stays consistent with the IT-NORD anchor.",
+   "base_reason": "Base equals the EEX forward used by the model (Dec-26 84.19, previously 84.02, Dec-27 87.17, Dec-28 90.51; settlements of 4 Dec 2026). The known supply squeeze is public and priced: 2027 auctions of 492.8m against 559.9m in 2026, the 190.5m MSR intake, and the Council's 16 Nov compromise restoring the 24% intake rate. It is offset by political intervention risk and by 2028 supply loosening in the Commission proposal (400m Investment Booster, 12% intake). I found no specific mispricing. The carry of about 3.8%/yr is about 1.3 pp over the 2.50% ECB deposit rate, which is normal. The pack uses Dec contracts for whole years, so Q1-Q3 levels sit about 1-2.5 EUR/t above interpolated spot-equivalents. I left that unchanged so it stays consistent with the IT-NORD anchor.",
    "key_points": [
     "Supply 2027: TNAC 2025 was 1,023.5m, which sends 190.5m allowances into the MSR from Sep 2026 to Aug 2027 (Commission C/2026/2957, 1 Jun 2026). EEX's 2027 calendar has 492.8m EUAs to auction, against 559.9m in 2026. The Sep-Dec 2027 volumes are indicative until the next MSR adjustment, due by 31 Jul 2027 (EEX 30 Sep 2026; S&P 22 Jun 2026). REPowerEU sales ended in 2026. The 2027 cap is 1,099m, against 1,185m in 2026 (COM(2026)596, 9 Nov 2026).",
     "Policy, two-sided: the Commission's 17 Jul 2026 review would loosen 2028 supply. It halves MSR intake to 12% from 2028, takes about 173m off TNAC for aviation, funds a 400m-allowance Investment Booster for 2028-30, and adds about 80m of free allocation. The Council presidency compromise of 16 Nov 2026 restores 24% intake, and Council doc 16375/26 (28 Nov) lowers the 833m threshold to 650m. A general approach is due at the 11 Dec Environment Council, and leaders aim for a deal by the end of Q1 2027.",
@@ -318,7 +317,7 @@
    "rating": 2,
    "rating_reason": "EUAs at 84-87 EUR/t sit above the 76 two-year average, and 2027 auction supply falls about 12%.",
    "summary": "Carbon permits cost about 84-87 EUR/t, above recent years, because EU auction supply shrinks in 2027. That adds roughly 5-7 EUR/MWh to Italy North prices; the main risk is political pressure to loosen supply.",
-   "changes": "First view.",
+   "changes": "Model v2: these EUA levels now feed the fundamental model directly (about 0.64 EUR/MWh per EUR/t), so the Dec-contract premium of about 1-2.5 EUR/t in Q1-Q3 levels now passes into prices; kept for consistency with the pack. Dec-26 base moved to 84.19 from 84.02 to match the pack's forward; rating, ranges, 2027-28 levels and research unchanged (no new evidence before the 11 Dec Environment Council).",
    "sources": [
     {
      "title": "Publication of the total number of allowances in circulation in 2025 for the MSR (C/2026/2957)",
@@ -447,71 +446,71 @@
    "title": "Hydro",
    "as_of": "2026-12-07",
    "zone": "IT-NORD",
-   "kind": "adder",
-   "unit": "EUR/MWh",
+   "kind": "physical",
+   "unit": "GW",
    "periods": {
     "2026-12": {
-     "low": -1.5,
-     "base": 0,
-     "high": 2.0
+     "rl_low": 0.0,
+     "rl_base": 0.25,
+     "rl_high": 0.5
     },
     "2027-Q1": {
-     "low": -2.0,
-     "base": 0,
-     "high": 3.5
+     "rl_low": 0.0,
+     "rl_base": 0.4,
+     "rl_high": 0.75
     },
     "2027-Q2": {
-     "low": -4.5,
-     "base": 0,
-     "high": 6.5
+     "rl_low": -0.6,
+     "rl_base": 0.7,
+     "rl_high": 1.6
     },
     "2027-Q3": {
-     "low": -3.5,
-     "base": 0,
-     "high": 5.5
+     "rl_low": -0.55,
+     "rl_base": 0.55,
+     "rl_high": 1.25
     },
     "2027-Q4": {
-     "low": -2.0,
-     "base": 0,
-     "high": 3.0
+     "rl_low": -0.5,
+     "rl_base": 0.3,
+     "rl_high": 0.8
     },
     "2028-Q1": {
-     "low": -1.5,
-     "base": 0,
-     "high": 2.0
+     "rl_low": -0.3,
+     "rl_base": 0.2,
+     "rl_high": 0.6
     },
     "2028-Q2": {
-     "low": -3.0,
-     "base": 0,
-     "high": 3.5
+     "rl_low": -0.8,
+     "rl_base": 0.4,
+     "rl_high": 1.3
     },
     "2028-Q3": {
-     "low": -2.5,
-     "base": 0,
-     "high": 3.0
+     "rl_low": -0.7,
+     "rl_base": 0.35,
+     "rl_high": 1.1
     },
     "2028-Q4": {
-     "low": -1.5,
-     "base": 0,
-     "high": 1.5
+     "rl_low": -0.6,
+     "rl_base": 0.3,
+     "rl_high": 0.8
     }
    },
-   "direction": "flat",
+   "direction": "up",
    "skew": "up",
    "confidence": "low",
-   "headline": "Alpine hydro enters winter depleted after a dry 2026; the 2027 melt is still unknown, so base stays at forward with upside risk.",
+   "headline": "Italy North hydro sits below a model normal inflated by wet 2024; expect +0.4 GW RL in Q1 and +0.7 GW in Q2 2027.",
    "rating": 2,
-   "rating_reason": "Italian hydro ran 22% below normal in 2026; Alpine reservoirs and groundwater are low; the 2027 melt is unknown.",
-   "summary": "Italy and the Swiss Alps head into winter with low reservoirs, lakes and groundwater after a very dry 2026. Less hydro means more gas burn, so prices get moderate upward support unless winter snow is generous.",
-   "changes": "First view.",
-   "base_reason": "Base is 0 in every period. The 2026 hydro deficit, low Swiss reservoirs and the dry November south of the Alps are public, and the hydro operators who trade the forward see them daily. Q2-Q3 2027 depends on snow that has mostly not fallen yet, and the early signals are mixed: the western Swiss Alps are above normal, the south side and the eastern Alps below. I found no specific evidence that the forward misprices water. The carry-over from 2026 (low groundwater, low lakes and reservoirs) is why the range leans up instead of why the base moves.",
+   "rating_reason": "Italy North hydro ran 0.3-1.7 GW under the model normal through 2026; reservoirs and groundwater enter winter low.",
+   "summary": "The 2024-2026 normal is lifted by the very wet 2024, and Alpine water enters winter depleted. Expect hydro 0.25-0.7 GW below normal into the 2027 melt, adding about 1.5-3.5 EUR/MWh.",
+   "changes": "Switched from EUR/MWh adders vs the forward to GW of residual load vs the model normal. Base moved from 0 to +0.2-0.7 GW because the normal averages in exceptionally wet 2024 (Q2 6.8 GW vs 4.4 in 2025, 3.1 in 2026) and Dec-26 is running 1.9 GW vs 2.11; the underlying hydrology view (dry carry-over, unknown melt, upside skew) is unchanged.",
+   "base_reason": "Base is positive because the model normal (mean of 2024-2026) is biased high by 2024, Italy's wettest year in a decade (+30.4% y/y), so a climatological year in ENTSO-E terms is about 2025 levels (Q1 2.2, Q2 4.4, Q3 3.7-3.8, Q4 2.2-2.5 GW). On top, carry-over from dry 2026 (low Swiss/Ticino reservoirs, record-low groundwater, dry November south of the Alps) trims winter and early melt output: Dec-26 so far 1.9 GW vs 2.11 normal, Nov-26 1.77 vs 2.36 in Nov-25. 2028 keeps only the climatology offset (+0.2-0.4 GW), no hydrological memory.",
    "key_points": [
+    "ENTSO-E IT-NORD hydro by quarter (GW, itnord_daily.csv): Q1 3.42/2.18/1.65, Q2 6.82/4.40/3.09, Q3 5.93/3.69/2.81, Q4 4.27/2.22/1.89 for 2024/2025/2026 (Q4-26 to 7 Dec). Model normal: Q1 2.42, Q2 4.79, Q3 4.15, Q4 2.82.",
+    "This winter: Nov-26 averaged 1.77 GW and 1-7 Dec 1.9 GW against a Dec normal of 2.11 (ENTSO-E, context pack 2026-12-07).",
     "Italian hydro output was 30.7 TWh in Jan-Oct 2026 against a 2011-2025 average of 39.5 TWh (-22%). October was 2.3 TWh, -22.2% y/y and -32.2% vs the October average (Terna data via Teleborsa, 2026-11-23).",
     "Swiss reservoirs were 71.8% full on 3 Sep 2026, 12.0 pp below the 20-year mean (BFE via watson, 2026-09-03), after a 20-year low of 46% (-16.4 pp) in mid-July (SRF, 2026-07-16). On 20 Oct Ticino reservoirs were about half full and Graubuenden about two-thirds (SRF, 2026-10-20). I could not reach a national figure from the last 30 days.",
-    "November 2026 precipitation split along the Alps: Magadino (Ticino) had 22% of normal, and Ticino and Graubuenden were well below normal, while Valais and the Plateau were exceptionally wet (Sion over 250% of normal). Source: MeteoSwiss provisional bulletin via blue News, 2026-11-27. The south side, which drains to the Po, stayed dry.",
-    "Early snow is mixed: relative snow depth is about 150% of normal in the Glarus, western Bernese and parts of the Valais Alps, and below average in eastern Switzerland and on the Austrian main ridge (DAV Bergbericht, 2026-12-03). Snow in early December says little about the April-June melt.",
     "Swiss groundwater: more than a third of NAQUA stations hit record lows in Jun-Sep 2026, against fewer than a tenth in 2018 and 2022. Eastern Switzerland was about 300 mm below annual precipitation (FOEN via swissinfo, 2026-11-26). Low baseflow and low lakes absorb part of next spring's melt, which supports the upward skew.",
-    "Scaling. Dry and wet years: 2022 hydro -37.7% y/y (Terna, 2023-01-23); 2024 +30.4% y/y (Terna, 2025-01-16); the 2026 melt came from Lombardy snow water 30-60% below the 2015-2025 average (ARPA Lombardia via Il Giorno, 2026-06-17). A 1-in-5 dry melt is taken as Italian hydro about 20% under the norm, roughly -2.5 TWh per quarter, plus about 1 TWh per quarter less import headroom from CH/AT. That is about 1.6 GW more gas-fired load; at about 3-4 EUR/MWh per GW at forward Q2-Q3 2027 gas, it gives +5.5 to +6.5. A 1-in-5 wet melt is about +15% hydro, but some of that water lands in solar hours that already clear low, or is spilled, so it gives -3.5 to -4.5. For 2028 the range is scaled by about 0.6 for lower forward TTF (34-37 vs 59-64) and has no hydrological memory."
+    "Scaling: 1-in-5 dry melt = a 2026 repeat (Q2 3.1, Q3 2.8 GW), i.e. +1.6/+1.25 GW vs normal (about +8 and +6 EUR/MWh at 5.05 and 4.71 EUR/MWh per GW); 1-in-5 wet = about 2024 halfway, -0.6 GW (-3 EUR/MWh). Dry/wet references: 2022 hydro -37.7% y/y, 2024 +30.4% (Terna). Winter range narrower, 2028 back to climatology."
    ],
    "risks_up": [
     "A dry January-March south of the Alps (a repeat of the 2022 and 2026 snow droughts) leaves the April snowpack under about 60% of normal in Lombardy, Ticino and Graubuenden.",
@@ -525,12 +524,18 @@
     "The strong early snow in Valais and the western Alps holds through spring and supports Swiss summer exports to Italy."
    ],
    "watch": [
-    "Snow water equivalent from ARPA Lombardia and SLF on 1 March and 1 April 2027: below about 70% of normal on the south side would lift the Q2-Q3 2027 base to +3 to +5; above about 110% would lower it to -2 to -3.",
-    "BFE weekly Swiss reservoir filling: an end-March minimum more than 5 pp below the 20-year mean would add +1 to +2 to the 2027-Q1 and Q2 base.",
-    "Terna monthly hydro output against the 2011-2025 average: a December-February deficit worse than -30% would add +1 to +2 to the Q1 base; a return to within 10% of the average would narrow the upside.",
+    "Snow water equivalent from ARPA Lombardia and SLF on 1 March and 1 April 2027: below about 70% of normal on the south side would lift the Q2-Q3 2027 base to +1.2 to +1.5 GW; above about 110% would cut it to 0 to -0.3 GW.",
+    "BFE weekly Swiss reservoir filling: an end-March minimum more than 5 pp below the 20-year mean would add +0.2 to +0.3 GW to the 2027-Q1 and Q2 base.",
+    "Terna monthly hydro output against the 2011-2025 average: a December-February deficit worse than -30% would add +0.3 GW to the Q1 base; a return to within 10% of the average would narrow the upside.",
     "The Po district water-severity level (ADBPO and ISPRA) and Po flow at Pontelagoscuro: a return to 'alta' severity by April 2027 would shift the Q2-Q3 base up."
    ],
    "sources": [
+    {
+     "title": "ENTSO-E Transparency Platform, IT-NORD actual generation (hydro), daily file itnord_daily.csv and Spotcast context pack",
+     "publisher": "ENTSO-E",
+     "date": "2026-12-07",
+     "url": "https://transparency.entsoe.eu/generation/r2/actualGenerationPerProductionType/show"
+    },
     {
      "title": "Terna: consumi elettrici stazionari a ottobre (Terna monthly data; news report, Terna primary page not reached)",
      "publisher": "Teleborsa",
@@ -604,87 +609,86 @@
    "title": "Weather & renewables",
    "as_of": "2026-12-07",
    "zone": "IT-NORD",
-   "kind": "adder",
-   "unit": "EUR/MWh",
+   "kind": "physical",
+   "unit": "GW",
    "periods": {
     "2026-12": {
-     "low": -3,
-     "base": 0,
-     "high": 4
+     "rl_low": -0.08,
+     "rl_base": 0.03,
+     "rl_high": 0.18
     },
     "2027-Q1": {
-     "low": -5,
-     "base": 0,
-     "high": 5
+     "rl_low": -0.25,
+     "rl_base": -0.05,
+     "rl_high": 0.3
     },
     "2027-Q2": {
-     "low": -6,
-     "base": 0,
-     "high": 4
+     "rl_low": -0.6,
+     "rl_base": -0.2,
+     "rl_high": 0.15
     },
     "2027-Q3": {
-     "low": -4,
-     "base": 0,
-     "high": 6
+     "rl_low": -0.55,
+     "rl_base": -0.2,
+     "rl_high": 0.35
     },
     "2027-Q4": {
-     "low": -3,
-     "base": 0,
-     "high": 4
+     "rl_low": -0.25,
+     "rl_base": -0.05,
+     "rl_high": 0.25
     },
     "2028-Q1": {
-     "low": -5,
-     "base": 0,
-     "high": 5
+     "rl_low": -0.3,
+     "rl_base": -0.05,
+     "rl_high": 0.3
     },
     "2028-Q2": {
-     "low": -8,
-     "base": -2,
-     "high": 3
+     "rl_low": -0.85,
+     "rl_base": -0.35,
+     "rl_high": 0.1
     },
     "2028-Q3": {
-     "low": -7,
-     "base": -2,
-     "high": 4
+     "rl_low": -0.9,
+     "rl_base": -0.35,
+     "rl_high": 0.25
     },
     "2028-Q4": {
-     "low": -3,
-     "base": 0,
-     "high": 3
+     "rl_low": -0.3,
+     "rl_base": -0.1,
+     "rl_high": 0.25
     }
    },
-   "direction": "flat",
-   "skew": "balanced",
-   "confidence": "medium",
    "rating": 4,
-   "rating_reason": "Solar output up about 20% a year and a mild winter signal outweigh cold early December and hot-summer demand.",
-   "summary": "Italy keeps adding about 1 GW of solar a month and the winter outlook leans mild, though early December is cold. That eases prices, mostly in spring and summer, but the forward already prices most of it.",
-   "changes": "First view.",
-   "headline": "Weather near-neutral: mild-winter signal offset by early-December cold; 2027 solar dip is priced, summer-2028 dip looks about 2 EUR/MWh too shallow.",
-   "base_reason": "Base is 0 from 2026-12 to 2028-Q1 and in 2028-Q4. The cold spell of 7-13 Dec was forecast before the 4 Dec settlement. Beyond two weeks, weather is climatology. The C3S mild-winter signal (SEAS5 about +1.6 C vs 1991-2020) is only about +0.5 C vs the recent warm norm the market prices, worth about -1 EUR/MWh, which is too little to act on. The 2027 seasonal shape fits solar growth: on a fuel-adjusted PUN basis, Q2-27 is 12.6 pp and Q3-27 4.0 pp below Q4-27, vs 13.0-13.7 pp and 2.3-3.4 pp in 2025-26 actuals. Base is -2 in 2028-Q2 and 2028-Q3. The 2028 forward dip is shallower than history (Q2 11.0 pp, Q3 -0.5 pp below Q4) even though about 14 GW more PV will be online, including 7.7 GW of FER X PV due by end-2028. That leaves a 3-5 EUR/MWh shape gap. Half of it counts as level, because MACSE batteries (10 GWh from 2028) and hotter summers partly offset it, and illiquid quarters are often shaped from history.",
+   "rating_reason": "PV fleet growing about 13-15% a year and a mild-leaning winter outweigh early-December cold and hot-summer load.",
+   "summary": "Italy keeps adding about 0.6 GW of PV a month, faster than the model's 12%/yr on ENTSO-E solar, and rooftop growth is missing from load analogs. Residual load runs 0.2-0.35 GW below normal in 2027-28 summers; winter weather near-neutral.",
+   "changes": "Converted from a EUR/MWh adder to GW of residual load for model v2. Winter ranges narrowed after own regression (weekday load only about 0.1 GW/C in winter vs 0.3 GW/C in summer); summer base set slightly negative for unmodelled rooftop PV; rating unchanged at 4.",
+   "direction": "down",
+   "skew": "down",
+   "confidence": "medium",
+   "headline": "Solar build-out beyond the model's 12%/yr trims summer residual load by 0.2-0.35 GW in 2027-28; winter temperature risk is small for baseload.",
+   "base_reason": "December: the model already uses the 16-day forecast to 22 Dec; it ends cold (1-4 C vs about 4.5 C analog norm), so the last nine days get +0.03 GW for persistence. Q1/Q4: climatology; the C3S mild signal is worth only about -0.05 GW at 0.1 GW/C. Summers: Italy's PV fleet grows about 13-15%/yr (6.4 GW added 2025, 49.2 GW end-Oct 2026, 7.7 GW FER X due by end-2028), while the model grows only ENTSO-E-visible solar (about half of Nord output) by 12% and leaves rooftop PV inside load analogs centred on 2025. Netting this against weak visible-solar growth in 2026 gives about -0.1 to -0.15 GW per year of horizon in Q2/Q3, i.e. -0.2 in 2027 and -0.35 in 2028 (about -1 to -1.5 EUR/MWh).",
    "key_points": [
-    "Solar is growing about 1 GW a month. Italy had 49.2 GW of PV at end-October 2026 (Terna, 23 Nov 2026), up from 43.5 GW at end-2025 after 6.4 GW was added in 2025 (Italia Solare from Terna GAUDI data). PV output is up 20.3% year to date. GSE awarded 7.7 GW of FER X PV in Dec 2025, which must be online within 36 months, so additions of about 6-8 GW a year in 2027-28 are plausible.",
-    "The forward's seasonal shape was checked against fuels (own calculation from the context pack, PUN divided by 2.21*TTF+0.64*EUA). The Q2 dip vs Q4 is 12.6 pp for 2027 and 11.0 pp for 2028, vs 13.0-13.7 pp in 2025-26. The Q3 dip is 4.0 pp for 2027 and -0.5 pp for 2028, vs 2.3-3.4 pp. 2027 is consistent with solar growth; the 2028 summer dip looks too shallow.",
-    "Batteries: Italy had 20.2 GWh / 8.6 GW of electrochemical storage at end-October 2026, of which 7.4 GWh / 2.1 GW is utility-scale (Terna). MACSE awarded 10 GWh for 2028 (Oct 2025) and 16 GWh for 2029 at 11,382 EUR/MWh-yr (24 Nov 2026), all in the South and islands. They mainly flatten intraday prices, with a small baseload effect on NORD.",
-    "Winter: C3S (10 Nov 2026) sees above-normal temperatures as highly probable in south-west Europe and likely elsewhere, with a negative-AO-like pressure pattern. SEAS5 gives about +1.6 C over Italy for DJF (Meteored). A strong El Nino is under way, with Nino3.4 about +3.7 C (WMO, 1 Dec). Near term, temperatures are below average from 7 to 13 Dec with Po Valley frost and fog (Grazzini, 4 Dec).",
-    "Summer heat: July 2026 demand set a record at 32.5 TWh (+8.3% y/y), 1.2 C warmer than July 2025, with a 58 GW peak (Terna). Even so, the fuel-adjusted IT-NORD price was lower (0.92 vs 0.95 of fuel cost) because PV rose 20.6%. A 1-in-5 hot summer adds about 1 GW to Q3 load, or about +4 to +6 EUR/MWh.",
-    "Sensitivity (own regression on the 24 months in the context pack): the fuel-adjusted IT-NORD residual moves about 2 EUR/MWh per GW of residual load, about 1.6% of fuel cost per GW, so about 3-3.6 EUR/MWh per GW at 2027 fuel levels. Wind is 14.1 GW, mostly in the South; Oct output was -20% y/y, and the effect on NORD is weak (coefficient about 0)."
+    "ENTSO-E IT-NORD solar, Apr-Sep 2026 averaged 2.09 GW vs 2.02 GW in 2025 (+3.6%) although Open-Meteo radiation was about 9% higher; the visible series is not tracking fleet growth (own calc, itnord_daily.csv, weather_daily.csv).",
+    "National PV: 49.2 GW end-Oct 2026 (Terna, 23 Nov 2026) vs 43.5 GW end-2025 after 6.4 GW added in 2025 (Italia Solare/Terna GAUDI); about 13-15%/yr, above the model's 12%.",
+    "Load-temperature sensitivity (own regression, weekdays 2023-2026): about -0.1 GW per C in Dec-Feb and +0.3 GW per C in Jun-Aug; a 1-in-5 quarter (+/-1.2 C) moves Q3 load about +/-0.35 GW, winter only about +/-0.15 GW.",
+    "Quarterly radiation varied 19.8-22.8 MJ/m2 in Q2 2023-2026 (+/-7%), i.e. about +/-0.25 GW of total Nord PV output in Q2/Q3 (Open-Meteo, 4 points).",
+    "Wind in IT-NORD averages 0.02-0.09 GW (ENTSO-E); its yield risk is below 0.03 GW and is ignored.",
+    "Batteries: 20.2 GWh electrochemical storage at end-Oct 2026 (Terna); MACSE 10 GWh for 2028 and 16 GWh for 2029 (Terna, 24 Nov 2026), mostly South and islands, so little baseload effect on Nord residual load."
    ],
    "risks_up": [
-    "Cold, still, foggy spells in late Dec to Feb (Po Valley inversion, low wind and solar) with evening peaks above gas-set levels.",
-    "Hot Jul-Aug 2027/2028 like 2026: +1 C means about +1.5 GW of peak-month load and tighter evening hours.",
-    "Slower PV connections (grid queues, Aree Idonee disputes, Conto Energia cuts) or a fast BESS build that lifts midday prices."
+    "Cold, still, foggy Po Valley spells in Jan-Feb with a negative AO, as in early December.",
+    "Hot Jul-Aug like 2026 (Q3 27.3 C vs 24.1 C analog mean adds about 0.8 GW).",
+    "PV connections slowing (grid queues, Aree Idonee disputes) below 0.4 GW a month."
    ],
    "risks_down": [
-    "A mild, wet El Nino winter with Mediterranean cyclones (more wind in the South, lower heating load).",
-    "A sunny spring plus PV additions above 1.2 GW a month (FER X wave), giving deeper Apr-Jun midday troughs.",
-    "A cool summer, or batteries lagging solar so that more midday hours price near zero."
+    "Mild El Nino winter per C3S (above-normal temperatures likely).",
+    "Sunny spring plus FER X wave above 0.8 GW a month of national PV additions.",
+    "Cool summer 2027/2028."
    ],
    "watch": [
-    "C3S December issue (about 10 Dec) and MeteoAM monthly outlook: a cold January-February signal for northern Italy would raise 2027-Q1 to +2 base / +7 high.",
-    "Terna monthly PV additions: above 1.2 GW a month through H1-2027 would set the 2027-Q2/Q3 base to -2; below 0.5 GW a month would set the 2028 base back to 0.",
-    "Utility-scale BESS in Terna data: above 5 GW by end-2027 would narrow the 2028 summer down-skew.",
-    "Realised fuel-adjusted PUN discount in Apr-May 2027: above 20% of fuel cost (vs about 17% in 2025-26) would set the 2028-Q2/Q3 base to -4."
+    "C3S December issue (about 10 Dec): a cold Jan-Feb signal for northern Italy would lift 2027-Q1 base to +0.15 GW.",
+    "Terna monthly PV additions: above 0.8 GW a month in H1-2027 would set 2027-Q2/Q3 base to -0.35 GW; below 0.4 GW a month back to 0.",
+    "ENTSO-E IT-NORD solar Apr-May 2027 vs 2026 radiation-adjusted: growth above 12% would mean coverage caught up, cutting the rooftop adjustment to about -0.1 GW."
    ],
    "sources": [
     {
@@ -746,245 +750,451 @@
      "publisher": "Teleborsa",
      "date": "2025-10-01",
      "url": "https://www.teleborsa.it/News/2025/10/01/terna-conclusa-la-prima-asta-macse-assegnati-10-gwh-di-capacita-di-accumulo-di-energia-155.html"
+    },
+    {
+     "title": "ENTSO-E Transparency: IT-NORD actual load and generation per type (daily, to 2026-12-07)",
+     "publisher": "ENTSO-E via Spotcast data/fundamentals/itnord_daily.csv",
+     "date": "2026-12-07",
+     "url": "https://transparency.entsoe.eu/"
+    },
+    {
+     "title": "Open-Meteo archive and 16-day forecast, northern Italy temperature and radiation (to 2026-12-22)",
+     "publisher": "Open-Meteo via Spotcast data/fundamentals/weather_daily.csv",
+     "date": "2026-12-07",
+     "url": "https://open-meteo.com/"
     }
    ],
-   "composer_edit": "Accepted. The -2 €/MWh in 2028-Q2/Q3 rests on a shape argument for illiquid 2028 quarters; treat it as low confidence and revisit when the 2028 quarters trade more."
+   "composer_edit": "Accepted, including the faster solar growth in summer; the model's 12%/yr only grows the transmission-visible solar, so this partly corrects a model gap."
   },
   "supply": {
    "agent": "supply",
    "title": "Nuclear & supply",
    "as_of": "2026-12-07",
    "zone": "IT-NORD",
-   "kind": "adder",
-   "unit": "EUR/MWh",
+   "kind": "physical",
+   "unit": "GW",
    "periods": {
     "2026-12": {
-     "low": -2.0,
-     "base": 0,
-     "high": 4.0
+     "rl_low": -0.1,
+     "rl_base": 0,
+     "rl_high": 0.3
     },
     "2027-Q1": {
-     "low": -2.5,
-     "base": 0,
-     "high": 6.0
+     "rl_low": -0.15,
+     "rl_base": 0,
+     "rl_high": 0.4
     },
     "2027-Q2": {
-     "low": -1.5,
-     "base": 0,
-     "high": 3.0
+     "rl_low": -0.1,
+     "rl_base": 0,
+     "rl_high": 0.25
     },
     "2027-Q3": {
-     "low": -1.5,
-     "base": 0,
-     "high": 4.5
+     "rl_low": -0.1,
+     "rl_base": 0,
+     "rl_high": 0.5
     },
     "2027-Q4": {
-     "low": -2.0,
-     "base": 0,
-     "high": 4.5
+     "rl_low": -0.15,
+     "rl_base": 0,
+     "rl_high": 0.35
     },
     "2028-Q1": {
-     "low": -2.0,
-     "base": 0,
-     "high": 4.5
+     "rl_low": -0.2,
+     "rl_base": 0,
+     "rl_high": 0.45
     },
     "2028-Q2": {
-     "low": -1.0,
-     "base": 0,
-     "high": 2.0
+     "rl_low": -0.15,
+     "rl_base": 0,
+     "rl_high": 0.3
     },
     "2028-Q3": {
-     "low": -1.0,
-     "base": 0,
-     "high": 3.0
+     "rl_low": -0.15,
+     "rl_base": 0,
+     "rl_high": 0.55
     },
     "2028-Q4": {
-     "low": -1.5,
-     "base": 0,
-     "high": 3.0
+     "rl_low": -0.2,
+     "rl_base": 0,
+     "rl_high": 0.45
     }
    },
    "direction": "flat",
    "skew": "up",
    "confidence": "medium",
    "rating": 3,
-   "rating_reason": "French nuclear near normal (48.5 GW winter, guidance unchanged) and Swiss units all running; only mildly weaker than last winter.",
-   "summary": "French nuclear is running close to normal this winter, slightly below last year, and all Swiss reactors are online. Supply is not pushing Italy North prices much either way, but outages, strikes or summer heat could lift them.",
-   "changes": "First view.",
-   "headline": "French nuclear ~48.5 GW this winter and full Swiss nuclear are priced; risk is skewed up via outages, strikes and summer heat curtailments.",
-   "base_reason": "Base is 0 in every period. The weaker French winter (RTE: 48.5 GW average Nov-Mar vs 50.5 GW last winter, published 18 Nov), Flamanville 3 offline until Sep 2027, EDF's unchanged 350-370 TWh range for 2026-27 and all Swiss units running were public well before the 4 Dec forward settlement, so they are already in the price. I found no announced Italy North thermal outage or retirement big enough to move the forward. The range is skewed up because the northern border is congested most hours: extra French supply above the border capacity barely lowers IT-NORD, but a French or Swiss shortfall cuts imports in exactly the cold or hot hours when Italy needs them. Interconnector capacity belongs to the demand/grid agent; RTE expects good interconnection availability this winter, and I assume no change.",
+   "rating_reason": "No announced North thermal outage, closure or new CCGT beyond what the 2024-26 history already contains.",
+   "summary": "Italy North's gas fleet is intact: coal closures and essential-plant lists concern the South and islands, and the latest new northern CCGT (Tavazzano, 2025) is in the model history. Risk is mainly forced outages at peaks and summer heat derating.",
+   "changes": "Scope narrowed to Italian plant availability and units switched from EUR/MWh adder to GW of residual load. French/Swiss nuclear (previously the main source of the +4 to +6 EUR/MWh high side) is now context only, so the range is narrower: Q1-27 high is 0.4 GW (~+2.3 EUR/MWh). Rating and base unchanged.",
+   "headline": "Italian thermal availability is normal and no northern closures are announced; the risk is peak-hour forced outages and summer heat derating, skewed up.",
+   "base_reason": "Base is 0 GW in every period. The model simulates each month from 2024-2026, which already includes the 800 MW Tavazzano-Montanaso CCGT (online March 2025) and normal outage rates. The coal phase-out delay to 2038 and Terna's 2027 essential-plant list concern Sardinia, Sicily and the South, not Italy North. The 2028 capacity auction (21 Dec 2026) mostly adds storage and keeps existing gas units contracted, so I see no specific evidence the forwards misprice northern plant availability.",
    "key_points": [
-    "EDF guidance is 350-370 TWh for 2026 and 2027 and 345-375 TWh for 2028. It was set on 18 Dec 2025 and kept in the H1 results on 31 Jul 2026. The wider 2028 range reflects 1300 MW ten-year inspections starting in 2026 and uncertainty over modulation.",
-    "EDF's French nuclear output was 27.6 TWh in Oct 2026, 9.2% below Oct 2025 (30.4 TWh). Output for Jan-Oct was 299.5 TWh, flat on the year (EDF monthly data, 9 Nov 2026). That puts 2026 inside the guidance range, but the autumn was weak.",
-    "RTE's winter outlook (18 Nov 2026, forecast as of 13 Nov) has nuclear availability averaging 48.5 GW Nov-Mar, against 50.5 GW last winter, and about 54 GW in Jan 2027 against 55.5 GW. Flamanville 3 (1.6 GW) is out from 26 Sep 2026 to Sep 2027. French reservoirs are below 50%, against a ten-year average of about 70%.",
-    "Summer heat is a real Q3 risk. In the June-July 2026 heatwaves EDF shut 3 reactors and ran 9 at reduced power (EDF, 31 Jul 2026). Beznau ran at reduced power from May 2026 because the Aare was too warm, with units shut at times in June-August; both units were back on 28 Aug 2026 (Axpo).",
-    "All Swiss nuclear plants are running this winter. Gösgen (1,010 MW) restarted on 23 Mar 2026 after about 10 months offline (SRF, news). Beznau 2 closes in 2032 and Beznau 1 in 2033 (Axpo decision of Dec 2024, via WNA 23 Oct 2026), both after this forecast's horizon.",
-    "In the context pack, IT-NORD was on average 61.5 EUR/MWh above France over Dec-25 to Nov-26. The gap narrows to 33-47 in Dec and Jan, and fell to 41.1 in Nov-26 from 69.6 in Oct as French prices rose. IT-NORD and Switzerland were within about 2 EUR/MWh of each other from Nov to Feb, because Switzerland couples with Italy in winter. A congested border keeps the gap, and IT-NORD is set by its own gas plants."
+    "Edison/EPH-owned Tavazzano-Montanaso (Lombardy) added an 800 MW CCGT, taking the site to 1,970 MW; commercial operation by 28 Mar 2025 (Enerdata), so it is inside the model's 2024-26 history.",
+    "Terna's 2028 capacity-market auction is set for 21 Dec 2026 (MASE decree, ARERA Res. 370/2026); six past auctions bought about 9 GW of new capacity and the 2027 auction allocated about 43 GW (Il Sole 24 Ore, 21 Oct 2026). A contracted fleet makes northern CCGT retirements before end-2028 unlikely.",
+    "Terna's 2027 essential-plant list (9 plants, 13 Nov 2026) is all in Sicily, Sardinia and Rome; none in Italy North (MF Milano Finanza, news).",
+    "Terna's Sept 2026 ARERA hearing: thermal output fell 17% in 2025 vs 2021, heat and drought now regularly cut thermal and hydro availability at peak, and low running hours could push units still needed for margins to close; it proposes auctions for delivery 2029-2032.",
+    "Thermal output rose 7.9% y/y in Oct 2026 to cover hydro (-22.2%) and wind (-20%) shortfalls and a 9.5% lower net foreign balance (Terna monthly data via Teleborsa, 23 Nov 2026): the fleet is being called on and is delivering.",
+    "Sizing: 0.4 GW of extra lost capacity in Q1-27 is ~+2.3 EUR/MWh (5.65 EUR/MWh per GW); 0.5 GW in Q3-27 is ~+2.4 EUR/MWh (context pack)."
    ],
    "risks_up": [
-    "Unplanned French outages, a repeat of a generic defect (like the 2022 stress corrosion), or delayed returns from the 1300 MW ten-year inspections push availability below RTE's 48.5 GW.",
-    "EDF strikes in winter. RTE notes that social action can reduce nuclear output.",
-    "Flamanville 3 returns after Sep 2027, or EDF cuts its 2027 or 2028 range.",
-    "Summer river-temperature limits on the Rhône and Garonne and on the Aare (Beznau) cut exports in Q3, when Italy North cooling demand peaks.",
-    "Italian CCGT outages in the North during cold or heat peaks, or low Po flows limiting cooling water for northern thermal plants."
+    "Forced outages at large northern CCGTs during cold or heat peaks, when import capacity is already used.",
+    "Summer heat and low Po flows limiting cooling water and derating northern thermal plants (Q3 2027/2028).",
+    "Mothballing of low-hour CCGTs not covered by capacity contracts in 2028, as Terna warns.",
+    "Context only (flows agent): a French nuclear shortfall vs RTE's 48.5 GW winter average or Swiss river-temperature cuts at Beznau would push more load onto the Italian fleet."
    ],
    "risks_down": [
-    "EDF beats its guidance, as it did in 2025, and France exports more in the hours when the border is not congested.",
-    "Outages in the 1300 MW inspection programme or at Flamanville 3 finish early.",
-    "The government restarts the standby Brindisi and Civitavecchia coal plants by decree, which lowers southern prices and, a little, the North (Climate Home News, 9 Apr 2026, news)."
+    "Fewer planned maintenance outages than in 2024-26, or faster battery additions from the MACSE and capacity auctions easing peak tightness.",
+    "Standby southern coal units run by decree, slightly easing Centre-North flows into the North."
    ],
    "watch": [
-    "French nuclear availability in Jan 2027 (EDF REMIT / ENTSO-E). Below about 51 GW against RTE's ~54 GW, I would move the Q1-27 base to about +3 EUR/MWh.",
-    "EDF monthly output for Nov-Dec 2026. If it runs more than 5% below 2025, or full-year 2026 lands under 355 TWh, I would widen the high side for 2027.",
-    "Flamanville 3's restart date or EDF's December 2026 guidance update. A slip past Sep 2027, or a 2027 range below 350 TWh, would raise the Q4-27 base.",
-    "Monthly IT-NORD minus France gap. Below 25 EUR/MWh in a winter month would signal French tightness passing through to IT-NORD."
+    "REMIT/ENTSO-E unavailability for Italy North thermal units: more than 1 GW unplanned out for over a week in Jan-Feb 2027 would move the Q1-27 base to about +0.3 GW.",
+    "Terna's 2028 capacity-auction results (after 21 Dec 2026): any large northern CCGT left uncontracted raises the 2028 high side.",
+    "Po flow and river-temperature derating notices in June-August 2027.",
+    "Terna monthly thermal output vs demand: falling thermal output during a demand rise would signal availability problems."
    ],
    "sources": [
     {
-     "title": "Estimated nuclear generation in France",
-     "publisher": "EDF",
-     "date": "2025-12-18",
-     "url": "https://www.edf.fr/en/the-edf-group/dedicated-sections/journalists/all-press-releases/estimated-nuclear-generation-in-france"
+     "title": "Fixed capacity: Terna market auction 2028 on 21 December, how it works and who can take part",
+     "publisher": "Il Sole 24 Ore (news; reports MASE decree and ARERA Res. 370/2026)",
+     "date": "2026-10-21",
+     "url": "https://en.ilsole24ore.com/art/fixed-capacity-terna-market-auction-2028-21-december-heres-how-it-works-and-who-can-take-part-AJ0x7cpB"
     },
     {
-     "title": "Communiqué de presse des résultats semestriels 2026",
-     "publisher": "EDF",
-     "date": "2026-07-31",
-     "url": "https://www.edf.fr/sites/groupe/files/epresspack/14088/Communique-de-presse-des-resultats-semestrels-2026.pdf"
+     "title": "Audizione Terna presso ARERA (hearing statement)",
+     "publisher": "Terna / ARERA",
+     "date": "2026-09-10",
+     "url": "https://www.arera.it/fileadmin/allegati/audizioni/pubbliche/26/21_-_Terna.pdf"
     },
     {
-     "title": "Operational performance: nuclear generation (monthly output)",
-     "publisher": "EDF",
-     "date": "2026-11-09",
-     "url": "https://www.edf.fr/en/the-edf-group/dedicated-sections/investors-shareholders/financial-and-extra-financial-performance/nuclear-generation"
+     "title": "Ecco le centrali anti-blackout (Terna 2027 essential plants)",
+     "publisher": "MF Milano Finanza (news; Terna list not read)",
+     "date": "2026-11-13",
+     "url": "https://www.milanofinanza.it/news/ecco-le-centrali-anti-blackout-2724077"
     },
     {
-     "title": "Perspectives pour le système électrique pour l'hiver 2026-2027 (synthèse)",
+     "title": "Terna, consumi elettrici stazionari a ottobre",
+     "publisher": "Teleborsa (news; Terna monthly report)",
+     "date": "2026-11-23",
+     "url": "https://www.teleborsa.it/DettaglioNews/157_2026-11-23_TLB/Terna-consumi-elettrici-stazionari-a-ottobre.html"
+    },
+    {
+     "title": "EPH adds new 800 MW combined cycle unit at Italian power plant",
+     "publisher": "Enerdata (news)",
+     "date": "2025-03-28",
+     "url": "https://www.enerdata.net/publications/daily-energy-news/eph-adds-new-800-mw-combined-cycle-unit-italian-power-plant.html"
+    },
+    {
+     "title": "Italy pushes coal exit back after gas prices rise",
+     "publisher": "Climate Home News (news; government text not read)",
+     "date": "2026-04-09",
+     "url": "https://climatechangenews.com/2026/04/09/italy-pushes-coal-exit-back-after-gas-prices-rise/"
+    },
+    {
+     "title": "Perspectives pour le système électrique pour l'hiver 2026-2027 (context only)",
      "publisher": "RTE",
      "date": "2026-11-18",
      "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-18-synthese-passage-hiver-2026-2027.pdf"
     },
     {
-     "title": "Hiver 2026-2027 : le système électrique français aborde la saison froide avec confiance",
-     "publisher": "RTE",
-     "date": "2026-11-18",
-     "url": "https://www.rte-france.com/actualites/2026-11-18-hiver-2026-2027"
-    },
-    {
-     "title": "Beznau nuclear power plant: both units back on grid",
+     "title": "Beznau nuclear power plant: both units back on grid (context only)",
      "publisher": "Axpo",
      "date": "2026-08-28",
      "url": "https://www.axpo.com/ch/en/newsroom/media-releases/2026/beznau-nuclear-power-plant--both-units-back-on-grid.html"
+    }
+   ]
+  },
+  "flows": {
+   "agent": "flows",
+   "title": "Cross-border flows",
+   "as_of": "2026-12-07",
+   "zone": "IT-NORD",
+   "kind": "physical",
+   "unit": "GW",
+   "periods": {
+    "2026-12": {
+     "rl_low": 0.6,
+     "rl_base": 1.5,
+     "rl_high": 2.6
+    },
+    "2027-Q1": {
+     "rl_low": -0.4,
+     "rl_base": 0.7,
+     "rl_high": 2.2
+    },
+    "2027-Q2": {
+     "rl_low": -0.9,
+     "rl_base": -0.2,
+     "rl_high": 0.8
+    },
+    "2027-Q3": {
+     "rl_low": -0.8,
+     "rl_base": -0.2,
+     "rl_high": 0.8
+    },
+    "2027-Q4": {
+     "rl_low": -0.7,
+     "rl_base": 0.0,
+     "rl_high": 1.2
+    },
+    "2028-Q1": {
+     "rl_low": -0.7,
+     "rl_base": 0.0,
+     "rl_high": 1.5
+    },
+    "2028-Q2": {
+     "rl_low": -0.8,
+     "rl_base": 0.0,
+     "rl_high": 0.9
+    },
+    "2028-Q3": {
+     "rl_low": -0.8,
+     "rl_base": 0.0,
+     "rl_high": 0.9
+    },
+    "2028-Q4": {
+     "rl_low": -0.8,
+     "rl_base": 0.0,
+     "rl_high": 1.2
+    }
+   },
+   "rating": 2,
+   "rating_reason": "Swiss imports have collapsed, Alpine reservoirs are low, and the January gas cap makes Italy cheaper than its neighbours.",
+   "summary": "A Central European Dunkelflaute pushed neighbours above Italy, so Italy North exported 1.1 GW net abroad on 1-7 Dec. Winter imports should stay below normal, which adds about 4 EUR/MWh in Q1-27; summer is close to normal.",
+   "changes": "First view.",
+   "direction": "up",
+   "skew": "up",
+   "confidence": "low",
+   "headline": "Italy North has become a winter exporter at the margin: Swiss flows are gone and every Central European cold, windless spell now pulls power out of Italy.",
+   "base_reason": "The model normal (2024-26 same-month average) predates three changes. (1) Net Swiss imports fell to 0.07 GW in Nov-26 (2.32 GW in Nov-24, 1.43 GW in Nov-25) and to -1.71 GW on 1-7 Dec, with Swiss reservoirs depleted after a dry 2026. (2) From Jan-27 the gas cap lowers Italian prices against CH/AT/SI; in winter, 0.06 GW of CH+AT+SI imports goes with each EUR/MWh of spread, so about 15 EUR/MWh means about -1 GW, half offset by Centre-North. (3) French exports have run 2.8-3.3 GW since 2025, above the 2024 level in the normal. That gives +1.5 GW for Dec (1-7 Dec actual, recovery after), +0.7 for Q1-27, -0.2 for Q2/Q3-27 and 0 thereafter.",
+   "key_points": [
+    "1-7 Dec 2026: net foreign imports -1.06 GW (CH -1.71, FR +1.01, SI -0.38, AT +0.03) against 5.4 GW in Dec-24/25. Centre-North sent +1.32 GW north (normal about -1.4), so total net imports were 0.27 GW against a 4.04 GW model normal. 7 Dec is a partial day (ENTSO-E physical flows, itnord_daily.csv).",
+    "Monthly prices on 1-7 Dec: IT-NORD 269 EUR/MWh, below FR 294, CH 300, DE 331, SI 358 and AT 363. On 3 Dec, DE/AT/SI day-ahead prices topped 500 EUR/MWh as German wind fell to about 2 GW and demand passed 70 GW (history_monthly.csv; Brussels Signal, 4 Dec 2026). Wind is expected back from about 8 Dec (Bloomberg via Energy Connects, 4 Dec 2026).",
+    "Net Swiss flows fell year on year in each of the last four winter months: Dec-25 1.04 GW, Jan-26 0.92 GW (record-low January, Gösgen offline; Argus, 4 Feb 2026), Nov-26 0.07 GW. Gösgen has run since 23 Mar 2026 (SRF), so the Nov-26 collapse points to scarce Swiss water: reservoirs hit a 20-year low of 46% in July (SRF/BFE), and Ticino got 22% of normal November rain (MeteoSwiss, 27 Nov 2026).",
+    "In winter months since 2023, the IT minus CH/AT/SI spread explains CH+AT+SI imports with a slope of about 0.06 GW per EUR/MWh (r=0.7). The IT-CH spread was -1.9 EUR/MWh in Nov-26 against +5.9 in Nov-24 (own regression, history_monthly.csv and ENTSO-E).",
+    "France: RTE expects 48.5 GW of nuclear for Nov-Mar, against 50.5 GW last winter, and good interconnector availability. The Cal-27 French forward sits about 55 EUR/MWh below Italy (RTE, 18 Nov 2026), so the FR border stays near capacity outside cold spells. FR net flows were 2.8-3.6 GW per month in 2025-26.",
+    "Capacity: no new northern-border line before 2028; the last one was the 300 MW Nauders-Glorenza line in Dec 2023 (APG). Core and Italy North merge into a flow-based Central Europe region in Jan 2028 (CRE delib. 2026-40); ElCom says its effect on Swiss capacity is not yet known. The Swiss-EU electricity agreement was signed on 2 Mar 2026 and is still in Parliament (BFE)."
+   ],
+   "risks_up": [
+    "Repeated Dunkelflaute or cold spells in DE/AT/CH while the Italian gas cap holds Italian prices below neighbours",
+    "Swiss reservoirs drawn down early, keeping CH a net importer from Italy through Q1-27",
+    "French nuclear below 48.5 GW, or French cold cutting FR exports (FR net was -0.2 GW on 7 Dec)",
+    "The 2028 flow-based Central Europe go-live lowering import capacity on Italy North borders"
+   ],
+   "risks_down": [
+    "A mild, windy winter in which neighbours fall back below Italy; Feb-Mar 2026 imports ran 5.9-6.1 GW",
+    "EU approval of the gas cap delayed, or pass-through smaller than assumed, so Italy's import premium persists",
+    "A wet spring and strong Alpine melt in 2027 lifting Swiss and Austrian exports"
+   ],
+   "watch": [
+    "Monthly net Swiss flows: below 0.5 GW in Jan-27 confirms the view; above 1.5 GW means Q1 base goes to 0",
+    "IT-NORD minus CH/AT spot spread: negative for more than a week in Jan-27 means raising Q1 above +1.0 GW",
+    "BFE weekly Swiss reservoir fill vs the 20-year mean: a gap over 15 pp in January means widening the high case",
+    "EU state-aid decision on DL 207/2026: approval before 1 Jan keeps the cap-leakage term; rejection removes about 0.4 GW from Q1"
+   ],
+   "sources": [
+    {
+     "title": "Physical cross-border flows, Italy North borders (daily file itnord_daily.csv)",
+     "publisher": "ENTSO-E Transparency Platform",
+     "date": "2026-12-07",
+     "url": "https://transparency.entsoe.eu"
     },
     {
-     "title": "Nuclear Power in Switzerland (country profile, cites Axpo's Dec 2024 Beznau closure decision)",
-     "publisher": "World Nuclear Association",
-     "date": "2026-10-23",
-     "url": "https://world-nuclear.org/Information-Library/Country-Profiles/Countries-O-S/Switzerland"
+     "title": "European electricity prices surge past EUR 500/MWh to four-year highs (news)",
+     "publisher": "Brussels Signal",
+     "date": "2026-12-04",
+     "url": "https://brusselssignal.eu/2026/12/european-electricity-prices-surge-past-e500-mwh-to-four-year-highs/"
     },
     {
-     "title": "Nach Unterbruch am Netz: AKW Gösgen startet nach zehn Monaten Pause (news; operator release not read)",
+     "title": "Europe's extreme power prices to last into next week on low wind (news, Bloomberg)",
+     "publisher": "Energy Connects",
+     "date": "2026-12-04",
+     "url": "https://www.energyconnects.com/news/utilities/2026/december/europe-s-extreme-power-prices-to-last-into-next-week-on-low-wind/"
+    },
+    {
+     "title": "Perspectives pour le systeme electrique pour l'hiver 2026-2027",
+     "publisher": "RTE",
+     "date": "2026-11-18",
+     "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-18-synthese-passage-hiver-2026-2027.pdf"
+    },
+    {
+     "title": "Stromversorgungssicherheit Schweiz: Unsicherheiten durch Iran-Krieg",
+     "publisher": "Swiss Federal Council / ElCom",
+     "date": "2026-05-07",
+     "url": "https://www.admin.ch/de/newnsb/pmdramXPsQ6lVTQ7o2xT-"
+    },
+    {
+     "title": "Italian net imports from Switzerland at lowest in Jan (news)",
+     "publisher": "Argus Media",
+     "date": "2026-02-04",
+     "url": "https://www.argusmedia.com/pt/news-and-insights/latest-market-news/2784756-italian-net-imports-from-switzerland-at-lowest-in-jan"
+    },
+    {
+     "title": "AKW Goesgen startet nach zehn Monaten Pause (news)",
      "publisher": "SRF",
      "date": "2026-03-23",
      "url": "https://www.srf.ch/news/schweiz/nach-unterbruch-am-netz-akw-goesgen-startet-nach-zehn-monaten-pause"
     },
     {
-     "title": "Italy pushes coal exit back after gas prices rise (news; government text not read)",
-     "publisher": "Climate Home News",
-     "date": "2026-04-09",
-     "url": "https://climatechangenews.com/2026/04/09/italy-pushes-coal-exit-back-after-gas-prices-rise/"
+     "title": "Speicherseen sind so leer wie seit 20 Jahren nicht mehr (BFE weekly data; news)",
+     "publisher": "SRF",
+     "date": "2026-07-16",
+     "url": "https://www.srf.ch/news/schweiz/energieversorgung-speicherseen-sind-so-leer-wie-seit-20-jahren-nicht-mehr"
+    },
+    {
+     "title": "November was slightly too mild, overcast and very wet in some areas (MeteoSwiss bulletin; news)",
+     "publisher": "blue News / MeteoSwiss",
+     "date": "2026-11-27",
+     "url": "https://www.bluewin.ch/en/news/november-was-slightly-too-mild-overcast-and-very-wet-in-some-areas-li.3689482"
+    },
+    {
+     "title": "Italy's Bollette Bis decree: a cost-of-gas price cap (EU condition: no change to flows between Member States)",
+     "publisher": "Watson Farley & Williams",
+     "date": "2026-12-01",
+     "url": "https://www.wfw.com/articles/italys-bollette-bis-decree-a-cost-of-gas-price-cap-and-new-rules-for-energy-producers/"
+    },
+    {
+     "title": "Deliberation 2026-40: LTCC methodology, Italy North region (Central Europe flow-based Jan 2028)",
+     "publisher": "CRE",
+     "date": "2026-02-10",
+     "url": "https://www.cre.fr/fileadmin/Documents/Deliberations/2026/260210_2026-40_Methodologie_LTCC_Italie_Nord.pdf"
+    },
+    {
+     "title": "Mitteilung: Beruecksichtigung CH-Netz in der EU (Update)",
+     "publisher": "ElCom",
+     "date": "2026-01-27",
+     "url": "https://www.elcom.admin.ch/dam/it/sd-web/eQ7SJyYqzQTD/Mitteilung_Ber%C3%BCcksichtigung%20CH%20Netz%20in%20der%20EU%20Update_DE.pdf"
+    },
+    {
+     "title": "Electricity agreement Switzerland-EU",
+     "publisher": "Swiss Federal Office of Energy",
+     "date": "2026-12-07",
+     "url": "https://www.bfe.admin.ch/en/electricity-agreement-switzerland-eu"
+    },
+    {
+     "title": "New grid connection with Italy: Nauders substation and 220 kV Reschenpass line in operation",
+     "publisher": "APG",
+     "date": "2023-12-15",
+     "url": "https://apg.at/en/news-press/new-grid-connection-with-italy-substation-nauders-and-220-kv-reschenpass-line-in-operation"
     }
-   ]
+   ],
+   "composer_edit": "Accepted. December's +1.5 GW is not added to the base: the current-month nowcast already uses the last two weeks' imports."
   },
   "demand": {
    "agent": "demand",
    "title": "Demand, grid & policy",
    "as_of": "2026-12-07",
    "zone": "IT-NORD",
-   "kind": "adder",
-   "unit": "EUR/MWh",
+   "kind": "physical",
+   "unit": "GW",
    "periods": {
     "2026-12": {
-     "low": -3,
-     "base": 0,
-     "high": 3
+     "rl_low": -0.15,
+     "rl_base": 0.0,
+     "rl_high": 0.15,
+     "adder_low": -1,
+     "adder_base": 0,
+     "adder_high": 1
     },
     "2027-Q1": {
-     "low": -14,
-     "base": 0,
-     "high": 12
+     "rl_low": -0.3,
+     "rl_base": 0.1,
+     "rl_high": 0.4,
+     "adder_low": -10,
+     "adder_base": 0,
+     "adder_high": 10
     },
     "2027-Q2": {
-     "low": -8,
-     "base": 0,
-     "high": 9
+     "rl_low": -0.3,
+     "rl_base": 0.1,
+     "rl_high": 0.4,
+     "adder_low": -3,
+     "adder_base": 0,
+     "adder_high": 4
     },
     "2027-Q3": {
-     "low": -6,
-     "base": 0,
-     "high": 8
+     "rl_low": -0.35,
+     "rl_base": 0.1,
+     "rl_high": 0.45,
+     "adder_low": -1,
+     "adder_base": 0,
+     "adder_high": 2
     },
     "2027-Q4": {
-     "low": -5,
-     "base": 0,
-     "high": 6
+     "rl_low": -0.35,
+     "rl_base": 0.1,
+     "rl_high": 0.45,
+     "adder_low": -2,
+     "adder_base": 0,
+     "adder_high": 3
     },
     "2028-Q1": {
-     "low": -5,
-     "base": 0,
-     "high": 5
+     "rl_low": -0.4,
+     "rl_base": 0.2,
+     "rl_high": 0.6,
+     "adder_low": -2,
+     "adder_base": 0,
+     "adder_high": 3
     },
     "2028-Q2": {
-     "low": -4,
-     "base": 0,
-     "high": 4
+     "rl_low": -0.4,
+     "rl_base": 0.2,
+     "rl_high": 0.6,
+     "adder_low": -1,
+     "adder_base": 0,
+     "adder_high": 2
     },
     "2028-Q3": {
-     "low": -4,
-     "base": 0,
-     "high": 5
+     "rl_low": -0.45,
+     "rl_base": 0.2,
+     "rl_high": 0.65,
+     "adder_low": -1,
+     "adder_base": 0,
+     "adder_high": 2
     },
     "2028-Q4": {
-     "low": -4,
-     "base": 0,
-     "high": 5
+     "rl_low": -0.45,
+     "rl_base": 0.2,
+     "rl_high": 0.65,
+     "adder_low": -1,
+     "adder_base": 0,
+     "adder_high": 2
     }
    },
-   "direction": "flat",
+   "rating": 4,
+   "rating_reason": "Gas-for-power cap from January lowers prices; structural demand only slightly above normal.",
+   "summary": "Italy's 58.9 EUR/MWh gas cap starts 1 Jan 2027 pending EU state-aid sign-off; the model already applies it. Structural load is flat to slightly rising, adding about 0.1-0.2 GW versus normal.",
+   "changes": "Converted from a pure EUR/MWh adder to model v2: the cap itself is now in the model, so policy adders cover only deviations (late start, pass-through above/below 40%), base 0; added a small structural load uplift (+0.1 GW 2027, +0.2 GW 2028). Grid/interconnectors handed to the flows agent. Rating unchanged at 4.",
+   "direction": "up",
    "skew": "balanced",
    "confidence": "medium",
-   "rating": 4,
-   "rating_reason": "The January gas-for-power cap should cut prices by about 15 EUR/MWh; demand is flat and grid unchanged.",
-   "summary": "From January, Italy will pay gas plants part of their fuel cost above 58.9 EUR/MWh, which should lower Italy North prices by roughly 15 EUR/MWh. Demand is flat and industry weak, so nothing else pushes prices up.",
-   "changes": "First view.",
-   "headline": "Italy's 58.9 EUR/MWh gas-for-power cap (decree in force, EU approval pending) looks roughly priced; start timing drives the range.",
-   "base_reason": "Base 0 in every period. The one policy that matters, the DL 207/2026 gas-cost reimbursement from 1 Jan 2027, was public from 9 Nov and the forward appears to price it: the IT-NORD anchor moves from +3 EUR/MWh above fuel fundamentals in Dec-26 (pre-cap) to -17 in Q1-27, close to the minister's ~15 EUR/MWh average cut. My own rough estimate of the expected Q1-27 effect (option value at forward TTF x 50-70% pass-through x ~80% chance of on-time EU approval) is ~-15 to -25, too close to the priced level to call a mispricing. Grid (no new northern interconnector before 2028) and structural demand (flat in weather-neutral months) give no reason to move off 0. NOTE FOR COMPOSER: the cap is non-linear in TTF. While active (Jan-27 to about Jun-28), TTF above 58.9 is partly neutralised: my estimate is IT-NORD rises only ~0.7-1.1 EUR/MWh (not 2.21) per 1 EUR/MWh of TTF above 58.9. Apply this to the gas agent's high case; my adders assume TTF at the forward.",
+   "headline": "Cap timing is the main policy risk: a one-month slip adds about 7 EUR/MWh to Q1-27; structural demand adds only ~0.1 GW.",
+   "base_reason": "Policy adder base 0: DL 207/2026 is in force with an 18-month cap from 1 Jan 2027 and a preliminary EU deal (19 Oct); no Commission decision or delay found as of 7 Dec, so the model's on-time start with 40% kept out is my central case. RL base +0.1 GW in 2027 and +0.2 GW in 2028: weather-neutral months in 2026 (Apr +0.5%, May -0.3%, Oct +0.6% y/y, ENTSO-E) and Terna's Oct North +0.1% show flat underlying demand, but the normal averages 2024-26, so a ~0.5%/yr trend from data centres and electrification puts 2027-28 slightly above it; weather-driven demand belongs to the weather agent.",
    "key_points": [
-    "DL 207/2026 (GU n.265, 13 Nov 2026, in force 14 Nov) caps each day's reimbursement to gas plants at max(previous-day TTF spot - 58.9, 0) EUR/MWh, for at most 18 months with a gradual return to market prices; plants must pass it into offers and it shrinks when they are not marginal (Normattiva; WFW 1 Dec 2026).",
-    "At the Q1-27 TTF forward of 78.89 the gap is ~20 EUR/MWh of gas, i.e. up to ~44 EUR/MWh on IT-NORD at the pack's 2.21 sensitivity; the funding charge sits on grid withdrawals, outside the day-ahead price (WFW 1 Dec 2026; context pack).",
-    "Minister Pichetto Fratin expects about -15 EUR/MWh on average from January (Il Sole 24 Ore, 9 Nov 2026); the forward anchor already sits 17 EUR/MWh below fuel fundamentals in Q1-27 vs +3 in Dec-26 (context pack, EEX 4 Dec 2026).",
-    "EU Art. 108(3) state-aid approval is still required after a preliminary deal on 19 Oct 2026 (Argus; WFW 1 Dec 2026); the Middle East state-aid framework (METSAF) now runs only to 30 Jun 2027 (Teleborsa, 26 Nov 2026), so H2-27 legal cover is a risk.",
-    "Demand: Oct-26 Italian demand 25.8 TWh, +0.4% y/y (North +0.1%); Jan-Oct +4.7% mostly from hot months; net imports 13.7% of demand with imports -6.2% (Terna data via Teleborsa, 23 Nov 2026). Industry weak: Sep-26 output -0.1% y/y, Q3 -0.4% q/q, chemicals -8.3% y/y (ISTAT, 11 Nov 2026).",
-    "Grid: Terna's 2025 Development Plan puts no new northern-border interconnector (FR/CH/AT/SI) before 2028; GRITA2 first phase 2033-35. EU energy-security regulation COM(2026) 1150 is only a proposal (Council doc 16792/26, 2 Dec 2026)."
+    "DL 207/2026 (in force 14 Nov 2026) reimburses gas plants max(TTF day-ahead - 58.9, 0) for up to 18 months from 1 Jan 2027; EU Art. 108(3) approval still pending (Normattiva; WFW 1 Dec 2026).",
+    "Model keeps 40% of TTF above 58.9 out of prices in H1-27: at Q1-27 TTF 82 that is ~9 EUR/MWh gas, ~20 EUR/MWh power, so each month of delay is ~+7 EUR/MWh on the Q1 average (context pack).",
+    "My earlier estimate of pass-through was 50-70% neutralised, above the model's 40%: fuller pass-through gives Q1-27 about -10 EUR/MWh (low case).",
+    "At base TTF the cap barely binds after Q2-27 (Q3-27 56, Q4-27 59.7, 2028-Q1 59), so later adders are small; METSAF cover ends 30 Jun 2027 (Teleborsa 26 Nov 2026).",
+    "Italy North load, weather-neutral months 2026 vs 2025: Apr +0.5%, May -0.3%, Oct +0.6% (ENTSO-E daily file); Terna Oct-26 North +0.1% y/y (Teleborsa 23 Nov 2026).",
+    "Industry weak: Sep-26 industrial output -0.1% y/y, chemicals -8.3% (ISTAT, 11 Nov 2026), limiting upside to structural demand."
    ],
    "risks_up": [
-    "EU approval or ARERA rules late: each month the cap starts after 1 Jan removes roughly a third of the Q1-27 discount the forward prices (~+6 EUR/MWh per month).",
-    "Parliament raises the 58.9 threshold or shortens the duration when converting DL 207/2026 (deadline 12 Jan 2027).",
-    "METSAF not extended past 30 Jun 2027, ending the cap early and unwinding any H2-27 discount.",
-    "Export leakage: a cheaper IT-NORD exports more to CH/AT/SI and cuts imports, eroding the price cut.",
-    "Faster structural load growth from Lombardy data centres and electrification in 2028."
+    "Commission approval or ARERA implementing rules slip past 1 Jan 2027 (~+7 EUR/MWh per month on Q1-27).",
+    "Parliament raises the 58.9 threshold or shortens duration in the conversion law (deadline 12 Jan 2027).",
+    "Faster Lombardy data-centre connections and electrification lift load by 0.4-0.6 GW by 2028.",
+    "METSAF not extended past June 2027 while TTF is above 58.9."
    ],
    "risks_down": [
-    "Full pass-through of the reimbursement into day-ahead offers (offer obligation plus clawback) gives a Q1-27 cut nearer 30-40 EUR/MWh than the ~17 priced.",
-    "ARERA guidelines on economic capacity withholding (due 14 Dec 2026) tighten bidding by renewables.",
-    "Further industrial demand destruction (chemicals already -8.3% y/y).",
-    "Extension or new intervention if gas stays above the threshold into 2028."
+    "Stronger pass-through of the reimbursement into offers than the model's 40% (Q1-27 down to about -10 EUR/MWh).",
+    "Further industrial demand destruction (chemicals, steel) cutting North load 0.3-0.45 GW.",
+    "ARERA economic-withholding guidelines (due 14 Dec 2026) tightening bidding.",
+    "Cap extended or another intervention if gas stays above the threshold into 2028."
    ],
    "watch": [
-    "Commission state-aid decision and ARERA implementing deliberation: if the start slips past 1 Feb 2027, move Q1-27 base to about +6 to +10.",
-    "Conversion law of DL 207/2026 by 12 Jan 2027: any threshold above 58.9 or duration below 18 months raises the Q1-Q2 2027 adder.",
-    "METSAF review in spring 2027: no extension past 30 Jun 2027 means +3 to +5 on H2-27 base.",
-    "Terna monthly North demand, weather-adjusted: three months beyond +/-2% y/y shifts the 2028 base by about +/-2."
+    "Commission state-aid decision: no decision by 15 Jan 2027 moves Q1-27 adder base to about +5 to +7.",
+    "Conversion law of DL 207/2026 by 12 Jan 2027: threshold above 58.9 or shorter duration raises H1-27 adders.",
+    "Day-ahead IT-NORD vs gas-implied price in January: discount beyond ~25 EUR/MWh at TTF ~80 means pass-through above 40%, lower adder.",
+    "Terna monthly North demand: three weather-neutral months beyond +/-2% y/y shifts 2028 rl_base by about +/-0.3 GW."
    ],
    "sources": [
     {
@@ -1060,6 +1270,93 @@
      "url": "https://www.euronews.com/2026/09/22/brussels-seeks-power-to-order-electricity-demand-cuts-in-energy-crisis"
     }
    ]
+  },
+  "stats": {
+   "agent": "stats",
+   "title": "Statistician",
+   "as_of": "2026-12-07",
+   "zone": "IT-NORD",
+   "kind": "physical",
+   "unit": "GW",
+   "periods": {
+    "2026-12": {
+     "adder_low": -9,
+     "adder_base": 0,
+     "adder_high": 12
+    },
+    "2027-Q1": {
+     "adder_low": -8,
+     "adder_base": 0,
+     "adder_high": 10
+    },
+    "2027-Q2": {
+     "adder_low": -5,
+     "adder_base": 0,
+     "adder_high": 5
+    },
+    "2027-Q3": {
+     "adder_low": -3,
+     "adder_base": 3,
+     "adder_high": 10
+    },
+    "2027-Q4": {
+     "adder_low": -6,
+     "adder_base": 0,
+     "adder_high": 9
+    },
+    "2028-Q1": {
+     "adder_low": -8,
+     "adder_base": 0,
+     "adder_high": 10
+    },
+    "2028-Q2": {
+     "adder_low": -6,
+     "adder_base": 0,
+     "adder_high": 6
+    },
+    "2028-Q3": {
+     "adder_low": -4,
+     "adder_base": 3,
+     "adder_high": 11
+    },
+    "2028-Q4": {
+     "adder_low": -7,
+     "adder_base": 0,
+     "adder_high": 10
+    }
+   },
+   "rating": 2,
+   "rating_reason": "Dec-Feb usually run 5-18% above the annual average; the spring discount only starts in April.",
+   "summary": "The Aug-Nov 2026 miss was gas extrapolation beyond the pre-2026 fit, now absorbed by the refit. Only Q3 shows a same-sign bias every year; add +3 EUR/MWh there, widen high-gas bands upward.",
+   "changes": "First view.",
+   "direction": "up",
+   "skew": "up",
+   "confidence": "medium",
+   "headline": "No winter bias after the refit; summer (Q3) is under-predicted every year by about 3-7 EUR/MWh, and high-gas months carry upside error.",
+   "base_reason": "adder_base 0 everywhere except Q3 (+3): Jul-Sep residuals are positive in all three leave-one-year-out tests (+7.3, +2.9, +9.3) and in-sample (+1.0, +6.5, +0.9). Other quarters change sign across years.",
+   "key_points": [
+    "Aug-Nov 2026 out-of-sample errors +11.8, +14.7, +24.3, +33.0 EUR/MWh rose with TTF (61.7 to 88.3); pre-2026 fit residual is +3.9 at TTF 50-60, +9.9 at 60-75, +28.3 above 75 (model_v2_fit.json, itnord_daily.csv).",
+    "This was a change of regime, not noise. Refit on data through Nov 2026, the gas slope goes from 1.55 to 2.33 and gas x RL from -0.03 to +0.06. Residuals above TTF 75 fall to +2.3, and Oct/Nov in-sample errors are +1.0/+0.9.",
+    "Clean spark spread proxy (price - TTF/0.52 - 0.37 EUA) averaged 17-19 EUR/MWh in 2023-25, 30 in 2026, 53 in Nov and 81 in Dec month-to-date (RL 16.7 GW); the full-fit Dec MTD error is still +8.1.",
+    "Leave-one-year-out monthly RMSE by quarter: Q1 5.2, Q2 3.4, Q3 8.1, Q4 14.6 (2.6 excluding months with TTF above 60). The bands are set from these, wider upside where TTF/effective gas stays above 60.",
+    "Analog years are a fair normal when averaged. At 2027 fuels, 2024 (wet) prices are 3-8 below the analog mean and 2026 (dry, Q1 hydro 1.65 vs 3.42 GW in 2024) 5-6 above, so 2025 sits within +/-3. Hydro risk is left to the hydro agent.",
+    "Seasonality (2023-25): price/annual mean is Q1 1.10, Q2 0.88, Q3 0.97, Q4 1.05, and the fuel-adjusted residual is Q2 -6.5, Q3 +3.2. The forecast's 2027 shape (1.16/0.91/0.92/1.01) is gas-driven and puts Q3 low, which supports the Q3 adder. Solar-share coefficient doubled (-9.6 to -19.8)."
+   ],
+   "risks_up": [
+    "TTF staying above 75: daily residual std 17.9 vs 8.5 at 30-40, skewed up",
+    "Scarcity margins as in Dec 2026 (RL above 16 GW) beyond what gas x RL captures"
+   ],
+   "risks_down": [
+    "Refit coefficients overstate gas pass-through once TTF falls back below 50 (pre-2026 gas slope was 1.55)",
+    "Solar cannibalisation stronger than the 12%/yr scaling in Q2/Q3"
+   ],
+   "watch": [
+    "Monthly out-of-sample error after refit: |error| above 10 EUR/MWh two months running means the model needs a new term",
+    "Dec 2026 full-fit error: above +15 at month end means scarcity margin is not captured",
+    "Jul-Aug 2027 errors: if both are within +/-2, drop the Q3 adder",
+    "Gas coefficient drift: refit slope outside 2.0-2.6"
+   ],
+   "sources": []
   }
  }
 }

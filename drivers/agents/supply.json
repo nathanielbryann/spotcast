@@ -3,64 +3,61 @@
   "title": "Nuclear & supply",
   "as_of": "2026-12-07",
   "zone": "IT-NORD",
-  "kind": "adder",
-  "unit": "EUR/MWh",
+  "kind": "physical",
+  "unit": "GW",
   "periods": {
-    "2026-12": {"low": -2.0, "base": 0, "high": 4.0},
-    "2027-Q1": {"low": -2.5, "base": 0, "high": 6.0},
-    "2027-Q2": {"low": -1.5, "base": 0, "high": 3.0},
-    "2027-Q3": {"low": -1.5, "base": 0, "high": 4.5},
-    "2027-Q4": {"low": -2.0, "base": 0, "high": 4.5},
-    "2028-Q1": {"low": -2.0, "base": 0, "high": 4.5},
-    "2028-Q2": {"low": -1.0, "base": 0, "high": 2.0},
-    "2028-Q3": {"low": -1.0, "base": 0, "high": 3.0},
-    "2028-Q4": {"low": -1.5, "base": 0, "high": 3.0}
+    "2026-12": {"rl_low": -0.1, "rl_base": 0, "rl_high": 0.3},
+    "2027-Q1": {"rl_low": -0.15, "rl_base": 0, "rl_high": 0.4},
+    "2027-Q2": {"rl_low": -0.1, "rl_base": 0, "rl_high": 0.25},
+    "2027-Q3": {"rl_low": -0.1, "rl_base": 0, "rl_high": 0.5},
+    "2027-Q4": {"rl_low": -0.15, "rl_base": 0, "rl_high": 0.35},
+    "2028-Q1": {"rl_low": -0.2, "rl_base": 0, "rl_high": 0.45},
+    "2028-Q2": {"rl_low": -0.15, "rl_base": 0, "rl_high": 0.3},
+    "2028-Q3": {"rl_low": -0.15, "rl_base": 0, "rl_high": 0.55},
+    "2028-Q4": {"rl_low": -0.2, "rl_base": 0, "rl_high": 0.45}
   },
   "direction": "flat",
   "skew": "up",
   "confidence": "medium",
   "rating": 3,
-  "rating_reason": "French nuclear near normal (48.5 GW winter, guidance unchanged) and Swiss units all running; only mildly weaker than last winter.",
-  "summary": "French nuclear is running close to normal this winter, slightly below last year, and all Swiss reactors are online. Supply is not pushing Italy North prices much either way, but outages, strikes or summer heat could lift them.",
-  "changes": "First view.",
-  "headline": "French nuclear ~48.5 GW this winter and full Swiss nuclear are priced; risk is skewed up via outages, strikes and summer heat curtailments.",
-  "base_reason": "Base is 0 in every period. The weaker French winter (RTE: 48.5 GW average Nov-Mar vs 50.5 GW last winter, published 18 Nov), Flamanville 3 offline until Sep 2027, EDF's unchanged 350-370 TWh range for 2026-27 and all Swiss units running were public well before the 4 Dec forward settlement, so they are already in the price. I found no announced Italy North thermal outage or retirement big enough to move the forward. The range is skewed up because the northern border is congested most hours: extra French supply above the border capacity barely lowers IT-NORD, but a French or Swiss shortfall cuts imports in exactly the cold or hot hours when Italy needs them. Interconnector capacity belongs to the demand/grid agent; RTE expects good interconnection availability this winter, and I assume no change.",
+  "rating_reason": "No announced North thermal outage, closure or new CCGT beyond what the 2024-26 history already contains.",
+  "summary": "Italy North's gas fleet is intact: coal closures and essential-plant lists concern the South and islands, and the latest new northern CCGT (Tavazzano, 2025) is in the model history. Risk is mainly forced outages at peaks and summer heat derating.",
+  "changes": "Scope narrowed to Italian plant availability and units switched from EUR/MWh adder to GW of residual load. French/Swiss nuclear (previously the main source of the +4 to +6 EUR/MWh high side) is now context only, so the range is narrower: Q1-27 high is 0.4 GW (~+2.3 EUR/MWh). Rating and base unchanged.",
+  "headline": "Italian thermal availability is normal and no northern closures are announced; the risk is peak-hour forced outages and summer heat derating, skewed up.",
+  "base_reason": "Base is 0 GW in every period. The model simulates each month from 2024-2026, which already includes the 800 MW Tavazzano-Montanaso CCGT (online March 2025) and normal outage rates. The coal phase-out delay to 2038 and Terna's 2027 essential-plant list concern Sardinia, Sicily and the South, not Italy North. The 2028 capacity auction (21 Dec 2026) mostly adds storage and keeps existing gas units contracted, so I see no specific evidence the forwards misprice northern plant availability.",
   "key_points": [
-    "EDF guidance is 350-370 TWh for 2026 and 2027 and 345-375 TWh for 2028. It was set on 18 Dec 2025 and kept in the H1 results on 31 Jul 2026. The wider 2028 range reflects 1300 MW ten-year inspections starting in 2026 and uncertainty over modulation.",
-    "EDF's French nuclear output was 27.6 TWh in Oct 2026, 9.2% below Oct 2025 (30.4 TWh). Output for Jan-Oct was 299.5 TWh, flat on the year (EDF monthly data, 9 Nov 2026). That puts 2026 inside the guidance range, but the autumn was weak.",
-    "RTE's winter outlook (18 Nov 2026, forecast as of 13 Nov) has nuclear availability averaging 48.5 GW Nov-Mar, against 50.5 GW last winter, and about 54 GW in Jan 2027 against 55.5 GW. Flamanville 3 (1.6 GW) is out from 26 Sep 2026 to Sep 2027. French reservoirs are below 50%, against a ten-year average of about 70%.",
-    "Summer heat is a real Q3 risk. In the June-July 2026 heatwaves EDF shut 3 reactors and ran 9 at reduced power (EDF, 31 Jul 2026). Beznau ran at reduced power from May 2026 because the Aare was too warm, with units shut at times in June-August; both units were back on 28 Aug 2026 (Axpo).",
-    "All Swiss nuclear plants are running this winter. Gösgen (1,010 MW) restarted on 23 Mar 2026 after about 10 months offline (SRF, news). Beznau 2 closes in 2032 and Beznau 1 in 2033 (Axpo decision of Dec 2024, via WNA 23 Oct 2026), both after this forecast's horizon.",
-    "In the context pack, IT-NORD was on average 61.5 EUR/MWh above France over Dec-25 to Nov-26. The gap narrows to 33-47 in Dec and Jan, and fell to 41.1 in Nov-26 from 69.6 in Oct as French prices rose. IT-NORD and Switzerland were within about 2 EUR/MWh of each other from Nov to Feb, because Switzerland couples with Italy in winter. A congested border keeps the gap, and IT-NORD is set by its own gas plants."
+    "Edison/EPH-owned Tavazzano-Montanaso (Lombardy) added an 800 MW CCGT, taking the site to 1,970 MW; commercial operation by 28 Mar 2025 (Enerdata), so it is inside the model's 2024-26 history.",
+    "Terna's 2028 capacity-market auction is set for 21 Dec 2026 (MASE decree, ARERA Res. 370/2026); six past auctions bought about 9 GW of new capacity and the 2027 auction allocated about 43 GW (Il Sole 24 Ore, 21 Oct 2026). A contracted fleet makes northern CCGT retirements before end-2028 unlikely.",
+    "Terna's 2027 essential-plant list (9 plants, 13 Nov 2026) is all in Sicily, Sardinia and Rome; none in Italy North (MF Milano Finanza, news).",
+    "Terna's Sept 2026 ARERA hearing: thermal output fell 17% in 2025 vs 2021, heat and drought now regularly cut thermal and hydro availability at peak, and low running hours could push units still needed for margins to close; it proposes auctions for delivery 2029-2032.",
+    "Thermal output rose 7.9% y/y in Oct 2026 to cover hydro (-22.2%) and wind (-20%) shortfalls and a 9.5% lower net foreign balance (Terna monthly data via Teleborsa, 23 Nov 2026): the fleet is being called on and is delivering.",
+    "Sizing: 0.4 GW of extra lost capacity in Q1-27 is ~+2.3 EUR/MWh (5.65 EUR/MWh per GW); 0.5 GW in Q3-27 is ~+2.4 EUR/MWh (context pack)."
   ],
   "risks_up": [
-    "Unplanned French outages, a repeat of a generic defect (like the 2022 stress corrosion), or delayed returns from the 1300 MW ten-year inspections push availability below RTE's 48.5 GW.",
-    "EDF strikes in winter. RTE notes that social action can reduce nuclear output.",
-    "Flamanville 3 returns after Sep 2027, or EDF cuts its 2027 or 2028 range.",
-    "Summer river-temperature limits on the Rhône and Garonne and on the Aare (Beznau) cut exports in Q3, when Italy North cooling demand peaks.",
-    "Italian CCGT outages in the North during cold or heat peaks, or low Po flows limiting cooling water for northern thermal plants."
+    "Forced outages at large northern CCGTs during cold or heat peaks, when import capacity is already used.",
+    "Summer heat and low Po flows limiting cooling water and derating northern thermal plants (Q3 2027/2028).",
+    "Mothballing of low-hour CCGTs not covered by capacity contracts in 2028, as Terna warns.",
+    "Context only (flows agent): a French nuclear shortfall vs RTE's 48.5 GW winter average or Swiss river-temperature cuts at Beznau would push more load onto the Italian fleet."
   ],
   "risks_down": [
-    "EDF beats its guidance, as it did in 2025, and France exports more in the hours when the border is not congested.",
-    "Outages in the 1300 MW inspection programme or at Flamanville 3 finish early.",
-    "The government restarts the standby Brindisi and Civitavecchia coal plants by decree, which lowers southern prices and, a little, the North (Climate Home News, 9 Apr 2026, news)."
+    "Fewer planned maintenance outages than in 2024-26, or faster battery additions from the MACSE and capacity auctions easing peak tightness.",
+    "Standby southern coal units run by decree, slightly easing Centre-North flows into the North."
   ],
   "watch": [
-    "French nuclear availability in Jan 2027 (EDF REMIT / ENTSO-E). Below about 51 GW against RTE's ~54 GW, I would move the Q1-27 base to about +3 EUR/MWh.",
-    "EDF monthly output for Nov-Dec 2026. If it runs more than 5% below 2025, or full-year 2026 lands under 355 TWh, I would widen the high side for 2027.",
-    "Flamanville 3's restart date or EDF's December 2026 guidance update. A slip past Sep 2027, or a 2027 range below 350 TWh, would raise the Q4-27 base.",
-    "Monthly IT-NORD minus France gap. Below 25 EUR/MWh in a winter month would signal French tightness passing through to IT-NORD."
+    "REMIT/ENTSO-E unavailability for Italy North thermal units: more than 1 GW unplanned out for over a week in Jan-Feb 2027 would move the Q1-27 base to about +0.3 GW.",
+    "Terna's 2028 capacity-auction results (after 21 Dec 2026): any large northern CCGT left uncontracted raises the 2028 high side.",
+    "Po flow and river-temperature derating notices in June-August 2027.",
+    "Terna monthly thermal output vs demand: falling thermal output during a demand rise would signal availability problems."
   ],
   "sources": [
-    {"title": "Estimated nuclear generation in France", "publisher": "EDF", "date": "2025-12-18", "url": "https://www.edf.fr/en/the-edf-group/dedicated-sections/journalists/all-press-releases/estimated-nuclear-generation-in-france"},
-    {"title": "Communiqué de presse des résultats semestriels 2026", "publisher": "EDF", "date": "2026-07-31", "url": "https://www.edf.fr/sites/groupe/files/epresspack/14088/Communique-de-presse-des-resultats-semestrels-2026.pdf"},
-    {"title": "Operational performance: nuclear generation (monthly output)", "publisher": "EDF", "date": "2026-11-09", "url": "https://www.edf.fr/en/the-edf-group/dedicated-sections/investors-shareholders/financial-and-extra-financial-performance/nuclear-generation"},
-    {"title": "Perspectives pour le système électrique pour l'hiver 2026-2027 (synthèse)", "publisher": "RTE", "date": "2026-11-18", "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-18-synthese-passage-hiver-2026-2027.pdf"},
-    {"title": "Hiver 2026-2027 : le système électrique français aborde la saison froide avec confiance", "publisher": "RTE", "date": "2026-11-18", "url": "https://www.rte-france.com/actualites/2026-11-18-hiver-2026-2027"},
-    {"title": "Beznau nuclear power plant: both units back on grid", "publisher": "Axpo", "date": "2026-08-28", "url": "https://www.axpo.com/ch/en/newsroom/media-releases/2026/beznau-nuclear-power-plant--both-units-back-on-grid.html"},
-    {"title": "Nuclear Power in Switzerland (country profile, cites Axpo's Dec 2024 Beznau closure decision)", "publisher": "World Nuclear Association", "date": "2026-10-23", "url": "https://world-nuclear.org/Information-Library/Country-Profiles/Countries-O-S/Switzerland"},
-    {"title": "Nach Unterbruch am Netz: AKW Gösgen startet nach zehn Monaten Pause (news; operator release not read)", "publisher": "SRF", "date": "2026-03-23", "url": "https://www.srf.ch/news/schweiz/nach-unterbruch-am-netz-akw-goesgen-startet-nach-zehn-monaten-pause"},
-    {"title": "Italy pushes coal exit back after gas prices rise (news; government text not read)", "publisher": "Climate Home News", "date": "2026-04-09", "url": "https://climatechangenews.com/2026/04/09/italy-pushes-coal-exit-back-after-gas-prices-rise/"},
-    {"title": "Context pack IT-NORD (EEX forwards of 2026-12-04; ENTSO-E day-ahead history)", "publisher": "Spotcast", "date": "2026-12-07", "url": "file:///home/claude/spotcast/drivers/context/IT-NORD.md"}
+    {"title": "Fixed capacity: Terna market auction 2028 on 21 December, how it works and who can take part", "publisher": "Il Sole 24 Ore (news; reports MASE decree and ARERA Res. 370/2026)", "date": "2026-10-21", "url": "https://en.ilsole24ore.com/art/fixed-capacity-terna-market-auction-2028-21-december-heres-how-it-works-and-who-can-take-part-AJ0x7cpB"},
+    {"title": "Audizione Terna presso ARERA (hearing statement)", "publisher": "Terna / ARERA", "date": "2026-09-10", "url": "https://www.arera.it/fileadmin/allegati/audizioni/pubbliche/26/21_-_Terna.pdf"},
+    {"title": "Ecco le centrali anti-blackout (Terna 2027 essential plants)", "publisher": "MF Milano Finanza (news; Terna list not read)", "date": "2026-11-13", "url": "https://www.milanofinanza.it/news/ecco-le-centrali-anti-blackout-2724077"},
+    {"title": "Terna, consumi elettrici stazionari a ottobre", "publisher": "Teleborsa (news; Terna monthly report)", "date": "2026-11-23", "url": "https://www.teleborsa.it/DettaglioNews/157_2026-11-23_TLB/Terna-consumi-elettrici-stazionari-a-ottobre.html"},
+    {"title": "EPH adds new 800 MW combined cycle unit at Italian power plant", "publisher": "Enerdata (news)", "date": "2025-03-28", "url": "https://www.enerdata.net/publications/daily-energy-news/eph-adds-new-800-mw-combined-cycle-unit-italian-power-plant.html"},
+    {"title": "Italy pushes coal exit back after gas prices rise", "publisher": "Climate Home News (news; government text not read)", "date": "2026-04-09", "url": "https://climatechangenews.com/2026/04/09/italy-pushes-coal-exit-back-after-gas-prices-rise/"},
+    {"title": "Perspectives pour le système électrique pour l'hiver 2026-2027 (context only)", "publisher": "RTE", "date": "2026-11-18", "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-18-synthese-passage-hiver-2026-2027.pdf"},
+    {"title": "Beznau nuclear power plant: both units back on grid (context only)", "publisher": "Axpo", "date": "2026-08-28", "url": "https://www.axpo.com/ch/en/newsroom/media-releases/2026/beznau-nuclear-power-plant--both-units-back-on-grid.html"},
+    {"title": "Context pack IT-NORD (model v2 normals, EUR/MWh per GW)", "publisher": "Spotcast", "date": "2026-12-07", "url": "file:///home/claude/spotcast/drivers/context/IT-NORD.md"}
   ]
 }

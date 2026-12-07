@@ -3,87 +3,86 @@
  "title": "Weather & renewables",
  "as_of": "2026-12-07",
  "zone": "IT-NORD",
- "kind": "adder",
- "unit": "EUR/MWh",
+ "kind": "physical",
+ "unit": "GW",
  "periods": {
   "2026-12": {
-   "low": -3,
-   "base": 0,
-   "high": 4
+   "rl_low": -0.08,
+   "rl_base": 0.03,
+   "rl_high": 0.18
   },
   "2027-Q1": {
-   "low": -5,
-   "base": 0,
-   "high": 5
+   "rl_low": -0.25,
+   "rl_base": -0.05,
+   "rl_high": 0.3
   },
   "2027-Q2": {
-   "low": -6,
-   "base": 0,
-   "high": 4
+   "rl_low": -0.6,
+   "rl_base": -0.2,
+   "rl_high": 0.15
   },
   "2027-Q3": {
-   "low": -4,
-   "base": 0,
-   "high": 6
+   "rl_low": -0.55,
+   "rl_base": -0.2,
+   "rl_high": 0.35
   },
   "2027-Q4": {
-   "low": -3,
-   "base": 0,
-   "high": 4
+   "rl_low": -0.25,
+   "rl_base": -0.05,
+   "rl_high": 0.25
   },
   "2028-Q1": {
-   "low": -5,
-   "base": 0,
-   "high": 5
+   "rl_low": -0.3,
+   "rl_base": -0.05,
+   "rl_high": 0.3
   },
   "2028-Q2": {
-   "low": -8,
-   "base": -2,
-   "high": 3
+   "rl_low": -0.85,
+   "rl_base": -0.35,
+   "rl_high": 0.1
   },
   "2028-Q3": {
-   "low": -7,
-   "base": -2,
-   "high": 4
+   "rl_low": -0.9,
+   "rl_base": -0.35,
+   "rl_high": 0.25
   },
   "2028-Q4": {
-   "low": -3,
-   "base": 0,
-   "high": 3
+   "rl_low": -0.3,
+   "rl_base": -0.1,
+   "rl_high": 0.25
   }
  },
- "direction": "flat",
- "skew": "balanced",
- "confidence": "medium",
  "rating": 4,
- "rating_reason": "Solar output up about 20% a year and a mild winter signal outweigh cold early December and hot-summer demand.",
- "summary": "Italy keeps adding about 1 GW of solar a month and the winter outlook leans mild, though early December is cold. That eases prices, mostly in spring and summer, but the forward already prices most of it.",
- "changes": "First view.",
- "headline": "Weather near-neutral: mild-winter signal offset by early-December cold; 2027 solar dip is priced, summer-2028 dip looks about 2 EUR/MWh too shallow.",
- "base_reason": "Base is 0 from 2026-12 to 2028-Q1 and in 2028-Q4. The cold spell of 7-13 Dec was forecast before the 4 Dec settlement. Beyond two weeks, weather is climatology. The C3S mild-winter signal (SEAS5 about +1.6 C vs 1991-2020) is only about +0.5 C vs the recent warm norm the market prices, worth about -1 EUR/MWh, which is too little to act on. The 2027 seasonal shape fits solar growth: on a fuel-adjusted PUN basis, Q2-27 is 12.6 pp and Q3-27 4.0 pp below Q4-27, vs 13.0-13.7 pp and 2.3-3.4 pp in 2025-26 actuals. Base is -2 in 2028-Q2 and 2028-Q3. The 2028 forward dip is shallower than history (Q2 11.0 pp, Q3 -0.5 pp below Q4) even though about 14 GW more PV will be online, including 7.7 GW of FER X PV due by end-2028. That leaves a 3-5 EUR/MWh shape gap. Half of it counts as level, because MACSE batteries (10 GWh from 2028) and hotter summers partly offset it, and illiquid quarters are often shaped from history.",
+ "rating_reason": "PV fleet growing about 13-15% a year and a mild-leaning winter outweigh early-December cold and hot-summer load.",
+ "summary": "Italy keeps adding about 0.6 GW of PV a month, faster than the model's 12%/yr on ENTSO-E solar, and rooftop growth is missing from load analogs. Residual load runs 0.2-0.35 GW below normal in 2027-28 summers; winter weather near-neutral.",
+ "changes": "Converted from a EUR/MWh adder to GW of residual load for model v2. Winter ranges narrowed after own regression (weekday load only about 0.1 GW/C in winter vs 0.3 GW/C in summer); summer base set slightly negative for unmodelled rooftop PV; rating unchanged at 4.",
+ "direction": "down",
+ "skew": "down",
+ "confidence": "medium",
+ "headline": "Solar build-out beyond the model's 12%/yr trims summer residual load by 0.2-0.35 GW in 2027-28; winter temperature risk is small for baseload.",
+ "base_reason": "December: the model already uses the 16-day forecast to 22 Dec; it ends cold (1-4 C vs about 4.5 C analog norm), so the last nine days get +0.03 GW for persistence. Q1/Q4: climatology; the C3S mild signal is worth only about -0.05 GW at 0.1 GW/C. Summers: Italy's PV fleet grows about 13-15%/yr (6.4 GW added 2025, 49.2 GW end-Oct 2026, 7.7 GW FER X due by end-2028), while the model grows only ENTSO-E-visible solar (about half of Nord output) by 12% and leaves rooftop PV inside load analogs centred on 2025. Netting this against weak visible-solar growth in 2026 gives about -0.1 to -0.15 GW per year of horizon in Q2/Q3, i.e. -0.2 in 2027 and -0.35 in 2028 (about -1 to -1.5 EUR/MWh).",
  "key_points": [
-  "Solar is growing about 1 GW a month. Italy had 49.2 GW of PV at end-October 2026 (Terna, 23 Nov 2026), up from 43.5 GW at end-2025 after 6.4 GW was added in 2025 (Italia Solare from Terna GAUDI data). PV output is up 20.3% year to date. GSE awarded 7.7 GW of FER X PV in Dec 2025, which must be online within 36 months, so additions of about 6-8 GW a year in 2027-28 are plausible.",
-  "The forward's seasonal shape was checked against fuels (own calculation from the context pack, PUN divided by 2.21*TTF+0.64*EUA). The Q2 dip vs Q4 is 12.6 pp for 2027 and 11.0 pp for 2028, vs 13.0-13.7 pp in 2025-26. The Q3 dip is 4.0 pp for 2027 and -0.5 pp for 2028, vs 2.3-3.4 pp. 2027 is consistent with solar growth; the 2028 summer dip looks too shallow.",
-  "Batteries: Italy had 20.2 GWh / 8.6 GW of electrochemical storage at end-October 2026, of which 7.4 GWh / 2.1 GW is utility-scale (Terna). MACSE awarded 10 GWh for 2028 (Oct 2025) and 16 GWh for 2029 at 11,382 EUR/MWh-yr (24 Nov 2026), all in the South and islands. They mainly flatten intraday prices, with a small baseload effect on NORD.",
-  "Winter: C3S (10 Nov 2026) sees above-normal temperatures as highly probable in south-west Europe and likely elsewhere, with a negative-AO-like pressure pattern. SEAS5 gives about +1.6 C over Italy for DJF (Meteored). A strong El Nino is under way, with Nino3.4 about +3.7 C (WMO, 1 Dec). Near term, temperatures are below average from 7 to 13 Dec with Po Valley frost and fog (Grazzini, 4 Dec).",
-  "Summer heat: July 2026 demand set a record at 32.5 TWh (+8.3% y/y), 1.2 C warmer than July 2025, with a 58 GW peak (Terna). Even so, the fuel-adjusted IT-NORD price was lower (0.92 vs 0.95 of fuel cost) because PV rose 20.6%. A 1-in-5 hot summer adds about 1 GW to Q3 load, or about +4 to +6 EUR/MWh.",
-  "Sensitivity (own regression on the 24 months in the context pack): the fuel-adjusted IT-NORD residual moves about 2 EUR/MWh per GW of residual load, about 1.6% of fuel cost per GW, so about 3-3.6 EUR/MWh per GW at 2027 fuel levels. Wind is 14.1 GW, mostly in the South; Oct output was -20% y/y, and the effect on NORD is weak (coefficient about 0)."
+  "ENTSO-E IT-NORD solar, Apr-Sep 2026 averaged 2.09 GW vs 2.02 GW in 2025 (+3.6%) although Open-Meteo radiation was about 9% higher; the visible series is not tracking fleet growth (own calc, itnord_daily.csv, weather_daily.csv).",
+  "National PV: 49.2 GW end-Oct 2026 (Terna, 23 Nov 2026) vs 43.5 GW end-2025 after 6.4 GW added in 2025 (Italia Solare/Terna GAUDI); about 13-15%/yr, above the model's 12%.",
+  "Load-temperature sensitivity (own regression, weekdays 2023-2026): about -0.1 GW per C in Dec-Feb and +0.3 GW per C in Jun-Aug; a 1-in-5 quarter (+/-1.2 C) moves Q3 load about +/-0.35 GW, winter only about +/-0.15 GW.",
+  "Quarterly radiation varied 19.8-22.8 MJ/m2 in Q2 2023-2026 (+/-7%), i.e. about +/-0.25 GW of total Nord PV output in Q2/Q3 (Open-Meteo, 4 points).",
+  "Wind in IT-NORD averages 0.02-0.09 GW (ENTSO-E); its yield risk is below 0.03 GW and is ignored.",
+  "Batteries: 20.2 GWh electrochemical storage at end-Oct 2026 (Terna); MACSE 10 GWh for 2028 and 16 GWh for 2029 (Terna, 24 Nov 2026), mostly South and islands, so little baseload effect on Nord residual load."
  ],
  "risks_up": [
-  "Cold, still, foggy spells in late Dec to Feb (Po Valley inversion, low wind and solar) with evening peaks above gas-set levels.",
-  "Hot Jul-Aug 2027/2028 like 2026: +1 C means about +1.5 GW of peak-month load and tighter evening hours.",
-  "Slower PV connections (grid queues, Aree Idonee disputes, Conto Energia cuts) or a fast BESS build that lifts midday prices."
+  "Cold, still, foggy Po Valley spells in Jan-Feb with a negative AO, as in early December.",
+  "Hot Jul-Aug like 2026 (Q3 27.3 C vs 24.1 C analog mean adds about 0.8 GW).",
+  "PV connections slowing (grid queues, Aree Idonee disputes) below 0.4 GW a month."
  ],
  "risks_down": [
-  "A mild, wet El Nino winter with Mediterranean cyclones (more wind in the South, lower heating load).",
-  "A sunny spring plus PV additions above 1.2 GW a month (FER X wave), giving deeper Apr-Jun midday troughs.",
-  "A cool summer, or batteries lagging solar so that more midday hours price near zero."
+  "Mild El Nino winter per C3S (above-normal temperatures likely).",
+  "Sunny spring plus FER X wave above 0.8 GW a month of national PV additions.",
+  "Cool summer 2027/2028."
  ],
  "watch": [
-  "C3S December issue (about 10 Dec) and MeteoAM monthly outlook: a cold January-February signal for northern Italy would raise 2027-Q1 to +2 base / +7 high.",
-  "Terna monthly PV additions: above 1.2 GW a month through H1-2027 would set the 2027-Q2/Q3 base to -2; below 0.5 GW a month would set the 2028 base back to 0.",
-  "Utility-scale BESS in Terna data: above 5 GW by end-2027 would narrow the 2028 summer down-skew.",
-  "Realised fuel-adjusted PUN discount in Apr-May 2027: above 20% of fuel cost (vs about 17% in 2025-26) would set the 2028-Q2/Q3 base to -4."
+  "C3S December issue (about 10 Dec): a cold Jan-Feb signal for northern Italy would lift 2027-Q1 base to +0.15 GW.",
+  "Terna monthly PV additions: above 0.8 GW a month in H1-2027 would set 2027-Q2/Q3 base to -0.35 GW; below 0.4 GW a month back to 0.",
+  "ENTSO-E IT-NORD solar Apr-May 2027 vs 2026 radiation-adjusted: growth above 12% would mean coverage caught up, cutting the rooftop adjustment to about -0.1 GW."
  ],
  "sources": [
   {
@@ -145,7 +144,19 @@
    "publisher": "Teleborsa",
    "date": "2025-10-01",
    "url": "https://www.teleborsa.it/News/2025/10/01/terna-conclusa-la-prima-asta-macse-assegnati-10-gwh-di-capacita-di-accumulo-di-energia-155.html"
+  },
+  {
+   "title": "ENTSO-E Transparency: IT-NORD actual load and generation per type (daily, to 2026-12-07)",
+   "publisher": "ENTSO-E via Spotcast data/fundamentals/itnord_daily.csv",
+   "date": "2026-12-07",
+   "url": "https://transparency.entsoe.eu/"
+  },
+  {
+   "title": "Open-Meteo archive and 16-day forecast, northern Italy temperature and radiation (to 2026-12-22)",
+   "publisher": "Open-Meteo via Spotcast data/fundamentals/weather_daily.csv",
+   "date": "2026-12-07",
+   "url": "https://open-meteo.com/"
   }
  ],
- "composer_edit": "Accepted. The -2 €/MWh in 2028-Q2/Q3 rests on a shape argument for illiquid 2028 quarters; treat it as low confidence and revisit when the 2028 quarters trade more."
+ "composer_edit": "Accepted, including the faster solar growth in summer; the model's 12%/yr only grows the transmission-visible solar, so this partly corrects a model gap."
 }

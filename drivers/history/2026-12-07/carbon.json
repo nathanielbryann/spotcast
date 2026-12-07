@@ -8,7 +8,7 @@
  "periods": {
   "2026-12": {
    "low": 81.0,
-   "base": 84.02,
+   "base": 84.19,
    "high": 87.0
   },
   "2027-Q1": {
@@ -56,7 +56,7 @@
  "skew": "down",
  "confidence": "medium",
  "headline": "EUA held at the forward: 2027 auctions fall about 12%, but energy-crisis politics put MSR intake at risk, widening 2027 downside.",
- "base_reason": "Base equals the EEX forward (Dec-26 84.02, Dec-27 87.17, Dec-28 90.51; settlements of 4 Dec 2026). The known supply squeeze is public and priced: 2027 auctions of 492.8m against 559.9m in 2026, the 190.5m MSR intake, and the Council's 16 Nov compromise restoring the 24% intake rate. It is offset by political intervention risk and by 2028 supply loosening in the Commission proposal (400m Investment Booster, 12% intake). I found no specific mispricing. The carry of about 3.8%/yr is about 1.3 pp over the 2.50% ECB deposit rate, which is normal. The pack uses Dec contracts for whole years, so Q1-Q3 levels sit about 1-2.5 EUR/t above interpolated spot-equivalents. I left that unchanged so it stays consistent with the IT-NORD anchor.",
+ "base_reason": "Base equals the EEX forward used by the model (Dec-26 84.19, previously 84.02, Dec-27 87.17, Dec-28 90.51; settlements of 4 Dec 2026). The known supply squeeze is public and priced: 2027 auctions of 492.8m against 559.9m in 2026, the 190.5m MSR intake, and the Council's 16 Nov compromise restoring the 24% intake rate. It is offset by political intervention risk and by 2028 supply loosening in the Commission proposal (400m Investment Booster, 12% intake). I found no specific mispricing. The carry of about 3.8%/yr is about 1.3 pp over the 2.50% ECB deposit rate, which is normal. The pack uses Dec contracts for whole years, so Q1-Q3 levels sit about 1-2.5 EUR/t above interpolated spot-equivalents. I left that unchanged so it stays consistent with the IT-NORD anchor.",
  "key_points": [
   "Supply 2027: TNAC 2025 was 1,023.5m, which sends 190.5m allowances into the MSR from Sep 2026 to Aug 2027 (Commission C/2026/2957, 1 Jun 2026). EEX's 2027 calendar has 492.8m EUAs to auction, against 559.9m in 2026. The Sep-Dec 2027 volumes are indicative until the next MSR adjustment, due by 31 Jul 2027 (EEX 30 Sep 2026; S&P 22 Jun 2026). REPowerEU sales ended in 2026. The 2027 cap is 1,099m, against 1,185m in 2026 (COM(2026)596, 9 Nov 2026).",
   "Policy, two-sided: the Commission's 17 Jul 2026 review would loosen 2028 supply. It halves MSR intake to 12% from 2028, takes about 173m off TNAC for aviation, funds a 400m-allowance Investment Booster for 2028-30, and adds about 80m of free allocation. The Council presidency compromise of 16 Nov 2026 restores 24% intake, and Council doc 16375/26 (28 Nov) lowers the 833m threshold to 650m. A general approach is due at the 11 Dec Environment Council, and leaders aim for a deal by the end of Q1 2027.",
@@ -84,7 +84,7 @@
  "rating": 2,
  "rating_reason": "EUAs at 84-87 EUR/t sit above the 76 two-year average, and 2027 auction supply falls about 12%.",
  "summary": "Carbon permits cost about 84-87 EUR/t, above recent years, because EU auction supply shrinks in 2027. That adds roughly 5-7 EUR/MWh to Italy North prices; the main risk is political pressure to loosen supply.",
- "changes": "First view.",
+ "changes": "Model v2: these EUA levels now feed the fundamental model directly (about 0.64 EUR/MWh per EUR/t), so the Dec-contract premium of about 1-2.5 EUR/t in Q1-Q3 levels now passes into prices; kept for consistency with the pack. Dec-26 base moved to 84.19 from 84.02 to match the pack's forward; rating, ranges, 2027-28 levels and research unchanged (no new evidence before the 11 Dec Environment Council).",
  "sources": [
   {
    "title": "Publication of the total number of allowances in circulation in 2025 for the MSR (C/2026/2957)",

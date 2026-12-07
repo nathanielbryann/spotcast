@@ -1,0 +1,181 @@
+{
+ "agent": "flows",
+ "title": "Cross-border flows",
+ "as_of": "2026-12-07",
+ "zone": "IT-NORD",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "rl_low": 0.6,
+   "rl_base": 1.5,
+   "rl_high": 2.6
+  },
+  "2027-Q1": {
+   "rl_low": -0.4,
+   "rl_base": 0.7,
+   "rl_high": 2.2
+  },
+  "2027-Q2": {
+   "rl_low": -0.9,
+   "rl_base": -0.2,
+   "rl_high": 0.8
+  },
+  "2027-Q3": {
+   "rl_low": -0.8,
+   "rl_base": -0.2,
+   "rl_high": 0.8
+  },
+  "2027-Q4": {
+   "rl_low": -0.7,
+   "rl_base": 0.0,
+   "rl_high": 1.2
+  },
+  "2028-Q1": {
+   "rl_low": -0.7,
+   "rl_base": 0.0,
+   "rl_high": 1.5
+  },
+  "2028-Q2": {
+   "rl_low": -0.8,
+   "rl_base": 0.0,
+   "rl_high": 0.9
+  },
+  "2028-Q3": {
+   "rl_low": -0.8,
+   "rl_base": 0.0,
+   "rl_high": 0.9
+  },
+  "2028-Q4": {
+   "rl_low": -0.8,
+   "rl_base": 0.0,
+   "rl_high": 1.2
+  }
+ },
+ "rating": 2,
+ "rating_reason": "Swiss imports have collapsed, Alpine reservoirs are low, and the January gas cap makes Italy cheaper than its neighbours.",
+ "summary": "A Central European Dunkelflaute pushed neighbours above Italy, so Italy North exported 1.1 GW net abroad on 1-7 Dec. Winter imports should stay below normal, which adds about 4 EUR/MWh in Q1-27; summer is close to normal.",
+ "changes": "First view.",
+ "direction": "up",
+ "skew": "up",
+ "confidence": "low",
+ "headline": "Italy North has become a winter exporter at the margin: Swiss flows are gone and every Central European cold, windless spell now pulls power out of Italy.",
+ "base_reason": "The model normal (2024-26 same-month average) predates three changes. (1) Net Swiss imports fell to 0.07 GW in Nov-26 (2.32 GW in Nov-24, 1.43 GW in Nov-25) and to -1.71 GW on 1-7 Dec, with Swiss reservoirs depleted after a dry 2026. (2) From Jan-27 the gas cap lowers Italian prices against CH/AT/SI; in winter, 0.06 GW of CH+AT+SI imports goes with each EUR/MWh of spread, so about 15 EUR/MWh means about -1 GW, half offset by Centre-North. (3) French exports have run 2.8-3.3 GW since 2025, above the 2024 level in the normal. That gives +1.5 GW for Dec (1-7 Dec actual, recovery after), +0.7 for Q1-27, -0.2 for Q2/Q3-27 and 0 thereafter.",
+ "key_points": [
+  "1-7 Dec 2026: net foreign imports -1.06 GW (CH -1.71, FR +1.01, SI -0.38, AT +0.03) against 5.4 GW in Dec-24/25. Centre-North sent +1.32 GW north (normal about -1.4), so total net imports were 0.27 GW against a 4.04 GW model normal. 7 Dec is a partial day (ENTSO-E physical flows, itnord_daily.csv).",
+  "Monthly prices on 1-7 Dec: IT-NORD 269 EUR/MWh, below FR 294, CH 300, DE 331, SI 358 and AT 363. On 3 Dec, DE/AT/SI day-ahead prices topped 500 EUR/MWh as German wind fell to about 2 GW and demand passed 70 GW (history_monthly.csv; Brussels Signal, 4 Dec 2026). Wind is expected back from about 8 Dec (Bloomberg via Energy Connects, 4 Dec 2026).",
+  "Net Swiss flows fell year on year in each of the last four winter months: Dec-25 1.04 GW, Jan-26 0.92 GW (record-low January, Gösgen offline; Argus, 4 Feb 2026), Nov-26 0.07 GW. Gösgen has run since 23 Mar 2026 (SRF), so the Nov-26 collapse points to scarce Swiss water: reservoirs hit a 20-year low of 46% in July (SRF/BFE), and Ticino got 22% of normal November rain (MeteoSwiss, 27 Nov 2026).",
+  "In winter months since 2023, the IT minus CH/AT/SI spread explains CH+AT+SI imports with a slope of about 0.06 GW per EUR/MWh (r=0.7). The IT-CH spread was -1.9 EUR/MWh in Nov-26 against +5.9 in Nov-24 (own regression, history_monthly.csv and ENTSO-E).",
+  "France: RTE expects 48.5 GW of nuclear for Nov-Mar, against 50.5 GW last winter, and good interconnector availability. The Cal-27 French forward sits about 55 EUR/MWh below Italy (RTE, 18 Nov 2026), so the FR border stays near capacity outside cold spells. FR net flows were 2.8-3.6 GW per month in 2025-26.",
+  "Capacity: no new northern-border line before 2028; the last one was the 300 MW Nauders-Glorenza line in Dec 2023 (APG). Core and Italy North merge into a flow-based Central Europe region in Jan 2028 (CRE delib. 2026-40); ElCom says its effect on Swiss capacity is not yet known. The Swiss-EU electricity agreement was signed on 2 Mar 2026 and is still in Parliament (BFE)."
+ ],
+ "risks_up": [
+  "Repeated Dunkelflaute or cold spells in DE/AT/CH while the Italian gas cap holds Italian prices below neighbours",
+  "Swiss reservoirs drawn down early, keeping CH a net importer from Italy through Q1-27",
+  "French nuclear below 48.5 GW, or French cold cutting FR exports (FR net was -0.2 GW on 7 Dec)",
+  "The 2028 flow-based Central Europe go-live lowering import capacity on Italy North borders"
+ ],
+ "risks_down": [
+  "A mild, windy winter in which neighbours fall back below Italy; Feb-Mar 2026 imports ran 5.9-6.1 GW",
+  "EU approval of the gas cap delayed, or pass-through smaller than assumed, so Italy's import premium persists",
+  "A wet spring and strong Alpine melt in 2027 lifting Swiss and Austrian exports"
+ ],
+ "watch": [
+  "Monthly net Swiss flows: below 0.5 GW in Jan-27 confirms the view; above 1.5 GW means Q1 base goes to 0",
+  "IT-NORD minus CH/AT spot spread: negative for more than a week in Jan-27 means raising Q1 above +1.0 GW",
+  "BFE weekly Swiss reservoir fill vs the 20-year mean: a gap over 15 pp in January means widening the high case",
+  "EU state-aid decision on DL 207/2026: approval before 1 Jan keeps the cap-leakage term; rejection removes about 0.4 GW from Q1"
+ ],
+ "sources": [
+  {
+   "title": "Physical cross-border flows, Italy North borders (daily file itnord_daily.csv)",
+   "publisher": "ENTSO-E Transparency Platform",
+   "date": "2026-12-07",
+   "url": "https://transparency.entsoe.eu"
+  },
+  {
+   "title": "Spotcast monthly price history (IT-NORD, FR, CH, AT, SI, DE-LU) and context pack",
+   "publisher": "Spotcast / ENTSO-E day-ahead",
+   "date": "2026-12-07",
+   "url": "file:///home/claude/spotcast/data/history_monthly.csv"
+  },
+  {
+   "title": "European electricity prices surge past EUR 500/MWh to four-year highs (news)",
+   "publisher": "Brussels Signal",
+   "date": "2026-12-04",
+   "url": "https://brusselssignal.eu/2026/12/european-electricity-prices-surge-past-e500-mwh-to-four-year-highs/"
+  },
+  {
+   "title": "Europe's extreme power prices to last into next week on low wind (news, Bloomberg)",
+   "publisher": "Energy Connects",
+   "date": "2026-12-04",
+   "url": "https://www.energyconnects.com/news/utilities/2026/december/europe-s-extreme-power-prices-to-last-into-next-week-on-low-wind/"
+  },
+  {
+   "title": "Perspectives pour le systeme electrique pour l'hiver 2026-2027",
+   "publisher": "RTE",
+   "date": "2026-11-18",
+   "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-18-synthese-passage-hiver-2026-2027.pdf"
+  },
+  {
+   "title": "Stromversorgungssicherheit Schweiz: Unsicherheiten durch Iran-Krieg",
+   "publisher": "Swiss Federal Council / ElCom",
+   "date": "2026-05-07",
+   "url": "https://www.admin.ch/de/newnsb/pmdramXPsQ6lVTQ7o2xT-"
+  },
+  {
+   "title": "Italian net imports from Switzerland at lowest in Jan (news)",
+   "publisher": "Argus Media",
+   "date": "2026-02-04",
+   "url": "https://www.argusmedia.com/pt/news-and-insights/latest-market-news/2784756-italian-net-imports-from-switzerland-at-lowest-in-jan"
+  },
+  {
+   "title": "AKW Goesgen startet nach zehn Monaten Pause (news)",
+   "publisher": "SRF",
+   "date": "2026-03-23",
+   "url": "https://www.srf.ch/news/schweiz/nach-unterbruch-am-netz-akw-goesgen-startet-nach-zehn-monaten-pause"
+  },
+  {
+   "title": "Speicherseen sind so leer wie seit 20 Jahren nicht mehr (BFE weekly data; news)",
+   "publisher": "SRF",
+   "date": "2026-07-16",
+   "url": "https://www.srf.ch/news/schweiz/energieversorgung-speicherseen-sind-so-leer-wie-seit-20-jahren-nicht-mehr"
+  },
+  {
+   "title": "November was slightly too mild, overcast and very wet in some areas (MeteoSwiss bulletin; news)",
+   "publisher": "blue News / MeteoSwiss",
+   "date": "2026-11-27",
+   "url": "https://www.bluewin.ch/en/news/november-was-slightly-too-mild-overcast-and-very-wet-in-some-areas-li.3689482"
+  },
+  {
+   "title": "Italy's Bollette Bis decree: a cost-of-gas price cap (EU condition: no change to flows between Member States)",
+   "publisher": "Watson Farley & Williams",
+   "date": "2026-12-01",
+   "url": "https://www.wfw.com/articles/italys-bollette-bis-decree-a-cost-of-gas-price-cap-and-new-rules-for-energy-producers/"
+  },
+  {
+   "title": "Deliberation 2026-40: LTCC methodology, Italy North region (Central Europe flow-based Jan 2028)",
+   "publisher": "CRE",
+   "date": "2026-02-10",
+   "url": "https://www.cre.fr/fileadmin/Documents/Deliberations/2026/260210_2026-40_Methodologie_LTCC_Italie_Nord.pdf"
+  },
+  {
+   "title": "Mitteilung: Beruecksichtigung CH-Netz in der EU (Update)",
+   "publisher": "ElCom",
+   "date": "2026-01-27",
+   "url": "https://www.elcom.admin.ch/dam/it/sd-web/eQ7SJyYqzQTD/Mitteilung_Ber%C3%BCcksichtigung%20CH%20Netz%20in%20der%20EU%20Update_DE.pdf"
+  },
+  {
+   "title": "Electricity agreement Switzerland-EU",
+   "publisher": "Swiss Federal Office of Energy",
+   "date": "2026-12-07",
+   "url": "https://www.bfe.admin.ch/en/electricity-agreement-switzerland-eu"
+  },
+  {
+   "title": "New grid connection with Italy: Nauders substation and 220 kV Reschenpass line in operation",
+   "publisher": "APG",
+   "date": "2023-12-15",
+   "url": "https://apg.at/en/news-press/new-grid-connection-with-italy-substation-nauders-and-220-kv-reschenpass-line-in-operation"
+  }
+ ]
+}

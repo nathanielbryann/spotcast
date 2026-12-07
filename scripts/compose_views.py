@@ -76,13 +76,13 @@ def main():
                     flags.append(f"{p}: adder {v['adder_base']:+} €/MWh")
                 continue
             if KIND[name] == "ttf" and p in fwd:
-                dev = v["base"] / fwd[p]["ttf_fwd"] - 1
+                dev = v["base"] / fwd[p].get("ttf_fwd", fwd[p].get("ttf_used")) - 1
                 if abs(dev) > 0.15:
-                    flags.append(f"{p}: base {v['base']} is {dev:+.0%} vs TTF forward {fwd[p]['ttf_fwd']}")
+                    flags.append(f"{p}: base {v['base']} is {dev:+.0%} vs TTF reference {fwd[p].get('ttf_fwd', fwd[p].get('ttf_used'))}")
             if KIND[name] == "eua" and p in fwd:
-                dev = v["base"] / fwd[p]["eua_fwd"] - 1
+                dev = v["base"] / fwd[p].get("eua_fwd", fwd[p].get("eua_used")) - 1
                 if abs(dev) > 0.10:
-                    flags.append(f"{p}: base {v['base']} is {dev:+.0%} vs EUA forward {fwd[p]['eua_fwd']}")
+                    flags.append(f"{p}: base {v['base']} is {dev:+.0%} vs EUA reference {fwd[p].get('eua_fwd', fwd[p].get('eua_used'))}")
         srcs = a.get("sources") or []
         if len([s for s in srcs if str(s.get("url", "")).startswith("http")]) < 3:
             flags.append(f"only {len(srcs)} sources with links")

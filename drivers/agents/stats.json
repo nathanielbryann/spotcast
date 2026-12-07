@@ -1,0 +1,112 @@
+{
+ "agent": "stats",
+ "title": "Statistician",
+ "as_of": "2026-12-07",
+ "zone": "IT-NORD",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "adder_low": -9,
+   "adder_base": 0,
+   "adder_high": 12
+  },
+  "2027-Q1": {
+   "adder_low": -8,
+   "adder_base": 0,
+   "adder_high": 10
+  },
+  "2027-Q2": {
+   "adder_low": -5,
+   "adder_base": 0,
+   "adder_high": 5
+  },
+  "2027-Q3": {
+   "adder_low": -3,
+   "adder_base": 3,
+   "adder_high": 10
+  },
+  "2027-Q4": {
+   "adder_low": -6,
+   "adder_base": 0,
+   "adder_high": 9
+  },
+  "2028-Q1": {
+   "adder_low": -8,
+   "adder_base": 0,
+   "adder_high": 10
+  },
+  "2028-Q2": {
+   "adder_low": -6,
+   "adder_base": 0,
+   "adder_high": 6
+  },
+  "2028-Q3": {
+   "adder_low": -4,
+   "adder_base": 3,
+   "adder_high": 11
+  },
+  "2028-Q4": {
+   "adder_low": -7,
+   "adder_base": 0,
+   "adder_high": 10
+  }
+ },
+ "rating": 2,
+ "rating_reason": "Dec-Feb usually run 5-18% above the annual average; the spring discount only starts in April.",
+ "summary": "The Aug-Nov 2026 miss was gas extrapolation beyond the pre-2026 fit, now absorbed by the refit. Only Q3 shows a same-sign bias every year; add +3 EUR/MWh there, widen high-gas bands upward.",
+ "changes": "First view.",
+ "direction": "up",
+ "skew": "up",
+ "confidence": "medium",
+ "headline": "No winter bias after the refit; summer (Q3) is under-predicted every year by about 3-7 EUR/MWh, and high-gas months carry upside error.",
+ "base_reason": "adder_base 0 everywhere except Q3 (+3): Jul-Sep residuals are positive in all three leave-one-year-out tests (+7.3, +2.9, +9.3) and in-sample (+1.0, +6.5, +0.9). Other quarters change sign across years.",
+ "key_points": [
+  "Aug-Nov 2026 out-of-sample errors +11.8, +14.7, +24.3, +33.0 EUR/MWh rose with TTF (61.7 to 88.3); pre-2026 fit residual is +3.9 at TTF 50-60, +9.9 at 60-75, +28.3 above 75 (model_v2_fit.json, itnord_daily.csv).",
+  "This was a change of regime, not noise. Refit on data through Nov 2026, the gas slope goes from 1.55 to 2.33 and gas x RL from -0.03 to +0.06. Residuals above TTF 75 fall to +2.3, and Oct/Nov in-sample errors are +1.0/+0.9.",
+  "Clean spark spread proxy (price - TTF/0.52 - 0.37 EUA) averaged 17-19 EUR/MWh in 2023-25, 30 in 2026, 53 in Nov and 81 in Dec month-to-date (RL 16.7 GW); the full-fit Dec MTD error is still +8.1.",
+  "Leave-one-year-out monthly RMSE by quarter: Q1 5.2, Q2 3.4, Q3 8.1, Q4 14.6 (2.6 excluding months with TTF above 60). The bands are set from these, wider upside where TTF/effective gas stays above 60.",
+  "Analog years are a fair normal when averaged. At 2027 fuels, 2024 (wet) prices are 3-8 below the analog mean and 2026 (dry, Q1 hydro 1.65 vs 3.42 GW in 2024) 5-6 above, so 2025 sits within +/-3. Hydro risk is left to the hydro agent.",
+  "Seasonality (2023-25): price/annual mean is Q1 1.10, Q2 0.88, Q3 0.97, Q4 1.05, and the fuel-adjusted residual is Q2 -6.5, Q3 +3.2. The forecast's 2027 shape (1.16/0.91/0.92/1.01) is gas-driven and puts Q3 low, which supports the Q3 adder. Solar-share coefficient doubled (-9.6 to -19.8)."
+ ],
+ "risks_up": [
+  "TTF staying above 75: daily residual std 17.9 vs 8.5 at 30-40, skewed up",
+  "Scarcity margins as in Dec 2026 (RL above 16 GW) beyond what gas x RL captures"
+ ],
+ "risks_down": [
+  "Refit coefficients overstate gas pass-through once TTF falls back below 50 (pre-2026 gas slope was 1.55)",
+  "Solar cannibalisation stronger than the 12%/yr scaling in Q2/Q3"
+ ],
+ "watch": [
+  "Monthly out-of-sample error after refit: |error| above 10 EUR/MWh two months running means the model needs a new term",
+  "Dec 2026 full-fit error: above +15 at month end means scarcity margin is not captured",
+  "Jul-Aug 2027 errors: if both are within +/-2, drop the Q3 adder",
+  "Gas coefficient drift: refit slope outside 2.0-2.6"
+ ],
+ "sources": [
+  {
+   "title": "Model v2 fit and out-of-sample test",
+   "publisher": "Spotcast (internal analysis of repo data)",
+   "date": "2026-12-07",
+   "url": "/home/claude/spotcast/forecast/model_v2_fit.json"
+  },
+  {
+   "title": "IT-NORD daily fundamentals (ENTSO-E)",
+   "publisher": "Spotcast (internal analysis of repo data)",
+   "date": "2026-12-07",
+   "url": "/home/claude/spotcast/data/fundamentals/itnord_daily.csv"
+  },
+  {
+   "title": "Monthly price history",
+   "publisher": "Spotcast (internal analysis of repo data)",
+   "date": "2026-12-07",
+   "url": "/home/claude/spotcast/data/history_monthly.csv"
+  },
+  {
+   "title": "Forecast output",
+   "publisher": "Spotcast (internal analysis of repo data)",
+   "date": "2026-12-07",
+   "url": "/home/claude/spotcast/forecast/latest.json"
+  }
+ ]
+}

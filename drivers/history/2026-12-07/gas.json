@@ -7,9 +7,9 @@
  "unit": "EUR/MWh",
  "periods": {
   "2026-12": {
-   "low": 77.1,
-   "base": 83.08,
-   "high": 90.1
+   "low": 74.5,
+   "base": 80.5,
+   "high": 87.5
   },
   "2027-Q1": {
    "low": 67.5,
@@ -56,18 +56,18 @@
  "skew": "up",
  "confidence": "medium",
  "rating": 1,
- "rating_reason": "TTF near 79 €/MWh, more than double pre-war levels, on record-low storage and Hormuz-curtailed Qatari LNG.",
- "summary": "Europe's gas storage is at a record low and Qatari LNG is still half-blocked by the Hormuz closure, so gas costs more than double a normal winter. That keeps Italy North power prices very high through 2027.",
- "changes": "First view.",
- "headline": "Record-low EU storage (63%) and a still-shut Hormuz keep TTF high through 2027; base at the forward, risks skewed up for winter.",
- "base_reason": "2027-Q1 to 2028-Q4 sit at the EEX forwards of 4 Dec. The storage deficit, the Hormuz closure, the Ras Laffan damage and the Russian LNG ban are all public and already priced, and I found no specific evidence that the curve is mispricing them. Only December is lowered, from 83.08 to 80.5. The Dec-26 contract settled during the late-November cold snap (TTF 96 on 23 Nov). Since then the front month fell to a two-month low of about 78.9 on 4 Dec, which matches the pack's own Q1-27 of 78.89. The first week of December traded around 83 (month-ahead 83.27 on 1 Dec), so with the remaining ~24 days near 79 the month averages about 80.5 (my estimate).",
+ "rating_reason": "TTF near 79-80 €/MWh, over double pre-war, on record-low EU storage and Hormuz-curtailed Qatari LNG.",
+ "summary": "Record-low EU storage and half-blocked Qatari LNG keep TTF near 80 this winter. The user's forecast tracks the forward for Cal-27 (65.4 vs 64.8) but sits 10.7 €/MWh above it for Cal-28, a defensible but bullish call.",
+ "changes": "My periods are unchanged from earlier today (4 Dec forwards; no newer data found). New: I review the user's TTF forecast. Q1-27 looks slightly high, Q3-27 slightly low, and 2028 high, with an optimistic band that does not include the forward.",
+ "headline": "Record-low EU storage and a still-shut Hormuz keep TTF near 80 into Q1-27. The user's forecast matches the forward for 2027 but is about 11 €/MWh above it in 2028.",
+ "base_reason": "2027-Q1 to 2028-Q4 sit at the EEX forwards of 4 Dec. The storage deficit, the Hormuz closure, the Ras Laffan damage and the Russian LNG ban are all public and already priced, and I found no specific evidence that the curve is mispricing them. Only December is lowered, from 83.08 to 80.5. The Dec-26 contract settled during the late-November cold snap (TTF 96 on 23 Nov). Since then the front month fell to a two-month low of about 78.9 on 4 Dec, which matches the pack's own Q1-27 of 78.89. The first week of December traded around 83 (month-ahead 83.27 on 1 Dec), so with the remaining ~24 days near 79 the month averages about 80.5 (my estimate). Review of the user's forecast (used from Jan-27): Q1-27 at 82 is 3.1 above the forward. That is justified only if storage is below about 50% on 1 Jan or the cold returns; with the front month at about 79 on 4 Dec, 78-80 is my central figure. Q3-27 at 56 vs 59.4 and Q4-27 at 59.7 vs 57.0 restore a normal summer-winter spread, which I think is reasonable, because the inverted forward spread discourages refill. In 2028 (Q2 47 vs 36.7, Q3 42.7 vs 34.2, Q4 53.3 vs 34.4), the forecast effectively assumes that Hormuz and the Ras Laffan losses do not normalise. That fits my upside, not my base, and the user's optimistic case (Q2-28 43.4, Q4-28 49.2) is above the forward, so the forward lies outside the user's range.",
  "key_points": [
+  "User forecast vs EEX TTF forward (4 Dec), quarterly base: Q1-27 82.0 vs 78.9 (+3.1); Q2-27 64.0 vs 63.8 (+0.2); Q3-27 56.0 vs 59.4 (-3.4); Q4-27 59.7 vs 57.0 (+2.7); Q1-28 59.0 vs 53.9 (+5.1); Q2-28 47.0 vs 36.7 (+10.3); Q3-28 42.7 vs 34.2 (+8.5); Q4-28 53.3 vs 34.4 (+19.0). Cal-27 65.4 vs 64.8 (+0.7); Cal-28 50.5 vs 39.8 (+10.7). The forecast is in line for 2027 and bullish for 2028; the Q4-28 gap is the largest (my calculation from drivers/gas_input.csv and EEX).",
   "Storage: EU stocks were 63% full on 3 Dec, against 74% a year earlier (GIE data via Oilprice, 4 Dec) and a five-year average of about 83% (Trading Economics, 4 Dec). They peaked at only 74.96% on 27 Oct, the lowest pre-winter level since records began in 2011 (S&P Global, 2 Dec). November net withdrawals were 114.8 TWh, the most for any November since 2015 (oEnergetice, 2 Dec). With normal weather I expect 15-23% by end-March. ENTSOG assumes 30%, while the IEA's cold-weather plus continued-Hormuz case goes below 10%.",
   "Middle East: Qatar exported about 3.3 Mt in November, against more than 6.5 Mt a month before the war. Ras Laffan trains 4 and 6 (12.8 Mtpa) need 3-5 years of repairs, and long-term force majeure covers buyers including Italy (The National, 27 Nov). An LNG tanker was hit in Hormuz on 2 Dec, the June US-Iran memorandum has collapsed, and Iran says the strait stays closed until its seven conditions are met (Al Jazeera, 4 Dec). The IEA expects global LNG supply to fall about 3% (around 20 bcm) in 2026.",
   "2027 refill: going from about 20% to 80% takes roughly 60 percentage points, or about 680 TWh (my calculation on ~1,130 TWh of capacity). In 2026 Europe managed only about 47 points (27.7% to 74.96%). The task gets harder from 1 Jan 2027, when Russian LNG under long-term contracts is banned; the EU took 1.30 Mt of it in November alone (Euronews, 2 Dec). ENTSOG finds that a 13% start reaches 86% only if LNG terminals run at full capacity, and 65% if LNG falls short. The 90% storage target lapses after 2027 (Euobserver, 2 Dec).",
   "Curve shape: TTF falls from 78.89 in Q1-27 to 56.96 in Q4-27 and 36.74 in Q2-28 (EEX, 4 Dec). The 2028 level is close to the pre-war 33.7 average of Jan-Feb 2026 (context pack), so it assumes Hormuz normalises and the LNG wave arrives. That is credible as a mean, but the risk is skewed up, because the IEA puts cumulative LNG losses for 2026-2030 at about 150 bcm. Q4-27 also prices below Q3-27, an inverted summer-winter spread. Backwardation is the same signal that weakened storage injections in 2026 (S&P, 2 Dec), so Q4-27 and Q1-28 carry upside if it persists.",
-  "PSV-TTF spread: +1.07 in Q1-27, +1.74 in Q2-27, +2.98 in Q3-27 and +1.6 to +2.4 in 2028 (EEX, 4 Dec), which is within the normal range. The narrow Q1 spread fits Italy's well-stocked storage: about 89% after a 91% peak, against an EU average of 73% (Snam via Teleborsa, 11 Nov). The slightly wide Q3 spread reflects Qatari force majeure on Italian contracts. Italian gas burn for power rose 10.6% in the first nine months of 2026, and LNG supplied 32% of gas injected into the grid (Snam).",
-  "Demand and competition: a strong El Niño (Niño 3.4 anomaly of about +3.7°C, peaking Dec-Jan) is forecast with high confidence (WMO, 1 Dec), but its winter temperature signal for Europe is weak. Asian demand is soft (Asia-Pacific -1.5% in 2026, IEA), and JKM trades only slightly above TTF (TTF $29.5/MMBtu on 13 Nov, Global LNG Hub, 16 Nov). As a result, US cargoes have been coming to Europe, and EU LNG imports in November were the highest since the war began (Trading Economics, 4 Dec)."
+  "PSV-TTF spread: +1.07 in Q1-27, +1.74 in Q2-27, +2.98 in Q3-27 and +1.6 to +2.4 in 2028 (EEX, 4 Dec), which is within the normal range. The narrow Q1 spread fits Italy's well-stocked storage: about 89% after a 91% peak, against an EU average of 73% (Snam via Teleborsa, 11 Nov). The slightly wide Q3 spread reflects Qatari force majeure on Italian contracts. Italian gas burn for power rose 10.6% in the first nine months of 2026, and LNG supplied 32% of gas injected into the grid (Snam)."
  ],
  "risks_up": [
   "Cold late winter or a mid-winter polar-vortex event while storage is below about 20%, when withdrawal capacity falls and price spikes follow (the IEA case goes below 10% by end-March).",
@@ -85,7 +85,7 @@
  "watch": [
   "EU storage (GIE AGSI+): below 50% on 1 Jan or below 35% on 1 Feb would raise my Q1-27 base toward 85-90; above 55% on 1 Jan would lower it.",
   "Qatari LNG exports (Kpler or Bloomberg): above 5 Mt a month, or a signed agreement to reopen Hormuz, would cut my 2027 base by about 10 €/MWh; below 2.5 Mt a month would raise it.",
-  "TTF Summer-27 versus Winter-27/28: if summer still prices above winter in March 2027, raise Q4-27 and Q1-28.",
+  "User-forecast check: if Cal-28 TTF still trades below 42 at end-Q1 2027 while Hormuz reopens, move the user's 2028 base toward the forward. If Qatari exports stay below 4 Mt a month, the user's 2028 holds. If Summer-27 still prices above Winter-27/28 in March, the user's Q4-27 premium is right.",
   "JKM premium over TTF: above $2/MMBtu for two weeks or more means Europe is losing cargoes, which puts upside on the next two quarters."
  ],
  "sources": [
@@ -191,6 +191,5 @@
    "date": "2026-12-01",
    "url": "https://wmo.int/ar/node/39321"
   }
- ],
- "composer_edit": "December base set back to the model's December gas reference (83.08). The agent's lower month estimate (80.5, after the front month fell to ~78.9) is already in the December PUN forward of 4 Dec, so moving it again would count it twice. Range kept at the agent's width."
+ ]
 }

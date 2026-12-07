@@ -6,21 +6,57 @@
   "kind": "eua",
   "unit": "EUR/t",
   "periods": {
-    "2026-12": {"low": 81.0, "base": 84.02, "high": 87.0},
-    "2027-Q1": {"low": 79.5, "base": 87.17, "high": 93.5},
-    "2027-Q2": {"low": 76.5, "base": 87.17, "high": 97.0},
-    "2027-Q3": {"low": 74.0, "base": 87.17, "high": 99.5},
-    "2027-Q4": {"low": 72.0, "base": 87.17, "high": 101.5},
-    "2028-Q1": {"low": 73.5, "base": 90.51, "high": 106.5},
-    "2028-Q2": {"low": 72.5, "base": 90.51, "high": 107.5},
-    "2028-Q3": {"low": 72.0, "base": 90.51, "high": 108.5},
-    "2028-Q4": {"low": 71.5, "base": 90.51, "high": 109.5}
+    "2026-12": {
+      "low": 81.0,
+      "base": 84.19,
+      "high": 87.0
+    },
+    "2027-Q1": {
+      "low": 79.5,
+      "base": 87.17,
+      "high": 93.5
+    },
+    "2027-Q2": {
+      "low": 76.5,
+      "base": 87.17,
+      "high": 97.0
+    },
+    "2027-Q3": {
+      "low": 74.0,
+      "base": 87.17,
+      "high": 99.5
+    },
+    "2027-Q4": {
+      "low": 72.0,
+      "base": 87.17,
+      "high": 101.5
+    },
+    "2028-Q1": {
+      "low": 73.5,
+      "base": 90.51,
+      "high": 106.5
+    },
+    "2028-Q2": {
+      "low": 72.5,
+      "base": 90.51,
+      "high": 107.5
+    },
+    "2028-Q3": {
+      "low": 72.0,
+      "base": 90.51,
+      "high": 108.5
+    },
+    "2028-Q4": {
+      "low": 71.5,
+      "base": 90.51,
+      "high": 109.5
+    }
   },
   "direction": "flat",
   "skew": "down",
   "confidence": "medium",
   "headline": "EUA held at the forward: 2027 auctions fall about 12%, but energy-crisis politics put MSR intake at risk, widening 2027 downside.",
-  "base_reason": "Base equals the EEX forward (Dec-26 84.02, Dec-27 87.17, Dec-28 90.51; settlements of 4 Dec 2026). The known supply squeeze is public and priced: 2027 auctions of 492.8m against 559.9m in 2026, the 190.5m MSR intake, and the Council's 16 Nov compromise restoring the 24% intake rate. It is offset by political intervention risk and by 2028 supply loosening in the Commission proposal (400m Investment Booster, 12% intake). I found no specific mispricing. The carry of about 3.8%/yr is about 1.3 pp over the 2.50% ECB deposit rate, which is normal. The pack uses Dec contracts for whole years, so Q1-Q3 levels sit about 1-2.5 EUR/t above interpolated spot-equivalents. I left that unchanged so it stays consistent with the IT-NORD anchor.",
+  "base_reason": "Base equals the EEX forward used by the model (Dec-26 84.19, previously 84.02, Dec-27 87.17, Dec-28 90.51; settlements of 4 Dec 2026). The known supply squeeze is public and priced: 2027 auctions of 492.8m against 559.9m in 2026, the 190.5m MSR intake, and the Council's 16 Nov compromise restoring the 24% intake rate. It is offset by political intervention risk and by 2028 supply loosening in the Commission proposal (400m Investment Booster, 12% intake). I found no specific mispricing. The carry of about 3.8%/yr is about 1.3 pp over the 2.50% ECB deposit rate, which is normal. The pack uses Dec contracts for whole years, so Q1-Q3 levels sit about 1-2.5 EUR/t above interpolated spot-equivalents. I left that unchanged so it stays consistent with the IT-NORD anchor.",
   "key_points": [
     "Supply 2027: TNAC 2025 was 1,023.5m, which sends 190.5m allowances into the MSR from Sep 2026 to Aug 2027 (Commission C/2026/2957, 1 Jun 2026). EEX's 2027 calendar has 492.8m EUAs to auction, against 559.9m in 2026. The Sep-Dec 2027 volumes are indicative until the next MSR adjustment, due by 31 Jul 2027 (EEX 30 Sep 2026; S&P 22 Jun 2026). REPowerEU sales ended in 2026. The 2027 cap is 1,099m, against 1,185m in 2026 (COM(2026)596, 9 Nov 2026).",
     "Policy, two-sided: the Commission's 17 Jul 2026 review would loosen 2028 supply. It halves MSR intake to 12% from 2028, takes about 173m off TNAC for aviation, funds a 400m-allowance Investment Booster for 2028-30, and adds about 80m of free allocation. The Council presidency compromise of 16 Nov 2026 restores 24% intake, and Council doc 16375/26 (28 Nov) lowers the 833m threshold to 650m. A general approach is due at the 11 Dec Environment Council, and leaders aim for a deal by the end of Q1 2027.",
@@ -48,27 +84,127 @@
   "rating": 2,
   "rating_reason": "EUAs at 84-87 EUR/t sit above the 76 two-year average, and 2027 auction supply falls about 12%.",
   "summary": "Carbon permits cost about 84-87 EUR/t, above recent years, because EU auction supply shrinks in 2027. That adds roughly 5-7 EUR/MWh to Italy North prices; the main risk is political pressure to loosen supply.",
-  "changes": "First view.",
+  "changes": "Model v2: these EUA levels now feed the fundamental model directly (about 0.64 EUR/MWh per EUR/t), so the Dec-contract premium of about 1-2.5 EUR/t in Q1-Q3 levels now passes into prices; kept for consistency with the pack. Dec-26 base moved to 84.19 from 84.02 to match the pack's forward; rating, ranges, 2027-28 levels and research unchanged (no new evidence before the 11 Dec Environment Council).",
   "sources": [
-    {"title": "Publication of the total number of allowances in circulation in 2025 for the MSR (C/2026/2957)", "publisher": "European Commission (OJ C)", "date": "2026-06-01", "url": "https://eur-lex.europa.eu/eli/C/2026/2957/oj"},
-    {"title": "Report on the functioning of the European carbon market in 2025 (COM(2026) 596)", "publisher": "European Commission", "date": "2026-11-09", "url": "https://ec.europa.eu/transparency/documents-register/api/files/COM(2026)596_0/090166e53689632f"},
-    {"title": "Market Stability Reserve", "publisher": "European Commission, DG CLIMA", "date": "2026-11-03", "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/market-stability-reserve_en"},
-    {"title": "Auctioning of allowances (Article 29a price monitoring, Oct 2026 update)", "publisher": "European Commission, DG CLIMA", "date": "2026-11-03", "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/auctioning-allowances_en"},
-    {"title": "Questions and answers on the EU ETS review (QANDA/26/1598)", "publisher": "European Commission", "date": "2026-07-17", "url": "https://europa.eu/newsroom/ecpc-failover/pdf/qanda-26-1598_en.pdf"},
-    {"title": "EU Commission publishes EU ETS review proposal", "publisher": "ICAP", "date": "2026-07-23", "url": "https://icapcarbonaction.com/en/news/eu-commission-publishes-eu-ets-review-proposal"},
-    {"title": "Council doc 16375/26 ADD 1, ETS review general approach preparation (mirror copy)", "publisher": "Council of the EU", "date": "2026-11-28", "url": "https://aeur.eu/f/oq9"},
-    {"title": "ETS revision: Irish Presidency's second compromise", "publisher": "Agence Europe (news; Council text not public)", "date": "2026-11-17", "url": "https://agenceurope.eu/en/bulletin/article/13983/4/ets-revision-irish-presidencys-second-compromise-proposes-new-flexibilities-regarding-conditions-for-free-allowances"},
-    {"title": "EU ETS1 and ETS2 auction calendars 2027 (press release)", "publisher": "EEX", "date": "2026-09-30", "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/20260930_EU_ETS1_ETS2_auction_calendars_final.pdf"},
-    {"title": "EEX ETS1 Auction Calendar 2027", "publisher": "EEX", "date": "2026-09-30", "url": "https://www.eex.com/fileadmin/EEX/Downloads/Trading/Calendar/Auction_Calendar/EEX_ETS1_Auction_Calendar_2027_30.9.2026.pdf"},
-    {"title": "EEX revises EU ETS auction calendar as funding target partially hit", "publisher": "S&P Global Commodity Insights (news)", "date": "2026-06-22", "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/062226-european-energy-exchange-revises-eu-ets-auction-calendar-as-funding-target-partially-hit"},
-    {"title": "EU leaders urge faster carbon market reform to curb price volatility", "publisher": "S&P Global Commodity Insights (news)", "date": "2026-10-16", "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/101626-eu-leaders-urge-faster-carbon-market-reform-to-curb-price-volatility"},
-    {"title": "EU Council October 2026: what's at stake for the EU ETS (Italy-Czechia paper)", "publisher": "ClimateTrade (news)", "date": "2026-10-09", "url": "https://www.climatetrade.com/en/eu-council-october-2026-eu-ets-carbon-costs/"},
-    {"title": "European carbon market posts its biggest weekly decline in 9 months", "publisher": "EMBA Power (news)", "date": "2026-11-23", "url": "https://www.embapower.ro/2026/11/23/european-carbon-market-post-its-biggest-weekly-decline-in-9-months/"},
-    {"title": "Speculative traders slash bullish bets by 50% in a single week (ICE COT)", "publisher": "EMBA Power (news)", "date": "2026-11-26", "url": "https://www.embapower.ro/2026/11/26/speculative-traders-slash-bullish-bets-by-a-massive-50-in-a-single-week/"},
-    {"title": "Industrial production up by 0.2% in the euro area and by 0.5% in the EU (September 2026)", "publisher": "Eurostat", "date": "2026-11-16", "url": "https://ec.europa.eu/eurostat/product?code=4-16112026-AP"},
-    {"title": "Monetary policy decisions", "publisher": "European Central Bank", "date": "2026-10-29", "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"},
-    {"title": "Coal prices fall back after October overshoot (undated; covers first week of Nov 2026)", "publisher": "Kpler", "date": "2026-11-07", "url": "https://www.kpler.com/blog/coal-prices-fall-back-after-october-overshoot"},
-    {"title": "Carbon weekly newsletter 484 (API2 Cal-27)", "publisher": "Belektron (news)", "date": "2026-09-02", "url": "https://belektron.eu/carbon-weekly-newsletter-484/"},
-    {"title": "European carbon prices exceeded EUR 90/t in November", "publisher": "GMK Center (news)", "date": "2026-11-13", "url": "https://gmk.center/en/news/european-carbon-prices-exceeded-e90-t-in-november/amp/"}
+    {
+      "title": "Publication of the total number of allowances in circulation in 2025 for the MSR (C/2026/2957)",
+      "publisher": "European Commission (OJ C)",
+      "date": "2026-06-01",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/2957/oj"
+    },
+    {
+      "title": "Report on the functioning of the European carbon market in 2025 (COM(2026) 596)",
+      "publisher": "European Commission",
+      "date": "2026-11-09",
+      "url": "https://ec.europa.eu/transparency/documents-register/api/files/COM(2026)596_0/090166e53689632f"
+    },
+    {
+      "title": "Market Stability Reserve",
+      "publisher": "European Commission, DG CLIMA",
+      "date": "2026-11-03",
+      "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/market-stability-reserve_en"
+    },
+    {
+      "title": "Auctioning of allowances (Article 29a price monitoring, Oct 2026 update)",
+      "publisher": "European Commission, DG CLIMA",
+      "date": "2026-11-03",
+      "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/auctioning-allowances_en"
+    },
+    {
+      "title": "Questions and answers on the EU ETS review (QANDA/26/1598)",
+      "publisher": "European Commission",
+      "date": "2026-07-17",
+      "url": "https://europa.eu/newsroom/ecpc-failover/pdf/qanda-26-1598_en.pdf"
+    },
+    {
+      "title": "EU Commission publishes EU ETS review proposal",
+      "publisher": "ICAP",
+      "date": "2026-07-23",
+      "url": "https://icapcarbonaction.com/en/news/eu-commission-publishes-eu-ets-review-proposal"
+    },
+    {
+      "title": "Council doc 16375/26 ADD 1, ETS review general approach preparation (mirror copy)",
+      "publisher": "Council of the EU",
+      "date": "2026-11-28",
+      "url": "https://aeur.eu/f/oq9"
+    },
+    {
+      "title": "ETS revision: Irish Presidency's second compromise",
+      "publisher": "Agence Europe (news; Council text not public)",
+      "date": "2026-11-17",
+      "url": "https://agenceurope.eu/en/bulletin/article/13983/4/ets-revision-irish-presidencys-second-compromise-proposes-new-flexibilities-regarding-conditions-for-free-allowances"
+    },
+    {
+      "title": "EU ETS1 and ETS2 auction calendars 2027 (press release)",
+      "publisher": "EEX",
+      "date": "2026-09-30",
+      "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/20260930_EU_ETS1_ETS2_auction_calendars_final.pdf"
+    },
+    {
+      "title": "EEX ETS1 Auction Calendar 2027",
+      "publisher": "EEX",
+      "date": "2026-09-30",
+      "url": "https://www.eex.com/fileadmin/EEX/Downloads/Trading/Calendar/Auction_Calendar/EEX_ETS1_Auction_Calendar_2027_30.9.2026.pdf"
+    },
+    {
+      "title": "EEX revises EU ETS auction calendar as funding target partially hit",
+      "publisher": "S&P Global Commodity Insights (news)",
+      "date": "2026-06-22",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/062226-european-energy-exchange-revises-eu-ets-auction-calendar-as-funding-target-partially-hit"
+    },
+    {
+      "title": "EU leaders urge faster carbon market reform to curb price volatility",
+      "publisher": "S&P Global Commodity Insights (news)",
+      "date": "2026-10-16",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/101626-eu-leaders-urge-faster-carbon-market-reform-to-curb-price-volatility"
+    },
+    {
+      "title": "EU Council October 2026: what's at stake for the EU ETS (Italy-Czechia paper)",
+      "publisher": "ClimateTrade (news)",
+      "date": "2026-10-09",
+      "url": "https://www.climatetrade.com/en/eu-council-october-2026-eu-ets-carbon-costs/"
+    },
+    {
+      "title": "European carbon market posts its biggest weekly decline in 9 months",
+      "publisher": "EMBA Power (news)",
+      "date": "2026-11-23",
+      "url": "https://www.embapower.ro/2026/11/23/european-carbon-market-post-its-biggest-weekly-decline-in-9-months/"
+    },
+    {
+      "title": "Speculative traders slash bullish bets by 50% in a single week (ICE COT)",
+      "publisher": "EMBA Power (news)",
+      "date": "2026-11-26",
+      "url": "https://www.embapower.ro/2026/11/26/speculative-traders-slash-bullish-bets-by-a-massive-50-in-a-single-week/"
+    },
+    {
+      "title": "Industrial production up by 0.2% in the euro area and by 0.5% in the EU (September 2026)",
+      "publisher": "Eurostat",
+      "date": "2026-11-16",
+      "url": "https://ec.europa.eu/eurostat/product?code=4-16112026-AP"
+    },
+    {
+      "title": "Monetary policy decisions",
+      "publisher": "European Central Bank",
+      "date": "2026-10-29",
+      "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    {
+      "title": "Coal prices fall back after October overshoot (undated; covers first week of Nov 2026)",
+      "publisher": "Kpler",
+      "date": "2026-11-07",
+      "url": "https://www.kpler.com/blog/coal-prices-fall-back-after-october-overshoot"
+    },
+    {
+      "title": "Carbon weekly newsletter 484 (API2 Cal-27)",
+      "publisher": "Belektron (news)",
+      "date": "2026-09-02",
+      "url": "https://belektron.eu/carbon-weekly-newsletter-484/"
+    },
+    {
+      "title": "European carbon prices exceeded EUR 90/t in November",
+      "publisher": "GMK Center (news)",
+      "date": "2026-11-13",
+      "url": "https://gmk.center/en/news/european-carbon-prices-exceeded-e90-t-in-november/amp/"
+    }
   ]
 }

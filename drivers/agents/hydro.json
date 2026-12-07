@@ -3,35 +3,71 @@
   "title": "Hydro",
   "as_of": "2026-12-07",
   "zone": "IT-NORD",
-  "kind": "adder",
-  "unit": "EUR/MWh",
+  "kind": "physical",
+  "unit": "GW",
   "periods": {
-    "2026-12": {"low": -1.5, "base": 0, "high": 2.0},
-    "2027-Q1": {"low": -2.0, "base": 0, "high": 3.5},
-    "2027-Q2": {"low": -4.5, "base": 0, "high": 6.5},
-    "2027-Q3": {"low": -3.5, "base": 0, "high": 5.5},
-    "2027-Q4": {"low": -2.0, "base": 0, "high": 3.0},
-    "2028-Q1": {"low": -1.5, "base": 0, "high": 2.0},
-    "2028-Q2": {"low": -3.0, "base": 0, "high": 3.5},
-    "2028-Q3": {"low": -2.5, "base": 0, "high": 3.0},
-    "2028-Q4": {"low": -1.5, "base": 0, "high": 1.5}
+    "2026-12": {
+      "rl_low": 0.0,
+      "rl_base": 0.25,
+      "rl_high": 0.5
+    },
+    "2027-Q1": {
+      "rl_low": 0.0,
+      "rl_base": 0.4,
+      "rl_high": 0.75
+    },
+    "2027-Q2": {
+      "rl_low": -0.6,
+      "rl_base": 0.7,
+      "rl_high": 1.6
+    },
+    "2027-Q3": {
+      "rl_low": -0.55,
+      "rl_base": 0.55,
+      "rl_high": 1.25
+    },
+    "2027-Q4": {
+      "rl_low": -0.5,
+      "rl_base": 0.3,
+      "rl_high": 0.8
+    },
+    "2028-Q1": {
+      "rl_low": -0.3,
+      "rl_base": 0.2,
+      "rl_high": 0.6
+    },
+    "2028-Q2": {
+      "rl_low": -0.8,
+      "rl_base": 0.4,
+      "rl_high": 1.3
+    },
+    "2028-Q3": {
+      "rl_low": -0.7,
+      "rl_base": 0.35,
+      "rl_high": 1.1
+    },
+    "2028-Q4": {
+      "rl_low": -0.6,
+      "rl_base": 0.3,
+      "rl_high": 0.8
+    }
   },
-  "direction": "flat",
+  "direction": "up",
   "skew": "up",
   "confidence": "low",
-  "headline": "Alpine hydro enters winter depleted after a dry 2026; the 2027 melt is still unknown, so base stays at forward with upside risk.",
+  "headline": "Italy North hydro sits below a model normal inflated by wet 2024; expect +0.4 GW RL in Q1 and +0.7 GW in Q2 2027.",
   "rating": 2,
-  "rating_reason": "Italian hydro ran 22% below normal in 2026; Alpine reservoirs and groundwater are low; the 2027 melt is unknown.",
-  "summary": "Italy and the Swiss Alps head into winter with low reservoirs, lakes and groundwater after a very dry 2026. Less hydro means more gas burn, so prices get moderate upward support unless winter snow is generous.",
-  "changes": "First view.",
-  "base_reason": "Base is 0 in every period. The 2026 hydro deficit, low Swiss reservoirs and the dry November south of the Alps are public, and the hydro operators who trade the forward see them daily. Q2-Q3 2027 depends on snow that has mostly not fallen yet, and the early signals are mixed: the western Swiss Alps are above normal, the south side and the eastern Alps below. I found no specific evidence that the forward misprices water. The carry-over from 2026 (low groundwater, low lakes and reservoirs) is why the range leans up instead of why the base moves.",
+  "rating_reason": "Italy North hydro ran 0.3-1.7 GW under the model normal through 2026; reservoirs and groundwater enter winter low.",
+  "summary": "The 2024-2026 normal is lifted by the very wet 2024, and Alpine water enters winter depleted. Expect hydro 0.25-0.7 GW below normal into the 2027 melt, adding about 1.5-3.5 EUR/MWh.",
+  "changes": "Switched from EUR/MWh adders vs the forward to GW of residual load vs the model normal. Base moved from 0 to +0.2-0.7 GW because the normal averages in exceptionally wet 2024 (Q2 6.8 GW vs 4.4 in 2025, 3.1 in 2026) and Dec-26 is running 1.9 GW vs 2.11; the underlying hydrology view (dry carry-over, unknown melt, upside skew) is unchanged.",
+  "base_reason": "Base is positive because the model normal (mean of 2024-2026) is biased high by 2024, Italy's wettest year in a decade (+30.4% y/y), so a climatological year in ENTSO-E terms is about 2025 levels (Q1 2.2, Q2 4.4, Q3 3.7-3.8, Q4 2.2-2.5 GW). On top, carry-over from dry 2026 (low Swiss/Ticino reservoirs, record-low groundwater, dry November south of the Alps) trims winter and early melt output: Dec-26 so far 1.9 GW vs 2.11 normal, Nov-26 1.77 vs 2.36 in Nov-25. 2028 keeps only the climatology offset (+0.2-0.4 GW), no hydrological memory.",
   "key_points": [
+    "ENTSO-E IT-NORD hydro by quarter (GW, itnord_daily.csv): Q1 3.42/2.18/1.65, Q2 6.82/4.40/3.09, Q3 5.93/3.69/2.81, Q4 4.27/2.22/1.89 for 2024/2025/2026 (Q4-26 to 7 Dec). Model normal: Q1 2.42, Q2 4.79, Q3 4.15, Q4 2.82.",
+    "This winter: Nov-26 averaged 1.77 GW and 1-7 Dec 1.9 GW against a Dec normal of 2.11 (ENTSO-E, context pack 2026-12-07).",
     "Italian hydro output was 30.7 TWh in Jan-Oct 2026 against a 2011-2025 average of 39.5 TWh (-22%). October was 2.3 TWh, -22.2% y/y and -32.2% vs the October average (Terna data via Teleborsa, 2026-11-23).",
     "Swiss reservoirs were 71.8% full on 3 Sep 2026, 12.0 pp below the 20-year mean (BFE via watson, 2026-09-03), after a 20-year low of 46% (-16.4 pp) in mid-July (SRF, 2026-07-16). On 20 Oct Ticino reservoirs were about half full and Graubuenden about two-thirds (SRF, 2026-10-20). I could not reach a national figure from the last 30 days.",
-    "November 2026 precipitation split along the Alps: Magadino (Ticino) had 22% of normal, and Ticino and Graubuenden were well below normal, while Valais and the Plateau were exceptionally wet (Sion over 250% of normal). Source: MeteoSwiss provisional bulletin via blue News, 2026-11-27. The south side, which drains to the Po, stayed dry.",
-    "Early snow is mixed: relative snow depth is about 150% of normal in the Glarus, western Bernese and parts of the Valais Alps, and below average in eastern Switzerland and on the Austrian main ridge (DAV Bergbericht, 2026-12-03). Snow in early December says little about the April-June melt.",
     "Swiss groundwater: more than a third of NAQUA stations hit record lows in Jun-Sep 2026, against fewer than a tenth in 2018 and 2022. Eastern Switzerland was about 300 mm below annual precipitation (FOEN via swissinfo, 2026-11-26). Low baseflow and low lakes absorb part of next spring's melt, which supports the upward skew.",
-    "Scaling. Dry and wet years: 2022 hydro -37.7% y/y (Terna, 2023-01-23); 2024 +30.4% y/y (Terna, 2025-01-16); the 2026 melt came from Lombardy snow water 30-60% below the 2015-2025 average (ARPA Lombardia via Il Giorno, 2026-06-17). A 1-in-5 dry melt is taken as Italian hydro about 20% under the norm, roughly -2.5 TWh per quarter, plus about 1 TWh per quarter less import headroom from CH/AT. That is about 1.6 GW more gas-fired load; at about 3-4 EUR/MWh per GW at forward Q2-Q3 2027 gas, it gives +5.5 to +6.5. A 1-in-5 wet melt is about +15% hydro, but some of that water lands in solar hours that already clear low, or is spilled, so it gives -3.5 to -4.5. For 2028 the range is scaled by about 0.6 for lower forward TTF (34-37 vs 59-64) and has no hydrological memory."
+    "Scaling: 1-in-5 dry melt = a 2026 repeat (Q2 3.1, Q3 2.8 GW), i.e. +1.6/+1.25 GW vs normal (about +8 and +6 EUR/MWh at 5.05 and 4.71 EUR/MWh per GW); 1-in-5 wet = about 2024 halfway, -0.6 GW (-3 EUR/MWh). Dry/wet references: 2022 hydro -37.7% y/y, 2024 +30.4% (Terna). Winter range narrower, 2028 back to climatology."
   ],
   "risks_up": [
     "A dry January-March south of the Alps (a repeat of the 2022 and 2026 snow droughts) leaves the April snowpack under about 60% of normal in Lombardy, Ticino and Graubuenden.",
@@ -45,22 +81,83 @@
     "The strong early snow in Valais and the western Alps holds through spring and supports Swiss summer exports to Italy."
   ],
   "watch": [
-    "Snow water equivalent from ARPA Lombardia and SLF on 1 March and 1 April 2027: below about 70% of normal on the south side would lift the Q2-Q3 2027 base to +3 to +5; above about 110% would lower it to -2 to -3.",
-    "BFE weekly Swiss reservoir filling: an end-March minimum more than 5 pp below the 20-year mean would add +1 to +2 to the 2027-Q1 and Q2 base.",
-    "Terna monthly hydro output against the 2011-2025 average: a December-February deficit worse than -30% would add +1 to +2 to the Q1 base; a return to within 10% of the average would narrow the upside.",
+    "Snow water equivalent from ARPA Lombardia and SLF on 1 March and 1 April 2027: below about 70% of normal on the south side would lift the Q2-Q3 2027 base to +1.2 to +1.5 GW; above about 110% would cut it to 0 to -0.3 GW.",
+    "BFE weekly Swiss reservoir filling: an end-March minimum more than 5 pp below the 20-year mean would add +0.2 to +0.3 GW to the 2027-Q1 and Q2 base.",
+    "Terna monthly hydro output against the 2011-2025 average: a December-February deficit worse than -30% would add +0.3 GW to the Q1 base; a return to within 10% of the average would narrow the upside.",
     "The Po district water-severity level (ADBPO and ISPRA) and Po flow at Pontelagoscuro: a return to 'alta' severity by April 2027 would shift the Q2-Q3 base up."
   ],
   "sources": [
-    {"title": "Terna: consumi elettrici stazionari a ottobre (Terna monthly data; news report, Terna primary page not reached)", "publisher": "Teleborsa", "date": "2026-11-23", "url": "https://www.teleborsa.it/DettaglioNews/157_2026-11-23_TLB/Terna-consumi-elettrici-stazionari-a-ottobre.html"},
-    {"title": "Schweizer Stauseen im Vergleich zu letzten 20 Jahren 12 Prozent leerer (BFE weekly data)", "publisher": "watson.ch", "date": "2026-09-03", "url": "https://www.watson.ch/schweiz/energie/468793108-schweizer-stauseen-im-vergleich-zu-letzten-20-jahren-12-prozent-leerer"},
-    {"title": "Speicherseen sind so leer wie seit 20 Jahren nicht mehr (BFE weekly data)", "publisher": "SRF", "date": "2026-07-16", "url": "https://www.srf.ch/news/schweiz/energieversorgung-speicherseen-sind-so-leer-wie-seit-20-jahren-nicht-mehr"},
-    {"title": "Winterstrom-Luecke: leere Stauseen, GLP-Praesident kritisiert Strombranche", "publisher": "SRF", "date": "2026-10-20", "url": "https://www.srf.ch/news/schweiz/winterstrom-luecke-leere-stauseen-glp-praesident-kritisiert-strombranche"},
-    {"title": "November was slightly too mild, overcast and very wet in some areas (MeteoSwiss provisional climate bulletin)", "publisher": "blue News", "date": "2026-11-27", "url": "https://www.bluewin.ch/en/news/november-was-slightly-too-mild-overcast-and-very-wet-in-some-areas-li.3689482"},
-    {"title": "Bergbericht 4. bis 6. Dezember 2026", "publisher": "Deutscher Alpenverein", "date": "2026-12-03", "url": "https://www.alpenverein.de/artikel/bergbericht-4-bis-6-dezember-2026_2dbc034c-f054-4adf-a448-a56d83f6b945"},
-    {"title": "Swiss groundwater levels reach record lows (FOEN NAQUA preliminary assessment)", "publisher": "swissinfo.ch / Keystone-SDA", "date": "2026-11-26", "url": "https://www.swissinfo.ch/eng/climate-adaptation/swiss-groundwater-levels-reach-record-lows/92440580"},
-    {"title": "Severita idrica nei distretti idrografici (Po district 'alta', last update 11 Aug 2026)", "publisher": "ISPRA", "date": "2026-08-11", "url": "https://www.isprambiente.gov.it/pre_meteo/idro/SeverIdrica.html"},
-    {"title": "Clima, Arpa Lombardia: poca neve in montagna (SWE -30% to -60% vs 2015-2025)", "publisher": "Il Giorno (ARPA Lombardia data)", "date": "2026-06-17", "url": "https://www.ilgiorno.it/cronaca/risorse-idriche-lombardia-gnccw4xq"},
-    {"title": "Terna press release: electricity consumption 2024 (hydro +30.4%)", "publisher": "Terna (via Italia Informa)", "date": "2025-01-16", "url": "https://italia-informa.com/public/italiainforma/ComunicatiStampa/Terna/TERNA_16_GENNAIO.pdf"},
-    {"title": "Terna: electricity consumption in Italy totalled 316.8 TWh in 2022 (hydro -37.7%)", "publisher": "Terna (via MarketScreener)", "date": "2023-01-23", "url": "https://ca.marketscreener.com/quote/stock/TERNA-S-P-A-135034/news/Terna-electricity-consumption-in-Italy-totalled-316-8-TWh-in-2022-42801589"}
+    {
+      "title": "ENTSO-E Transparency Platform, IT-NORD actual generation (hydro), daily file itnord_daily.csv and Spotcast context pack",
+      "publisher": "ENTSO-E",
+      "date": "2026-12-07",
+      "url": "https://transparency.entsoe.eu/generation/r2/actualGenerationPerProductionType/show"
+    },
+    {
+      "title": "Terna: consumi elettrici stazionari a ottobre (Terna monthly data; news report, Terna primary page not reached)",
+      "publisher": "Teleborsa",
+      "date": "2026-11-23",
+      "url": "https://www.teleborsa.it/DettaglioNews/157_2026-11-23_TLB/Terna-consumi-elettrici-stazionari-a-ottobre.html"
+    },
+    {
+      "title": "Schweizer Stauseen im Vergleich zu letzten 20 Jahren 12 Prozent leerer (BFE weekly data)",
+      "publisher": "watson.ch",
+      "date": "2026-09-03",
+      "url": "https://www.watson.ch/schweiz/energie/468793108-schweizer-stauseen-im-vergleich-zu-letzten-20-jahren-12-prozent-leerer"
+    },
+    {
+      "title": "Speicherseen sind so leer wie seit 20 Jahren nicht mehr (BFE weekly data)",
+      "publisher": "SRF",
+      "date": "2026-07-16",
+      "url": "https://www.srf.ch/news/schweiz/energieversorgung-speicherseen-sind-so-leer-wie-seit-20-jahren-nicht-mehr"
+    },
+    {
+      "title": "Winterstrom-Luecke: leere Stauseen, GLP-Praesident kritisiert Strombranche",
+      "publisher": "SRF",
+      "date": "2026-10-20",
+      "url": "https://www.srf.ch/news/schweiz/winterstrom-luecke-leere-stauseen-glp-praesident-kritisiert-strombranche"
+    },
+    {
+      "title": "November was slightly too mild, overcast and very wet in some areas (MeteoSwiss provisional climate bulletin)",
+      "publisher": "blue News",
+      "date": "2026-11-27",
+      "url": "https://www.bluewin.ch/en/news/november-was-slightly-too-mild-overcast-and-very-wet-in-some-areas-li.3689482"
+    },
+    {
+      "title": "Bergbericht 4. bis 6. Dezember 2026",
+      "publisher": "Deutscher Alpenverein",
+      "date": "2026-12-03",
+      "url": "https://www.alpenverein.de/artikel/bergbericht-4-bis-6-dezember-2026_2dbc034c-f054-4adf-a448-a56d83f6b945"
+    },
+    {
+      "title": "Swiss groundwater levels reach record lows (FOEN NAQUA preliminary assessment)",
+      "publisher": "swissinfo.ch / Keystone-SDA",
+      "date": "2026-11-26",
+      "url": "https://www.swissinfo.ch/eng/climate-adaptation/swiss-groundwater-levels-reach-record-lows/92440580"
+    },
+    {
+      "title": "Severita idrica nei distretti idrografici (Po district 'alta', last update 11 Aug 2026)",
+      "publisher": "ISPRA",
+      "date": "2026-08-11",
+      "url": "https://www.isprambiente.gov.it/pre_meteo/idro/SeverIdrica.html"
+    },
+    {
+      "title": "Clima, Arpa Lombardia: poca neve in montagna (SWE -30% to -60% vs 2015-2025)",
+      "publisher": "Il Giorno (ARPA Lombardia data)",
+      "date": "2026-06-17",
+      "url": "https://www.ilgiorno.it/cronaca/risorse-idriche-lombardia-gnccw4xq"
+    },
+    {
+      "title": "Terna press release: electricity consumption 2024 (hydro +30.4%)",
+      "publisher": "Terna (via Italia Informa)",
+      "date": "2025-01-16",
+      "url": "https://italia-informa.com/public/italiainforma/ComunicatiStampa/Terna/TERNA_16_GENNAIO.pdf"
+    },
+    {
+      "title": "Terna: electricity consumption in Italy totalled 316.8 TWh in 2022 (hydro -37.7%)",
+      "publisher": "Terna (via MarketScreener)",
+      "date": "2023-01-23",
+      "url": "https://ca.marketscreener.com/quote/stock/TERNA-S-P-A-135034/news/Terna-electricity-consumption-in-Italy-totalled-316-8-TWh-in-2022-42801589"
+    }
   ]
 }

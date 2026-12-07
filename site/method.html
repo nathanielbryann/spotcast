@@ -27,23 +27,27 @@ th { color: var(--ink-2); font-weight: 600; }
 <div class="wrap">
   <p><a href="./">← Forecast</a></p>
   <h1>How Spotcast works</h1>
-  <p>Monthly baseload day-ahead price forecast for 24 months ahead, in three scenarios. Version 1 covers Italy North (IT-NORD); Germany and Finland follow.</p>
+  <p>Monthly baseload day-ahead price forecast for 24 months ahead, in three scenarios, from a fundamental model. Italy North (IT-NORD) first; Germany and Finland follow.</p>
 
-  <h2>1. Market anchor</h2>
-  <p>The starting point is the futures market. EEX Italian Power Base futures settle on the PUN Index GME (the national price), not on the North zone.
-  Month contracts are used as they are. Quarter and year contracts are split into months with a seasonal shape (each calendar month's ratio to its year's average PUN, 2023–2025),
-  so that every block's hour-weighted average still equals its settlement price. TTF month futures and EUA December futures are read the same way.
-  Settlements come from EEX's public market data each evening; EEX shows about 45 days, so Spotcast keeps its own archive from the first run onwards.</p>
+  <h2>1. A fundamental model, with the market as benchmark</h2>
+  <p>The forecast is built from fundamentals; EEX forwards are shown only as a benchmark. A daily model of Italy North's day-ahead price is fitted on
+  2024 onwards (ENTSO-E data; generation for the second half of 2023 is missing from the ENTSO-E download, so those days are skipped):</p>
+  <p class="m">price = a + b·gas + c·EUA + d·gas·RL + e·RL + f·solar share + weekend and holiday terms</p>
+  <p>Gas is TTF (your own forecast from January 2027; from then Italy's 58.9 €/MWh cap reduces the share of gas above the cap that reaches power prices).
+  RL is residual load in GW: load − solar − wind − hydro − net imports, where imports include all four Alpine borders and the Centre-North zone
+  (ENTSO-E physical flows). The gas×RL term lets the margin over fuel cost grow when the zone is tight and gas is expensive.
+  Fit: daily R² about 0.94; monthly error about ±4 €/MWh in sample and about ±14 €/MWh when fitted only on 2024–2025 and tested on 2026,
+  where it under-predicted August–November as crisis margins widened.</p>
 
-  <h2>2. From PUN to Italy North</h2>
-  <p>Italy North = PUN forward + the North–PUN spread for that calendar month, averaged over the last 24 months.
-  The PUN history is rebuilt as the daily load-weighted average of the seven Italian bidding-zone prices (ENTSO-E prices and day-ahead load forecasts).
-  Check against GME: October 2025 <span class="m">110.93</span> vs GME <span class="m">111.04</span>; year 2025 <span class="m">115.89</span> vs GME <span class="m">115.94</span> €/MWh.</p>
+  <h2>2. Future months</h2>
+  <p>Each future month is simulated day by day from the same calendar month in 2024, 2025 and 2026: their load, wind, hydro and imports,
+  with solar scaled up 12% a year. Each day is priced with that month's gas and carbon, and the month is the average of its days, so tight
+  and slack days both count. The driver panel then shifts residual load by its physical views (GW) and adds policy effects (€/MWh).</p>
 
-  <h2>3. Drivers and sensitivities</h2>
-  <p>A monthly regression of the Italy North price on TTF and EUA, from January 2023 (after the 2022 crisis), gives how much the price moves per unit of each driver.
-  These sensitivities turn a driver view into a price change: if the gas view for a month is 5 €/MWh above the TTF forward, the price moves by 5 × the TTF sensitivity.
-  The same regression, run with forward fuel prices, gives a fundamentals cross-check: a large gap between it and the market anchor shows a risk premium or a view the market holds that the fuel prices alone don't explain.</p>
+  <h2>3. The current month</h2>
+  <p>Days already published use actual day-ahead prices. The next days covered by the Open-Meteo forecast (ECMWF, up to 16 days, average of
+  Milan, Turin, Padua and Bologna) are priced by the model with temperature-driven load (heating and cooling degree days), solar from forecast
+  radiation, and the last two weeks' hydro and imports. The rest of the month uses normal days.</p>
 
   <h2>4. Scenarios</h2>
   <table>
@@ -61,7 +65,7 @@ th { color: var(--ink-2); font-weight: 600; }
 
   <h2>5. Driver panel</h2>
   <p><b>Ratings.</b> Each specialist rates its driver 1 to 5 for how it is pushing Italy North prices over the next 6–12 months compared with a normal year: 1 strong push up, 2 push up, 3 neutral, 4 pull down, 5 strong pull down. The rating describes the driver's condition; the forecast effect line shows how far the view moves the forecast away from the market. Each view is archived by date in <code>drivers/history/</code>, so the panel shows what changed since the previous view.</p>
-  <p>Six specialists (gas and geopolitics, carbon and coal, hydro, weather and renewables, nuclear and supply, demand grid and policy) write their views with reasons and sources
+  <p>Eight specialists (gas and geopolitics, carbon and coal, hydro, weather and renewables, nuclear and supply, cross-border flows, demand and policy, and a statistician) write their views with reasons and sources
   to <code>drivers/agents/</code>, following <code>agents/common.md</code> and their own brief, from a context pack the pipeline rebuilds daily (<code>drivers/context/IT-NORD.md</code>).
   A composer checks them against the market and each other, records any edit with its reason in <code>drivers/composer.json</code>, and writes <code>drivers/views.json</code>.
   Market data moves the forecast every day; the views refresh weekly, and sooner when the news changes a driver.</p>
