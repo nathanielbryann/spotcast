@@ -48,6 +48,13 @@ th { color: var(--ink-2); font-weight: 600; }
   <p>Days already published use actual day-ahead prices. The next days covered by the Open-Meteo forecast (ECMWF, up to 16 days, average of
   Milan, Turin, Padua and Bologna) are priced by the model with temperature-driven load (heating and cooling degree days), solar from forecast
   radiation, and the last two weeks' hydro and imports. The rest of the month uses normal days.</p>
+  <p><b>Solar and wind.</b> Daily solar and wind generation for Italy North (and all of Italy as context) comes in four layers. Past days are
+  ENTSO-E actuals. Today and tomorrow use the ENTSO-E official day-ahead forecast. Up to 16 days ahead, hourly ECMWF radiation and 100&nbsp;m
+  wind (Open-Meteo, several points per zone) are turned into a daily index (mean W/m² for solar; a simple turbine power curve for wind) and
+  scaled to GW by a regression on the last 45 days of actuals, so the scaling follows the current installed fleet. The 51-member ECMWF
+  ensemble gives the 10–90% range for the first 15 days. Later days are normal days from 2024–26. Solar is the ENTSO-E definition
+  (grid-visible plants); rooftop self-consumption appears as lower demand. The Italy North solar and wind feed the residual load that prices
+  each forecast day.</p>
 
   <h2>4. Scenarios</h2>
   <table>

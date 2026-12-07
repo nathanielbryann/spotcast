@@ -139,6 +139,15 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
   <div class="card">
     <div class="sub" id="nowNote"></div>
     <div class="chart" id="nowChart"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <h3 style="margin:0">Solar and wind, daily average</h3>
+      <div class="tabs" style="margin:0" id="resTabs">
+        <button class="tab" aria-current="true" data-r="nord">Italy North</button>
+        <button class="tab" data-r="it">All Italy (context)</button>
+      </div>
+    </div>
+    <div class="sub" id="resNote" style="margin-top:6px"></div>
+    <div class="chart" id="resChart"></div>
   </div>
 
   <h2>Driver panel</h2>
@@ -268,6 +277,11 @@ function render(d) {
   drawDriver(d, "ttfChart", "ttf", "ttf_fwd", "ttf_scen", d.views && d.views.gas_cap ? d.views.gas_cap.level : null);
   drawDriver(d, "euaChart", "eua", "eua_fwd", "eua_scen", null);
   drawNow(d);
+  drawRes(d, "nord");
+  document.querySelectorAll("#resTabs .tab").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#resTabs .tab").forEach(x => x.setAttribute("aria-current", x === b ? "true" : "false"));
+    drawRes(d, b.dataset.r);
+  });
   const s = d.sensitivities, f12 = d.forecast.slice(1, 13);
 
   document.getElementById("sens").innerHTML = `
@@ -348,6 +362,37 @@ function drawMain(d) {
     tip.style.left = (left > pt.width * .6 ? left - tip.offsetWidth - 12 : left + 12) + "px"; tip.style.top = "20px";
   };
   svg.onmouseleave = () => { tip.style.display = "none"; hv.setAttribute("visibility", "hidden"); };
+}
+
+function drawRes(d, region) {
+  const n = d.nowcast || [], el = document.getElementById("resChart");
+  const has = n.some(x => x.res && x.res[region + "_solar"]);
+  if (!has) { el.innerHTML = ""; document.getElementById("resNote").textContent = "Renewables forecast not available yet."; return; }
+  const W = 1060, H = 230, L = 46, R = 46, T = 16, B = 30, bw = (W - L - R) / n.length;
+  const get = (x, k) => (x.res && x.res[region + "_" + k]) || null;
+  const tot = x => (get(x, "solar")?.v || 0) + (get(x, "wind")?.v || 0);
+  const hiv = x => (get(x, "solar")?.hi ?? get(x, "solar")?.v ?? 0) + (get(x, "wind")?.hi ?? get(x, "wind")?.v ?? 0);
+  const sc = scaleY(0, Math.max(...n.map(hiv)) * 1.1, T, H - B);
+  const rls = n.filter(x => x.rl_gw != null), showRl = region === "nord" && rls.length;
+  const sr = showRl ? scaleY(Math.min(...rls.map(x => x.rl_gw)) * 0.9, Math.max(...rls.map(x => x.rl_gw)) * 1.05, T, H - B) : null;
+  const op = {actual: 1, official: .85, forecast: .7, normal: .35};
+  let g = "";
+  for (let v = sc.lo; v <= sc.hi + 1e-9; v += sc.step) g += `<line x1="${L}" x2="${W - R}" y1="${sc.y(v)}" y2="${sc.y(v)}" stroke="${css("--line")}"/><text x="${L - 6}" y="${sc.y(v) + 4}" text-anchor="end">${+v.toFixed(2)}</text>`;
+  if (showRl) for (let v = sr.lo; v <= sr.hi + 1e-9; v += sr.step) g += `<text x="${W - R + 6}" y="${sr.y(v) + 4}" text-anchor="start">${+v.toFixed(1)}</text>`;
+  n.forEach((x, i) => {
+    const x0 = L + i * bw + 3, w0 = bw - 6, s = get(x, "solar"), wd = get(x, "wind");
+    const src = (s || wd || {}).src || "normal";
+    const yS = sc.y(s?.v || 0), yT = sc.y(tot(x));
+    g += `<g opacity="${op[src]}"><rect x="${x0}" y="${yS}" width="${w0}" height="${H - B - yS}" fill="#e0a526"><title>${x.date}: solar ${fmt(s?.v ?? 0, 2)} GW (${src})</title></rect>`;
+    g += `<rect x="${x0}" y="${yT}" width="${w0}" height="${yS - yT}" fill="#2a9d8f"><title>${x.date}: wind ${fmt(wd?.v ?? 0, 2)} GW (${src})</title></rect></g>`;
+    if (s?.lo != null) { const lo = (s.lo || 0) + (wd?.lo ?? wd?.v ?? 0), hi = hiv(x); const cx = x0 + w0 / 2;
+      g += `<line x1="${cx}" x2="${cx}" y1="${sc.y(lo)}" y2="${sc.y(hi)}" stroke="${css("--ink")}" stroke-width="1.2"/><line x1="${cx - 4}" x2="${cx + 4}" y1="${sc.y(hi)}" y2="${sc.y(hi)}" stroke="${css("--ink")}"/><line x1="${cx - 4}" x2="${cx + 4}" y1="${sc.y(lo)}" y2="${sc.y(lo)}" stroke="${css("--ink")}"/>`; }
+    g += `<text x="${x0 + w0 / 2}" y="${H - 12}" text-anchor="middle">${+x.date.slice(8)}</text>`;
+  });
+  if (showRl) g += `<path d="${rls.map((x, j) => `${j ? "L" : "M"}${L + n.indexOf(x) * bw + bw / 2},${sr.y(x.rl_gw)}`).join("")}" fill="none" stroke="${css("--bad")}" stroke-width="2"/>`;
+  const fit = d.renewables_fit || {}, fs = fit[region + "_solar"], fw = fit[region + "_wind"];
+  document.getElementById("resNote").innerHTML = `GW, ENTSO-E definition (grid-visible solar; rooftop PV shows up as lower demand). Solid: actual · strong colour: ENTSO-E official day-ahead or weather forecast (Open-Meteo ECMWF, fitted to the last ${fs ? fs.days : 45} days of actuals; error about ±${fs ? fmt(fs.rmse_mw / 1000, 2) : "–"} GW solar, ±${fw ? fmt(fw.rmse_mw / 1000, 2) : "–"} GW wind) · whiskers: ECMWF ensemble 10–90% · faint: normal (2024–26)${region === "nord" ? ". Red line: residual load, GW (right axis), the driver of the price bars above." : ". Italy-wide wind and solar drive national prices and flows into the North."}`;
+  el.innerHTML = `<div class="legend"><span><i style="border-color:#e0a526;border-top-width:8px"></i>Solar</span><span><i style="border-color:#2a9d8f;border-top-width:8px"></i>Wind</span>${showRl ? `<span><i style="border-color:var(--bad)"></i>Residual load (right)</span>` : ""}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily solar and wind generation this month">${g}</svg>`;
 }
 
 function drawNow(d) {

@@ -166,6 +166,74 @@ def month_price(beta, days, ttf, eua, cap_level, cap_p, rl_shift=0.0):
     return float(np.mean(predict(beta, d, pd.Series(gas, index=d.index))))
 
 
+# ---------- renewables for the current month ----------
+RES_W = "data/fundamentals/res_weather_daily.csv"
+RES_E = "data/fundamentals/res_daily.csv"
+
+
+def renewables(df, today, days):
+    """Daily solar and wind (MW) for Italy North and all of Italy: actual, forecast (weather index fitted to recent
+    actuals; ENTSO-E's official day-ahead where published) with the ensemble 10-90% range, or normal."""
+    if not os.path.exists(RES_W):
+        return {}, {}
+    w = pd.read_csv(RES_W, parse_dates=["date"])
+    e = pd.read_csv(RES_E, parse_dates=["date"]).set_index("date") if os.path.exists(RES_E) else pd.DataFrame()
+    try:
+        ex = bh.load("spotrank_drivers_extra.json")
+        it_hist = pd.DataFrame({k: ex["series"]["IT-ALL"].get(k) for k in ("solar", "wind")}, index=pd.to_datetime(ex["dates"]))
+    except Exception:   # noqa: BLE001
+        it_hist = pd.DataFrame()
+    actual = {("nord", "solar"): df["solar"], ("nord", "wind"): df["wind"],
+              ("it", "solar"): e.get("it_solar_act", pd.Series(dtype=float)), ("it", "wind"): e.get("it_wind_act", pd.Series(dtype=float))}
+    official = {k: e.get(f"{k[0]}_{k[1]}_da", pd.Series(dtype=float)) for k in actual}
+    out, fit = {}, {}
+    for key, act in actual.items():
+        region, kind = key
+        sub = w[(w.region == region) & (w.kind == kind)]
+        idx_hist = sub[sub.source == "archive"].set_index("date")["value"].combine_first(sub[sub.source == "forecast"].set_index("date")["value"])
+        fc = sub[sub.source == "forecast"].set_index("date")["value"]
+        p10 = sub[sub.source == "ens_p10"].set_index("date")["value"]
+        p90 = sub[sub.source == "ens_p90"].set_index("date")["value"]
+        act = act.dropna()
+        both = pd.concat([act.rename("g"), idx_hist.rename("x")], axis=1).dropna()
+        both = both[both.index < pd.Timestamp(today)].tail(45)
+        if len(both) < 15:
+            continue
+        if kind == "solar":
+            k = float((both.g * both.x).sum() / (both.x ** 2).sum())
+            a = 0.0
+        else:
+            k, a = np.polyfit(both.x, both.g, 1)
+        f = lambda x: max(a + k * x, 0.0)
+        err = float(np.sqrt(np.mean((both.g - [f(x) for x in both.x]) ** 2)))
+        fit[f"{region}_{kind}"] = {"slope": round(float(k), 2), "intercept": round(float(a), 1), "days": len(both), "rmse_mw": round(err, 1)}
+        for d in days:
+            ds = d.strftime("%Y-%m-%d")
+            rec = None
+            if d in act.index and d < pd.Timestamp(today):
+                rec = {"v": float(act[d]), "src": "actual"}
+            elif d in official[key].index and pd.notna(official[key].get(d)) and d <= pd.Timestamp(today) + pd.Timedelta(days=1) and official[key][d] > 0:
+                rec = {"v": float(official[key][d]), "src": "official"}
+            elif d in fc.index:
+                rec = {"v": f(fc[d]), "src": "forecast"}
+            if rec and rec["src"] != "actual" and d in p10.index and d in p90.index:
+                lo, hi = sorted((f(p10[d]), f(p90[d])))
+                rec.update(lo=min(lo, rec["v"]), hi=max(hi, rec["v"]))
+            if rec is None:   # normal: same calendar day in recent years
+                if region == "nord":
+                    hist = df[(df.index.month == d.month) & (df.index.day == d.day) & (df.index.year.isin(ANALOG_YEARS)) & (df.index.year < d.year)]
+                    v = hist[kind].dropna()
+                    if kind == "solar":
+                        v = v * [(1 + SOLAR_GROWTH) ** ((d - i).days / 365.25) for i in v.index]
+                else:
+                    h = it_hist[(it_hist.index.month == d.month) & (it_hist.index.day == d.day) & (it_hist.index.year >= 2024)] if len(it_hist) else pd.DataFrame()
+                    v = h[kind].dropna() if kind in h else pd.Series(dtype=float)
+                rec = {"v": float(v.mean()), "src": "normal"} if len(v) else None
+            if rec:
+                out.setdefault(ds, {})[f"{region}_{kind}"] = {k2: (round(v2 / 1000, 3) if isinstance(v2, float) else v2) for k2, v2 in rec.items()}
+    return out, fit
+
+
 # ---------- current month ----------
 def nowcast(df, beta, today, ttf_now, eua_now):
     """Days so far: actual. Next days with a weather forecast: weather-driven load and solar, recent hydro and imports.
@@ -192,22 +260,31 @@ def nowcast(df, beta, today, ttf_now, eua_now):
     wf = pd.read_csv(WEATHER, parse_dates=["date"]).set_index("date") if os.path.exists(WEATHER) else pd.DataFrame(columns=["t_mean", "radiation_mj"])
     w = wf[["t_mean", "radiation_mj"]].reindex(days)
     analog = analog_days(df, cur, today)
+    res, res_fit = renewables(df, today, days)
+    def est(d):   # residual-load row for a day with a weather forecast but no ENTSO-E actuals yet
+        row = pd.DataFrame(index=[d])
+        row["t_mean"] = w.loc[d, "t_mean"]
+        load = float((lx(row) @ lb)[0]) + level
+        rr = res.get(d.strftime("%Y-%m-%d"), {})
+        solar = rr["nord_solar"]["v"] * 1000 if "nord_solar" in rr else solar_ratio * float(w.loc[d, "radiation_mj"])
+        wind = rr["nord_wind"]["v"] * 1000 if "nord_wind" in rr else float(recent["wind"].mean())
+        r = {"load": load, "solar": solar, "wind": wind, "hydro": float(recent["hydro"].mean()),
+             "net_import_foreign": float(recent["net_import_foreign"].mean()), "net_import_cnor": float(recent["net_import_cnor"].mean()),
+             "weekend": 1.0 if d.weekday() >= 5 else 0.0, "holiday": 1.0 if is_holiday(d.date()) else 0.0}
+        return with_rl(pd.DataFrame([r], index=[d]))
     out = []
     for d in days:
         if d in known.index:
             t = w.loc[d, "t_mean"] if d in w.index else None
+            rlv = df["rl"].get(d) if d in df.index else None
+            if (rlv is None or pd.isna(rlv)) and t is not None and pd.notna(t):
+                rlv = float(est(d)["rl"].iloc[0])
             out.append({"date": d.date().isoformat(), "price": round(float(known[d]), 2), "source": "actual",
-                        "t_mean": round(float(t), 1) if t is not None and pd.notna(t) else None})
+                        "t_mean": round(float(t), 1) if t is not None and pd.notna(t) else None,
+                        "rl_gw": round(float(rlv), 2) if rlv is not None and pd.notna(rlv) else None})
             continue
         if pd.notna(w.loc[d, "t_mean"]) and d >= pd.Timestamp(today):
-            row = pd.DataFrame(index=[d])
-            row["t_mean"] = w.loc[d, "t_mean"]
-            load = float((lx(row) @ lb)[0]) + level
-            solar = solar_ratio * float(w.loc[d, "radiation_mj"])
-            r = {"load": load, "solar": solar, "wind": float(recent["wind"].mean()), "hydro": float(recent["hydro"].mean()),
-                 "net_import_foreign": float(recent["net_import_foreign"].mean()), "net_import_cnor": float(recent["net_import_cnor"].mean()),
-                 "weekend": 1.0 if d.weekday() >= 5 else 0.0, "holiday": 1.0 if is_holiday(d.date()) else 0.0}
-            x = with_rl(pd.DataFrame([r], index=[d]))
+            x = est(d)
             x["eua"] = eua_now
             p = float(predict(beta, x, pd.Series([ttf_now], index=[d]))[0])
             out.append({"date": d.date().isoformat(), "price": round(p, 2), "source": "weather forecast", "t_mean": round(float(w.loc[d, "t_mean"]), 1),
@@ -216,8 +293,12 @@ def nowcast(df, beta, today, ttf_now, eua_now):
             same = analog[(analog.index.day == d.day)]
             p = month_price(beta, same if len(same) else analog, ttf_now, eua_now, None, 0)
             clim = wf[(wf.index.month == d.month) & (wf.index.day == d.day) & (wf.index.year.isin(ANALOG_YEARS))]["t_mean"]
-            out.append({"date": d.date().isoformat(), "price": round(p, 2), "source": "normal",
+            rln = with_rl(same if len(same) else analog)["rl"].mean()
+            out.append({"date": d.date().isoformat(), "price": round(p, 2), "source": "normal", "rl_gw": round(float(rln), 2),
                         "t_mean": round(float(clim.mean()), 1) if len(clim) else None})
+    for o in out:
+        o["res"] = res.get(o["date"], {})
+    nowcast.res_fit = res_fit
     return out
 
 
@@ -365,7 +446,7 @@ def main():
            "model_version": 2, "zone": "IT-NORD", "label": "Italy North (IT-NORD)", "unit": "EUR/MWh",
            "anchor": {"market": "EEX Italian Power Base futures (benchmark only)", "trade_date": trade_date,
                       "ttf_trade_date": fwd["TTF"]["trade_date"], "eua_trade_date": fwd["EUA"]["trade_date"]},
-           "fit": fitinfo, "nowcast": now,
+           "fit": fitinfo, "nowcast": now, "renewables_fit": getattr(nowcast, "res_fit", {}),
            "sensitivities": {"ttf": round(beta["gas"] + beta["gas_rl"] * (float(np.mean([r["drivers"]["rl_gw"] for r in rows[1:13]])) - RL0), 3),
                              "eua": round(beta["eua"], 3), "rmse": round(model_sd, 2), "r2": round(float(r2), 3), "n": int(len(fitted)),
                              "window": f"{FIT_FROM[:7]} to {fitted.index[-1]:%Y-%m}"},
