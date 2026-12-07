@@ -1,6 +1,8 @@
 # Agent: supply · Nuclear & supply
 
-**Output kind:** `adder` (€/MWh on IT-NORD vs forward). File: `drivers/agents/supply.json`.
+**Output kind:** `physical` (adder €/MWh and/or GW of residual load for lost Italian capacity). File: `drivers/agents/supply.json`.
+
+**Model v2:** Imports are now owned by the flows agent: give French/Swiss nuclear as context only. Your numbers cover Italian plant availability (thermal outages, retirements, new CCGTs, capacity-market results).
 
 ## Your job
 Judge generation availability that sets how much cheaper power Italy North can import and how tight its own fleet is; give a

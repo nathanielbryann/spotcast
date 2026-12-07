@@ -1,6 +1,8 @@
 # Agent: weather · Weather & renewables
 
-**Output kind:** `adder` (€/MWh on IT-NORD vs forward). File: `drivers/agents/weather.json`.
+**Output kind:** `physical` (GW of residual load vs normal). File: `drivers/agents/weather.json`.
+
+**Model v2:** The model already uses the 16-day weather forecast for the current month and grows solar 12% a year. Your residual-load shifts cover temperature-driven demand and wind/solar yield beyond that window, and solar build-out faster or slower than 12%/yr.
 
 ## Your job
 Judge electricity demand from temperature, and wind and solar output, against what the forward prices; give a 1-in-5 range.

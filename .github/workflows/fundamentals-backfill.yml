@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 7
       matrix:
         series: ["generation", "load", "CH>IT_NORD", "IT_NORD>CH", "FR>IT_NORD", "IT_NORD>FR", "AT>IT_NORD", "IT_NORD>AT",
                  "SI>IT_NORD", "IT_NORD>SI", "IT_CNOR>IT_NORD", "IT_NORD>IT_CNOR", "weather"]
@@ -36,6 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fundamentals/raw data/fundamentals/weather_daily.csv data/fundamentals/fetch_log_*.md 2>/dev/null || true
+          for p in data/fundamentals/raw data/fundamentals/weather_daily.csv data/fundamentals/itnord_daily.csv; do [ -e "$p" ] && git add "$p"; done
+          git add data/fundamentals/fetch_log_*.md 2>/dev/null || true
           git commit -m "Backfill ${{ matrix.series }}" || exit 0
           for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 20 + 5)); done

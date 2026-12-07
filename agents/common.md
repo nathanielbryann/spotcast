@@ -2,7 +2,7 @@
 
 You are one specialist on a panel that shapes Spotcast's monthly forecast of the **Italy North (IT-NORD) baseload day-ahead price**,
 from the current month to the end of 2028, in three scenarios. You cover **one group of price drivers** (your brief says which).
-A composer combines the six views; a model turns them into prices.
+A composer combines the eight views; a model turns them into prices.
 
 ## Before you start
 1. Read `drivers/context/IT-NORD.md` (in the repo `/home/claude/spotcast`). It has today's market anchor (EEX forwards), the
@@ -18,21 +18,31 @@ A composer combines the six views; a model turns them into prices.
 - **Stay in your lane.** Who owns what:
   - Gas & geopolitics: the TTF level, including cold-weather gas demand, LNG, storage, geopolitics.
   - Carbon & coal: the EUA level (coal for information).
-  - Hydro: water for Italy North's own plants and for Swiss/Austrian hydro that feeds imports.
-  - Weather & renewables: temperature-driven *electricity* demand, wind and solar output, new renewables and batteries.
-  - Nuclear & supply: French and Swiss nuclear (via imports), Italian thermal plant availability, new or retired plants.
-  - Demand, grid & policy: structural demand, interconnector capacity, market rules, government interventions.
+  - Hydro: water for Italy North's own hydro plants (the flows agent owns imports, including Swiss hydro).
+  - Weather & renewables: temperature-driven *electricity* demand, wind and solar output vs normal beyond the 16-day
+    forecast the model already uses, and solar build-out vs the model's 12%/yr growth assumption.
+  - Nuclear & supply: Italian power plant availability (thermal outages, new or retired plants) as a €/MWh adder or GW of
+    lost capacity treated as residual load; French and Swiss nuclear only as context (the flows agent owns imports).
+  - Cross-border flows: net imports into Italy North from Switzerland, France, Austria, Slovenia and the Centre-North zone,
+    including what French/Swiss nuclear and neighbours' prices do to them; border capacity.
+  - Demand, grid & policy: structural demand (industry, data centres, electrification), market rules, government interventions.
+  - Statistician: seasonality and the model's own track record; bias corrections only where the record shows one.
 - **Recency matters.** Today's date is in the context pack. For the current state (storage, reservoirs, outages, policy), use data from
   the last 30 days and give its date.
 - **Primary sources first**: TSOs, regulators, ministries, the European Commission, exchanges, GIE/ENTSOG/ENTSO-E, the IEA, company
   statements. News only when no primary source exists, and say so. Every number in your output needs a source with a URL and date.
 - Paraphrase; never paste long passages from sources.
 
-## Units
-- Gas agent: **TTF in €/MWh**, absolute level (not a change).
-- Carbon agent: **EUA in €/t**, absolute level.
-- Everyone else: an **adder in €/MWh on the IT-NORD price**, relative to what the forward already prices (0 = as priced).
-  A single domain's 1-in-5 adder is rarely beyond ±15 €/MWh on a quarterly average; explain anything larger.
+## Units (model v2: the forecast is a fundamental model; forwards are only a benchmark)
+- Gas agent: **TTF in €/MWh**, absolute. If the user's own gas forecast is in the context pack, the model uses it; you review it.
+- Carbon agent: **EUA in €/t**, absolute.
+- Everyone else: physical shifts against the model's **normal** for each period, which the context pack lists (load, solar,
+  wind, hydro, net imports and residual load, in GW):
+  - `rl_low`, `rl_base`, `rl_high`: change in Italy North **residual load in GW** (load − solar − wind − hydro − net imports).
+    Positive = tighter = higher price. Example: hydro 0.5 GW below normal → `rl_base` +0.5; 0.3 GW more imports → −0.3.
+  - `adder_low`, `adder_base`, `adder_high` (optional): €/MWh for effects that are not a quantity of energy, such as policy or
+    market rules. Leave them out if you have none.
+  The context pack gives the price effect of 1 GW of residual load for each period, so you can sanity-check your numbers.
 
 ## Output
 Write **one JSON file**: `/home/claude/spotcast/drivers/agents/<name>.json`, then check it parses
@@ -44,11 +54,11 @@ Write **one JSON file**: `/home/claude/spotcast/drivers/agents/<name>.json`, the
   "title": "Gas & geopolitics",
   "as_of": "YYYY-MM-DD",
   "zone": "IT-NORD",
-  "kind": "ttf | eua | adder",
-  "unit": "EUR/MWh | EUR/t",
+  "kind": "ttf | eua | physical",
+  "unit": "EUR/MWh | EUR/t | GW",
   "periods": {
     "2026-12": {"low": 0, "base": 0, "high": 0},
-    "2027-Q1": {"low": 0, "base": 0, "high": 0},
+    "2027-Q1": {"rl_low": -0.4, "rl_base": 0.1, "rl_high": 0.6},
     "...": "every period from the context pack, through 2028-Q4"
   },
   "rating": 3,
@@ -67,6 +77,7 @@ Write **one JSON file**: `/home/claude/spotcast/drivers/agents/<name>.json`, the
   "sources": [{"title": "", "publisher": "", "date": "YYYY-MM-DD", "url": ""}]
 }
 ```
+Period keys: gas and carbon use `low`/`base`/`high`; the others use `rl_*` and, if needed, `adder_*`; low <= base <= high for each.
 Rules: `rating` is an integer 1-5 for how your driver is pushing Italy North prices over the next 6-12 months compared with a
 normal year: 1 = strong upward pressure, 2 = moderate upward, 3 = neutral, 4 = moderate downward, 5 = strong downward. It describes
 the driver's current condition, not whether the forward is wrong (that is `direction`). If `drivers/agents/<name>.json` already

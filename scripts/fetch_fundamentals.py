@@ -53,21 +53,24 @@ def chunks(start, end):
         a = b
 
 
+def fetch_chunk(name, fn, a, b):
+    for i in range(3):
+        try:
+            return fn(client(), a, b)
+        except Exception as e:   # noqa: BLE001
+            if type(e).__name__ == "NoMatchingDataError":
+                return None
+            if i == 2:
+                say(f"- {name} {a.date()}–{b.date()}: failed {type(e).__name__}: {str(e)[:120]}")
+            time.sleep(5 * (i + 1))
+    return None
+
+
 def fetch(job):
     name, fn, start, end = job
-    parts = []
-    for a, b in chunks(start, end):
-        for i in range(3):
-            try:
-                parts.append(fn(client(), a, b))
-                break
-            except Exception as e:   # noqa: BLE001
-                if type(e).__name__ == "NoMatchingDataError":
-                    break
-                if i == 2:
-                    say(f"- {name} {a.date()}–{b.date()}: failed {type(e).__name__}: {str(e)[:120]}")
-                time.sleep(5 * (i + 1))
-    return name, parts
+    with ThreadPoolExecutor(max_workers=4) as pool:   # half-year chunks in parallel
+        parts = list(pool.map(lambda ab: fetch_chunk(name, fn, *ab), list(chunks(start, end))))
+    return name, [p for p in parts if p is not None]
 
 
 def gen_fn(c, a, b):
@@ -216,7 +219,7 @@ def main():
     say(f"# Fundamentals fetch · {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC · from {start.date()} · {only or 'all'}")
     if only != "weather":
         jobs = [j for j in jobs_for(start, end) if only in (None, j[0])]
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=3) as pool:
             for name, parts in pool.map(fetch, jobs):
                 if parts:
                     save_raw(name, parts)

@@ -1,6 +1,8 @@
 # Agent: hydro · Hydro
 
-**Output kind:** `adder` (€/MWh on IT-NORD vs forward). File: `drivers/agents/hydro.json`.
+**Output kind:** `physical` (GW of residual load vs normal: less hydro = positive). File: `drivers/agents/hydro.json`.
+
+**Model v2:** Convert your view to Italy North hydro output vs the model's normal hydro GW for each period (context pack). Swiss/Austrian hydro affects imports: mention it, but the flows agent owns imports.
 
 ## Your job
 Judge whether water availability for Italy North, and for the Swiss and Austrian hydro that feeds imports into it, will be better or

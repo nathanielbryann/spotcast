@@ -10,8 +10,9 @@ import json
 import os
 
 AGENT_DIR = "drivers/agents"
-ORDER = ["gas", "carbon", "hydro", "weather", "supply", "demand"]
-KIND = {"gas": "ttf", "carbon": "eua", "hydro": "adder", "weather": "adder", "supply": "adder", "demand": "adder"}
+ORDER = ["gas", "carbon", "hydro", "weather", "supply", "flows", "demand", "stats"]
+KIND = {"gas": "ttf", "carbon": "eua", "hydro": "physical", "weather": "physical", "supply": "physical", "flows": "physical",
+        "demand": "physical", "stats": "physical"}
 
 
 def load(path, default=None):
@@ -65,8 +66,15 @@ def main():
         if missing:
             flags.append(f"missing periods {missing}")
         for p, v in a.get("periods", {}).items():
-            if not (v["low"] <= v["base"] <= v["high"]):
-                flags.append(f"{p}: low/base/high out of order")
+            for pre in ("", "rl_", "adder_"):
+                if f"{pre}base" in v and not (v.get(f"{pre}low", v[f"{pre}base"]) <= v[f"{pre}base"] <= v.get(f"{pre}high", v[f"{pre}base"])):
+                    flags.append(f"{p}: {pre}low/base/high out of order")
+            if KIND[name] == "physical":
+                if abs(v.get("rl_base", 0)) > 1.5:
+                    flags.append(f"{p}: residual-load shift {v['rl_base']:+} GW")
+                if abs(v.get("adder_base", 0)) > 5:
+                    flags.append(f"{p}: adder {v['adder_base']:+} €/MWh")
+                continue
             if KIND[name] == "ttf" and p in fwd:
                 dev = v["base"] / fwd[p]["ttf_fwd"] - 1
                 if abs(dev) > 0.15:
@@ -75,11 +83,6 @@ def main():
                 dev = v["base"] / fwd[p]["eua_fwd"] - 1
                 if abs(dev) > 0.10:
                     flags.append(f"{p}: base {v['base']} is {dev:+.0%} vs EUA forward {fwd[p]['eua_fwd']}")
-            if KIND[name] == "adder":
-                if abs(v["base"]) > 5:
-                    flags.append(f"{p}: base adder {v['base']:+} €/MWh")
-                if v["high"] - v["low"] > 30:
-                    flags.append(f"{p}: range {v['high'] - v['low']:.0f} €/MWh wide")
         srcs = a.get("sources") or []
         if len([s for s in srcs if str(s.get("url", "")).startswith("http")]) < 3:
             flags.append(f"only {len(srcs)} sources with links")

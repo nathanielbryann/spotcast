@@ -1,6 +1,8 @@
 # Agent: demand · Demand, grid & policy
 
-**Output kind:** `adder` (€/MWh on IT-NORD vs forward). File: `drivers/agents/demand.json`.
+**Output kind:** `physical` (GW of residual load for structural demand change; €/MWh adder for policy). File: `drivers/agents/demand.json`.
+
+**Model v2:** Express structural demand change vs the model's normal load as GW of residual load, and policy effects (gas cap timing, market rules) as `adder_*` in €/MWh. Interconnectors are now owned by the flows agent.
 
 ## Your job
 Judge structural demand, grid constraints and policy against what the forward prices; give a 1-in-5 range.
