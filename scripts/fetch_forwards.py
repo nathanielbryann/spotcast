@@ -61,17 +61,17 @@ def log(s=""):
     log_lines.append(s)
 
 
-def get(url, data=None, extra=None, tries=3):
+def get(url, data=None, extra=None, tries=4):
     for i in range(tries):
         time.sleep(0.35)
         req = urllib.request.Request(url, data=data, headers={**HEADERS, **(extra or {})}, method="POST" if data else "GET")
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read())
-        except Exception:   # noqa: BLE001
+        except Exception as e:   # noqa: BLE001
             if i == tries - 1:
                 raise
-            time.sleep(2 * (i + 1))
+            time.sleep((15 if getattr(e, "code", None) == 429 else 2) * (i + 1))   # back off harder when EEX rate-limits
     return None
 
 
@@ -194,7 +194,7 @@ def main():
             f"({', '.join(sorted({r['shortCode'] for r in picked}))})")
         got = 0
         t0 = time.time()
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=3) as pool:
             results = list(pool.map(lambda r: _safe_settlements(r, start, end), picked))
         for r, (data, err) in zip(picked, results):
             if err:
