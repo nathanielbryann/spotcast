@@ -1,36 +1,37 @@
-# Forwards fetch · 2026-12-07T16:11:27Z · window 2026-10-08 to 2026-12-08
+# Forwards fetch · 2026-12-07T17:33:19Z · window 2026-11-25 to 2026-12-08
 - DE: product 'Base', 40 contracts (DEBM, DEBQ, DEBY)
-  - 1207 settlement rows in 18s
+  - 316 settlement rows in 28s
 - IT: product 'Base', 22 contracts (FDBM, FDBQ, FDBY)
   - FDBY 202701: failed HTTP Error 429: Too Many Requests
   - FDBY 202801: failed HTTP Error 429: Too Many Requests
   - FDBY 202901: failed HTTP Error 429: Too Many Requests
   - FDBY 203001: failed HTTP Error 429: Too Many Requests
-  - 525 settlement rows in 16s
+  - 140 settlement rows in 17s
 - FI: contract list failed: HTTP Error 429: Too Many Requests
-- NORDIC: contract list failed: HTTP Error 429: Too Many Requests
+- NORDIC: product 'Base', 22 contracts (FBBM, FBBQ, FBBY)
+  - 172 settlement rows in 12s
 - TTF: product 'Physical', 56 contracts (G3BM, G3BQ, G3BY)
-  - 1732 settlement rows in 21s
+  - G3BM 202912: failed HTTP Error 429: Too Many Requests
+  - G3BM 203001: failed HTTP Error 429: Too Many Requests
+  - G3BM 203002: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202701: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202704: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202707: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202710: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202801: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202804: failed HTTP Error 429: Too Many Requests
+  - G3BQ 202807: failed HTTP Error 429: Too Many Requests
+  - 364 settlement rows in 46s
 - PSV: product 'Physical', 56 contracts (GCBM, GCBQ, GCBY)
-  - GCBM 202701: failed HTTP Error 429: Too Many Requests
-  - GCBM 202703: failed HTTP Error 429: Too Many Requests
-  - GCBM 202704: failed HTTP Error 429: Too Many Requests
-  - GCBM 202705: failed HTTP Error 429: Too Many Requests
-  - GCBM 202706: failed HTTP Error 429: Too Many Requests
-  - GCBM 202707: failed HTTP Error 429: Too Many Requests
-  - GCBM 202708: failed HTTP Error 429: Too Many Requests
-  - GCBM 202709: failed HTTP Error 429: Too Many Requests
-  - GCBM 202710: failed HTTP Error 429: Too Many Requests
-  - GCBM 202711: failed HTTP Error 429: Too Many Requests
-  - GCBM 202712: failed HTTP Error 429: Too Many Requests
-  - GCBM 202801: failed HTTP Error 429: Too Many Requests
-  - GCBM 202802: failed HTTP Error 429: Too Many Requests
-  - GCBM 202803: failed HTTP Error 429: Too Many Requests
-  - GCBM 202804: failed HTTP Error 429: Too Many Requests
-  - GCBM 202805: failed HTTP Error 429: Too Many Requests
-  - 1236 settlement rows in 51s
-- EUA: product 'EUA', 4 contracts (FEUA)
-  - 124 settlement rows in 2s
+  - GCBQ 202907: failed HTTP Error 429: Too Many Requests
+  - GCBQ 202910: failed HTTP Error 429: Too Many Requests
+  - GCBQ 203001: failed HTTP Error 429: Too Many Requests
+  - GCBY 202701: failed HTTP Error 429: Too Many Requests
+  - GCBY 202801: failed HTTP Error 429: Too Many Requests
+  - GCBY 202901: failed HTTP Error 429: Too Many Requests
+  - GCBY 203001: failed HTTP Error 429: Too Many Requests
+  - 388 settlement rows in 38s
+- EUA: contract list failed: HTTP Error 429: Too Many Requests
 - archive rows: 6618 -> 6618
 - DE: latest trade date 2026-12-04, 40 contracts
 - IT: latest trade date 2026-12-04, 22 contracts
