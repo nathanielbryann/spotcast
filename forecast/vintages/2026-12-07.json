@@ -1,0 +1,3895 @@
+{
+ "generated": "2026-12-07T17:26:34Z",
+ "vintage": "2026-12-07",
+ "model_version": 2,
+ "zone": "IT-NORD",
+ "label": "Italy North (IT-NORD)",
+ "unit": "EUR/MWh",
+ "anchor": {
+  "market": "EEX Italian Power Base futures (benchmark only)",
+  "trade_date": "2026-12-04",
+  "ttf_trade_date": "2026-12-04",
+  "eua_trade_date": "2026-12-04"
+ },
+ "fit": {
+  "coefficients": {
+   "const": 18.4399,
+   "gas": 2.33,
+   "eua": 0.5088,
+   "gas_rl": 0.0565,
+   "rl": 1.5424,
+   "solar_share": -19.7952,
+   "weekend": -1.2788,
+   "holiday": 3.7866
+  },
+  "rl0_gw": 15.0,
+  "daily_r2": 0.943,
+  "monthly_rmse_in_sample": 3.95,
+  "monthly_rmse_out_of_sample": 13.81,
+  "test_from": "2026-01-01",
+  "fit_from": "2023-01-01",
+  "n_days": 1070,
+  "out_of_sample": [
+   {
+    "month": "2026-01",
+    "actual": 133.8,
+    "model": 137.9
+   },
+   {
+    "month": "2026-02",
+    "actual": 115.89,
+    "model": 119.17
+   },
+   {
+    "month": "2026-03",
+    "actual": 144.12,
+    "model": 140.05
+   },
+   {
+    "month": "2026-04",
+    "actual": 121.06,
+    "model": 119.34
+   },
+   {
+    "month": "2026-05",
+    "actual": 122.1,
+    "model": 122.97
+   },
+   {
+    "month": "2026-06",
+    "actual": 133.66,
+    "model": 130.02
+   },
+   {
+    "month": "2026-07",
+    "actual": 156.22,
+    "model": 154.84
+   },
+   {
+    "month": "2026-08",
+    "actual": 177.1,
+    "model": 165.3
+   },
+   {
+    "month": "2026-09",
+    "actual": 205.78,
+    "model": 191.1
+   },
+   {
+    "month": "2026-10",
+    "actual": 235.58,
+    "model": 211.26
+   },
+   {
+    "month": "2026-11",
+    "actual": 254.61,
+    "model": 221.61
+   }
+  ],
+  "solar_growth": 0.12,
+  "analog_years": [
+   2024,
+   2025,
+   2026
+  ]
+ },
+ "nowcast": [
+  {
+   "date": "2026-12-01",
+   "price": 244.63,
+   "source": "actual"
+  },
+  {
+   "date": "2026-12-02",
+   "price": 262.78,
+   "source": "actual"
+  },
+  {
+   "date": "2026-12-03",
+   "price": 327.7,
+   "source": "actual"
+  },
+  {
+   "date": "2026-12-04",
+   "price": 320.6,
+   "source": "actual"
+  },
+  {
+   "date": "2026-12-05",
+   "price": 244.72,
+   "source": "actual"
+  },
+  {
+   "date": "2026-12-06",
+   "price": 240.07,
+   "source": "actual"
+  },
+  {
+   "date": "2026-12-07",
+   "price": 255.81,
+   "source": "actual"
+  },
+  {
+   "date": "2026-12-08",
+   "price": 229.67,
+   "source": "weather forecast",
+   "t_mean": 2.9,
+   "rl_gw": 11.19
+  },
+  {
+   "date": "2026-12-09",
+   "price": 259.17,
+   "source": "weather forecast",
+   "t_mean": 3.2,
+   "rl_gw": 16.59
+  },
+  {
+   "date": "2026-12-10",
+   "price": 258.71,
+   "source": "weather forecast",
+   "t_mean": 3.0,
+   "rl_gw": 16.53
+  },
+  {
+   "date": "2026-12-11",
+   "price": 255.45,
+   "source": "weather forecast",
+   "t_mean": 4.8,
+   "rl_gw": 16.02
+  },
+  {
+   "date": "2026-12-12",
+   "price": 234.15,
+   "source": "weather forecast",
+   "t_mean": 3.6,
+   "rl_gw": 12.73
+  },
+  {
+   "date": "2026-12-13",
+   "price": 224.6,
+   "source": "weather forecast",
+   "t_mean": 2.6,
+   "rl_gw": 11.19
+  },
+  {
+   "date": "2026-12-14",
+   "price": 259.61,
+   "source": "weather forecast",
+   "t_mean": 2.8,
+   "rl_gw": 16.66
+  },
+  {
+   "date": "2026-12-15",
+   "price": 256.9,
+   "source": "weather forecast",
+   "t_mean": 4.0,
+   "rl_gw": 16.24
+  },
+  {
+   "date": "2026-12-16",
+   "price": 259.12,
+   "source": "weather forecast",
+   "t_mean": 3.0,
+   "rl_gw": 16.58
+  },
+  {
+   "date": "2026-12-17",
+   "price": 261.42,
+   "source": "weather forecast",
+   "t_mean": 1.5,
+   "rl_gw": 16.94
+  },
+  {
+   "date": "2026-12-18",
+   "price": 262.36,
+   "source": "weather forecast",
+   "t_mean": 1.2,
+   "rl_gw": 17.08
+  },
+  {
+   "date": "2026-12-19",
+   "price": 237.14,
+   "source": "weather forecast",
+   "t_mean": 1.9,
+   "rl_gw": 13.19
+  },
+  {
+   "date": "2026-12-20",
+   "price": 224.82,
+   "source": "weather forecast",
+   "t_mean": 3.9,
+   "rl_gw": 11.18
+  },
+  {
+   "date": "2026-12-21",
+   "price": 256.77,
+   "source": "weather forecast",
+   "t_mean": 4.2,
+   "rl_gw": 16.22
+  },
+  {
+   "date": "2026-12-22",
+   "price": 256.65,
+   "source": "weather forecast",
+   "t_mean": 6.3,
+   "rl_gw": 16.16
+  },
+  {
+   "date": "2026-12-23",
+   "price": 212.45,
+   "source": "normal"
+  },
+  {
+   "date": "2026-12-24",
+   "price": 204.41,
+   "source": "normal"
+  },
+  {
+   "date": "2026-12-25",
+   "price": 199.88,
+   "source": "normal"
+  },
+  {
+   "date": "2026-12-26",
+   "price": 199.44,
+   "source": "normal"
+  },
+  {
+   "date": "2026-12-27",
+   "price": 198.31,
+   "source": "normal"
+  },
+  {
+   "date": "2026-12-28",
+   "price": 198.08,
+   "source": "normal"
+  },
+  {
+   "date": "2026-12-29",
+   "price": 210.78,
+   "source": "normal"
+  },
+  {
+   "date": "2026-12-30",
+   "price": 221.3,
+   "source": "normal"
+  },
+  {
+   "date": "2026-12-31",
+   "price": 212.83,
+   "source": "normal"
+  }
+ ],
+ "sensitivities": {
+  "ttf": 1.968,
+  "eua": 0.509,
+  "rmse": 13.81,
+  "r2": 0.943,
+  "n": 1070,
+  "window": "2023-01 to 2026-12"
+ },
+ "settings": {
+  "horizon_months": 24,
+  "spread_months": 24,
+  "solar_growth": 0.12,
+  "analog_years": [
+   2024,
+   2025,
+   2026
+  ]
+ },
+ "views": {
+  "as_of": "2026-12-07",
+  "present": true,
+  "note": "Composer, 7 Dec 2026. All six specialists keep the base at the market: storage, Hormuz, French nuclear, the dry 2026 and the carbon reform are public and priced. The one structural change is Italy's 58.9 \u20ac/MWh cap on gas for power from 1 Jan 2027 (DL 207/2026, EU state-aid approval still pending). Above the cap, gas moves Italy North by less, so the gas upside is damped: the model keeps 40% of TTF above 58.9 out of the power price in H1-27 (roughly what the forward implies), 30% in H2-27 and 20% in H1-28, none after. Risks lean up: gas in winter, nuclear and hydro in summer.",
+  "gas_cap": {
+   "level": 58.9,
+   "passthrough": {
+    "2027-Q1": 0.4,
+    "2027-Q2": 0.4,
+    "2027-Q3": 0.3,
+    "2027-Q4": 0.3,
+    "2028-Q1": 0.2,
+    "2028-Q2": 0.2
+   },
+   "basis": "Share of TTF above 58.9 kept out of Italian power prices. Estimates range from about 0.16 (about 7 \u20ac/MWh net benefit Jan-Jul 2027 in reports of the decree's technical note) through about 0.34 (minister's ~15 \u20ac/MWh) to 0.5-0.68 (demand agent's pass-through estimate). The Q1-27 forward sits about 17 \u20ac/MWh below the uncapped fuel model, which implies about 0.4. Lower later because the EU crisis aid framework runs to 30 Jun 2027 and the decree returns gradually to market prices within 18 months.",
+   "sources": [
+    {
+     "title": "DL 207/2026 (decreto Bollette bis), consolidated text",
+     "publisher": "Normattiva / Gazzetta Ufficiale",
+     "date": "2026-11-13",
+     "url": "https://www.normattiva.it/eli/id/2026/11/13/26G00227/CONSOLIDATED/20261114"
+    },
+    {
+     "title": "Decreto Bollette bis: il tetto al prezzo del gas",
+     "publisher": "Watson Farley & Williams",
+     "date": "2026-12-01",
+     "url": "https://www.wfw.com/articles/italys-bollette-bis-decree-a-cost-of-gas-price-cap-and-new-rules-for-energy-producers/"
+    },
+    {
+     "title": "Decreto bollette (technical note estimates)",
+     "publisher": "PMI.it",
+     "date": "2026-11-11",
+     "url": "https://www.pmi.it/economia/mercati/488078/decreto-bollette.html"
+    }
+   ]
+  },
+  "agents": {
+   "gas": {
+    "title": "Gas & geopolitics",
+    "kind": "ttf",
+    "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 1,
+    "rating_reason": "TTF near 79 \u20ac/MWh, more than double pre-war levels, on record-low storage and Hormuz-curtailed Qatari LNG.",
+    "summary": "Europe's gas storage is at a record low and Qatari LNG is still half-blocked by the Hormuz closure, so gas costs more than double a normal winter. That keeps Italy North power prices very high through 2027.",
+    "changes": "First view.",
+    "previous": null,
+    "direction": "flat",
+    "skew": "up",
+    "confidence": "medium",
+    "headline": "Record-low EU storage (63%) and a still-shut Hormuz keep TTF high through 2027; base at the forward, risks skewed up for winter.",
+    "base_reason": "2027-Q1 to 2028-Q4 sit at the EEX forwards of 4 Dec. The storage deficit, the Hormuz closure, the Ras Laffan damage and the Russian LNG ban are all public and already priced, and I found no specific evidence that the curve is mispricing them. Only December is lowered, from 83.08 to 80.5. The Dec-26 contract settled during the late-November cold snap (TTF 96 on 23 Nov). Since then the front month fell to a two-month low of about 78.9 on 4 Dec, which matches the pack's own Q1-27 of 78.89. The first week of December traded around 83 (month-ahead 83.27 on 1 Dec), so with the remaining ~24 days near 79 the month averages about 80.5 (my estimate).",
+    "key_points": [
+     "Storage: EU stocks were 63% full on 3 Dec, against 74% a year earlier (GIE data via Oilprice, 4 Dec) and a five-year average of about 83% (Trading Economics, 4 Dec). They peaked at only 74.96% on 27 Oct, the lowest pre-winter level since records began in 2011 (S&P Global, 2 Dec). November net withdrawals were 114.8 TWh, the most for any November since 2015 (oEnergetice, 2 Dec). With normal weather I expect 15-23% by end-March. ENTSOG assumes 30%, while the IEA's cold-weather plus continued-Hormuz case goes below 10%.",
+     "Middle East: Qatar exported about 3.3 Mt in November, against more than 6.5 Mt a month before the war. Ras Laffan trains 4 and 6 (12.8 Mtpa) need 3-5 years of repairs, and long-term force majeure covers buyers including Italy (The National, 27 Nov). An LNG tanker was hit in Hormuz on 2 Dec, the June US-Iran memorandum has collapsed, and Iran says the strait stays closed until its seven conditions are met (Al Jazeera, 4 Dec). The IEA expects global LNG supply to fall about 3% (around 20 bcm) in 2026.",
+     "2027 refill: going from about 20% to 80% takes roughly 60 percentage points, or about 680 TWh (my calculation on ~1,130 TWh of capacity). In 2026 Europe managed only about 47 points (27.7% to 74.96%). The task gets harder from 1 Jan 2027, when Russian LNG under long-term contracts is banned; the EU took 1.30 Mt of it in November alone (Euronews, 2 Dec). ENTSOG finds that a 13% start reaches 86% only if LNG terminals run at full capacity, and 65% if LNG falls short. The 90% storage target lapses after 2027 (Euobserver, 2 Dec).",
+     "Curve shape: TTF falls from 78.89 in Q1-27 to 56.96 in Q4-27 and 36.74 in Q2-28 (EEX, 4 Dec). The 2028 level is close to the pre-war 33.7 average of Jan-Feb 2026 (context pack), so it assumes Hormuz normalises and the LNG wave arrives. That is credible as a mean, but the risk is skewed up, because the IEA puts cumulative LNG losses for 2026-2030 at about 150 bcm. Q4-27 also prices below Q3-27, an inverted summer-winter spread. Backwardation is the same signal that weakened storage injections in 2026 (S&P, 2 Dec), so Q4-27 and Q1-28 carry upside if it persists.",
+     "PSV-TTF spread: +1.07 in Q1-27, +1.74 in Q2-27, +2.98 in Q3-27 and +1.6 to +2.4 in 2028 (EEX, 4 Dec), which is within the normal range. The narrow Q1 spread fits Italy's well-stocked storage: about 89% after a 91% peak, against an EU average of 73% (Snam via Teleborsa, 11 Nov). The slightly wide Q3 spread reflects Qatari force majeure on Italian contracts. Italian gas burn for power rose 10.6% in the first nine months of 2026, and LNG supplied 32% of gas injected into the grid (Snam).",
+     "Demand and competition: a strong El Ni\u00f1o (Ni\u00f1o 3.4 anomaly of about +3.7\u00b0C, peaking Dec-Jan) is forecast with high confidence (WMO, 1 Dec), but its winter temperature signal for Europe is weak. Asian demand is soft (Asia-Pacific -1.5% in 2026, IEA), and JKM trades only slightly above TTF (TTF $29.5/MMBtu on 13 Nov, Global LNG Hub, 16 Nov). As a result, US cargoes have been coming to Europe, and EU LNG imports in November were the highest since the war began (Trading Economics, 4 Dec)."
+    ],
+    "risks_up": [
+     "Cold late winter or a mid-winter polar-vortex event while storage is below about 20%, when withdrawal capacity falls and price spikes follow (the IEA case goes below 10% by end-March).",
+     "Further escalation in Hormuz (mines, tanker strikes) pushing Qatari loadings back toward 30% of pre-war.",
+     "Unplanned Norwegian outages (Troll and Asgard in mid-November) during peak demand.",
+     "Asian cold or a demand recovery opening a JKM premium and pulling cargoes away from Europe.",
+     "The inverted 2027 summer-winter spread leaving storage short again for winter 2027/28; loss of Russian LNG (1 Jan 2027) and of TurkStream gas (end of 2027)."
+    ],
+    "risks_down": [
+     "A US-Iran deal that reopens Hormuz: Qatari exports could recover to about 80% of pre-war within months (trains 4 and 6 stay out), pulling 2027 TTF toward the mid-40s.",
+     "A mild, windy El Ni\u00f1o winter that leaves 25-30% in storage at end-March.",
+     "Continued weak Asian demand and gas-to-coal switching that send more US LNG to Europe; record US feedgas.",
+     "Demand destruction in EU industry at prices around 80 \u20ac/MWh; any derogation or delay to the Russian LNG ban."
+    ],
+    "watch": [
+     "EU storage (GIE AGSI+): below 50% on 1 Jan or below 35% on 1 Feb would raise my Q1-27 base toward 85-90; above 55% on 1 Jan would lower it.",
+     "Qatari LNG exports (Kpler or Bloomberg): above 5 Mt a month, or a signed agreement to reopen Hormuz, would cut my 2027 base by about 10 \u20ac/MWh; below 2.5 Mt a month would raise it.",
+     "TTF Summer-27 versus Winter-27/28: if summer still prices above winter in March 2027, raise Q4-27 and Q1-28.",
+     "JKM premium over TTF: above $2/MMBtu for two weeks or more means Europe is losing cargoes, which puts upside on the next two quarters."
+    ],
+    "sources": [
+     {
+      "title": "Context pack: EEX forward settlements (TTF, PSV) and monthly history",
+      "publisher": "Spotcast / EEX",
+      "date": "2026-12-04",
+      "url": "https://www.eex.com/en/market-data/natural-gas/futures"
+     },
+     {
+      "title": "Europe is burning through its gas reserves at the fastest pace in a decade (cites GIE data)",
+      "publisher": "Oilprice.com",
+      "date": "2026-12-04",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Europe-Is-Burning-Through-Its-Gas-Reserves-at-the-Fastest-Pace-in-a-Decade.html"
+     },
+     {
+      "title": "EU natural gas news stream (TTF two-month low, storage vs 5-year average, November LNG imports)",
+      "publisher": "Trading Economics (news, no primary source available)",
+      "date": "2026-12-04",
+      "url": "https://tradingeconomics.com/commodity/eu-natural-gas/news/590344"
+     },
+     {
+      "title": "EC pushes for more flexibility after gas storage law lapses",
+      "publisher": "S&P Global Commodity Insights",
+      "date": "2026-12-02",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/lng/120226-ec-pushes-for-more-flexibility-after-gas-storage-law-lapses"
+     },
+     {
+      "title": "Europe is draining its gas storage fastest since at least 2015",
+      "publisher": "oEnergetice.cz",
+      "date": "2026-12-02",
+      "url": "https://oenergetice.cz/en/natural-gas/europe-is-draining-its-gas-storage-fastest-since-at-least-2015"
+     },
+     {
+      "title": "EU Commission scraps gas storage target despite record low stocks (ENTSOG scenarios)",
+      "publisher": "EUobserver",
+      "date": "2026-12-02",
+      "url": "https://euobserver.com/253074/eu-commission-scraps-gas-storage-target-despite-record-low-stocks-ahead-of-winter/"
+     },
+     {
+      "title": "EU's Russian LNG bill hits \u20ac10bn as import ban looms",
+      "publisher": "Euronews",
+      "date": "2026-12-02",
+      "url": "https://euronews.com/2026/12/02/eus-russian-lng-bill-hits-10bn-as-import-ban-looms"
+     },
+     {
+      "title": "Why are attacks intensifying in the Strait of Hormuz and what's next?",
+      "publisher": "Al Jazeera",
+      "date": "2026-12-04",
+      "url": "https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next"
+     },
+     {
+      "title": "Qatar LNG exports hit highest level since war began despite disruption in Strait of Hormuz",
+      "publisher": "The National (Kpler data)",
+      "date": "2026-11-27",
+      "url": "https://thenationalnews.com/business/energy/2026/11/27/qatar-lng-exports-hit-highest-level-since-war-began-despite-disruption-in-strait-of-hormuz"
+     },
+     {
+      "title": "Qatar LNG loadings pick up to around half of pre-war levels",
+      "publisher": "gCaptain / Bloomberg",
+      "date": "2026-11-10",
+      "url": "https://gcaptain.com/qatar-lng-loadings-pick-up-to-around-half-of-pre-war-levels/"
+     },
+     {
+      "title": "Global Gas Security Review 2026 (incl. Q4-2026 Gas Market Report), executive summary",
+      "publisher": "IEA",
+      "date": "2026-11-03",
+      "url": "https://www.iea.org/reports/global-gas-security-review-2026/executive-summary"
+     },
+     {
+      "title": "Low EU gas stocks leave reduced buffer against supply shocks: IEA",
+      "publisher": "S&P Global Commodity Insights",
+      "date": "2026-11-03",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/110326-low-eu-gas-stocks-leave-reduced-buffer-against-supply-shocks-iea"
+     },
+     {
+      "title": "European gas price tops \u20ac100/MWh intraday on ICE",
+      "publisher": "S&P Global Commodity Insights",
+      "date": "2026-10-28",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/102826-european-gas-price-tops-100mwh-intraday-ice"
+     },
+     {
+      "title": "European natural gas prices surge as cold snap looms (TTF 96.075, storage 69.17%)",
+      "publisher": "Oilprice.com",
+      "date": "2026-11-23",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Natural-Gas-Prices-Surge-86-as-Cold-Snap-Looms.html"
+     },
+     {
+      "title": "Snam: Italian storage at 89%, Europe at 73%, gas demand growing for third year",
+      "publisher": "Teleborsa (Snam CFO, 9M results)",
+      "date": "2026-11-11",
+      "url": "https://www.teleborsa.it/DettaglioNews/195_2026-11-11_TLB/Snam-Passa-stoccaggi-italiani-all89-Europa-al-73-Domanda-gas-in-crescita-per-il-terzo-anno.html"
+     },
+     {
+      "title": "Natural gas prices weekly update: JKM, TTF and Henry Hub (16 November 2026)",
+      "publisher": "Global LNG Hub",
+      "date": "2026-11-16",
+      "url": "https://globallnghub.com/?p=20986"
+     },
+     {
+      "title": "Global Seasonal Climate Update, December 2026 - February 2027",
+      "publisher": "WMO",
+      "date": "2026-12-01",
+      "url": "https://wmo.int/ar/node/39321"
+     }
+    ],
+    "periods": {
+     "2026-12": {
+      "low": 77.1,
+      "base": 83.08,
+      "high": 90.1
+     },
+     "2027-Q1": {
+      "low": 67.5,
+      "base": 78.89,
+      "high": 96.0
+     },
+     "2027-Q2": {
+      "low": 49.0,
+      "base": 63.78,
+      "high": 81.0
+     },
+     "2027-Q3": {
+      "low": 45.0,
+      "base": 59.41,
+      "high": 79.0
+     },
+     "2027-Q4": {
+      "low": 41.0,
+      "base": 56.96,
+      "high": 80.0
+     },
+     "2028-Q1": {
+      "low": 38.0,
+      "base": 53.9,
+      "high": 78.0
+     },
+     "2028-Q2": {
+      "low": 26.0,
+      "base": 36.74,
+      "high": 55.0
+     },
+     "2028-Q3": {
+      "low": 24.5,
+      "base": 34.16,
+      "high": 52.0
+     },
+     "2028-Q4": {
+      "low": 24.5,
+      "base": 34.37,
+      "high": 53.0
+     }
+    },
+    "composer_edit": "December base set back to the model's December gas reference (83.08). The agent's lower month estimate (80.5, after the front month fell to ~78.9) is already in the December PUN forward of 4 Dec, so moving it again would count it twice. Range kept at the agent's width."
+   },
+   "carbon": {
+    "title": "Carbon & coal",
+    "kind": "eua",
+    "unit": "EUR/t",
+    "as_of": "2026-12-07",
+    "rating": 2,
+    "rating_reason": "EUAs at 84-87 EUR/t sit above the 76 two-year average, and 2027 auction supply falls about 12%.",
+    "summary": "Carbon permits cost about 84-87 EUR/t, above recent years, because EU auction supply shrinks in 2027. That adds roughly 5-7 EUR/MWh to Italy North prices; the main risk is political pressure to loosen supply.",
+    "changes": "First view.",
+    "previous": null,
+    "direction": "flat",
+    "skew": "down",
+    "confidence": "medium",
+    "headline": "EUA held at the forward: 2027 auctions fall about 12%, but energy-crisis politics put MSR intake at risk, widening 2027 downside.",
+    "base_reason": "Base equals the EEX forward (Dec-26 84.02, Dec-27 87.17, Dec-28 90.51; settlements of 4 Dec 2026). The known supply squeeze is public and priced: 2027 auctions of 492.8m against 559.9m in 2026, the 190.5m MSR intake, and the Council's 16 Nov compromise restoring the 24% intake rate. It is offset by political intervention risk and by 2028 supply loosening in the Commission proposal (400m Investment Booster, 12% intake). I found no specific mispricing. The carry of about 3.8%/yr is about 1.3 pp over the 2.50% ECB deposit rate, which is normal. The pack uses Dec contracts for whole years, so Q1-Q3 levels sit about 1-2.5 EUR/t above interpolated spot-equivalents. I left that unchanged so it stays consistent with the IT-NORD anchor.",
+    "key_points": [
+     "Supply 2027: TNAC 2025 was 1,023.5m, which sends 190.5m allowances into the MSR from Sep 2026 to Aug 2027 (Commission C/2026/2957, 1 Jun 2026). EEX's 2027 calendar has 492.8m EUAs to auction, against 559.9m in 2026. The Sep-Dec 2027 volumes are indicative until the next MSR adjustment, due by 31 Jul 2027 (EEX 30 Sep 2026; S&P 22 Jun 2026). REPowerEU sales ended in 2026. The 2027 cap is 1,099m, against 1,185m in 2026 (COM(2026)596, 9 Nov 2026).",
+     "Policy, two-sided: the Commission's 17 Jul 2026 review would loosen 2028 supply. It halves MSR intake to 12% from 2028, takes about 173m off TNAC for aviation, funds a 400m-allowance Investment Booster for 2028-30, and adds about 80m of free allocation. The Council presidency compromise of 16 Nov 2026 restores 24% intake, and Council doc 16375/26 (28 Nov) lowers the 833m threshold to 650m. A general approach is due at the 11 Dec Environment Council, and leaders aim for a deal by the end of Q1 2027.",
+     "Political pressure: on 30 Sep 2026 Italy and Czechia asked to reduce or suspend the 190m MSR intake, limit carbon pass-through to power prices and delay ETS2. EU leaders (16 Oct 2026) asked for faster MSR reform to curb 'excessive volatility'. The Article 29a trigger is about 171.7 EUR/t (Commission, Oct 2026 update), far above any plausible range, so it does not bind.",
+     "Demand: 2025 verified emissions fell 2% to 1,163 Mt (power -1.7%, industry -3.3%; COM(2026)596). Euro-area industrial output was -1.5% y/y in Sep 2026 (Eurostat, 16 Nov). TTF at about 83 EUR/MWh favours coal: EU seaborne coal imports were 3.65 Mt in Oct 2026, against 2.3 Mt a year earlier (Kpler). For information, CIF ARA coal fell below $140/t in early Nov after nearly $150/t in late Oct (Kpler), and API2 Cal-27 was $133/t on 2 Sep (Belektron).",
+     "Positioning: on ICE COT data, investment-fund net length fell 26.7m to 23.1m in the week to about 20 Nov, the largest weekly cut on record. Dec-26 fell 7.8% that week to 81.26 EUR/t (EMBA Power, 23 and 26 Nov 2026), and positions stabilised in the week to 4 Dec. Light length limits further liquidation downside and leaves room to rebuild.",
+     "Carry: Dec-26 84.02 to Dec-27 87.17 is +3.75%, and Dec-27 to Dec-28 90.51 is +3.83%. The ECB deposit rate is 2.50% (29 Oct 2026), so the implied funding premium is about 1.3 pp, a normal cost of carry. I see no arbitrage or mispricing in the Dec-27/Dec-28 spread."
+    ],
+    "risks_up": [
+     "The trilogue locks in the Council's 24% MSR intake and 650m threshold, which tightens 2028 auctions",
+     "A cold late winter and gas priced above coal lift coal burn and 2027 compliance demand, including maritime at 100% surrender",
+     "Funds rebuild length from the low 23m net long, plus compliance buying ahead of the 30 Sep 2027 surrender"
+    ],
+    "risks_down": [
+     "Under energy-crisis pressure, the EU cuts or suspends the 190.5m MSR intake or adds a new price-containment tool; prices fell into the 60s in Feb-Mar 2026 on political risk",
+     "The final law follows the Commission: 12% intake, aviation TNAC adjustment and 400m Investment Booster supply in 2028-30",
+     "Industrial demand destruction from high power and gas prices, or a macro risk-off fund sell-off"
+    ],
+    "watch": [
+     "11 Dec 2026 Environment Council general approach and the Q1 2027 trilogue: a final deal at 24% intake and 650m threshold would lift the 2028 base by about 3-5 EUR/t, and 12% intake would lower it by a similar amount",
+     "Any formal move to cut or suspend the 2026-27 MSR intake, or a new price ceiling: this would lower the 2027 base by about 8-10 EUR/t",
+     "ICE Endex COT investment-fund net length: a rebuild above about 50m skews up, and a turn to net short skews down",
+     "TNAC 2026 publication (by 1 Jun 2027): below about 900m means a smaller Sep 2027-Aug 2028 intake (bearish for 2028), and above about 950m is bullish"
+    ],
+    "sources": [
+     {
+      "title": "Publication of the total number of allowances in circulation in 2025 for the MSR (C/2026/2957)",
+      "publisher": "European Commission (OJ C)",
+      "date": "2026-06-01",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/2957/oj"
+     },
+     {
+      "title": "Report on the functioning of the European carbon market in 2025 (COM(2026) 596)",
+      "publisher": "European Commission",
+      "date": "2026-11-09",
+      "url": "https://ec.europa.eu/transparency/documents-register/api/files/COM(2026)596_0/090166e53689632f"
+     },
+     {
+      "title": "Market Stability Reserve",
+      "publisher": "European Commission, DG CLIMA",
+      "date": "2026-11-03",
+      "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/market-stability-reserve_en"
+     },
+     {
+      "title": "Auctioning of allowances (Article 29a price monitoring, Oct 2026 update)",
+      "publisher": "European Commission, DG CLIMA",
+      "date": "2026-11-03",
+      "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/auctioning-allowances_en"
+     },
+     {
+      "title": "Questions and answers on the EU ETS review (QANDA/26/1598)",
+      "publisher": "European Commission",
+      "date": "2026-07-17",
+      "url": "https://europa.eu/newsroom/ecpc-failover/pdf/qanda-26-1598_en.pdf"
+     },
+     {
+      "title": "EU Commission publishes EU ETS review proposal",
+      "publisher": "ICAP",
+      "date": "2026-07-23",
+      "url": "https://icapcarbonaction.com/en/news/eu-commission-publishes-eu-ets-review-proposal"
+     },
+     {
+      "title": "Council doc 16375/26 ADD 1, ETS review general approach preparation (mirror copy)",
+      "publisher": "Council of the EU",
+      "date": "2026-11-28",
+      "url": "https://aeur.eu/f/oq9"
+     },
+     {
+      "title": "ETS revision: Irish Presidency's second compromise",
+      "publisher": "Agence Europe (news; Council text not public)",
+      "date": "2026-11-17",
+      "url": "https://agenceurope.eu/en/bulletin/article/13983/4/ets-revision-irish-presidencys-second-compromise-proposes-new-flexibilities-regarding-conditions-for-free-allowances"
+     },
+     {
+      "title": "EU ETS1 and ETS2 auction calendars 2027 (press release)",
+      "publisher": "EEX",
+      "date": "2026-09-30",
+      "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/20260930_EU_ETS1_ETS2_auction_calendars_final.pdf"
+     },
+     {
+      "title": "EEX ETS1 Auction Calendar 2027",
+      "publisher": "EEX",
+      "date": "2026-09-30",
+      "url": "https://www.eex.com/fileadmin/EEX/Downloads/Trading/Calendar/Auction_Calendar/EEX_ETS1_Auction_Calendar_2027_30.9.2026.pdf"
+     },
+     {
+      "title": "EEX revises EU ETS auction calendar as funding target partially hit",
+      "publisher": "S&P Global Commodity Insights (news)",
+      "date": "2026-06-22",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/062226-european-energy-exchange-revises-eu-ets-auction-calendar-as-funding-target-partially-hit"
+     },
+     {
+      "title": "EU leaders urge faster carbon market reform to curb price volatility",
+      "publisher": "S&P Global Commodity Insights (news)",
+      "date": "2026-10-16",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/101626-eu-leaders-urge-faster-carbon-market-reform-to-curb-price-volatility"
+     },
+     {
+      "title": "EU Council October 2026: what's at stake for the EU ETS (Italy-Czechia paper)",
+      "publisher": "ClimateTrade (news)",
+      "date": "2026-10-09",
+      "url": "https://www.climatetrade.com/en/eu-council-october-2026-eu-ets-carbon-costs/"
+     },
+     {
+      "title": "European carbon market posts its biggest weekly decline in 9 months",
+      "publisher": "EMBA Power (news)",
+      "date": "2026-11-23",
+      "url": "https://www.embapower.ro/2026/11/23/european-carbon-market-post-its-biggest-weekly-decline-in-9-months/"
+     },
+     {
+      "title": "Speculative traders slash bullish bets by 50% in a single week (ICE COT)",
+      "publisher": "EMBA Power (news)",
+      "date": "2026-11-26",
+      "url": "https://www.embapower.ro/2026/11/26/speculative-traders-slash-bullish-bets-by-a-massive-50-in-a-single-week/"
+     },
+     {
+      "title": "Industrial production up by 0.2% in the euro area and by 0.5% in the EU (September 2026)",
+      "publisher": "Eurostat",
+      "date": "2026-11-16",
+      "url": "https://ec.europa.eu/eurostat/product?code=4-16112026-AP"
+     },
+     {
+      "title": "Monetary policy decisions",
+      "publisher": "European Central Bank",
+      "date": "2026-10-29",
+      "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+     },
+     {
+      "title": "Coal prices fall back after October overshoot (undated; covers first week of Nov 2026)",
+      "publisher": "Kpler",
+      "date": "2026-11-07",
+      "url": "https://www.kpler.com/blog/coal-prices-fall-back-after-october-overshoot"
+     },
+     {
+      "title": "Carbon weekly newsletter 484 (API2 Cal-27)",
+      "publisher": "Belektron (news)",
+      "date": "2026-09-02",
+      "url": "https://belektron.eu/carbon-weekly-newsletter-484/"
+     },
+     {
+      "title": "European carbon prices exceeded EUR 90/t in November",
+      "publisher": "GMK Center (news)",
+      "date": "2026-11-13",
+      "url": "https://gmk.center/en/news/european-carbon-prices-exceeded-e90-t-in-november/amp/"
+     }
+    ],
+    "periods": {
+     "2026-12": {
+      "low": 81.0,
+      "base": 84.02,
+      "high": 87.0
+     },
+     "2027-Q1": {
+      "low": 79.5,
+      "base": 87.17,
+      "high": 93.5
+     },
+     "2027-Q2": {
+      "low": 76.5,
+      "base": 87.17,
+      "high": 97.0
+     },
+     "2027-Q3": {
+      "low": 74.0,
+      "base": 87.17,
+      "high": 99.5
+     },
+     "2027-Q4": {
+      "low": 72.0,
+      "base": 87.17,
+      "high": 101.5
+     },
+     "2028-Q1": {
+      "low": 73.5,
+      "base": 90.51,
+      "high": 106.5
+     },
+     "2028-Q2": {
+      "low": 72.5,
+      "base": 90.51,
+      "high": 107.5
+     },
+     "2028-Q3": {
+      "low": 72.0,
+      "base": 90.51,
+      "high": 108.5
+     },
+     "2028-Q4": {
+      "low": 71.5,
+      "base": 90.51,
+      "high": 109.5
+     }
+    },
+    "composer_edit": null
+   },
+   "hydro": {
+    "title": "Hydro",
+    "kind": "adder",
+    "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 2,
+    "rating_reason": "Italian hydro ran 22% below normal in 2026; Alpine reservoirs and groundwater are low; the 2027 melt is unknown.",
+    "summary": "Italy and the Swiss Alps head into winter with low reservoirs, lakes and groundwater after a very dry 2026. Less hydro means more gas burn, so prices get moderate upward support unless winter snow is generous.",
+    "changes": "First view.",
+    "previous": null,
+    "direction": "flat",
+    "skew": "up",
+    "confidence": "low",
+    "headline": "Alpine hydro enters winter depleted after a dry 2026; the 2027 melt is still unknown, so base stays at forward with upside risk.",
+    "base_reason": "Base is 0 in every period. The 2026 hydro deficit, low Swiss reservoirs and the dry November south of the Alps are public, and the hydro operators who trade the forward see them daily. Q2-Q3 2027 depends on snow that has mostly not fallen yet, and the early signals are mixed: the western Swiss Alps are above normal, the south side and the eastern Alps below. I found no specific evidence that the forward misprices water. The carry-over from 2026 (low groundwater, low lakes and reservoirs) is why the range leans up instead of why the base moves.",
+    "key_points": [
+     "Italian hydro output was 30.7 TWh in Jan-Oct 2026 against a 2011-2025 average of 39.5 TWh (-22%). October was 2.3 TWh, -22.2% y/y and -32.2% vs the October average (Terna data via Teleborsa, 2026-11-23).",
+     "Swiss reservoirs were 71.8% full on 3 Sep 2026, 12.0 pp below the 20-year mean (BFE via watson, 2026-09-03), after a 20-year low of 46% (-16.4 pp) in mid-July (SRF, 2026-07-16). On 20 Oct Ticino reservoirs were about half full and Graubuenden about two-thirds (SRF, 2026-10-20). I could not reach a national figure from the last 30 days.",
+     "November 2026 precipitation split along the Alps: Magadino (Ticino) had 22% of normal, and Ticino and Graubuenden were well below normal, while Valais and the Plateau were exceptionally wet (Sion over 250% of normal). Source: MeteoSwiss provisional bulletin via blue News, 2026-11-27. The south side, which drains to the Po, stayed dry.",
+     "Early snow is mixed: relative snow depth is about 150% of normal in the Glarus, western Bernese and parts of the Valais Alps, and below average in eastern Switzerland and on the Austrian main ridge (DAV Bergbericht, 2026-12-03). Snow in early December says little about the April-June melt.",
+     "Swiss groundwater: more than a third of NAQUA stations hit record lows in Jun-Sep 2026, against fewer than a tenth in 2018 and 2022. Eastern Switzerland was about 300 mm below annual precipitation (FOEN via swissinfo, 2026-11-26). Low baseflow and low lakes absorb part of next spring's melt, which supports the upward skew.",
+     "Scaling. Dry and wet years: 2022 hydro -37.7% y/y (Terna, 2023-01-23); 2024 +30.4% y/y (Terna, 2025-01-16); the 2026 melt came from Lombardy snow water 30-60% below the 2015-2025 average (ARPA Lombardia via Il Giorno, 2026-06-17). A 1-in-5 dry melt is taken as Italian hydro about 20% under the norm, roughly -2.5 TWh per quarter, plus about 1 TWh per quarter less import headroom from CH/AT. That is about 1.6 GW more gas-fired load; at about 3-4 EUR/MWh per GW at forward Q2-Q3 2027 gas, it gives +5.5 to +6.5. A 1-in-5 wet melt is about +15% hydro, but some of that water lands in solar hours that already clear low, or is spilled, so it gives -3.5 to -4.5. For 2028 the range is scaled by about 0.6 for lower forward TTF (34-37 vs 59-64) and has no hydrological memory."
+    ],
+    "risks_up": [
+     "A dry January-March south of the Alps (a repeat of the 2022 and 2026 snow droughts) leaves the April snowpack under about 60% of normal in Lombardy, Ticino and Graubuenden.",
+     "An early warm spring melts snow ahead of time, so Q2 output is front-loaded and July-September runs dry.",
+     "Swiss reservoirs end the winter very low, so Switzerland keeps its own water and imports more in Q1-Q2, cutting flows to Italy.",
+     "A hot, dry summer in 2027 puts irrigation first on the Po basin lakes and limits hydro releases, as in 2022."
+    ],
+    "risks_down": [
+     "A wet winter and spring on the south side refills lakes and reservoirs and lifts run-of-river output on the Ticino, Adda and Oglio.",
+     "An above-normal snowpack (a 2024-type year) produces a large Q2 melt and pushes IT-NORD hours down toward the solar-hour floor.",
+     "The strong early snow in Valais and the western Alps holds through spring and supports Swiss summer exports to Italy."
+    ],
+    "watch": [
+     "Snow water equivalent from ARPA Lombardia and SLF on 1 March and 1 April 2027: below about 70% of normal on the south side would lift the Q2-Q3 2027 base to +3 to +5; above about 110% would lower it to -2 to -3.",
+     "BFE weekly Swiss reservoir filling: an end-March minimum more than 5 pp below the 20-year mean would add +1 to +2 to the 2027-Q1 and Q2 base.",
+     "Terna monthly hydro output against the 2011-2025 average: a December-February deficit worse than -30% would add +1 to +2 to the Q1 base; a return to within 10% of the average would narrow the upside.",
+     "The Po district water-severity level (ADBPO and ISPRA) and Po flow at Pontelagoscuro: a return to 'alta' severity by April 2027 would shift the Q2-Q3 base up."
+    ],
+    "sources": [
+     {
+      "title": "Terna: consumi elettrici stazionari a ottobre (Terna monthly data; news report, Terna primary page not reached)",
+      "publisher": "Teleborsa",
+      "date": "2026-11-23",
+      "url": "https://www.teleborsa.it/DettaglioNews/157_2026-11-23_TLB/Terna-consumi-elettrici-stazionari-a-ottobre.html"
+     },
+     {
+      "title": "Schweizer Stauseen im Vergleich zu letzten 20 Jahren 12 Prozent leerer (BFE weekly data)",
+      "publisher": "watson.ch",
+      "date": "2026-09-03",
+      "url": "https://www.watson.ch/schweiz/energie/468793108-schweizer-stauseen-im-vergleich-zu-letzten-20-jahren-12-prozent-leerer"
+     },
+     {
+      "title": "Speicherseen sind so leer wie seit 20 Jahren nicht mehr (BFE weekly data)",
+      "publisher": "SRF",
+      "date": "2026-07-16",
+      "url": "https://www.srf.ch/news/schweiz/energieversorgung-speicherseen-sind-so-leer-wie-seit-20-jahren-nicht-mehr"
+     },
+     {
+      "title": "Winterstrom-Luecke: leere Stauseen, GLP-Praesident kritisiert Strombranche",
+      "publisher": "SRF",
+      "date": "2026-10-20",
+      "url": "https://www.srf.ch/news/schweiz/winterstrom-luecke-leere-stauseen-glp-praesident-kritisiert-strombranche"
+     },
+     {
+      "title": "November was slightly too mild, overcast and very wet in some areas (MeteoSwiss provisional climate bulletin)",
+      "publisher": "blue News",
+      "date": "2026-11-27",
+      "url": "https://www.bluewin.ch/en/news/november-was-slightly-too-mild-overcast-and-very-wet-in-some-areas-li.3689482"
+     },
+     {
+      "title": "Bergbericht 4. bis 6. Dezember 2026",
+      "publisher": "Deutscher Alpenverein",
+      "date": "2026-12-03",
+      "url": "https://www.alpenverein.de/artikel/bergbericht-4-bis-6-dezember-2026_2dbc034c-f054-4adf-a448-a56d83f6b945"
+     },
+     {
+      "title": "Swiss groundwater levels reach record lows (FOEN NAQUA preliminary assessment)",
+      "publisher": "swissinfo.ch / Keystone-SDA",
+      "date": "2026-11-26",
+      "url": "https://www.swissinfo.ch/eng/climate-adaptation/swiss-groundwater-levels-reach-record-lows/92440580"
+     },
+     {
+      "title": "Severita idrica nei distretti idrografici (Po district 'alta', last update 11 Aug 2026)",
+      "publisher": "ISPRA",
+      "date": "2026-08-11",
+      "url": "https://www.isprambiente.gov.it/pre_meteo/idro/SeverIdrica.html"
+     },
+     {
+      "title": "Clima, Arpa Lombardia: poca neve in montagna (SWE -30% to -60% vs 2015-2025)",
+      "publisher": "Il Giorno (ARPA Lombardia data)",
+      "date": "2026-06-17",
+      "url": "https://www.ilgiorno.it/cronaca/risorse-idriche-lombardia-gnccw4xq"
+     },
+     {
+      "title": "Terna press release: electricity consumption 2024 (hydro +30.4%)",
+      "publisher": "Terna (via Italia Informa)",
+      "date": "2025-01-16",
+      "url": "https://italia-informa.com/public/italiainforma/ComunicatiStampa/Terna/TERNA_16_GENNAIO.pdf"
+     },
+     {
+      "title": "Terna: electricity consumption in Italy totalled 316.8 TWh in 2022 (hydro -37.7%)",
+      "publisher": "Terna (via MarketScreener)",
+      "date": "2023-01-23",
+      "url": "https://ca.marketscreener.com/quote/stock/TERNA-S-P-A-135034/news/Terna-electricity-consumption-in-Italy-totalled-316-8-TWh-in-2022-42801589"
+     }
+    ],
+    "periods": {
+     "2026-12": {
+      "low": -1.5,
+      "base": 0,
+      "high": 2.0
+     },
+     "2027-Q1": {
+      "low": -2.0,
+      "base": 0,
+      "high": 3.5
+     },
+     "2027-Q2": {
+      "low": -4.5,
+      "base": 0,
+      "high": 6.5
+     },
+     "2027-Q3": {
+      "low": -3.5,
+      "base": 0,
+      "high": 5.5
+     },
+     "2027-Q4": {
+      "low": -2.0,
+      "base": 0,
+      "high": 3.0
+     },
+     "2028-Q1": {
+      "low": -1.5,
+      "base": 0,
+      "high": 2.0
+     },
+     "2028-Q2": {
+      "low": -3.0,
+      "base": 0,
+      "high": 3.5
+     },
+     "2028-Q3": {
+      "low": -2.5,
+      "base": 0,
+      "high": 3.0
+     },
+     "2028-Q4": {
+      "low": -1.5,
+      "base": 0,
+      "high": 1.5
+     }
+    },
+    "composer_edit": null
+   },
+   "weather": {
+    "title": "Weather & renewables",
+    "kind": "adder",
+    "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 4,
+    "rating_reason": "Solar output up about 20% a year and a mild winter signal outweigh cold early December and hot-summer demand.",
+    "summary": "Italy keeps adding about 1 GW of solar a month and the winter outlook leans mild, though early December is cold. That eases prices, mostly in spring and summer, but the forward already prices most of it.",
+    "changes": "First view.",
+    "previous": null,
+    "direction": "flat",
+    "skew": "balanced",
+    "confidence": "medium",
+    "headline": "Weather near-neutral: mild-winter signal offset by early-December cold; 2027 solar dip is priced, summer-2028 dip looks about 2 EUR/MWh too shallow.",
+    "base_reason": "Base is 0 from 2026-12 to 2028-Q1 and in 2028-Q4. The cold spell of 7-13 Dec was forecast before the 4 Dec settlement. Beyond two weeks, weather is climatology. The C3S mild-winter signal (SEAS5 about +1.6 C vs 1991-2020) is only about +0.5 C vs the recent warm norm the market prices, worth about -1 EUR/MWh, which is too little to act on. The 2027 seasonal shape fits solar growth: on a fuel-adjusted PUN basis, Q2-27 is 12.6 pp and Q3-27 4.0 pp below Q4-27, vs 13.0-13.7 pp and 2.3-3.4 pp in 2025-26 actuals. Base is -2 in 2028-Q2 and 2028-Q3. The 2028 forward dip is shallower than history (Q2 11.0 pp, Q3 -0.5 pp below Q4) even though about 14 GW more PV will be online, including 7.7 GW of FER X PV due by end-2028. That leaves a 3-5 EUR/MWh shape gap. Half of it counts as level, because MACSE batteries (10 GWh from 2028) and hotter summers partly offset it, and illiquid quarters are often shaped from history.",
+    "key_points": [
+     "Solar is growing about 1 GW a month. Italy had 49.2 GW of PV at end-October 2026 (Terna, 23 Nov 2026), up from 43.5 GW at end-2025 after 6.4 GW was added in 2025 (Italia Solare from Terna GAUDI data). PV output is up 20.3% year to date. GSE awarded 7.7 GW of FER X PV in Dec 2025, which must be online within 36 months, so additions of about 6-8 GW a year in 2027-28 are plausible.",
+     "The forward's seasonal shape was checked against fuels (own calculation from the context pack, PUN divided by 2.21*TTF+0.64*EUA). The Q2 dip vs Q4 is 12.6 pp for 2027 and 11.0 pp for 2028, vs 13.0-13.7 pp in 2025-26. The Q3 dip is 4.0 pp for 2027 and -0.5 pp for 2028, vs 2.3-3.4 pp. 2027 is consistent with solar growth; the 2028 summer dip looks too shallow.",
+     "Batteries: Italy had 20.2 GWh / 8.6 GW of electrochemical storage at end-October 2026, of which 7.4 GWh / 2.1 GW is utility-scale (Terna). MACSE awarded 10 GWh for 2028 (Oct 2025) and 16 GWh for 2029 at 11,382 EUR/MWh-yr (24 Nov 2026), all in the South and islands. They mainly flatten intraday prices, with a small baseload effect on NORD.",
+     "Winter: C3S (10 Nov 2026) sees above-normal temperatures as highly probable in south-west Europe and likely elsewhere, with a negative-AO-like pressure pattern. SEAS5 gives about +1.6 C over Italy for DJF (Meteored). A strong El Nino is under way, with Nino3.4 about +3.7 C (WMO, 1 Dec). Near term, temperatures are below average from 7 to 13 Dec with Po Valley frost and fog (Grazzini, 4 Dec).",
+     "Summer heat: July 2026 demand set a record at 32.5 TWh (+8.3% y/y), 1.2 C warmer than July 2025, with a 58 GW peak (Terna). Even so, the fuel-adjusted IT-NORD price was lower (0.92 vs 0.95 of fuel cost) because PV rose 20.6%. A 1-in-5 hot summer adds about 1 GW to Q3 load, or about +4 to +6 EUR/MWh.",
+     "Sensitivity (own regression on the 24 months in the context pack): the fuel-adjusted IT-NORD residual moves about 2 EUR/MWh per GW of residual load, about 1.6% of fuel cost per GW, so about 3-3.6 EUR/MWh per GW at 2027 fuel levels. Wind is 14.1 GW, mostly in the South; Oct output was -20% y/y, and the effect on NORD is weak (coefficient about 0)."
+    ],
+    "risks_up": [
+     "Cold, still, foggy spells in late Dec to Feb (Po Valley inversion, low wind and solar) with evening peaks above gas-set levels.",
+     "Hot Jul-Aug 2027/2028 like 2026: +1 C means about +1.5 GW of peak-month load and tighter evening hours.",
+     "Slower PV connections (grid queues, Aree Idonee disputes, Conto Energia cuts) or a fast BESS build that lifts midday prices."
+    ],
+    "risks_down": [
+     "A mild, wet El Nino winter with Mediterranean cyclones (more wind in the South, lower heating load).",
+     "A sunny spring plus PV additions above 1.2 GW a month (FER X wave), giving deeper Apr-Jun midday troughs.",
+     "A cool summer, or batteries lagging solar so that more midday hours price near zero."
+    ],
+    "watch": [
+     "C3S December issue (about 10 Dec) and MeteoAM monthly outlook: a cold January-February signal for northern Italy would raise 2027-Q1 to +2 base / +7 high.",
+     "Terna monthly PV additions: above 1.2 GW a month through H1-2027 would set the 2027-Q2/Q3 base to -2; below 0.5 GW a month would set the 2028 base back to 0.",
+     "Utility-scale BESS in Terna data: above 5 GW by end-2027 would narrow the 2028 summer down-skew.",
+     "Realised fuel-adjusted PUN discount in Apr-May 2027: above 20% of fuel cost (vs about 17% in 2025-26) would set the 2028-Q2/Q3 base to -4."
+    ],
+    "sources": [
+     {
+      "title": "Seasonal forecasts (C3S multi-system, issued 10 Nov 2026, DJF 2026-27)",
+      "publisher": "Copernicus Climate Change Service (ECMWF)",
+      "date": "2026-11-10",
+      "url": "https://climate.copernicus.eu/seasonal-forecasts"
+     },
+     {
+      "title": "Global Seasonal Climate Update for December 2026 - February 2027",
+      "publisher": "WMO",
+      "date": "2026-12-01",
+      "url": "https://wmo.int/ar/node/39321"
+     },
+     {
+      "title": "Copernicus aggiorna le previsioni per l'inverno: anomalia di +1,6 C tra dicembre e febbraio in Italia (news; Italy SEAS5 figure not in C3S text)",
+      "publisher": "ilMeteo.net / Meteored",
+      "date": "2026-11-14",
+      "url": "https://www.ilmeteo.net/notizie/previsioni/copernicus-aggiorna-le-previsioni-per-l-inverno-anomalia-di-1-6-c-tra-dicembre-e-febbraio-in-italia.html"
+     },
+     {
+      "title": "Freddo precoce (outlook 7-13 Dec 2026; meteorologist column, no primary source found)",
+      "publisher": "Internazionale (F. Grazzini)",
+      "date": "2026-12-04",
+      "url": "https://www.internazionale.it/notizie/federico-grazzini/2026/12/04/freddo-precoce"
+     },
+     {
+      "title": "Terna: consumi elettrici stazionari a ottobre (Terna Oct 2026 data, relayed; terna.it not reachable)",
+      "publisher": "Teleborsa / Borsa Italiana",
+      "date": "2026-11-23",
+      "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/economia/terna-consumi-elettrici-stazionari-a-ottobre-157_2026-11-23_TLB.html?lang=it"
+     },
+     {
+      "title": "Domanda elettrica Italia luglio 2026: record 32,5 TWh (Terna monthly report, relayed)",
+      "publisher": "Rinnovabili.it",
+      "date": "2026-08-26",
+      "url": "https://www.rinnovabili.it/energia/infrastrutture/domanda-elettrica-italia-luglio-2026-terna-record-325-twh/"
+     },
+     {
+      "title": "Report Q4 2025 fotovoltaico (Terna GAUDI data)",
+      "publisher": "Italia Solare",
+      "date": "2026-02-07",
+      "url": "https://www.italiasolare.eu/wp-content/uploads/2026/02/20260130_report-q4-fotovoltaico_final-1.pdf"
+     },
+     {
+      "title": "Graduatorie FER X (GSE rankings: 7,697.6 MW PV, 939.4 MW wind, 36-month deadline)",
+      "publisher": "Rinnovabili.it (GSE results)",
+      "date": "2025-12-01",
+      "url": "https://www.rinnovabili.it/energia/fotovoltaico/graduatorie-fer-x/"
+     },
+     {
+      "title": "Italy's second MACSE auction clears 12% lower than first (Terna results 24 Nov 2026)",
+      "publisher": "Energy-Storage.news",
+      "date": "2026-11-25",
+      "url": "https://www.energy-storage.news/italys-second-macse-auction-clears-12-lower-than-first-enel-bw-ess-a2a-and-field-among-winners/"
+     },
+     {
+      "title": "Terna: conclusa la prima asta MACSE, assegnati 10 GWh di capacita di accumulo",
+      "publisher": "Teleborsa",
+      "date": "2025-10-01",
+      "url": "https://www.teleborsa.it/News/2025/10/01/terna-conclusa-la-prima-asta-macse-assegnati-10-gwh-di-capacita-di-accumulo-di-energia-155.html"
+     }
+    ],
+    "periods": {
+     "2026-12": {
+      "low": -3,
+      "base": 0,
+      "high": 4
+     },
+     "2027-Q1": {
+      "low": -5,
+      "base": 0,
+      "high": 5
+     },
+     "2027-Q2": {
+      "low": -6,
+      "base": 0,
+      "high": 4
+     },
+     "2027-Q3": {
+      "low": -4,
+      "base": 0,
+      "high": 6
+     },
+     "2027-Q4": {
+      "low": -3,
+      "base": 0,
+      "high": 4
+     },
+     "2028-Q1": {
+      "low": -5,
+      "base": 0,
+      "high": 5
+     },
+     "2028-Q2": {
+      "low": -8,
+      "base": -2,
+      "high": 3
+     },
+     "2028-Q3": {
+      "low": -7,
+      "base": -2,
+      "high": 4
+     },
+     "2028-Q4": {
+      "low": -3,
+      "base": 0,
+      "high": 3
+     }
+    },
+    "composer_edit": "Accepted. The -2 \u20ac/MWh in 2028-Q2/Q3 rests on a shape argument for illiquid 2028 quarters; treat it as low confidence and revisit when the 2028 quarters trade more."
+   },
+   "supply": {
+    "title": "Nuclear & supply",
+    "kind": "adder",
+    "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 3,
+    "rating_reason": "French nuclear near normal (48.5 GW winter, guidance unchanged) and Swiss units all running; only mildly weaker than last winter.",
+    "summary": "French nuclear is running close to normal this winter, slightly below last year, and all Swiss reactors are online. Supply is not pushing Italy North prices much either way, but outages, strikes or summer heat could lift them.",
+    "changes": "First view.",
+    "previous": null,
+    "direction": "flat",
+    "skew": "up",
+    "confidence": "medium",
+    "headline": "French nuclear ~48.5 GW this winter and full Swiss nuclear are priced; risk is skewed up via outages, strikes and summer heat curtailments.",
+    "base_reason": "Base is 0 in every period. The weaker French winter (RTE: 48.5 GW average Nov-Mar vs 50.5 GW last winter, published 18 Nov), Flamanville 3 offline until Sep 2027, EDF's unchanged 350-370 TWh range for 2026-27 and all Swiss units running were public well before the 4 Dec forward settlement, so they are already in the price. I found no announced Italy North thermal outage or retirement big enough to move the forward. The range is skewed up because the northern border is congested most hours: extra French supply above the border capacity barely lowers IT-NORD, but a French or Swiss shortfall cuts imports in exactly the cold or hot hours when Italy needs them. Interconnector capacity belongs to the demand/grid agent; RTE expects good interconnection availability this winter, and I assume no change.",
+    "key_points": [
+     "EDF guidance is 350-370 TWh for 2026 and 2027 and 345-375 TWh for 2028. It was set on 18 Dec 2025 and kept in the H1 results on 31 Jul 2026. The wider 2028 range reflects 1300 MW ten-year inspections starting in 2026 and uncertainty over modulation.",
+     "EDF's French nuclear output was 27.6 TWh in Oct 2026, 9.2% below Oct 2025 (30.4 TWh). Output for Jan-Oct was 299.5 TWh, flat on the year (EDF monthly data, 9 Nov 2026). That puts 2026 inside the guidance range, but the autumn was weak.",
+     "RTE's winter outlook (18 Nov 2026, forecast as of 13 Nov) has nuclear availability averaging 48.5 GW Nov-Mar, against 50.5 GW last winter, and about 54 GW in Jan 2027 against 55.5 GW. Flamanville 3 (1.6 GW) is out from 26 Sep 2026 to Sep 2027. French reservoirs are below 50%, against a ten-year average of about 70%.",
+     "Summer heat is a real Q3 risk. In the June-July 2026 heatwaves EDF shut 3 reactors and ran 9 at reduced power (EDF, 31 Jul 2026). Beznau ran at reduced power from May 2026 because the Aare was too warm, with units shut at times in June-August; both units were back on 28 Aug 2026 (Axpo).",
+     "All Swiss nuclear plants are running this winter. G\u00f6sgen (1,010 MW) restarted on 23 Mar 2026 after about 10 months offline (SRF, news). Beznau 2 closes in 2032 and Beznau 1 in 2033 (Axpo decision of Dec 2024, via WNA 23 Oct 2026), both after this forecast's horizon.",
+     "In the context pack, IT-NORD was on average 61.5 EUR/MWh above France over Dec-25 to Nov-26. The gap narrows to 33-47 in Dec and Jan, and fell to 41.1 in Nov-26 from 69.6 in Oct as French prices rose. IT-NORD and Switzerland were within about 2 EUR/MWh of each other from Nov to Feb, because Switzerland couples with Italy in winter. A congested border keeps the gap, and IT-NORD is set by its own gas plants."
+    ],
+    "risks_up": [
+     "Unplanned French outages, a repeat of a generic defect (like the 2022 stress corrosion), or delayed returns from the 1300 MW ten-year inspections push availability below RTE's 48.5 GW.",
+     "EDF strikes in winter. RTE notes that social action can reduce nuclear output.",
+     "Flamanville 3 returns after Sep 2027, or EDF cuts its 2027 or 2028 range.",
+     "Summer river-temperature limits on the Rh\u00f4ne and Garonne and on the Aare (Beznau) cut exports in Q3, when Italy North cooling demand peaks.",
+     "Italian CCGT outages in the North during cold or heat peaks, or low Po flows limiting cooling water for northern thermal plants."
+    ],
+    "risks_down": [
+     "EDF beats its guidance, as it did in 2025, and France exports more in the hours when the border is not congested.",
+     "Outages in the 1300 MW inspection programme or at Flamanville 3 finish early.",
+     "The government restarts the standby Brindisi and Civitavecchia coal plants by decree, which lowers southern prices and, a little, the North (Climate Home News, 9 Apr 2026, news)."
+    ],
+    "watch": [
+     "French nuclear availability in Jan 2027 (EDF REMIT / ENTSO-E). Below about 51 GW against RTE's ~54 GW, I would move the Q1-27 base to about +3 EUR/MWh.",
+     "EDF monthly output for Nov-Dec 2026. If it runs more than 5% below 2025, or full-year 2026 lands under 355 TWh, I would widen the high side for 2027.",
+     "Flamanville 3's restart date or EDF's December 2026 guidance update. A slip past Sep 2027, or a 2027 range below 350 TWh, would raise the Q4-27 base.",
+     "Monthly IT-NORD minus France gap. Below 25 EUR/MWh in a winter month would signal French tightness passing through to IT-NORD."
+    ],
+    "sources": [
+     {
+      "title": "Estimated nuclear generation in France",
+      "publisher": "EDF",
+      "date": "2025-12-18",
+      "url": "https://www.edf.fr/en/the-edf-group/dedicated-sections/journalists/all-press-releases/estimated-nuclear-generation-in-france"
+     },
+     {
+      "title": "Communiqu\u00e9 de presse des r\u00e9sultats semestriels 2026",
+      "publisher": "EDF",
+      "date": "2026-07-31",
+      "url": "https://www.edf.fr/sites/groupe/files/epresspack/14088/Communique-de-presse-des-resultats-semestrels-2026.pdf"
+     },
+     {
+      "title": "Operational performance: nuclear generation (monthly output)",
+      "publisher": "EDF",
+      "date": "2026-11-09",
+      "url": "https://www.edf.fr/en/the-edf-group/dedicated-sections/investors-shareholders/financial-and-extra-financial-performance/nuclear-generation"
+     },
+     {
+      "title": "Perspectives pour le syst\u00e8me \u00e9lectrique pour l'hiver 2026-2027 (synth\u00e8se)",
+      "publisher": "RTE",
+      "date": "2026-11-18",
+      "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-18-synthese-passage-hiver-2026-2027.pdf"
+     },
+     {
+      "title": "Hiver 2026-2027 : le syst\u00e8me \u00e9lectrique fran\u00e7ais aborde la saison froide avec confiance",
+      "publisher": "RTE",
+      "date": "2026-11-18",
+      "url": "https://www.rte-france.com/actualites/2026-11-18-hiver-2026-2027"
+     },
+     {
+      "title": "Beznau nuclear power plant: both units back on grid",
+      "publisher": "Axpo",
+      "date": "2026-08-28",
+      "url": "https://www.axpo.com/ch/en/newsroom/media-releases/2026/beznau-nuclear-power-plant--both-units-back-on-grid.html"
+     },
+     {
+      "title": "Nuclear Power in Switzerland (country profile, cites Axpo's Dec 2024 Beznau closure decision)",
+      "publisher": "World Nuclear Association",
+      "date": "2026-10-23",
+      "url": "https://world-nuclear.org/Information-Library/Country-Profiles/Countries-O-S/Switzerland"
+     },
+     {
+      "title": "Nach Unterbruch am Netz: AKW G\u00f6sgen startet nach zehn Monaten Pause (news; operator release not read)",
+      "publisher": "SRF",
+      "date": "2026-03-23",
+      "url": "https://www.srf.ch/news/schweiz/nach-unterbruch-am-netz-akw-goesgen-startet-nach-zehn-monaten-pause"
+     },
+     {
+      "title": "Italy pushes coal exit back after gas prices rise (news; government text not read)",
+      "publisher": "Climate Home News",
+      "date": "2026-04-09",
+      "url": "https://climatechangenews.com/2026/04/09/italy-pushes-coal-exit-back-after-gas-prices-rise/"
+     }
+    ],
+    "periods": {
+     "2026-12": {
+      "low": -2.0,
+      "base": 0,
+      "high": 4.0
+     },
+     "2027-Q1": {
+      "low": -2.5,
+      "base": 0,
+      "high": 6.0
+     },
+     "2027-Q2": {
+      "low": -1.5,
+      "base": 0,
+      "high": 3.0
+     },
+     "2027-Q3": {
+      "low": -1.5,
+      "base": 0,
+      "high": 4.5
+     },
+     "2027-Q4": {
+      "low": -2.0,
+      "base": 0,
+      "high": 4.5
+     },
+     "2028-Q1": {
+      "low": -2.0,
+      "base": 0,
+      "high": 4.5
+     },
+     "2028-Q2": {
+      "low": -1.0,
+      "base": 0,
+      "high": 2.0
+     },
+     "2028-Q3": {
+      "low": -1.0,
+      "base": 0,
+      "high": 3.0
+     },
+     "2028-Q4": {
+      "low": -1.5,
+      "base": 0,
+      "high": 3.0
+     }
+    },
+    "composer_edit": null
+   },
+   "demand": {
+    "title": "Demand, grid & policy",
+    "kind": "adder",
+    "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 4,
+    "rating_reason": "The January gas-for-power cap should cut prices by about 15 EUR/MWh; demand is flat and grid unchanged.",
+    "summary": "From January, Italy will pay gas plants part of their fuel cost above 58.9 EUR/MWh, which should lower Italy North prices by roughly 15 EUR/MWh. Demand is flat and industry weak, so nothing else pushes prices up.",
+    "changes": "First view.",
+    "previous": null,
+    "direction": "flat",
+    "skew": "balanced",
+    "confidence": "medium",
+    "headline": "Italy's 58.9 EUR/MWh gas-for-power cap (decree in force, EU approval pending) looks roughly priced; start timing drives the range.",
+    "base_reason": "Base 0 in every period. The one policy that matters, the DL 207/2026 gas-cost reimbursement from 1 Jan 2027, was public from 9 Nov and the forward appears to price it: the IT-NORD anchor moves from +3 EUR/MWh above fuel fundamentals in Dec-26 (pre-cap) to -17 in Q1-27, close to the minister's ~15 EUR/MWh average cut. My own rough estimate of the expected Q1-27 effect (option value at forward TTF x 50-70% pass-through x ~80% chance of on-time EU approval) is ~-15 to -25, too close to the priced level to call a mispricing. Grid (no new northern interconnector before 2028) and structural demand (flat in weather-neutral months) give no reason to move off 0. NOTE FOR COMPOSER: the cap is non-linear in TTF. While active (Jan-27 to about Jun-28), TTF above 58.9 is partly neutralised: my estimate is IT-NORD rises only ~0.7-1.1 EUR/MWh (not 2.21) per 1 EUR/MWh of TTF above 58.9. Apply this to the gas agent's high case; my adders assume TTF at the forward.",
+    "key_points": [
+     "DL 207/2026 (GU n.265, 13 Nov 2026, in force 14 Nov) caps each day's reimbursement to gas plants at max(previous-day TTF spot - 58.9, 0) EUR/MWh, for at most 18 months with a gradual return to market prices; plants must pass it into offers and it shrinks when they are not marginal (Normattiva; WFW 1 Dec 2026).",
+     "At the Q1-27 TTF forward of 78.89 the gap is ~20 EUR/MWh of gas, i.e. up to ~44 EUR/MWh on IT-NORD at the pack's 2.21 sensitivity; the funding charge sits on grid withdrawals, outside the day-ahead price (WFW 1 Dec 2026; context pack).",
+     "Minister Pichetto Fratin expects about -15 EUR/MWh on average from January (Il Sole 24 Ore, 9 Nov 2026); the forward anchor already sits 17 EUR/MWh below fuel fundamentals in Q1-27 vs +3 in Dec-26 (context pack, EEX 4 Dec 2026).",
+     "EU Art. 108(3) state-aid approval is still required after a preliminary deal on 19 Oct 2026 (Argus; WFW 1 Dec 2026); the Middle East state-aid framework (METSAF) now runs only to 30 Jun 2027 (Teleborsa, 26 Nov 2026), so H2-27 legal cover is a risk.",
+     "Demand: Oct-26 Italian demand 25.8 TWh, +0.4% y/y (North +0.1%); Jan-Oct +4.7% mostly from hot months; net imports 13.7% of demand with imports -6.2% (Terna data via Teleborsa, 23 Nov 2026). Industry weak: Sep-26 output -0.1% y/y, Q3 -0.4% q/q, chemicals -8.3% y/y (ISTAT, 11 Nov 2026).",
+     "Grid: Terna's 2025 Development Plan puts no new northern-border interconnector (FR/CH/AT/SI) before 2028; GRITA2 first phase 2033-35. EU energy-security regulation COM(2026) 1150 is only a proposal (Council doc 16792/26, 2 Dec 2026)."
+    ],
+    "risks_up": [
+     "EU approval or ARERA rules late: each month the cap starts after 1 Jan removes roughly a third of the Q1-27 discount the forward prices (~+6 EUR/MWh per month).",
+     "Parliament raises the 58.9 threshold or shortens the duration when converting DL 207/2026 (deadline 12 Jan 2027).",
+     "METSAF not extended past 30 Jun 2027, ending the cap early and unwinding any H2-27 discount.",
+     "Export leakage: a cheaper IT-NORD exports more to CH/AT/SI and cuts imports, eroding the price cut.",
+     "Faster structural load growth from Lombardy data centres and electrification in 2028."
+    ],
+    "risks_down": [
+     "Full pass-through of the reimbursement into day-ahead offers (offer obligation plus clawback) gives a Q1-27 cut nearer 30-40 EUR/MWh than the ~17 priced.",
+     "ARERA guidelines on economic capacity withholding (due 14 Dec 2026) tighten bidding by renewables.",
+     "Further industrial demand destruction (chemicals already -8.3% y/y).",
+     "Extension or new intervention if gas stays above the threshold into 2028."
+    ],
+    "watch": [
+     "Commission state-aid decision and ARERA implementing deliberation: if the start slips past 1 Feb 2027, move Q1-27 base to about +6 to +10.",
+     "Conversion law of DL 207/2026 by 12 Jan 2027: any threshold above 58.9 or duration below 18 months raises the Q1-Q2 2027 adder.",
+     "METSAF review in spring 2027: no extension past 30 Jun 2027 means +3 to +5 on H2-27 base.",
+     "Terna monthly North demand, weather-adjusted: three months beyond +/-2% y/y shifts the 2028 base by about +/-2."
+    ],
+    "sources": [
+     {
+      "title": "Decreto-legge 13 novembre 2026, n. 207 (Bollette bis), consolidated text",
+      "publisher": "Normattiva / Gazzetta Ufficiale",
+      "date": "2026-11-13",
+      "url": "https://www.normattiva.it/eli/id/2026/11/13/26G00227/CONSOLIDATED/20261114"
+     },
+     {
+      "title": "Italy's Bollette Bis decree: a cost-of-gas price cap and new rules for energy producers",
+      "publisher": "Watson Farley & Williams (law firm)",
+      "date": "2026-12-01",
+      "url": "https://www.wfw.com/articles/italys-bollette-bis-decree-a-cost-of-gas-price-cap-and-new-rules-for-energy-producers/"
+     },
+     {
+      "title": "Italy approves temporary gas-for-power price cap at 58.90/MWh (news)",
+      "publisher": "S&P Global Commodity Insights",
+      "date": "2026-11-10",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/111026-italy-approves-temporary-gas-for-power-price-cap-at-5890mwh"
+     },
+     {
+      "title": "Decreto bollette bis, via libera del Cdm al tetto al prezzo del gas (news; minister's -15 EUR/MWh estimate)",
+      "publisher": "Il Sole 24 Ore",
+      "date": "2026-11-09",
+      "url": "https://en.ilsole24ore.com/art/decreto-bollette-bis-via-libera-cdm-tetto-prezzo-gas-AJVedJAC"
+     },
+     {
+      "title": "Gas, cosi si calcola il tetto al prezzo con il nuovo decreto bollette (news; threshold derivation)",
+      "publisher": "ItaliaOggi",
+      "date": "2026-11-11",
+      "url": "https://www.italiaoggi.it/diritto-e-fisco/diritto-e-impresa/gas-cosi-si-calcola-il-tetto-al-prezzo-con-il-nuovo-decreto-bollette-vmu7tr7z"
+     },
+     {
+      "title": "Italy reaches deal with EU on gas cap for power output (news)",
+      "publisher": "Argus Media",
+      "date": "2026-10-19",
+      "url": "https://www.argusmedia.com/de/news-and-insights/latest-market-news/2892677-italy-reaches-deal-with-eu-on-gas-cap-for-power-output"
+     },
+     {
+      "title": "UE, aiuti di Stato per la crisi in Medio Oriente prorogati fino a giugno 2027 (news; Commission decision not fetched)",
+      "publisher": "Teleborsa",
+      "date": "2026-11-26",
+      "url": "https://www.teleborsa.it/AMP/News/2026/11/26/ue-aiuti-di-stato-per-la-crisi-in-medio-oriente-prorogati-fino-a-giugno-2027-21.html"
+     },
+     {
+      "title": "Terna: consumi elettrici stazionari a ottobre (news relaying Terna monthly data; Terna release not fetched)",
+      "publisher": "Teleborsa",
+      "date": "2026-11-23",
+      "url": "https://www.teleborsa.it/DettaglioNews/157_2026-11-23_TLB/Terna-consumi-elettrici-stazionari-a-ottobre.html"
+     },
+     {
+      "title": "Produzione industriale, settembre 2026",
+      "publisher": "ISTAT",
+      "date": "2026-11-11",
+      "url": "https://www.istat.it/comunicato-stampa/produzione-industriale-settembre-2026/"
+     },
+     {
+      "title": "Piano di Sviluppo 2025 - Overview (exact publication day not shown; plan year 2025)",
+      "publisher": "Terna (hosted by ARERA)",
+      "date": "2025-01-01",
+      "url": "https://arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"
+     },
+     {
+      "title": "Proposal for a Regulation on strengthening energy security in the electricity and gas sectors, COM(2026) 1150 (cover note 16792/26)",
+      "publisher": "Council of the EU",
+      "date": "2026-12-02",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-16792-2026-INIT/en/pdf"
+     },
+     {
+      "title": "Brussels seeks power to order electricity demand cuts in energy crisis (news; draft only)",
+      "publisher": "Euronews",
+      "date": "2026-09-22",
+      "url": "https://www.euronews.com/2026/09/22/brussels-seeks-power-to-order-electricity-demand-cuts-in-energy-crisis"
+     }
+    ],
+    "periods": {
+     "2026-12": {
+      "low": -3,
+      "base": 0,
+      "high": 3
+     },
+     "2027-Q1": {
+      "low": -14,
+      "base": 0,
+      "high": 12
+     },
+     "2027-Q2": {
+      "low": -8,
+      "base": 0,
+      "high": 9
+     },
+     "2027-Q3": {
+      "low": -6,
+      "base": 0,
+      "high": 8
+     },
+     "2027-Q4": {
+      "low": -5,
+      "base": 0,
+      "high": 6
+     },
+     "2028-Q1": {
+      "low": -5,
+      "base": 0,
+      "high": 5
+     },
+     "2028-Q2": {
+      "low": -4,
+      "base": 0,
+      "high": 4
+     },
+     "2028-Q3": {
+      "low": -4,
+      "base": 0,
+      "high": 5
+     },
+     "2028-Q4": {
+      "low": -4,
+      "base": 0,
+      "high": 5
+     }
+    },
+    "composer_edit": null
+   }
+  }
+ },
+ "gas_input": {
+  "present": true,
+  "private": false,
+  "months": 24,
+  "first": "2027-01"
+ },
+ "tiles": [
+  {
+   "label": "This month \u00b7 2026-12",
+   "base": 241.62,
+   "optimistic": 230.32,
+   "conservative": 259.16,
+   "forward_pun": 235.55,
+   "forward_nord": 235.74
+  },
+  {
+   "label": "Next month \u00b7 2027-01",
+   "base": 215.99,
+   "optimistic": 190.22,
+   "conservative": 242.62,
+   "forward_pun": 217.92,
+   "forward_nord": 218.7
+  },
+  {
+   "label": "Next quarter \u00b7 2027-Q1",
+   "base": 201.91,
+   "optimistic": 173.25,
+   "conservative": 227.15,
+   "forward_pun": 202.79,
+   "forward_nord": 203.61
+  },
+  {
+   "label": "Cal-27",
+   "base": 173.91,
+   "optimistic": 148.2,
+   "conservative": 195.98,
+   "forward_pun": 166.07,
+   "forward_nord": 166.71
+  },
+  {
+   "label": "Cal-28",
+   "base": 150.98,
+   "optimistic": 132.07,
+   "conservative": 188.61,
+   "forward_pun": 123.81,
+   "forward_nord": 124.44
+  }
+ ],
+ "history": [
+  {
+   "month": "2023-12",
+   "actual": 115.77,
+   "pun": 115.43,
+   "ttf": 34.93,
+   "eua": 71.35,
+   "days": 31
+  },
+  {
+   "month": "2024-01",
+   "actual": 99.34,
+   "pun": 99.15,
+   "ttf": 29.93,
+   "eua": 65.65,
+   "days": 31
+  },
+  {
+   "month": "2024-02",
+   "actual": 87.91,
+   "pun": 87.6,
+   "ttf": 25.64,
+   "eua": 55.78,
+   "days": 29
+  },
+  {
+   "month": "2024-03",
+   "actual": 89.43,
+   "pun": 88.82,
+   "ttf": 26.68,
+   "eua": 58.02,
+   "days": 31
+  },
+  {
+   "month": "2024-04",
+   "actual": 87.28,
+   "pun": 86.76,
+   "ttf": 29.03,
+   "eua": 64.16,
+   "days": 30
+  },
+  {
+   "month": "2024-05",
+   "actual": 94.16,
+   "pun": 94.85,
+   "ttf": 31.54,
+   "eua": 71.21,
+   "days": 31
+  },
+  {
+   "month": "2024-06",
+   "actual": 101.39,
+   "pun": 103.18,
+   "ttf": 34.16,
+   "eua": 68.31,
+   "days": 30
+  },
+  {
+   "month": "2024-07",
+   "actual": 107.61,
+   "pun": 112.24,
+   "ttf": 32.18,
+   "eua": 67.09,
+   "days": 31
+  },
+  {
+   "month": "2024-08",
+   "actual": 124.47,
+   "pun": 128.44,
+   "ttf": 37.74,
+   "eua": 70.45,
+   "days": 31
+  },
+  {
+   "month": "2024-09",
+   "actual": 115.78,
+   "pun": 117.08,
+   "ttf": 36.25,
+   "eua": 64.95,
+   "days": 30
+  },
+  {
+   "month": "2024-10",
+   "actual": 114.42,
+   "pun": 116.65,
+   "ttf": 40.13,
+   "eua": 63.62,
+   "days": 31
+  },
+  {
+   "month": "2024-11",
+   "actual": 130.67,
+   "pun": 130.88,
+   "ttf": 44.13,
+   "eua": 67.39,
+   "days": 30
+  },
+  {
+   "month": "2024-12",
+   "actual": 135.34,
+   "pun": 135.02,
+   "ttf": 44.89,
+   "eua": 67.19,
+   "days": 31
+  },
+  {
+   "month": "2025-01",
+   "actual": 143.32,
+   "pun": 142.99,
+   "ttf": 48.52,
+   "eua": 76.19,
+   "days": 31
+  },
+  {
+   "month": "2025-02",
+   "actual": 150.56,
+   "pun": 150.34,
+   "ttf": 50.66,
+   "eua": 75.47,
+   "days": 28
+  },
+  {
+   "month": "2025-03",
+   "actual": 121.2,
+   "pun": 120.44,
+   "ttf": 41.54,
+   "eua": 68.62,
+   "days": 31
+  },
+  {
+   "month": "2025-04",
+   "actual": 100.27,
+   "pun": 99.83,
+   "ttf": 34.93,
+   "eua": 64.33,
+   "days": 30
+  },
+  {
+   "month": "2025-05",
+   "actual": 93.79,
+   "pun": 93.55,
+   "ttf": 34.91,
+   "eua": 70.25,
+   "days": 31
+  },
+  {
+   "month": "2025-06",
+   "actual": 110.3,
+   "pun": 111.77,
+   "ttf": 36.28,
+   "eua": 72.2,
+   "days": 30
+  },
+  {
+   "month": "2025-07",
+   "actual": 112.64,
+   "pun": 113.06,
+   "ttf": 33.28,
+   "eua": 70.34,
+   "days": 31
+  },
+  {
+   "month": "2025-08",
+   "actual": 107.38,
+   "pun": 108.79,
+   "ttf": 32.1,
+   "eua": 71.31,
+   "days": 31
+  },
+  {
+   "month": "2025-09",
+   "actual": 107.49,
+   "pun": 109.07,
+   "ttf": 31.96,
+   "eua": 75.81,
+   "days": 30
+  },
+  {
+   "month": "2025-10",
+   "actual": 112.15,
+   "pun": 110.93,
+   "ttf": 31.94,
+   "eua": 78.31,
+   "days": 31
+  },
+  {
+   "month": "2025-11",
+   "actual": 118.25,
+   "pun": 117.01,
+   "ttf": 30.44,
+   "eua": 81.05,
+   "days": 30
+  },
+  {
+   "month": "2025-12",
+   "actual": 115.5,
+   "pun": 115.45,
+   "ttf": 27.64,
+   "eua": 84.19,
+   "days": 31
+  },
+  {
+   "month": "2026-01",
+   "actual": 133.8,
+   "pun": 132.56,
+   "ttf": 34.62,
+   "eua": 86.19,
+   "days": 31
+  },
+  {
+   "month": "2026-02",
+   "actual": 115.89,
+   "pun": 114.3,
+   "ttf": 32.78,
+   "eua": 73.57,
+   "days": 28
+  },
+  {
+   "month": "2026-03",
+   "actual": 144.12,
+   "pun": 143.31,
+   "ttf": 51.99,
+   "eua": 68.72,
+   "days": 31
+  },
+  {
+   "month": "2026-04",
+   "actual": 121.06,
+   "pun": 119.38,
+   "ttf": 45.12,
+   "eua": 72.62,
+   "days": 30
+  },
+  {
+   "month": "2026-05",
+   "actual": 122.53,
+   "pun": 119.22,
+   "ttf": 46.87,
+   "eua": 75.04,
+   "days": 31
+  },
+  {
+   "month": "2026-06",
+   "actual": 133.66,
+   "pun": 132.47,
+   "ttf": 44.6,
+   "eua": 78.03,
+   "days": 30
+  },
+  {
+   "month": "2026-07",
+   "actual": 156.22,
+   "pun": 157.02,
+   "ttf": 53.74,
+   "eua": 80.4,
+   "days": 31
+  },
+  {
+   "month": "2026-08",
+   "actual": 177.1,
+   "pun": 180.05,
+   "ttf": 61.72,
+   "eua": 81.67,
+   "days": 31
+  },
+  {
+   "month": "2026-09",
+   "actual": 205.78,
+   "pun": 207.62,
+   "ttf": 75.71,
+   "eua": 85.1,
+   "days": 30
+  },
+  {
+   "month": "2026-10",
+   "actual": 235.58,
+   "pun": 230.61,
+   "ttf": 87.21,
+   "eua": 86.35,
+   "days": 31
+  },
+  {
+   "month": "2026-11",
+   "actual": 254.61,
+   "pun": 248.43,
+   "ttf": 88.25,
+   "eua": 86.07,
+   "days": 30
+  },
+  {
+   "month": "2026-12",
+   "actual": 268.97,
+   "pun": 265.54,
+   "ttf": 83.08,
+   "eua": 83.75,
+   "days": 8
+  }
+ ],
+ "forecast": [
+  {
+   "month": "2026-12",
+   "base": 241.62,
+   "optimistic": 230.32,
+   "conservative": 259.16,
+   "forward_pun": 235.55,
+   "forward_source": "month contract",
+   "nord_spread": 0.19,
+   "forward_nord": 235.74,
+   "anchor": 235.74,
+   "ttf_fwd": 83.08,
+   "eua_fwd": 84.02,
+   "fair_value": 223.32,
+   "ttf_scen": [
+    77.1,
+    81.02,
+    90.1,
+    "view"
+   ],
+   "eua_scen": [
+    81.0,
+    84.19,
+    87.0,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 17.57,
+    "solar_gw": 0.61,
+    "wind_gw": 0.07,
+    "hydro_gw": 2.11,
+    "imports_gw": 4.04,
+    "rl_gw": 10.75,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 6.12,
+    "adder": 0.0
+   },
+   "gas_cap": null,
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     14.69,
+     6.35
+    ],
+    "carbon": [
+     0.0,
+     1.11,
+     1.26
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     9.0,
+     9.0
+    ]
+   }
+  },
+  {
+   "month": "2027-01",
+   "base": 215.99,
+   "optimistic": 190.22,
+   "conservative": 242.62,
+   "forward_pun": 217.92,
+   "forward_source": "month contract",
+   "nord_spread": 0.78,
+   "forward_nord": 218.7,
+   "anchor": 218.7,
+   "ttf_fwd": 80.16,
+   "eua_fwd": 87.17,
+   "fair_value": 215.99,
+   "ttf_scen": [
+    70.0,
+    87.0,
+    105.0,
+    "user"
+   ],
+   "eua_scen": [
+    79.5,
+    87.17,
+    93.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 18.92,
+    "solar_gw": 0.56,
+    "wind_gw": 0.07,
+    "hydro_gw": 2.42,
+    "imports_gw": 4.75,
+    "rl_gw": 11.12,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 5.82,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.4
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     22.79,
+     21.53
+    ],
+    "carbon": [
+     0.0,
+     3.22,
+     3.9
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-02",
+   "base": 203.28,
+   "optimistic": 172.48,
+   "conservative": 229.35,
+   "forward_pun": 207.84,
+   "forward_source": "month contract",
+   "nord_spread": 0.9,
+   "forward_nord": 208.74,
+   "anchor": 208.74,
+   "ttf_fwd": 79.61,
+   "eua_fwd": 87.17,
+   "fair_value": 203.28,
+   "ttf_scen": [
+    60.0,
+    82.0,
+    100.0,
+    "user"
+   ],
+   "eua_scen": [
+    79.5,
+    87.17,
+    93.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 19.18,
+    "solar_gw": 0.92,
+    "wind_gw": 0.06,
+    "hydro_gw": 2.23,
+    "imports_gw": 5.87,
+    "rl_gw": 10.1,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 5.65,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.4
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     22.17,
+     27.1
+    ],
+    "carbon": [
+     0.0,
+     3.22,
+     3.9
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-03",
+   "base": 186.6,
+   "optimistic": 156.97,
+   "conservative": 209.69,
+   "forward_pun": 183.1,
+   "forward_source": "month contract",
+   "nord_spread": 0.78,
+   "forward_nord": 183.88,
+   "anchor": 183.88,
+   "ttf_fwd": 76.98,
+   "eua_fwd": 87.17,
+   "fair_value": 186.6,
+   "ttf_scen": [
+    56.54,
+    77.0,
+    93.0,
+    "user"
+   ],
+   "eua_scen": [
+    79.5,
+    87.17,
+    93.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 17.62,
+    "solar_gw": 1.54,
+    "wind_gw": 0.05,
+    "hydro_gw": 2.59,
+    "imports_gw": 5.1,
+    "rl_gw": 8.33,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 5.49,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.4
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     18.75,
+     25.82
+    ],
+    "carbon": [
+     0.0,
+     3.22,
+     3.9
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-04",
+   "base": 161.96,
+   "optimistic": 134.87,
+   "conservative": 183.63,
+   "forward_pun": 147.52,
+   "forward_source": "month contract",
+   "nord_spread": 1.06,
+   "forward_nord": 148.58,
+   "anchor": 148.58,
+   "ttf_fwd": 67.3,
+   "eua_fwd": 87.17,
+   "fair_value": 161.96,
+   "ttf_scen": [
+    51.5,
+    67.0,
+    81.8,
+    "user"
+   ],
+   "eua_scen": [
+    76.5,
+    87.17,
+    97.0,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 15.97,
+    "solar_gw": 2.11,
+    "wind_gw": 0.06,
+    "hydro_gw": 3.78,
+    "imports_gw": 4.09,
+    "rl_gw": 5.95,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 5.15,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.4
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     16.15,
+     22.29
+    ],
+    "carbon": [
+     0.0,
+     5.0,
+     5.43
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-05",
+   "base": 156.06,
+   "optimistic": 120.61,
+   "conservative": 171.5,
+   "forward_pun": 143.22,
+   "forward_source": "month contract",
+   "nord_spread": 1.78,
+   "forward_nord": 145.0,
+   "anchor": 145.0,
+   "ttf_fwd": 62.72,
+   "eua_fwd": 87.17,
+   "fair_value": 156.06,
+   "ttf_scen": [
+    44.9,
+    65.0,
+    72.0,
+    "user"
+   ],
+   "eua_scen": [
+    76.5,
+    87.17,
+    97.0,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 16.19,
+    "solar_gw": 2.3,
+    "wind_gw": 0.04,
+    "hydro_gw": 4.98,
+    "imports_gw": 3.59,
+    "rl_gw": 5.29,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 5.08,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.4
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     7.48,
+     31.46
+    ],
+    "carbon": [
+     0.0,
+     5.0,
+     5.43
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-06",
+   "base": 158.29,
+   "optimistic": 128.99,
+   "conservative": 172.78,
+   "forward_pun": 150.93,
+   "forward_source": "month contract",
+   "nord_spread": -0.14,
+   "forward_nord": 150.8,
+   "anchor": 150.8,
+   "ttf_fwd": 61.35,
+   "eua_fwd": 87.17,
+   "fair_value": 158.29,
+   "ttf_scen": [
+    46.3,
+    60.0,
+    65.1,
+    "user"
+   ],
+   "eua_scen": [
+    76.5,
+    87.17,
+    97.0,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 18.54,
+    "solar_gw": 2.61,
+    "wind_gw": 0.04,
+    "hydro_gw": 5.59,
+    "imports_gw": 3.47,
+    "rl_gw": 6.82,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.91,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.4
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     5.71,
+     24.76
+    ],
+    "carbon": [
+     0.0,
+     5.0,
+     5.43
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-07",
+   "base": 158.92,
+   "optimistic": 130.48,
+   "conservative": 177.9,
+   "forward_pun": 153.46,
+   "forward_source": "quarter 2027-Q3, shaped",
+   "nord_spread": -0.61,
+   "forward_nord": 152.86,
+   "anchor": 152.86,
+   "ttf_fwd": 60.1,
+   "eua_fwd": 87.17,
+   "fair_value": 158.92,
+   "ttf_scen": [
+    43.3,
+    55.0,
+    61.9,
+    "user"
+   ],
+   "eua_scen": [
+    74.0,
+    87.17,
+    99.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 20.34,
+    "solar_gw": 2.79,
+    "wind_gw": 0.03,
+    "hydro_gw": 4.95,
+    "imports_gw": 3.79,
+    "rl_gw": 8.78,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.65,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.3
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     11.87,
+     23.15
+    ],
+    "carbon": [
+     0.0,
+     6.27,
+     6.7
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-08",
+   "base": 158.19,
+   "optimistic": 134.36,
+   "conservative": 176.73,
+   "forward_pun": 159.37,
+   "forward_source": "quarter 2027-Q3, shaped",
+   "nord_spread": -2.18,
+   "forward_nord": 157.19,
+   "anchor": 157.19,
+   "ttf_fwd": 59.37,
+   "eua_fwd": 87.17,
+   "fair_value": 158.19,
+   "ttf_scen": [
+    47.7,
+    57.0,
+    64.6,
+    "user"
+   ],
+   "eua_scen": [
+    74.0,
+    87.17,
+    99.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 16.63,
+    "solar_gw": 2.61,
+    "wind_gw": 0.03,
+    "hydro_gw": 3.85,
+    "imports_gw": 2.53,
+    "rl_gw": 7.61,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.76,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.3
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     11.27,
+     17.79
+    ],
+    "carbon": [
+     0.0,
+     6.27,
+     6.7
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-09",
+   "base": 161.51,
+   "optimistic": 142.45,
+   "conservative": 184.44,
+   "forward_pun": 155.5,
+   "forward_source": "quarter 2027-Q3, shaped",
+   "nord_spread": -1.71,
+   "forward_nord": 153.79,
+   "anchor": 153.79,
+   "ttf_fwd": 58.73,
+   "eua_fwd": 87.17,
+   "fair_value": 161.51,
+   "ttf_scen": [
+    50.1,
+    56.0,
+    67.0,
+    "user"
+   ],
+   "eua_scen": [
+    74.0,
+    87.17,
+    99.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 18.03,
+    "solar_gw": 1.87,
+    "wind_gw": 0.03,
+    "hydro_gw": 3.63,
+    "imports_gw": 3.73,
+    "rl_gw": 8.78,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.71,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.3
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     16.95,
+     11.67
+    ],
+    "carbon": [
+     0.0,
+     6.27,
+     6.7
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-10",
+   "base": 168.18,
+   "optimistic": 148.88,
+   "conservative": 191.37,
+   "forward_pun": 156.34,
+   "forward_source": "quarter 2027-Q4, shaped",
+   "nord_spread": 3.1,
+   "forward_nord": 159.44,
+   "anchor": 159.44,
+   "ttf_fwd": 57.1,
+   "eua_fwd": 87.17,
+   "fair_value": 168.18,
+   "ttf_scen": [
+    53.3,
+    59.0,
+    71.0,
+    "user"
+   ],
+   "eua_scen": [
+    72.0,
+    87.17,
+    101.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 17.5,
+    "solar_gw": 1.23,
+    "wind_gw": 0.04,
+    "hydro_gw": 3.65,
+    "imports_gw": 3.78,
+    "rl_gw": 8.8,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.88,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.3
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     16.63,
+     11.22
+    ],
+    "carbon": [
+     0.0,
+     7.29,
+     7.72
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-11",
+   "base": 181.44,
+   "optimistic": 160.76,
+   "conservative": 207.87,
+   "forward_pun": 160.66,
+   "forward_source": "quarter 2027-Q4, shaped",
+   "nord_spread": 3.71,
+   "forward_nord": 164.37,
+   "anchor": 164.37,
+   "ttf_fwd": 56.89,
+   "eua_fwd": 87.17,
+   "fair_value": 181.44,
+   "ttf_scen": [
+    54.1,
+    61.0,
+    75.0,
+    "user"
+   ],
+   "eua_scen": [
+    72.0,
+    87.17,
+    101.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 18.52,
+    "solar_gw": 0.87,
+    "wind_gw": 0.06,
+    "hydro_gw": 2.69,
+    "imports_gw": 4.09,
+    "rl_gw": 10.81,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.95,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.3
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     20.51,
+     13.12
+    ],
+    "carbon": [
+     0.0,
+     7.29,
+     7.72
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2027-12",
+   "base": 178.3,
+   "optimistic": 158.87,
+   "conservative": 205.94,
+   "forward_pun": 159.43,
+   "forward_source": "quarter 2027-Q4, shaped",
+   "nord_spread": 0.19,
+   "forward_nord": 159.61,
+   "anchor": 159.61,
+   "ttf_fwd": 56.9,
+   "eua_fwd": 87.17,
+   "fair_value": 178.3,
+   "ttf_scen": [
+    53.5,
+    59.0,
+    74.0,
+    "user"
+   ],
+   "eua_scen": [
+    72.0,
+    87.17,
+    101.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 17.57,
+    "solar_gw": 0.68,
+    "wind_gw": 0.07,
+    "hydro_gw": 2.11,
+    "imports_gw": 4.04,
+    "rl_gw": 10.68,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.88,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.3
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     21.9,
+     11.41
+    ],
+    "carbon": [
+     0.0,
+     7.29,
+     7.72
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-01",
+   "base": 188.62,
+   "optimistic": 158.36,
+   "conservative": 215.32,
+   "forward_pun": 166.75,
+   "forward_source": "quarter 2028-Q1, shaped",
+   "nord_spread": 0.78,
+   "forward_nord": 167.53,
+   "anchor": 167.53,
+   "ttf_fwd": 55.72,
+   "eua_fwd": 90.51,
+   "fair_value": 188.62,
+   "ttf_scen": [
+    50.74,
+    63.0,
+    75.05,
+    "user"
+   ],
+   "eua_scen": [
+    73.5,
+    90.51,
+    106.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 18.92,
+    "solar_gw": 0.63,
+    "wind_gw": 0.07,
+    "hydro_gw": 2.42,
+    "imports_gw": 4.75,
+    "rl_gw": 11.05,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 5.06,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.2
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     20.31,
+     24.1
+    ],
+    "carbon": [
+     0.0,
+     8.14,
+     8.65
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-02",
+   "base": 176.03,
+   "optimistic": 157.45,
+   "conservative": 216.2,
+   "forward_pun": 159.7,
+   "forward_source": "quarter 2028-Q1, shaped",
+   "nord_spread": 0.9,
+   "forward_nord": 160.61,
+   "anchor": 160.61,
+   "ttf_fwd": 53.85,
+   "eua_fwd": 90.51,
+   "fair_value": 176.03,
+   "ttf_scen": [
+    54.43,
+    59.0,
+    80.51,
+    "user"
+   ],
+   "eua_scen": [
+    73.5,
+    90.51,
+    106.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 19.18,
+    "solar_gw": 1.03,
+    "wind_gw": 0.06,
+    "hydro_gw": 2.23,
+    "imports_gw": 5.87,
+    "rl_gw": 9.99,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.88,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.2
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     35.22,
+     9.31
+    ],
+    "carbon": [
+     0.0,
+     8.14,
+     8.65
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-03",
+   "base": 158.4,
+   "optimistic": 140.47,
+   "conservative": 196.19,
+   "forward_pun": 138.76,
+   "forward_source": "quarter 2028-Q1, shaped",
+   "nord_spread": 0.78,
+   "forward_nord": 139.55,
+   "anchor": 139.55,
+   "ttf_fwd": 52.12,
+   "eua_fwd": 90.51,
+   "fair_value": 158.4,
+   "ttf_scen": [
+    50.74,
+    55.0,
+    75.05,
+    "user"
+   ],
+   "eua_scen": [
+    73.5,
+    90.51,
+    106.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 17.62,
+    "solar_gw": 1.72,
+    "wind_gw": 0.05,
+    "hydro_gw": 2.59,
+    "imports_gw": 5.1,
+    "rl_gw": 8.15,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.65,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.2
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     32.68,
+     8.28
+    ],
+    "carbon": [
+     0.0,
+     8.14,
+     8.65
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-04",
+   "base": 140.82,
+   "optimistic": 123.17,
+   "conservative": 176.26,
+   "forward_pun": 108.82,
+   "forward_source": "quarter 2028-Q2, shaped",
+   "nord_spread": 1.06,
+   "forward_nord": 109.88,
+   "anchor": 109.88,
+   "ttf_fwd": 39.8,
+   "eua_fwd": 90.51,
+   "fair_value": 140.82,
+   "ttf_scen": [
+    47.98,
+    52.0,
+    70.96,
+    "user"
+   ],
+   "eua_scen": [
+    72.5,
+    90.51,
+    107.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 15.97,
+    "solar_gw": 2.36,
+    "wind_gw": 0.06,
+    "hydro_gw": 3.78,
+    "imports_gw": 4.09,
+    "rl_gw": 5.69,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.48,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.2
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     29.85,
+     7.25
+    ],
+    "carbon": [
+     0.0,
+     8.64,
+     9.16
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-05",
+   "base": 128.52,
+   "optimistic": 111.33,
+   "conservative": 162.64,
+   "forward_pun": 100.46,
+   "forward_source": "quarter 2028-Q2, shaped",
+   "nord_spread": 1.78,
+   "forward_nord": 102.23,
+   "anchor": 102.23,
+   "ttf_fwd": 35.72,
+   "eua_fwd": 90.51,
+   "fair_value": 128.52,
+   "ttf_scen": [
+    43.36,
+    47.0,
+    64.13,
+    "user"
+   ],
+   "eua_scen": [
+    72.5,
+    90.51,
+    107.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 16.19,
+    "solar_gw": 2.57,
+    "wind_gw": 0.04,
+    "hydro_gw": 4.98,
+    "imports_gw": 3.59,
+    "rl_gw": 5.01,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.2,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.2
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     28.4,
+     6.43
+    ],
+    "carbon": [
+     0.0,
+     8.64,
+     9.16
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-06",
+   "base": 125.62,
+   "optimistic": 108.64,
+   "conservative": 159.66,
+   "forward_pun": 109.7,
+   "forward_source": "quarter 2028-Q2, shaped",
+   "nord_spread": -0.14,
+   "forward_nord": 109.56,
+   "anchor": 109.56,
+   "ttf_fwd": 34.72,
+   "eua_fwd": 90.51,
+   "fair_value": 125.62,
+   "ttf_scen": [
+    38.75,
+    42.0,
+    57.31,
+    "user"
+   ],
+   "eua_scen": [
+    72.5,
+    90.51,
+    107.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 18.54,
+    "solar_gw": 2.92,
+    "wind_gw": 0.04,
+    "hydro_gw": 5.59,
+    "imports_gw": 3.47,
+    "rl_gw": 6.5,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 3.92,
+    "adder": 0.0
+   },
+   "gas_cap": {
+    "level": 58.9,
+    "passthrough": 0.2
+   },
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     28.32,
+     6.01
+    ],
+    "carbon": [
+     0.0,
+     8.64,
+     9.16
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-07",
+   "base": 127.37,
+   "optimistic": 110.27,
+   "conservative": 161.26,
+   "forward_pun": 115.21,
+   "forward_source": "quarter 2028-Q3, shaped",
+   "nord_spread": -0.61,
+   "forward_nord": 114.6,
+   "anchor": 114.6,
+   "ttf_fwd": 34.08,
+   "eua_fwd": 90.51,
+   "fair_value": 127.37,
+   "ttf_scen": [
+    35.98,
+    39.0,
+    53.22,
+    "user"
+   ],
+   "eua_scen": [
+    72.0,
+    90.51,
+    108.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 20.34,
+    "solar_gw": 3.13,
+    "wind_gw": 0.03,
+    "hydro_gw": 4.95,
+    "imports_gw": 3.79,
+    "rl_gw": 8.45,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 3.75,
+    "adder": 0.0
+   },
+   "gas_cap": null,
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     27.87,
+     5.92
+    ],
+    "carbon": [
+     0.0,
+     9.15,
+     9.42
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-08",
+   "base": 131.48,
+   "optimistic": 114.18,
+   "conservative": 167.05,
+   "forward_pun": 119.64,
+   "forward_source": "quarter 2028-Q3, shaped",
+   "nord_spread": -2.18,
+   "forward_nord": 117.46,
+   "anchor": 117.46,
+   "ttf_fwd": 34.23,
+   "eua_fwd": 90.51,
+   "fair_value": 131.48,
+   "ttf_scen": [
+    39.67,
+    43.0,
+    58.68,
+    "user"
+   ],
+   "eua_scen": [
+    72.0,
+    90.51,
+    108.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 16.63,
+    "solar_gw": 2.92,
+    "wind_gw": 0.03,
+    "hydro_gw": 3.85,
+    "imports_gw": 2.53,
+    "rl_gw": 7.3,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 3.97,
+    "adder": 0.0
+   },
+   "gas_cap": null,
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     29.71,
+     6.31
+    ],
+    "carbon": [
+     0.0,
+     9.15,
+     9.42
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-09",
+   "base": 142.24,
+   "optimistic": 124.57,
+   "conservative": 180.8,
+   "forward_pun": 116.74,
+   "forward_source": "quarter 2028-Q3, shaped",
+   "nord_spread": -1.71,
+   "forward_nord": 115.03,
+   "anchor": 115.03,
+   "ttf_fwd": 34.17,
+   "eua_fwd": 90.51,
+   "fair_value": 142.24,
+   "ttf_scen": [
+    42.44,
+    46.0,
+    62.77,
+    "user"
+   ],
+   "eua_scen": [
+    72.0,
+    90.51,
+    108.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 18.03,
+    "solar_gw": 2.09,
+    "wind_gw": 0.03,
+    "hydro_gw": 3.63,
+    "imports_gw": 3.73,
+    "rl_gw": 8.55,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.14,
+    "adder": 0.0
+   },
+   "gas_cap": null,
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     32.96,
+     7.0
+    ],
+    "carbon": [
+     0.0,
+     9.15,
+     9.42
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-10",
+   "base": 157.22,
+   "optimistic": 138.76,
+   "conservative": 200.8,
+   "forward_pun": 115.14,
+   "forward_source": "quarter 2028-Q4, shaped",
+   "nord_spread": 3.1,
+   "forward_nord": 118.24,
+   "anchor": 118.24,
+   "ttf_fwd": 34.17,
+   "eua_fwd": 90.51,
+   "fair_value": 157.22,
+   "ttf_scen": [
+    48.9,
+    53.0,
+    72.32,
+    "user"
+   ],
+   "eua_scen": [
+    71.5,
+    90.51,
+    109.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 17.5,
+    "solar_gw": 1.38,
+    "wind_gw": 0.04,
+    "hydro_gw": 3.65,
+    "imports_gw": 3.78,
+    "rl_gw": 8.65,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.54,
+    "adder": 0.0
+   },
+   "gas_cap": null,
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     38.08,
+     8.08
+    ],
+    "carbon": [
+     0.0,
+     9.66,
+     9.67
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-11",
+   "base": 171.3,
+   "optimistic": 152.34,
+   "conservative": 218.44,
+   "forward_pun": 118.32,
+   "forward_source": "quarter 2028-Q4, shaped",
+   "nord_spread": 3.71,
+   "forward_nord": 122.03,
+   "anchor": 122.03,
+   "ttf_fwd": 34.26,
+   "eua_fwd": 90.51,
+   "fair_value": 171.3,
+   "ttf_scen": [
+    50.74,
+    55.0,
+    75.05,
+    "user"
+   ],
+   "eua_scen": [
+    71.5,
+    90.51,
+    109.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 18.52,
+    "solar_gw": 0.97,
+    "wind_gw": 0.06,
+    "hydro_gw": 2.69,
+    "imports_gw": 4.09,
+    "rl_gw": 10.7,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.65,
+    "adder": 0.0
+   },
+   "gas_cap": null,
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     41.85,
+     8.89
+    ],
+    "carbon": [
+     0.0,
+     9.66,
+     9.67
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  },
+  {
+   "month": "2028-12",
+   "base": 164.99,
+   "optimistic": 146.36,
+   "conservative": 209.87,
+   "forward_pun": 117.41,
+   "forward_source": "quarter 2028-Q4, shaped",
+   "nord_spread": 0.19,
+   "forward_nord": 117.59,
+   "anchor": 117.59,
+   "ttf_fwd": 34.69,
+   "eua_fwd": 90.51,
+   "fair_value": 164.99,
+   "ttf_scen": [
+    47.98,
+    52.0,
+    70.96,
+    "user"
+   ],
+   "eua_scen": [
+    71.5,
+    90.51,
+    109.5,
+    "view"
+   ],
+   "drivers": {
+    "load_gw": 17.57,
+    "solar_gw": 0.77,
+    "wind_gw": 0.07,
+    "hydro_gw": 2.11,
+    "imports_gw": 4.04,
+    "rl_gw": 10.6,
+    "rl_shift_gw": 0.0,
+    "eur_per_gw": 4.48,
+    "adder": 0.0
+   },
+   "gas_cap": null,
+   "band": "driver panel",
+   "contributions": {
+    "gas": [
+     0.0,
+     39.46,
+     8.37
+    ],
+    "carbon": [
+     0.0,
+     9.66,
+     9.67
+    ],
+    "hydro": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "weather": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "supply": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "demand": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "model": [
+     0.0,
+     11.62,
+     11.62
+    ]
+   }
+  }
+ ],
+ "changes": {
+  "since": "2026-12-04",
+  "items": [
+   {
+    "month": "2026-12",
+    "base_change": 5.89,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": -2.06,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-01",
+    "base_change": -11.77,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-02",
+    "base_change": -8.62,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-03",
+    "base_change": 2.69,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-04",
+    "base_change": 13.78,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-05",
+    "base_change": 8.04,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-06",
+    "base_change": 9.29,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-07",
+    "base_change": 16.51,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-08",
+    "base_change": 5.92,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-09",
+    "base_change": 13.73,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-10",
+    "base_change": 4.61,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-11",
+    "base_change": 9.4,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2027-12",
+    "base_change": 14.11,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-01",
+    "base_change": 6.83,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-02",
+    "base_change": 4.12,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-03",
+    "base_change": 12.49,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-04",
+    "base_change": 6.04,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-05",
+    "base_change": 3.42,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-06",
+    "base_change": 2.0,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-07",
+    "base_change": 3.93,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-08",
+    "base_change": -3.32,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-09",
+    "base_change": 3.12,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-10",
+    "base_change": -2.54,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-11",
+    "base_change": 3.55,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   },
+   {
+    "month": "2028-12",
+    "base_change": 9.22,
+    "from_forward": 0.0,
+    "from_spread": 0.0,
+    "from_views": 0.0,
+    "ttf_change": 0.0,
+    "by_agent": {}
+   }
+  ]
+ }
+}

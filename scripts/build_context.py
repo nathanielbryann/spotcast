@@ -1,115 +1,77 @@
-"""Context pack for the driver panel: what every agent needs to know about the market before forming a view.
-
-Reads forecast/latest.json (market anchor, sensitivities), data/forwards/latest.json (PSV) and data/history_monthly.csv.
+"""Context pack for the driver panel (model v2): the model's normal drivers per period, the price effect of 1 GW of
+residual load, fuels used, the EEX benchmark, recent actual drivers, and the model's fit.
 Writes drivers/context/IT-NORD.md and drivers/context/IT-NORD.json.
 """
-import csv
-import datetime as dt
 import json
-import math
 import os
 import sys
 
+import pandas as pd
+
 sys.path.insert(0, os.path.dirname(__file__))
-import model  # noqa: E402
+import model as v1  # noqa: E402
 
 OUT_DIR = "drivers/context"
 
 
 def periods(months):
-    """Current month on its own, then calendar quarters."""
     out = {}
     for i, m in enumerate(months):
-        if i == 0:
-            out.setdefault(m, []).append(m)
-        else:
-            q = f"{m[:4]}-Q{(int(m[5:7]) - 1) // 3 + 1}"
-            out.setdefault(q, []).append(m)
-    return {k: v for k, v in out.items() if len(v) == len(model.block_months(k)) or k == months[0]}
+        key = m if i == 0 else f"{m[:4]}-Q{(int(m[5:7]) - 1) // 3 + 1}"
+        out.setdefault(key, []).append(m)
+    return {k: v for k, v in out.items() if k == months[0] or len(v) == 3}
 
 
 def main():
     with open("forecast/latest.json", encoding="utf-8") as f:
         fc = json.load(f)
-    with open(model.FWD, encoding="utf-8") as f:
-        fwd = json.load(f)["markets"]
-    hist = model.read_history()
     rows = {r["month"]: r for r in fc["forecast"]}
-    months = [r["month"] for r in fc["forecast"]]
-    psv, _ = model.monthly_curve(fwd["PSV"]["contracts"], months, model.seasonal_shape(hist, "ttf"))
-    today = dt.date.fromisoformat(fc["generated"][:10])
-    s = fc["sensitivities"]
-
+    hw = lambda ms, fn: round(v1.hw_mean([fn(rows[m]) for m in ms], ms), 2)
     table = []
-    for p, ms in periods(months).items():
-        hw = lambda key: model.hw_mean([rows[m][key] for m in ms], ms)
-        mid = dt.date(int(ms[len(ms) // 2][:4]), int(ms[len(ms) // 2][5:7]), 15)
-        t = max((mid - today).days / 365.25, 0)
-        st, se = model.sigma_at(model.VOL["ttf"], t), model.sigma_at(model.VOL["eua"], t)
-        ttf, eua = hw("ttf_fwd"), hw("eua_fwd")
-        ps = [psv[m] for m in ms if psv.get(m) is not None]
-        table.append({
-            "period": p, "months": ms,
-            "pun_fwd": round(hw("forward_pun"), 2), "nord_spread": round(hw("nord_spread"), 2), "itnord_anchor": round(hw("anchor"), 2),
-            "ttf_fwd": round(ttf, 2), "psv_fwd": round(model.hw_mean(ps, ms[-len(ps):]), 2) if ps else None,
-            "eua_fwd": round(eua, 2),
-            "ttf_p20": round(ttf * math.exp(-model.Z * st), 1), "ttf_p80": round(ttf * math.exp(model.Z * st), 1),
-            "eua_p20": round(eua * math.exp(-model.Z * se), 1), "eua_p80": round(eua * math.exp(model.Z * se), 1),
-            "default_optimistic": round(hw("optimistic"), 1), "default_conservative": round(hw("conservative"), 1),
-            "fundamentals_at_fwd_fuels": round(hw("fair_value"), 1),
-        })
-
-    recent = sorted(m for m in hist if hist[m]["days"] >= 28)[-24:]
-    hist_rows = [{"month": m, "it_nord": round(hist[m]["IT-NORD"], 1), "pun": round(hist[m]["PUN-proxy"], 1),
-                  "fr": round(hist[m]["FR"], 1), "ch": round(hist[m]["CH"], 1), "de": round(hist[m]["DE-LU"], 1),
-                  "ttf": round(hist[m]["ttf"], 1), "eua": round(hist[m]["eua"], 1),
-                  "itnord_load_gw": round(hist[m]["IT-NORD:load"] / 1000, 1), "itnord_solar_gw": round(hist[m]["IT-NORD:solar"] / 1000, 2),
-                  "itall_load_gw": round(hist[m]["IT-ALL:load"] / 1000, 1), "itall_solar_gw": round(hist[m]["IT-ALL:solar"] / 1000, 2),
-                  "itall_wind_gw": round(hist[m]["IT-ALL:wind"] / 1000, 2)} for m in recent]
-    cur = fc["history"][-1]
-
-    ctx = {"zone": "IT-NORD", "as_of": today.isoformat(), "forwards_trade_date": fc["anchor"]["trade_date"],
-           "sensitivities": {"ttf": round(s["ttf"], 3), "eua": round(s["eua"], 3), "rmse": round(s["rmse"], 2), "window": s["window"]},
-           "periods": table, "history": hist_rows,
-           "month_to_date": cur}
+    for p, ms in periods([r["month"] for r in fc["forecast"]]).items():
+        table.append({"period": p, "model_base": hw(ms, lambda r: r["base"]), "optimistic": hw(ms, lambda r: r["optimistic"]),
+                      "conservative": hw(ms, lambda r: r["conservative"]),
+                      "eex_forward_nord": hw(ms, lambda r: r["forward_nord"] if r["forward_nord"] is not None else r["base"]),
+                      "ttf_used": hw(ms, lambda r: r["ttf_scen"][1]), "ttf_source": rows[ms[-1]]["ttf_scen"][3],
+                      "ttf_low": hw(ms, lambda r: r["ttf_scen"][0]), "ttf_high": hw(ms, lambda r: r["ttf_scen"][2]),
+                      "eua_used": hw(ms, lambda r: r["eua_scen"][1]),
+                      **{k: hw(ms, lambda r, k=k: r["drivers"][k]) for k in ("load_gw", "solar_gw", "wind_gw", "hydro_gw", "imports_gw", "rl_gw", "eur_per_gw")}})
+    d = pd.read_csv("data/fundamentals/itnord_daily.csv", parse_dates=["date"]).set_index("date")
+    d["imports"] = d["net_import_foreign"] + d["net_import_cnor"]
+    m = d[["load", "solar", "hydro", "net_import_foreign", "net_import_cnor", "imports"]].resample("MS").mean() / 1000
+    recent = m.tail(25).round(2)
+    fit = fc.get("fit", {})
+    ctx = {"zone": "IT-NORD", "as_of": fc["vintage"], "model": "v2 daily fundamental", "periods": table,
+           "recent_actuals_gw": {str(i.date())[:7]: r.to_dict() for i, r in recent.iterrows()},
+           "fit": fit, "gas_input": fc.get("gas_input"), "nowcast": fc.get("nowcast")}
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "IT-NORD.json"), "w", encoding="utf-8") as f:
         json.dump(ctx, f, indent=1)
-
-    L = [f"# Context pack · Italy North (IT-NORD) · {today}",
-         "",
-         f"Forward settlements of {fc['anchor']['trade_date']} (EEX). Prices €/MWh, EUA €/t. Periods are hour-weighted averages.",
-         "",
-         "## Market anchor and default 1-in-5 band per period",
-         "",
-         "| Period | PUN fwd | Nord–PUN spread | IT-NORD anchor | TTF fwd | PSV fwd | EUA fwd | TTF P20–P80 | EUA P20–P80 | Default opt–cons IT-NORD | Fundamentals at fwd fuels |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    L = [f"# Context pack · Italy North (IT-NORD) · {fc['vintage']} · model v2 (fundamental)", "",
+         "The forecast is a daily fundamental model: price = f(gas, EUA, residual load, solar share, weekday). Residual load (RL) = "
+         "load − solar − wind − hydro − net imports (foreign borders + Centre-North), GW. Each future month is simulated from the same "
+         "month in 2024–2026 (solar grown 12%/yr). EEX forwards are only a benchmark. Your physical views shift RL against the "
+         "**normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.", "",
+         "## Model normal and outputs per period (hour-weighted; GW, €/MWh, €/t)", "",
+         "| Period | Model base | Opt–Cons | EEX fwd Nord | TTF used (src) | TTF low–high | EUA | Load | Solar | Hydro | Net imports | RL | €/MWh per GW |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in table:
-        L.append(f"| {r['period']} | {r['pun_fwd']} | {r['nord_spread']:+} | **{r['itnord_anchor']}** | {r['ttf_fwd']} | {r['psv_fwd']} | {r['eua_fwd']} | "
-                 f"{r['ttf_p20']}–{r['ttf_p80']} | {r['eua_p20']}–{r['eua_p80']} | {r['default_optimistic']}–{r['default_conservative']} | {r['fundamentals_at_fwd_fuels']} |")
-    L += ["",
-          "## How a view becomes a price",
-          "",
-          f"- IT-NORD moves **{s['ttf']:.2f} €/MWh per 1 €/MWh of TTF** and **{s['eua']:.2f} €/MWh per 1 €/t of EUA** "
-          f"(monthly regression {s['window']}, error ±{s['rmse']:.1f} €/MWh).",
-          "- Gas and carbon agents give TTF and EUA levels; the model converts them.",
-          "- Other agents give an **adder in €/MWh on the IT-NORD price**, relative to what the forward already prices.",
-          "- 'Fundamentals at fwd fuels' is the regression at forward TTF/EUA plus the usual seasonal residual: "
-          "a gap to the anchor means the market prices something fuels alone don't explain.",
-          "",
-          f"Month to date ({cur['month']}, {cur['days']} days): IT-NORD {cur['actual']}, PUN {cur['pun']}, TTF {cur['ttf']}, EUA {cur['eua']}.",
-          "",
-          "## Last 24 full months",
-          "",
-          "| Month | IT-NORD | PUN | FR | CH | DE | TTF | EUA | IT-NORD load GW | IT-NORD solar GW | Italy load GW | Italy solar GW | Italy wind GW |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    for r in hist_rows:
-        L.append(f"| {r['month']} | {r['it_nord']} | {r['pun']} | {r['fr']} | {r['ch']} | {r['de']} | {r['ttf']} | {r['eua']} | "
-                 f"{r['itnord_load_gw']} | {r['itnord_solar_gw']} | {r['itall_load_gw']} | {r['itall_solar_gw']} | {r['itall_wind_gw']} |")
-    L += ["", "Load, solar and wind are monthly averages of ENTSO-E day-ahead forecasts (GW). Prices: ENTSO-E day-ahead, monthly baseload average; PUN rebuilt from zonal prices and load (matches GME within ~0.1 €/MWh)."]
+        L.append(f"| {r['period']} | **{r['model_base']}** | {r['optimistic']}–{r['conservative']} | {r['eex_forward_nord']} | {r['ttf_used']} ({r['ttf_source']}) | "
+                 f"{r['ttf_low']}–{r['ttf_high']} | {r['eua_used']} | {r['load_gw']} | {r['solar_gw']} | {r['hydro_gw']} | {r['imports_gw']} | {r['rl_gw']} | {r['eur_per_gw']} |")
+    gi = fc.get("gas_input") or {}
+    L += ["", f"Gas: from {gi.get('first')} the model uses the user's own TTF forecast (`drivers/gas_input.csv`; base, optimistic, conservative)." if gi.get("present") else "",
+          "Gas cap: Italy's 58.9 €/MWh cap on gas for power from Jan-27 is applied (share of TTF above it kept out of prices per drivers/composer.json).", "",
+          "## Recent actual monthly drivers, Italy North (ENTSO-E, GW)", "", "| Month | Load | Solar | Hydro | Imports foreign | Imports Centre-North | Net imports |", "|---|---|---|---|---|---|---|"]
+    for k, r in ctx["recent_actuals_gw"].items():
+        L.append(f"| {k} | {r['load']} | {r['solar']} | {r['hydro']} | {r['net_import_foreign']} | {r['net_import_cnor']} | {r['imports']} |")
+    L += ["", f"Model fit: daily R² {fit.get('daily_r2')}, monthly error ±{fit.get('monthly_rmse_in_sample')} in sample and ±{fit.get('monthly_rmse_out_of_sample')} €/MWh "
+          f"out of sample (fit before {fit.get('test_from')}, tested after). Details: `forecast/model_v2_fit.json`.",
+          "Note: ENTSO-E solar for Italy North covers only part of the fleet (small rooftop PV shows up as lower load), so its GW look low; "
+          "the model is consistent with that definition.", "",
+          "Current month: actual days, then the 16-day Open-Meteo forecast through the model, then normal days (`nowcast` in the JSON)."]
     with open(os.path.join(OUT_DIR, "IT-NORD.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
-    print(f"wrote {OUT_DIR}/IT-NORD.md with {len(table)} periods")
+    print(f"wrote {OUT_DIR}/IT-NORD.md, {len(table)} periods")
 
 
 if __name__ == "__main__":

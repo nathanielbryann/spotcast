@@ -188,7 +188,8 @@ def nowcast(df, beta, today, ttf_now, eua_now):
     lres = hist["load"].values - lx(hist) @ lb
     level = float(np.mean(lres[-30:]))   # recent level shift (demand trend, industry)
     solar_ratio = float((df["solar"] / df["radiation_mj"]).dropna().tail(21).median())
-    w = df[["t_mean", "radiation_mj"]].reindex(days)
+    wf = pd.read_csv(WEATHER, parse_dates=["date"]).set_index("date") if os.path.exists(WEATHER) else pd.DataFrame(columns=["t_mean", "radiation_mj"])
+    w = wf[["t_mean", "radiation_mj"]].reindex(days)
     analog = analog_days(df, cur, today)
     out = []
     for d in days:
@@ -198,7 +199,7 @@ def nowcast(df, beta, today, ttf_now, eua_now):
         if pd.notna(w.loc[d, "t_mean"]) and d > pd.Timestamp(today) - pd.Timedelta(days=1):
             row = pd.DataFrame(index=[d])
             row["t_mean"] = w.loc[d, "t_mean"]
-            load = float(lx(row) @ lb) + level
+            load = float((lx(row) @ lb)[0]) + level
             solar = solar_ratio * float(w.loc[d, "radiation_mj"])
             r = {"load": load, "solar": solar, "wind": float(recent["wind"].mean()), "hydro": float(recent["hydro"].mean()),
                  "net_import_foreign": float(recent["net_import_foreign"].mean()), "net_import_cnor": float(recent["net_import_cnor"].mean()),
@@ -290,6 +291,7 @@ def main():
         contrib = {}
         pr = lambda **kw: month_price(beta, days, kw.get("g", g_ba), kw.get("e", e_ba), cap_level, cap_p, kw.get("rl", rl_b))
         b0 = pr()
+        per_gw = pr(rl=rl_b + 1.0) - b0
         contrib["gas"] = (0.0, max(pr(g=g_hi) - b0, 0), max(b0 - pr(g=g_lo), 0))
         contrib["carbon"] = (0.0, max(pr(e=e_hi) - b0, 0), max(b0 - pr(e=e_lo), 0))
         for n in agents:
@@ -322,7 +324,8 @@ def main():
                      "drivers": {"load_gw": round(days["load"].mean() / 1000, 2), "solar_gw": round(days["solar"].mean() / 1000, 2),
                                  "wind_gw": round(days["wind"].mean() / 1000, 2), "hydro_gw": round(days["hydro"].mean() / 1000, 2),
                                  "imports_gw": round((days["net_import_foreign"].mean() + days["net_import_cnor"].mean()) / 1000, 2),
-                                 "rl_gw": round(with_rl(days, rl_b)["rl"].mean(), 2), "rl_shift_gw": round(rl_b, 2)},
+                                 "rl_gw": round(with_rl(days, rl_b)["rl"].mean(), 2), "rl_shift_gw": round(rl_b, 2),
+                                 "eur_per_gw": round(per_gw, 2), "adder": round(adder, 2)},
                      "gas_cap": {"level": cap_level, "passthrough": cap_p} if cap_p else None,
                      "band": "driver panel" if agents else "market default",
                      "contributions": {k: [round(b, 2), round(u, 2), round(d, 2)] for k, (b, u, d) in contrib.items()}})

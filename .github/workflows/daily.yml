@@ -46,7 +46,7 @@ jobs:
         run: |
           if ls drivers/agents/*.json >/dev/null 2>&1; then python scripts/compose_views.py; fi
       - name: Forecast model
-        run: python scripts/model.py
+        run: python scripts/model_v2.py
       - name: Context pack for the agents
         run: python scripts/build_context.py
       - name: Save data

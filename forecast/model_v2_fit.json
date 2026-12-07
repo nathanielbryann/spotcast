@@ -1,0 +1,82 @@
+{
+ "coefficients": {
+  "const": 18.4399,
+  "gas": 2.33,
+  "eua": 0.5088,
+  "gas_rl": 0.0565,
+  "rl": 1.5424,
+  "solar_share": -19.7952,
+  "weekend": -1.2788,
+  "holiday": 3.7866
+ },
+ "rl0_gw": 15.0,
+ "daily_r2": 0.943,
+ "monthly_rmse_in_sample": 3.95,
+ "monthly_rmse_out_of_sample": 13.81,
+ "test_from": "2026-01-01",
+ "fit_from": "2023-01-01",
+ "n_days": 1070,
+ "out_of_sample": [
+  {
+   "month": "2026-01",
+   "actual": 133.8,
+   "model": 137.9
+  },
+  {
+   "month": "2026-02",
+   "actual": 115.89,
+   "model": 119.17
+  },
+  {
+   "month": "2026-03",
+   "actual": 144.12,
+   "model": 140.05
+  },
+  {
+   "month": "2026-04",
+   "actual": 121.06,
+   "model": 119.34
+  },
+  {
+   "month": "2026-05",
+   "actual": 122.1,
+   "model": 122.97
+  },
+  {
+   "month": "2026-06",
+   "actual": 133.66,
+   "model": 130.02
+  },
+  {
+   "month": "2026-07",
+   "actual": 156.22,
+   "model": 154.84
+  },
+  {
+   "month": "2026-08",
+   "actual": 177.1,
+   "model": 165.3
+  },
+  {
+   "month": "2026-09",
+   "actual": 205.78,
+   "model": 191.1
+  },
+  {
+   "month": "2026-10",
+   "actual": 235.58,
+   "model": 211.26
+  },
+  {
+   "month": "2026-11",
+   "actual": 254.61,
+   "model": 221.61
+  }
+ ],
+ "solar_growth": 0.12,
+ "analog_years": [
+  2024,
+  2025,
+  2026
+ ]
+}
