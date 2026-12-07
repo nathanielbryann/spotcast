@@ -1,0 +1,61 @@
+{
+  "agent": "weather",
+  "title": "Weather & renewables",
+  "as_of": "2026-12-07",
+  "zone": "IT-NORD",
+  "kind": "adder",
+  "unit": "EUR/MWh",
+  "periods": {
+    "2026-12": {"low": -3, "base": 0, "high": 4},
+    "2027-Q1": {"low": -5, "base": 0, "high": 5},
+    "2027-Q2": {"low": -6, "base": 0, "high": 4},
+    "2027-Q3": {"low": -4, "base": 0, "high": 6},
+    "2027-Q4": {"low": -3, "base": 0, "high": 4},
+    "2028-Q1": {"low": -5, "base": 0, "high": 5},
+    "2028-Q2": {"low": -8, "base": -2, "high": 3},
+    "2028-Q3": {"low": -7, "base": -2, "high": 4},
+    "2028-Q4": {"low": -3, "base": 0, "high": 3}
+  },
+  "direction": "flat",
+  "skew": "balanced",
+  "confidence": "medium",
+  "headline": "Weather near-neutral: mild-winter signal offset by early-December cold; 2027 solar dip is priced, summer-2028 dip looks about 2 EUR/MWh too shallow.",
+  "base_reason": "Base is 0 from 2026-12 to 2028-Q1 and in 2028-Q4. The cold spell of 7-13 Dec was forecast before the 4 Dec settlement. Beyond two weeks, weather is climatology. The C3S mild-winter signal (SEAS5 about +1.6 C vs 1991-2020) is only about +0.5 C vs the recent warm norm the market prices, worth about -1 EUR/MWh, which is too little to act on. The 2027 seasonal shape fits solar growth: on a fuel-adjusted PUN basis, Q2-27 is 12.6 pp and Q3-27 4.0 pp below Q4-27, vs 13.0-13.7 pp and 2.3-3.4 pp in 2025-26 actuals. Base is -2 in 2028-Q2 and 2028-Q3. The 2028 forward dip is shallower than history (Q2 11.0 pp, Q3 -0.5 pp below Q4) even though about 14 GW more PV will be online, including 7.7 GW of FER X PV due by end-2028. That leaves a 3-5 EUR/MWh shape gap. Half of it counts as level, because MACSE batteries (10 GWh from 2028) and hotter summers partly offset it, and illiquid quarters are often shaped from history.",
+  "key_points": [
+    "Solar is growing about 1 GW a month. Italy had 49.2 GW of PV at end-October 2026 (Terna, 23 Nov 2026), up from 43.5 GW at end-2025 after 6.4 GW was added in 2025 (Italia Solare from Terna GAUDI data). PV output is up 20.3% year to date. GSE awarded 7.7 GW of FER X PV in Dec 2025, which must be online within 36 months, so additions of about 6-8 GW a year in 2027-28 are plausible.",
+    "The forward's seasonal shape was checked against fuels (own calculation from the context pack, PUN divided by 2.21*TTF+0.64*EUA). The Q2 dip vs Q4 is 12.6 pp for 2027 and 11.0 pp for 2028, vs 13.0-13.7 pp in 2025-26. The Q3 dip is 4.0 pp for 2027 and -0.5 pp for 2028, vs 2.3-3.4 pp. 2027 is consistent with solar growth; the 2028 summer dip looks too shallow.",
+    "Batteries: Italy had 20.2 GWh / 8.6 GW of electrochemical storage at end-October 2026, of which 7.4 GWh / 2.1 GW is utility-scale (Terna). MACSE awarded 10 GWh for 2028 (Oct 2025) and 16 GWh for 2029 at 11,382 EUR/MWh-yr (24 Nov 2026), all in the South and islands. They mainly flatten intraday prices, with a small baseload effect on NORD.",
+    "Winter: C3S (10 Nov 2026) sees above-normal temperatures as highly probable in south-west Europe and likely elsewhere, with a negative-AO-like pressure pattern. SEAS5 gives about +1.6 C over Italy for DJF (Meteored). A strong El Nino is under way, with Nino3.4 about +3.7 C (WMO, 1 Dec). Near term, temperatures are below average from 7 to 13 Dec with Po Valley frost and fog (Grazzini, 4 Dec).",
+    "Summer heat: July 2026 demand set a record at 32.5 TWh (+8.3% y/y), 1.2 C warmer than July 2025, with a 58 GW peak (Terna). Even so, the fuel-adjusted IT-NORD price was lower (0.92 vs 0.95 of fuel cost) because PV rose 20.6%. A 1-in-5 hot summer adds about 1 GW to Q3 load, or about +4 to +6 EUR/MWh.",
+    "Sensitivity (own regression on the 24 months in the context pack): the fuel-adjusted IT-NORD residual moves about 2 EUR/MWh per GW of residual load, about 1.6% of fuel cost per GW, so about 3-3.6 EUR/MWh per GW at 2027 fuel levels. Wind is 14.1 GW, mostly in the South; Oct output was -20% y/y, and the effect on NORD is weak (coefficient about 0)."
+  ],
+  "risks_up": [
+    "Cold, still, foggy spells in late Dec to Feb (Po Valley inversion, low wind and solar) with evening peaks above gas-set levels.",
+    "Hot Jul-Aug 2027/2028 like 2026: +1 C means about +1.5 GW of peak-month load and tighter evening hours.",
+    "Slower PV connections (grid queues, Aree Idonee disputes, Conto Energia cuts) or a fast BESS build that lifts midday prices."
+  ],
+  "risks_down": [
+    "A mild, wet El Nino winter with Mediterranean cyclones (more wind in the South, lower heating load).",
+    "A sunny spring plus PV additions above 1.2 GW a month (FER X wave), giving deeper Apr-Jun midday troughs.",
+    "A cool summer, or batteries lagging solar so that more midday hours price near zero."
+  ],
+  "watch": [
+    "C3S December issue (about 10 Dec) and MeteoAM monthly outlook: a cold January-February signal for northern Italy would raise 2027-Q1 to +2 base / +7 high.",
+    "Terna monthly PV additions: above 1.2 GW a month through H1-2027 would set the 2027-Q2/Q3 base to -2; below 0.5 GW a month would set the 2028 base back to 0.",
+    "Utility-scale BESS in Terna data: above 5 GW by end-2027 would narrow the 2028 summer down-skew.",
+    "Realised fuel-adjusted PUN discount in Apr-May 2027: above 20% of fuel cost (vs about 17% in 2025-26) would set the 2028-Q2/Q3 base to -4."
+  ],
+  "sources": [
+    {"title": "Seasonal forecasts (C3S multi-system, issued 10 Nov 2026, DJF 2026-27)", "publisher": "Copernicus Climate Change Service (ECMWF)", "date": "2026-11-10", "url": "https://climate.copernicus.eu/seasonal-forecasts"},
+    {"title": "Global Seasonal Climate Update for December 2026 - February 2027", "publisher": "WMO", "date": "2026-12-01", "url": "https://wmo.int/ar/node/39321"},
+    {"title": "Copernicus aggiorna le previsioni per l'inverno: anomalia di +1,6 C tra dicembre e febbraio in Italia (news; Italy SEAS5 figure not in C3S text)", "publisher": "ilMeteo.net / Meteored", "date": "2026-11-14", "url": "https://www.ilmeteo.net/notizie/previsioni/copernicus-aggiorna-le-previsioni-per-l-inverno-anomalia-di-1-6-c-tra-dicembre-e-febbraio-in-italia.html"},
+    {"title": "Freddo precoce (outlook 7-13 Dec 2026; meteorologist column, no primary source found)", "publisher": "Internazionale (F. Grazzini)", "date": "2026-12-04", "url": "https://www.internazionale.it/notizie/federico-grazzini/2026/12/04/freddo-precoce"},
+    {"title": "Terna: consumi elettrici stazionari a ottobre (Terna Oct 2026 data, relayed; terna.it not reachable)", "publisher": "Teleborsa / Borsa Italiana", "date": "2026-11-23", "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/economia/terna-consumi-elettrici-stazionari-a-ottobre-157_2026-11-23_TLB.html?lang=it"},
+    {"title": "Domanda elettrica Italia luglio 2026: record 32,5 TWh (Terna monthly report, relayed)", "publisher": "Rinnovabili.it", "date": "2026-08-26", "url": "https://www.rinnovabili.it/energia/infrastrutture/domanda-elettrica-italia-luglio-2026-terna-record-325-twh/"},
+    {"title": "Report Q4 2025 fotovoltaico (Terna GAUDI data)", "publisher": "Italia Solare", "date": "2026-02-07", "url": "https://www.italiasolare.eu/wp-content/uploads/2026/02/20260130_report-q4-fotovoltaico_final-1.pdf"},
+    {"title": "Graduatorie FER X (GSE rankings: 7,697.6 MW PV, 939.4 MW wind, 36-month deadline)", "publisher": "Rinnovabili.it (GSE results)", "date": "2025-12-01", "url": "https://www.rinnovabili.it/energia/fotovoltaico/graduatorie-fer-x/"},
+    {"title": "Italy's second MACSE auction clears 12% lower than first (Terna results 24 Nov 2026)", "publisher": "Energy-Storage.news", "date": "2026-11-25", "url": "https://www.energy-storage.news/italys-second-macse-auction-clears-12-lower-than-first-enel-bw-ess-a2a-and-field-among-winners/"},
+    {"title": "Terna: conclusa la prima asta MACSE, assegnati 10 GWh di capacita di accumulo", "publisher": "Teleborsa", "date": "2025-10-01", "url": "https://www.teleborsa.it/News/2025/10/01/terna-conclusa-la-prima-asta-macse-assegnati-10-gwh-di-capacita-di-accumulo-di-energia-155.html"},
+    {"title": "Context pack IT-NORD (EEX forwards of 2026-12-04, ENTSO-E load/solar/wind 2024-12 to 2026-11)", "publisher": "Spotcast", "date": "2026-12-07", "url": "file:///home/claude/spotcast/drivers/context/IT-NORD.md"}
+  ]
+}

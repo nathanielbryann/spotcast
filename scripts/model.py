@@ -25,7 +25,7 @@ import numpy as np
 
 HIST = "data/history_monthly.csv"
 FWD = "data/forwards/latest.json"
-VIEWS = "drivers/views.json"
+VIEWS = os.environ.get("SPOTCAST_VIEWS", "drivers/views.json")
 OUT_DIR = "forecast"
 SITE_DATA = "site/data/forecast.json"
 HORIZON = 24            # full months after the current one
@@ -35,6 +35,15 @@ SPREAD_MONTHS = 24
 Z = 0.8416              # 80th percentile of a normal distribution
 VOL = {"ttf": 0.45, "eua": 0.22}   # annualised volatility of monthly averages, 2023-2026 (see method page)
 RHO = 0.3
+ADDERS = ("hydro", "weather", "supply", "demand")
+DEFAULT_CORR = {frozenset(k.split("|")): v for k, v in {
+    "gas|carbon": 0.3,      # fuel switching and shared macro drivers
+    "gas|weather": 0.3,     # cold or hot spells lift gas and power demand together
+    "hydro|weather": 0.3,   # hot dry summers cut hydro and lift cooling demand
+    "weather|supply": 0.3,  # heat limits French nuclear cooling
+    "gas|hydro": 0.1,
+}.items()}
+RESID_WITH_PANEL = 0.5     # share of the model's residual error kept once all adder agents give ranges
 
 ZONE = {"key": "IT-NORD", "label": "Italy North (IT-NORD)", "forward_market": "IT",
         "forward_label": "EEX Italian Power Base futures (settle on PUN Index GME)",
@@ -162,6 +171,36 @@ def expand_views(block):
     return out
 
 
+def quarter_of(m):
+    return f"{m[:4]}-Q{(int(m[5:7]) - 1) // 3 + 1}"
+
+
+def period_key(agent, m):
+    """The key in an agent's periods that covers month m (month beats quarter beats year)."""
+    p = agent.get("periods", {})
+    for k in (m, quarter_of(m), m[:4]):
+        if k in p:
+            return k
+    return ""
+
+
+def cap_passthrough(views, m):
+    """Share of TTF above the Italian gas-for-power cap that the cap removes from power prices in month m (0 = no cap)."""
+    cap = (views or {}).get("gas_cap") or {}
+    p = cap.get("passthrough") or {}
+    for k in (m, quarter_of(m), m[:4]):
+        if k in p:
+            return cap.get("level"), p[k]
+    return None, 0.0
+
+
+def gas_effective(t, level, p):
+    """Gas cost that sets the power price: below the cap the market price, above it only (1 - p) of the excess."""
+    if level is None or p <= 0:
+        return t
+    return min(t, level) + (1 - p) * max(t - level, 0.0)
+
+
 def load_views():
     if not os.path.exists(VIEWS):
         return None
@@ -195,9 +234,13 @@ def main():
 
     sens = fit(hist, ZONE["actual_col"], full)
     views = load_views()
-    v_ttf = expand_views((views or {}).get("drivers", {}).get("ttf"))
-    v_eua = expand_views((views or {}).get("drivers", {}).get("eua"))
-    v_add = expand_views((views or {}).get("adders", {}).get(ZONE["key"]))
+    agents = (views or {}).get("agents", {})
+    corr = dict(DEFAULT_CORR)
+    for k, v in ((views or {}).get("correlations") or {}).items():
+        a, b = k.split("|")
+        corr[frozenset((a, b))] = v
+    expanded = {name: expand_views(a.get("periods")) for name, a in agents.items()}
+    adder_agents = [n for n in ADDERS if n in agents]
 
     rows = []
     for m in months:
@@ -207,31 +250,53 @@ def main():
         anchor = pun[m] + spread[cm]
         mid = dt.date(int(m[:4]), cm, 15)
         t = max((mid - today).days / 365.25, 0)
-        fair = sens["intercept"] + sens["ttf"] * ttf[m] + sens["eua"] * eua[m] + sens["seasonal_residual"][cm]
+        left = 1.0
+        if m == cur:   # only the rest of the current month is still uncertain
+            dim = calendar.monthrange(today.year, today.month)[1]
+            left = (dim - today.day + 1) / dim
+        cap_level, cap_p = cap_passthrough(views, m)
+        g = lambda x: gas_effective(x, cap_level, cap_p)
+        fair = sens["intercept"] + sens["ttf"] * g(ttf[m]) + sens["eua"] * eua[m] + sens["seasonal_residual"][cm]
         row = {"month": m, "forward_pun": round(pun[m], 2), "forward_source": pun_src[m], "nord_spread": round(spread[cm], 2),
-               "anchor": round(anchor, 2), "ttf_fwd": round(ttf[m], 2), "eua_fwd": round(eua[m], 2), "fair_value": round(fair, 2)}
-        if m in v_ttf or m in v_eua or m in v_add:
-            out = {}
-            for s in ("low", "base", "high"):
-                ts = (v_ttf.get(m) or {}).get(s, ttf[m])
-                es = (v_eua.get(m) or {}).get(s, eua[m])
-                ad = (v_add.get(m) or {}).get(s, 0.0)
-                out[s] = anchor + sens["ttf"] * (ts - ttf[m]) + sens["eua"] * (es - eua[m]) + ad
-            row.update(base=out["base"], optimistic=min(out["low"], out["base"]), conservative=max(out["high"], out["base"]),
-                       band="driver panel views", ttf_view=v_ttf.get(m), eua_view=v_eua.get(m), adder=v_add.get(m))
-        else:
-            st, se = sigma_at(VOL["ttf"], t), sigma_at(VOL["eua"], t)
-            up_t = sens["ttf"] * ttf[m] * (math.exp(Z * st) - 1)
-            dn_t = sens["ttf"] * ttf[m] * (1 - math.exp(-Z * st))
-            up_e = sens["eua"] * eua[m] * (math.exp(Z * se) - 1)
-            dn_e = sens["eua"] * eua[m] * (1 - math.exp(-Z * se))
-            resid = Z * sens["rmse"] * min(1.0, 0.5 + t)    # the current month is mostly known already
-            up = math.sqrt(up_t ** 2 + up_e ** 2 + 2 * RHO * up_t * up_e + resid ** 2)
-            dn = math.sqrt(dn_t ** 2 + dn_e ** 2 + 2 * RHO * dn_t * dn_e + resid ** 2)
-            if m == cur:   # scale by the share of the month still to come
-                left = (calendar.monthrange(today.year, today.month)[1] - today.day + 1) / calendar.monthrange(today.year, today.month)[1]
-                up, dn = up * left, dn * left
-            row.update(base=anchor, optimistic=max(anchor - dn, 0.0), conservative=anchor + up, band="market default")
+               "anchor": round(anchor, 2), "ttf_fwd": round(ttf[m], 2), "eua_fwd": round(eua[m], 2), "fair_value": round(fair, 2),
+               "gas_cap": {"level": cap_level, "passthrough": cap_p} if cap_p else None}
+
+        contrib = {}   # agent -> (base deviation, upside, downside) in EUR/MWh on the zone price
+        st, se = sigma_at(VOL["ttf"], t), sigma_at(VOL["eua"], t)
+        for name, kind, fwd_level, sens_k, sig in (("gas", "ttf", ttf[m], sens["ttf"], st), ("carbon", "eua", eua[m], sens["eua"], se)):
+            v = expanded.get(name, {}).get(m)
+            if v:
+                pk = period_key(agents[name], m)
+                blk = [x for x in block_months(pk) if ttf.get(x) is not None] if kind == "ttf" else []
+                ref = hw_mean([ttf[x] for x in blk], blk) if len(blk) > 1 else fwd_level
+                scale = fwd_level / ref if ref else 1.0     # keep the forward's month shape inside a quarter or year view
+                lo, ba, hi = (v["low"] * scale, v["base"] * scale, v["high"] * scale) if kind == "ttf" else (v["low"], v["base"], v["high"])
+                f = g if kind == "ttf" else (lambda x: x)
+                contrib[name] = (sens_k * (f(ba) - f(fwd_level)), sens_k * max(f(hi) - f(ba), 0), sens_k * max(f(ba) - f(lo), 0))
+            else:   # market default: 1-in-5 moves around the forward
+                f = g if kind == "ttf" else (lambda x: x)
+                hi, lo = fwd_level * math.exp(Z * sig), fwd_level * math.exp(-Z * sig)
+                contrib[name] = (0.0, sens_k * (f(hi) - f(fwd_level)), sens_k * (f(fwd_level) - f(lo)))
+        for name in ADDERS:
+            v = expanded.get(name, {}).get(m)
+            if v:
+                contrib[name] = (v["base"], max(v["high"] - v["base"], 0), max(v["base"] - v["low"], 0))
+        resid = Z * sens["rmse"] * min(1.0, 0.5 + t) * (RESID_WITH_PANEL if len(adder_agents) == len(ADDERS) else 1.0)
+        contrib["model"] = (0.0, resid, resid)
+        contrib = {k: (b * left, u * left, d * left) for k, (b, u, d) in contrib.items()}
+
+        names = list(contrib)
+        def combine(i):
+            tot = 0.0
+            for a in names:
+                for b in names:
+                    r = 1.0 if a == b else corr.get(frozenset((a, b)), 0.0)
+                    tot += r * contrib[a][i] * contrib[b][i]
+            return math.sqrt(max(tot, 0.0))
+        base = anchor + sum(c[0] for c in contrib.values())
+        row.update(base=base, optimistic=max(base - combine(2), 0.0), conservative=base + combine(1),
+                   band="driver panel" if agents else "market default",
+                   contributions={k: [round(b, 2), round(u, 2), round(d, 2)] for k, (b, u, d) in contrib.items()})
         for k in ("base", "optimistic", "conservative"):
             row[k] = round(row[k], 2)
         rows.append(row)
@@ -268,7 +333,12 @@ def main():
         "sensitivities": {k: v for k, v in sens.items() if k != "seasonal_residual"},
         "settings": {"horizon_months": HORIZON, "spread_months": SPREAD_MONTHS, "shape_years": list(SHAPE_YEARS),
                      "vol": VOL, "rho": RHO, "percentiles": "20th / 80th"},
-        "views": {"as_of": (views or {}).get("as_of"), "present": bool(views)},
+        "views": {"as_of": (views or {}).get("as_of"), "present": bool(agents), "note": (views or {}).get("composer_note"),
+                  "gas_cap": (views or {}).get("gas_cap"),
+                  "correlations": {"|".join(sorted(k)): v for k, v in corr.items()},
+                  "agents": {n: {k: a.get(k) for k in ("title", "kind", "unit", "direction", "skew", "confidence", "headline",
+                                                        "base_reason", "key_points", "risks_up", "risks_down", "watch", "sources",
+                                                        "periods", "composer_edit")} for n, a in agents.items()}},
         "tiles": tiles, "history": history, "forecast": rows,
     }
 
@@ -309,6 +379,9 @@ def changes(prev, cur):
                       "from_forward": round((r["forward_pun"] - o["forward_pun"]), 2),
                       "from_spread": round(r["nord_spread"] - o["nord_spread"], 2),
                       "from_views": round(d - (r["anchor"] - o["anchor"]), 2),
+                      "by_agent": {k: round(v[0] - (o.get("contributions", {}).get(k, [0])[0]), 2)
+                                   for k, v in r.get("contributions", {}).items()
+                                   if abs(v[0] - (o.get("contributions", {}).get(k, [0])[0])) >= 0.05},
                       "ttf_change": round(r["ttf_fwd"] - o["ttf_fwd"], 2)})
     return {"since": prev.get("vintage"), "items": items}
 

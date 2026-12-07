@@ -1,0 +1,24 @@
+{
+ "as_of": "2026-12-07",
+ "note": "Composer, 7 Dec 2026. All six specialists keep the base at the market: storage, Hormuz, French nuclear, the dry 2026 and the carbon reform are public and priced. The one structural change is Italy's 58.9 €/MWh cap on gas for power from 1 Jan 2027 (DL 207/2026, EU state-aid approval still pending). Above the cap, gas moves Italy North by less, so the gas upside is damped: the model keeps 40% of TTF above 58.9 out of the power price in H1-27 (roughly what the forward implies), 30% in H2-27 and 20% in H1-28, none after. Risks lean up: gas in winter, nuclear and hydro in summer.",
+ "gas_cap": {
+  "level": 58.9,
+  "passthrough": {"2027-Q1": 0.4, "2027-Q2": 0.4, "2027-Q3": 0.3, "2027-Q4": 0.3, "2028-Q1": 0.2, "2028-Q2": 0.2},
+  "basis": "Share of TTF above 58.9 kept out of Italian power prices. Estimates range from about 0.16 (about 7 €/MWh net benefit Jan-Jul 2027 in reports of the decree's technical note) through about 0.34 (minister's ~15 €/MWh) to 0.5-0.68 (demand agent's pass-through estimate). The Q1-27 forward sits about 17 €/MWh below the uncapped fuel model, which implies about 0.4. Lower later because the EU crisis aid framework runs to 30 Jun 2027 and the decree returns gradually to market prices within 18 months.",
+  "sources": [
+   {"title": "DL 207/2026 (decreto Bollette bis), consolidated text", "publisher": "Normattiva / Gazzetta Ufficiale", "date": "2026-11-13", "url": "https://www.normattiva.it/eli/id/2026/11/13/26G00227/CONSOLIDATED/20261114"},
+   {"title": "Decreto Bollette bis: il tetto al prezzo del gas", "publisher": "Watson Farley & Williams", "date": "2026-12-01", "url": "https://www.wfw.com/articles/italys-bollette-bis-decree-a-cost-of-gas-price-cap-and-new-rules-for-energy-producers/"},
+   {"title": "Decreto bollette (technical note estimates)", "publisher": "PMI.it", "date": "2026-11-11", "url": "https://www.pmi.it/economia/mercati/488078/decreto-bollette.html"}
+  ]
+ },
+ "correlations": {},
+ "edits": {
+  "gas": {
+   "periods": {"2026-12": {"low": 77.1, "base": 83.08, "high": 90.1}},
+   "reason": "December base set back to the model's December gas reference (83.08). The agent's lower month estimate (80.5, after the front month fell to ~78.9) is already in the December PUN forward of 4 Dec, so moving it again would count it twice. Range kept at the agent's width."
+  },
+  "weather": {
+   "reason": "Accepted. The -2 €/MWh in 2028-Q2/Q3 rests on a shape argument for illiquid 2028 quarters; treat it as low confidence and revisit when the 2028 quarters trade more."
+  }
+ }
+}

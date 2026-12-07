@@ -67,6 +67,13 @@ h3 { font-size: 15px; margin: 0 0 6px; }
 .agent .arrow { font: 700 13px var(--f-mono); }
 .agent p { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); }
 .agent.idle { border-style: dashed; }
+.agent .meta { margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+.agent .hl { color: var(--ink); font-size: 14px; }
+.agent .eff { font: 500 12px var(--f-mono); color: var(--ink-2); margin-top: 6px; }
+.agent details { margin-top: 6px; font-size: 13px; color: var(--ink-2); }
+.agent summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.agent ul { padding-left: 18px; margin: 6px 0; }
+.agent .srcs { font-size: 12px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 th { color: var(--ink-2); font-weight: 600; font-size: 12px; }
@@ -105,7 +112,7 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
       <span><i style="border-color:var(--accent)"></i>Base</span>
       <span><i class="band"></i>Optimistic – conservative</span>
       <label><input type="checkbox" id="showFwd" checked> <i style="border-color:var(--fwd);border-top-style:dashed"></i>EEX PUN forward</label>
-      <label><input type="checkbox" id="showFair"> <i style="border-color:var(--good);border-top-style:dotted"></i>Fundamentals at forward fuels</label>
+      <label><input type="checkbox" id="showFair"> <i style="border-color:var(--good);border-top-style:dotted"></i>Fundamentals at forward fuels (incl. gas cap)</label>
     </div>
     <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
   </div>
@@ -145,13 +152,15 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
 
 <script>
 const AGENTS = [
-  ["Gas & geopolitics", "TTF/PSV path: LNG flows, Norway, Russia/Ukraine, Middle East, EU storage, JKM"],
-  ["Carbon & coal", "EUA and API2 paths: auctions, MSR, ETS policy"],
-  ["Hydro", "Alpine reservoirs and snow for Italy North; Nordic balance for Finland"],
-  ["Weather & renewables", "Temperature, wind and solar vs normal; new capacity"],
-  ["Nuclear & supply", "French availability (imports to Italy North), outages, new plants"],
-  ["Demand & grid", "Industrial demand, interconnectors (CH, FR, AT, SI), market rules"],
+  ["gas", "Gas & geopolitics", "TTF/PSV path: LNG flows, Norway, Russia/Ukraine, Middle East, EU storage, JKM"],
+  ["carbon", "Carbon & coal", "EUA and API2 paths: auctions, MSR, ETS policy"],
+  ["hydro", "Hydro", "Alpine reservoirs and snow for Italy North and its imports"],
+  ["weather", "Weather & renewables", "Temperature, wind and solar vs normal; new capacity"],
+  ["supply", "Nuclear & supply", "French and Swiss nuclear (imports), Italian thermal fleet"],
+  ["demand", "Demand, grid & policy", "Demand, interconnectors, market rules and interventions"],
 ];
+const ARROW = {up: ["▲", "var(--bad)"], down: ["▼", "var(--good)"], flat: ["▶", "var(--muted)"]};
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const fmt = (v, d = 1) => v == null ? "–" : v.toLocaleString("en-GB", {minimumFractionDigits: d, maximumFractionDigits: d});
 const mlabel = m => new Date(m + "-15").toLocaleDateString("en-GB", {month: "short", year: "2-digit"});
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -174,11 +183,26 @@ function render(d) {
       <div class="fw">PUN forward ${fmt(t.forward_pun, 1)}</div></div>`).join("");
 
   document.getElementById("panelNote").textContent = views
-    ? `Views as of ${d.views.as_of}. Each card shows the direction a driver pushes the price and why.`
+    ? `Views as of ${d.views.as_of}. Arrow: how each view moves the base vs the forward (▲ higher price). Range: its 1-in-5 contribution, before combining.`
     : "The specialist views start in phase 2. Until then the scenarios use the market default band: 1-in-5 outcomes for TTF and EUA around their forwards.";
-  document.getElementById("agents").innerHTML = AGENTS.map(([n, w]) => `
-    <div class="card agent idle"><div class="head"><h3>${n}</h3><span class="arrow" style="color:var(--muted)">–</span></div>
-    <p>${w}</p></div>`).join("");
+  const next12 = d.forecast.slice(1, 13);
+  const avgC = (k, i) => next12.reduce((a, r) => a + ((r.contributions || {})[k] || [0, 0, 0])[i], 0) / next12.length;
+  const va = (d.views && d.views.agents) || {};
+  document.getElementById("agents").innerHTML = AGENTS.map(([k, n, w]) => {
+    const a = va[k];
+    if (!a) return `<div class="card agent idle"><div class="head"><h3>${n}</h3><span class="arrow" style="color:var(--muted)">–</span></div><p>${w}</p></div>`;
+    const [sym, col] = ARROW[a.direction] || ARROW.flat;
+    const b = avgC(k, 0), u = avgC(k, 1), dn = avgC(k, 2);
+    return `<div class="card agent"><div class="head"><h3>${esc(a.title || n)}</h3><span class="arrow" style="color:${col}" title="Base vs forward: ${esc(a.direction)}">${sym}</span></div>
+      <div class="meta"><span class="pill">${esc(a.confidence)} confidence</span> <span class="pill">risk skew ${esc(a.skew)}</span></div>
+      <p class="hl">${esc(a.headline)}</p>
+      <div class="eff">Next 12 months: base ${Math.abs(b) < 0.05 ? "±0.0" : (b > 0 ? "+" : "") + fmt(b, 1)} · range −${fmt(dn, 1)} / +${fmt(u, 1)} €/MWh</div>
+      <details><summary>Why</summary><p>${esc(a.base_reason)}</p><ul>${(a.key_points || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${(a.watch || []).length ? `<p><b>Watch:</b> ${a.watch.map(esc).join("; ")}</p>` : ""}
+        ${a.composer_edit ? `<p><b>Composer:</b> ${esc(a.composer_edit)}</p>` : ""}
+        <p class="srcs">${(a.sources || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.publisher || x.title)}${x.date ? ", " + esc(x.date) : ""}</a>`).join(" · ")}</p></details></div>`;
+  }).join("");
+  if (d.views && d.views.note) document.getElementById("panelNote").textContent = d.views.note;
 
   drawMain(d);
   drawFuel(d);
@@ -188,7 +212,8 @@ function render(d) {
     <dt>TTF +1 €/MWh</dt><dd>${fmt(s.ttf, 2)} €/MWh on Italy North</dd>
     <dt>EUA +1 €/t</dt><dd>${fmt(s.eua, 2)} €/MWh on Italy North</dd>
     <dt>Fit</dt><dd>R² ${fmt(s.r2, 2)} · error ±${fmt(s.rmse, 1)} €/MWh · ${s.n} months (${s.window})</dd>
-    <dt>Market vs fundamentals</dt><dd>${gap >= 0 ? "+" : ""}${fmt(gap, 1)} €/MWh: forward-based price minus the model at forward fuel prices, next 12 months</dd>
+    ${d.views && d.views.gas_cap ? `<dt>Italian gas cap</dt><dd>${fmt(d.views.gas_cap.level, 1)} €/MWh from Jan-27 (DL 207/2026): above it, TTF moves Italy North by ${Object.entries(d.views.gas_cap.passthrough).map(([k, v]) => `${fmt(s.ttf * (1 - v), 2)} (${k})`).join(", ")}</dd>` : ""}
+    <dt>Market vs fundamentals</dt><dd>${gap >= 0 ? "+" : ""}${fmt(gap, 1)} €/MWh: forward-based price minus the fuel model at forward prices (with the gas cap as modelled), next 12 months</dd>
     <dt>Nord – PUN spread</dt><dd>${fmt(Math.min(...d.forecast.map(r => r.nord_spread)), 1)} to ${fmt(Math.max(...d.forecast.map(r => r.nord_spread)), 1)} €/MWh by calendar month (last ${d.settings.spread_months} months)</dd>
     <dt>Forward dates</dt><dd>power ${d.anchor.trade_date} · TTF ${d.anchor.ttf_trade_date} · EUA ${d.anchor.eua_trade_date}</dd>`;
 
@@ -198,8 +223,8 @@ function render(d) {
   } else {
     const items = [...ch.items].sort((a, b) => Math.abs(b.base_change) - Math.abs(a.base_change)).slice(0, 8);
     document.getElementById("changes").innerHTML = `<div class="sub">Base case vs the vintage of ${ch.since}, largest moves first.</div>
-      <div class="scroll"><table><tr><th>Month</th><th>Base change</th><th>from PUN forward</th><th>from Nord spread</th><th>from views</th><th>TTF forward change</th></tr>
-      ${items.map(i => `<tr><td>${mlabel(i.month)}</td>${[i.base_change, i.from_forward, i.from_spread, i.from_views, i.ttf_change].map(v => `<td class="num ${v > 0.05 ? "pos" : v < -0.05 ? "neg" : ""}">${v > 0 ? "+" : ""}${fmt(v, 1)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+      <div class="scroll"><table><tr><th>Month</th><th>Base change</th><th>from PUN forward</th><th>from Nord spread</th><th>from views</th><th>TTF forward change</th><th style="text-align:left">Views detail</th></tr>
+      ${items.map(i => `<tr><td>${mlabel(i.month)}</td>${[i.base_change, i.from_forward, i.from_spread, i.from_views, i.ttf_change].map(v => `<td class="num ${v > 0.05 ? "pos" : v < -0.05 ? "neg" : ""}">${v > 0 ? "+" : ""}${fmt(v, 1)}</td>`).join("")}<td class="src">${Object.entries(i.by_agent || {}).map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${fmt(v, 1)}`).join(", ")}</td></tr>`).join("")}</table></div>`;
   }
 
   document.getElementById("table").innerHTML = `<tr><th>Month</th><th>Optimistic</th><th>Base</th><th>Conservative</th><th>PUN forward</th><th>Nord spread</th><th>TTF fwd</th><th>EUA fwd</th><th style="text-align:left">Forward source</th></tr>` +

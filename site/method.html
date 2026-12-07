@@ -52,13 +52,21 @@ th { color: var(--ink-2); font-weight: 600; }
     <tr><td>Optimistic</td><td>Lower prices: a plausible "1 in 5" good outcome (calmer gas market, good hydro and wind, mild weather). Not a best case.</td></tr>
     <tr><td>Conservative</td><td>Higher prices: a plausible "1 in 5" bad outcome (supply disruption, cold or dry spell, outages). Not a worst case.</td></tr>
   </table>
-  <p>Until the driver panel runs, the band is a market default: the 20th and 80th percentile outcomes of TTF (45% annual volatility of monthly averages, 2023–2026) and EUA (22%) around their forwards,
-  plus the regression's residual error, combined with a 0.3 correlation. Uncertainty grows with the square root of time for the first year and more slowly after that, since commodity prices tend to revert.</p>
+  <p>Each specialist gives a low, base and high case for its own driver only, holding the others at the market. The model turns each into €/MWh on Italy North:
+  gas and carbon through the sensitivities, the others directly as adders. The base is the anchor plus the sum of the base shifts. The optimistic and conservative cases
+  combine the specialists' downside and upside as a root-sum-square with correlations (gas–carbon, gas–weather, hydro–weather, weather–supply 0.3; gas–hydro 0.1), plus half of the
+  regression's residual error. Stacking every specialist's 1-in-5 case would give something much rarer than 1 in 5, so they are combined rather than added.</p>
+  <p>Without the panel (or for a driver with no view), the band is a market default: 20th and 80th percentile outcomes of TTF (45% annual volatility of monthly averages, 2023–2026)
+  and EUA (22%) around their forwards plus the full residual error. Uncertainty grows with the square root of time for the first year and more slowly after that.</p>
 
-  <h2>5. Driver panel (phase 2)</h2>
-  <p>Six specialist views (gas and geopolitics, carbon and coal, hydro, weather and renewables, nuclear and supply, demand and grid) each write driver assumptions for low, base and high cases, with reasons and sources,
-  into <code>drivers/views.json</code>. A composer checks they are consistent with each other. The model turns them into prices through the sensitivities above.
-  Market data updates the forecast every day; the views refresh weekly, and sooner when the news changes a driver.</p>
+  <h2>5. Driver panel</h2>
+  <p>Six specialists (gas and geopolitics, carbon and coal, hydro, weather and renewables, nuclear and supply, demand grid and policy) write their views with reasons and sources
+  to <code>drivers/agents/</code>, following <code>agents/common.md</code> and their own brief, from a context pack the pipeline rebuilds daily (<code>drivers/context/IT-NORD.md</code>).
+  A composer checks them against the market and each other, records any edit with its reason in <code>drivers/composer.json</code>, and writes <code>drivers/views.json</code>.
+  Market data moves the forecast every day; the views refresh weekly, and sooner when the news changes a driver.</p>
+  <p><b>Italian gas cap.</b> From 1 January 2027, Decree-Law 207/2026 reimburses gas plants up to the difference between the previous day's TTF and 58.9 €/MWh, for up to 18 months, subject to EU state-aid approval.
+  Above the cap, gas moves Italy North less. The model keeps a share of TTF above 58.9 out of the power price: 40% in H1-27 (about what the forward implies), 30% in H2-27, 20% in H1-28, none after.
+  This damps the gas upside and is applied to the fundamentals cross-check too. The share is a composer assumption and is revised as ARERA's rules and the EU decision come in.</p>
 
   <h2>6. Daily rhythm and track record</h2>
   <p>Every update is saved as a dated vintage (<code>forecast/vintages/</code>), so the forecast can be scored against actual prices as months settle, and each day's change can be split into market moves and view changes.</p>

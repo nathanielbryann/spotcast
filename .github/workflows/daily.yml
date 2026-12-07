@@ -36,15 +36,19 @@ jobs:
           if grep -qs backfill .github/run.txt; then python scripts/fetch_forwards.py --backfill; else python scripts/fetch_forwards.py; fi
       - name: Monthly history (from Spotrank)
         run: python scripts/build_history.py
-      - name: Forecast model
+      - name: Driver panel views
         run: |
-          if [ -f scripts/model.py ]; then python scripts/model.py; fi
+          if ls drivers/agents/*.json >/dev/null 2>&1; then python scripts/compose_views.py; fi
+      - name: Forecast model
+        run: python scripts/model.py
+      - name: Context pack for the agents
+        run: python scripts/build_context.py
       - name: Save data
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for p in data forecast site; do [ -e "$p" ] && git add "$p"; done
+          for p in data forecast site drivers; do [ -e "$p" ] && git add "$p"; done
           git commit -m "Daily update $(date -u +%FT%H%MZ)" || exit 0
           for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 10; done
       - name: Prepare site

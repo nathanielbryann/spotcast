@@ -1,0 +1,66 @@
+{
+  "agent": "demand",
+  "title": "Demand, grid & policy",
+  "as_of": "2026-12-07",
+  "zone": "IT-NORD",
+  "kind": "adder",
+  "unit": "EUR/MWh",
+  "periods": {
+    "2026-12": {"low": -3, "base": 0, "high": 3},
+    "2027-Q1": {"low": -14, "base": 0, "high": 12},
+    "2027-Q2": {"low": -8, "base": 0, "high": 9},
+    "2027-Q3": {"low": -6, "base": 0, "high": 8},
+    "2027-Q4": {"low": -5, "base": 0, "high": 6},
+    "2028-Q1": {"low": -5, "base": 0, "high": 5},
+    "2028-Q2": {"low": -4, "base": 0, "high": 4},
+    "2028-Q3": {"low": -4, "base": 0, "high": 5},
+    "2028-Q4": {"low": -4, "base": 0, "high": 5}
+  },
+  "direction": "flat",
+  "skew": "balanced",
+  "confidence": "medium",
+  "headline": "Italy's 58.9 EUR/MWh gas-for-power cap (decree in force, EU approval pending) looks roughly priced; start timing drives the range.",
+  "base_reason": "Base 0 in every period. The one policy that matters, the DL 207/2026 gas-cost reimbursement from 1 Jan 2027, was public from 9 Nov and the forward appears to price it: the IT-NORD anchor moves from +3 EUR/MWh above fuel fundamentals in Dec-26 (pre-cap) to -17 in Q1-27, close to the minister's ~15 EUR/MWh average cut. My own rough estimate of the expected Q1-27 effect (option value at forward TTF x 50-70% pass-through x ~80% chance of on-time EU approval) is ~-15 to -25, too close to the priced level to call a mispricing. Grid (no new northern interconnector before 2028) and structural demand (flat in weather-neutral months) give no reason to move off 0. NOTE FOR COMPOSER: the cap is non-linear in TTF. While active (Jan-27 to about Jun-28), TTF above 58.9 is partly neutralised: my estimate is IT-NORD rises only ~0.7-1.1 EUR/MWh (not 2.21) per 1 EUR/MWh of TTF above 58.9. Apply this to the gas agent's high case; my adders assume TTF at the forward.",
+  "key_points": [
+    "DL 207/2026 (GU n.265, 13 Nov 2026, in force 14 Nov) caps each day's reimbursement to gas plants at max(previous-day TTF spot - 58.9, 0) EUR/MWh, for at most 18 months with a gradual return to market prices; plants must pass it into offers and it shrinks when they are not marginal (Normattiva; WFW 1 Dec 2026).",
+    "At the Q1-27 TTF forward of 78.89 the gap is ~20 EUR/MWh of gas, i.e. up to ~44 EUR/MWh on IT-NORD at the pack's 2.21 sensitivity; the funding charge sits on grid withdrawals, outside the day-ahead price (WFW 1 Dec 2026; context pack).",
+    "Minister Pichetto Fratin expects about -15 EUR/MWh on average from January (Il Sole 24 Ore, 9 Nov 2026); the forward anchor already sits 17 EUR/MWh below fuel fundamentals in Q1-27 vs +3 in Dec-26 (context pack, EEX 4 Dec 2026).",
+    "EU Art. 108(3) state-aid approval is still required after a preliminary deal on 19 Oct 2026 (Argus; WFW 1 Dec 2026); the Middle East state-aid framework (METSAF) now runs only to 30 Jun 2027 (Teleborsa, 26 Nov 2026), so H2-27 legal cover is a risk.",
+    "Demand: Oct-26 Italian demand 25.8 TWh, +0.4% y/y (North +0.1%); Jan-Oct +4.7% mostly from hot months; net imports 13.7% of demand with imports -6.2% (Terna data via Teleborsa, 23 Nov 2026). Industry weak: Sep-26 output -0.1% y/y, Q3 -0.4% q/q, chemicals -8.3% y/y (ISTAT, 11 Nov 2026).",
+    "Grid: Terna's 2025 Development Plan puts no new northern-border interconnector (FR/CH/AT/SI) before 2028; GRITA2 first phase 2033-35. EU energy-security regulation COM(2026) 1150 is only a proposal (Council doc 16792/26, 2 Dec 2026)."
+  ],
+  "risks_up": [
+    "EU approval or ARERA rules late: each month the cap starts after 1 Jan removes roughly a third of the Q1-27 discount the forward prices (~+6 EUR/MWh per month).",
+    "Parliament raises the 58.9 threshold or shortens the duration when converting DL 207/2026 (deadline 12 Jan 2027).",
+    "METSAF not extended past 30 Jun 2027, ending the cap early and unwinding any H2-27 discount.",
+    "Export leakage: a cheaper IT-NORD exports more to CH/AT/SI and cuts imports, eroding the price cut.",
+    "Faster structural load growth from Lombardy data centres and electrification in 2028."
+  ],
+  "risks_down": [
+    "Full pass-through of the reimbursement into day-ahead offers (offer obligation plus clawback) gives a Q1-27 cut nearer 30-40 EUR/MWh than the ~17 priced.",
+    "ARERA guidelines on economic capacity withholding (due 14 Dec 2026) tighten bidding by renewables.",
+    "Further industrial demand destruction (chemicals already -8.3% y/y).",
+    "Extension or new intervention if gas stays above the threshold into 2028."
+  ],
+  "watch": [
+    "Commission state-aid decision and ARERA implementing deliberation: if the start slips past 1 Feb 2027, move Q1-27 base to about +6 to +10.",
+    "Conversion law of DL 207/2026 by 12 Jan 2027: any threshold above 58.9 or duration below 18 months raises the Q1-Q2 2027 adder.",
+    "METSAF review in spring 2027: no extension past 30 Jun 2027 means +3 to +5 on H2-27 base.",
+    "Terna monthly North demand, weather-adjusted: three months beyond +/-2% y/y shifts the 2028 base by about +/-2."
+  ],
+  "sources": [
+    {"title": "Decreto-legge 13 novembre 2026, n. 207 (Bollette bis), consolidated text", "publisher": "Normattiva / Gazzetta Ufficiale", "date": "2026-11-13", "url": "https://www.normattiva.it/eli/id/2026/11/13/26G00227/CONSOLIDATED/20261114"},
+    {"title": "Italy's Bollette Bis decree: a cost-of-gas price cap and new rules for energy producers", "publisher": "Watson Farley & Williams (law firm)", "date": "2026-12-01", "url": "https://www.wfw.com/articles/italys-bollette-bis-decree-a-cost-of-gas-price-cap-and-new-rules-for-energy-producers/"},
+    {"title": "Italy approves temporary gas-for-power price cap at 58.90/MWh (news)", "publisher": "S&P Global Commodity Insights", "date": "2026-11-10", "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/111026-italy-approves-temporary-gas-for-power-price-cap-at-5890mwh"},
+    {"title": "Decreto bollette bis, via libera del Cdm al tetto al prezzo del gas (news; minister's -15 EUR/MWh estimate)", "publisher": "Il Sole 24 Ore", "date": "2026-11-09", "url": "https://en.ilsole24ore.com/art/decreto-bollette-bis-via-libera-cdm-tetto-prezzo-gas-AJVedJAC"},
+    {"title": "Gas, cosi si calcola il tetto al prezzo con il nuovo decreto bollette (news; threshold derivation)", "publisher": "ItaliaOggi", "date": "2026-11-11", "url": "https://www.italiaoggi.it/diritto-e-fisco/diritto-e-impresa/gas-cosi-si-calcola-il-tetto-al-prezzo-con-il-nuovo-decreto-bollette-vmu7tr7z"},
+    {"title": "Italy reaches deal with EU on gas cap for power output (news)", "publisher": "Argus Media", "date": "2026-10-19", "url": "https://www.argusmedia.com/de/news-and-insights/latest-market-news/2892677-italy-reaches-deal-with-eu-on-gas-cap-for-power-output"},
+    {"title": "UE, aiuti di Stato per la crisi in Medio Oriente prorogati fino a giugno 2027 (news; Commission decision not fetched)", "publisher": "Teleborsa", "date": "2026-11-26", "url": "https://www.teleborsa.it/AMP/News/2026/11/26/ue-aiuti-di-stato-per-la-crisi-in-medio-oriente-prorogati-fino-a-giugno-2027-21.html"},
+    {"title": "Terna: consumi elettrici stazionari a ottobre (news relaying Terna monthly data; Terna release not fetched)", "publisher": "Teleborsa", "date": "2026-11-23", "url": "https://www.teleborsa.it/DettaglioNews/157_2026-11-23_TLB/Terna-consumi-elettrici-stazionari-a-ottobre.html"},
+    {"title": "Produzione industriale, settembre 2026", "publisher": "ISTAT", "date": "2026-11-11", "url": "https://www.istat.it/comunicato-stampa/produzione-industriale-settembre-2026/"},
+    {"title": "Piano di Sviluppo 2025 - Overview (exact publication day not shown; plan year 2025)", "publisher": "Terna (hosted by ARERA)", "date": "2025-01-01", "url": "https://arera.it/fileadmin/allegati/operatori/pds/25/Piano_di_Sviluppo_-_Overview.pdf"},
+    {"title": "Proposal for a Regulation on strengthening energy security in the electricity and gas sectors, COM(2026) 1150 (cover note 16792/26)", "publisher": "Council of the EU", "date": "2026-12-02", "url": "https://data.consilium.europa.eu/doc/document/ST-16792-2026-INIT/en/pdf"},
+    {"title": "Brussels seeks power to order electricity demand cuts in energy crisis (news; draft only)", "publisher": "Euronews", "date": "2026-09-22", "url": "https://www.euronews.com/2026/09/22/brussels-seeks-power-to-order-electricity-demand-cuts-in-energy-crisis"},
+    {"title": "Spotcast context pack IT-NORD (EEX forwards of 2026-12-04, fundamentals at forward fuels)", "publisher": "Spotcast", "date": "2026-12-07", "url": "file:///home/claude/spotcast/drivers/context/IT-NORD.md"}
+  ]
+}
