@@ -148,7 +148,7 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
   <section class="grid2">
     <div class="card">
       <h3>Gas · TTF</h3>
-      <div class="sub">€/MWh. Monthly average (EEX day-ahead) then forecast: EEX month forwards with the gas view's 1-in-5 range.</div>
+      <div class="sub">€/MWh. Monthly average (EEX day-ahead), then the forecast with its range; EEX month forwards dashed.</div>
       <div class="chart" id="ttfChart"></div>
       <div class="sub" id="ttfNote" style="margin-top:6px"></div>
     </div>
@@ -240,7 +240,7 @@ function render(d) {
         <div><h3>${esc(a.title || n)}</h3><div class="meta"><span class="pill">${esc(a.confidence)} confidence</span> <span class="pill">risk skew ${esc(a.skew)}</span></div></div></div>
       <p class="sum">${esc(a.summary || a.headline)}</p>
       <div class="chg"><b>Latest:</b> ${latest(a)}</div>
-      ${k === "gas" && d.gas_input && d.gas_input.private ? `<div class="eff">Base and range from your own gas forecast (private, not shown); the agent reviews it and gives the rating.</div>` : `<div class="eff">Forecast effect, next 12 months: base ${Math.abs(b) < 0.05 ? "±0.0" : (b > 0 ? "+" : "") + fmt(b, 1)} · range −${fmt(dn, 1)} / +${fmt(u, 1)} €/MWh</div>`}
+      ${k === "gas" && d.gas_input && d.gas_input.present ? `<div class="eff">Gas base and range come from your own TTF forecast${d.gas_input.private ? " (private)" : ""}; the agent reviews it and gives the rating.</div>` : `<div class="eff">Forecast effect, next 12 months: base ${Math.abs(b) < 0.05 ? "±0.0" : (b > 0 ? "+" : "") + fmt(b, 1)} · range −${fmt(dn, 1)} / +${fmt(u, 1)} €/MWh</div>`}
       <details><summary>Why</summary><p>${esc(a.rating_reason)}</p><p>${esc(a.base_reason)}</p><ul>${(a.key_points || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         ${(a.watch || []).length ? `<p><b>Watch:</b> ${a.watch.map(esc).join("; ")}</p>` : ""}
         ${a.composer_edit ? `<p><b>Composer:</b> ${esc(a.composer_edit)}</p>` : ""}
@@ -249,7 +249,9 @@ function render(d) {
   if (d.views && d.views.note) document.getElementById("panelNote").textContent = d.views.note;
 
   drawMain(d);
-  if (d.gas_input && d.gas_input.private) document.getElementById("ttfNote").textContent = "From Jan-27 the forecast uses your own TTF forecast (base and 1-in-5 range), kept private. The dashed line is the EEX forward for comparison.";
+  if (d.gas_input && d.gas_input.present) document.getElementById("ttfNote").textContent = d.gas_input.private
+    ? "From Jan-27 the forecast uses your own TTF forecast, kept private. The dashed line is the EEX forward for comparison."
+    : `From ${mlabel(d.gas_input.first)} base and range are your own TTF forecast (base, optimistic, conservative); December uses month-to-date TTF and the gas agent's range. The dashed line is the EEX forward for comparison.`;
   drawDriver(d, "ttfChart", "ttf", "ttf_fwd", "ttf_scen", d.views && d.views.gas_cap ? d.views.gas_cap.level : null);
   drawDriver(d, "euaChart", "eua", "eua_fwd", "eua_scen", null);
   const s = d.sensitivities, f12 = d.forecast.slice(1, 13);

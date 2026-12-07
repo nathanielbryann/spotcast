@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T15:26:46Z",
+ "generated": "2026-12-07T15:56:38Z",
  "vintage": "2026-12-04",
  "zone": "IT-NORD",
  "label": "Italy North (IT-NORD)",
@@ -224,9 +224,54 @@
       "url": "https://wmo.int/ar/node/39321"
      }
     ],
-    "periods": null,
-    "composer_edit": "December base set back to the model's December gas reference (83.08). The agent's lower month estimate (80.5, after the front month fell to ~78.9) is already in the December PUN forward of 4 Dec, so moving it again would count it twice. Range kept at the agent's width.",
-    "input_note": "The model uses your private gas forecast as the base and range for these months; the agent's own numbers are not used there."
+    "periods": {
+     "2026-12": {
+      "low": 77.1,
+      "base": 83.08,
+      "high": 90.1
+     },
+     "2027-Q1": {
+      "low": 67.5,
+      "base": 78.89,
+      "high": 96.0
+     },
+     "2027-Q2": {
+      "low": 49.0,
+      "base": 63.78,
+      "high": 81.0
+     },
+     "2027-Q3": {
+      "low": 45.0,
+      "base": 59.41,
+      "high": 79.0
+     },
+     "2027-Q4": {
+      "low": 41.0,
+      "base": 56.96,
+      "high": 80.0
+     },
+     "2028-Q1": {
+      "low": 38.0,
+      "base": 53.9,
+      "high": 78.0
+     },
+     "2028-Q2": {
+      "low": 26.0,
+      "base": 36.74,
+      "high": 55.0
+     },
+     "2028-Q3": {
+      "low": 24.5,
+      "base": 34.16,
+      "high": 52.0
+     },
+     "2028-Q4": {
+      "low": 24.5,
+      "base": 34.37,
+      "high": 53.0
+     }
+    },
+    "composer_edit": "December base set back to the model's December gas reference (83.08). The agent's lower month estimate (80.5, after the front month fell to ~78.9) is already in the December PUN forward of 4 Dec, so moving it again would count it twice. Range kept at the agent's width."
    },
    "carbon": {
     "title": "Carbon & coal",
@@ -1469,6 +1514,11 @@
    "conservative": 259.04,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     9.05,
+     23.82,
+     22.49
+    ],
     "carbon": [
      0.0,
      4.05,
@@ -1498,10 +1548,14 @@
      0.0,
      1.84,
      1.84
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    70.0,
+    87.0,
+    105.0,
+    "user"
+   ],
    "eua_scen": [
     79.5,
     87.17,
@@ -1527,6 +1581,11 @@
    "conservative": 243.2,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     3.16,
+     23.82,
+     29.11
+    ],
     "carbon": [
      0.0,
      4.05,
@@ -1556,10 +1615,14 @@
      0.0,
      2.09,
      2.09
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    60.0,
+    82.0,
+    100.0,
+    "user"
+   ],
    "eua_scen": [
     79.5,
     87.17,
@@ -1585,6 +1648,11 @@
    "conservative": 212.99,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     0.03,
+     21.17,
+     29.15
+    ],
     "carbon": [
      0.0,
      4.05,
@@ -1614,10 +1682,14 @@
      0.0,
      2.33,
      2.33
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    56.54,
+    77.0,
+    93.0,
+    "user"
+   ],
    "eua_scen": [
     79.5,
     87.17,
@@ -1643,6 +1715,11 @@
    "conservative": 175.52,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     -0.4,
+     19.58,
+     27.03
+    ],
     "carbon": [
      0.0,
      6.29,
@@ -1672,10 +1749,14 @@
      0.0,
      2.58,
      2.58
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    51.5,
+    67.0,
+    81.8,
+    "user"
+   ],
    "eua_scen": [
     76.5,
     87.17,
@@ -1701,6 +1782,11 @@
    "conservative": 167.35,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     3.02,
+     9.26,
+     38.94
+    ],
     "carbon": [
      0.0,
      6.29,
@@ -1730,10 +1816,14 @@
      0.0,
      2.83,
      2.83
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    44.9,
+    65.0,
+    72.0,
+    "user"
+   ],
    "eua_scen": [
     76.5,
     87.17,
@@ -1759,6 +1849,11 @@
    "conservative": 166.78,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     -1.79,
+     6.75,
+     29.24
+    ],
     "carbon": [
      0.0,
      6.29,
@@ -1788,10 +1883,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    46.3,
+    60.0,
+    65.1,
+    "user"
+   ],
    "eua_scen": [
     76.5,
     87.17,
@@ -1817,6 +1916,11 @@
    "conservative": 166.03,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     -10.45,
+     13.23,
+     25.8
+    ],
     "carbon": [
      0.0,
      7.89,
@@ -1846,10 +1950,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    43.3,
+    55.0,
+    61.9,
+    "user"
+   ],
    "eua_scen": [
     74.0,
     87.17,
@@ -1875,6 +1983,11 @@
    "conservative": 175.71,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     -4.92,
+     12.99,
+     20.51
+    ],
     "carbon": [
      0.0,
      7.89,
@@ -1904,10 +2017,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    47.7,
+    57.0,
+    64.6,
+    "user"
+   ],
    "eua_scen": [
     74.0,
     87.17,
@@ -1933,6 +2050,11 @@
    "conservative": 175.95,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     -6.01,
+     18.9,
+     13.01
+    ],
     "carbon": [
      0.0,
      7.89,
@@ -1962,10 +2084,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    50.1,
+    56.0,
+    67.0,
+    "user"
+   ],
    "eua_scen": [
     74.0,
     87.17,
@@ -1991,6 +2117,11 @@
    "conservative": 189.9,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     4.12,
+     18.52,
+     12.5
+    ],
     "carbon": [
      0.0,
      9.18,
@@ -2020,10 +2151,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    53.3,
+    59.0,
+    71.0,
+    "user"
+   ],
    "eua_scen": [
     72.0,
     87.17,
@@ -2049,6 +2184,11 @@
    "conservative": 201.08,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     7.67,
+     21.61,
+     13.83
+    ],
     "carbon": [
      0.0,
      9.18,
@@ -2078,10 +2218,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    54.1,
+    61.0,
+    75.0,
+    "user"
+   ],
    "eua_scen": [
     72.0,
     87.17,
@@ -2107,6 +2251,11 @@
    "conservative": 194.61,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     4.57,
+     23.15,
+     12.06
+    ],
     "carbon": [
      0.0,
      9.18,
@@ -2136,10 +2285,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    53.5,
+    59.0,
+    74.0,
+    "user"
+   ],
    "eua_scen": [
     72.0,
     87.17,
@@ -2165,6 +2318,11 @@
    "conservative": 211.15,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     14.25,
+     21.26,
+     25.23
+    ],
     "carbon": [
      0.0,
      10.24,
@@ -2194,10 +2352,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    50.74,
+    63.0,
+    75.05,
+    "user"
+   ],
    "eua_scen": [
     73.5,
     90.51,
@@ -2223,6 +2385,11 @@
    "conservative": 216.74,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     11.3,
+     37.95,
+     10.03
+    ],
     "carbon": [
      0.0,
      10.24,
@@ -2252,10 +2419,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    54.43,
+    59.0,
+    80.51,
+    "user"
+   ],
    "eua_scen": [
     73.5,
     90.51,
@@ -2281,6 +2452,11 @@
    "conservative": 189.92,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     6.36,
+     37.09,
+     9.39
+    ],
     "carbon": [
      0.0,
      10.24,
@@ -2310,10 +2486,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    50.74,
+    55.0,
+    75.05,
+    "user"
+   ],
    "eua_scen": [
     73.5,
     90.51,
@@ -2339,6 +2519,11 @@
    "conservative": 178.44,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     26.91,
+     36.49,
+     8.86
+    ],
     "carbon": [
      0.0,
      10.88,
@@ -2368,10 +2553,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    47.98,
+    52.0,
+    70.96,
+    "user"
+   ],
    "eua_scen": [
     72.5,
     90.51,
@@ -2397,6 +2586,11 @@
    "conservative": 167.79,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     24.87,
+     35.47,
+     8.03
+    ],
     "carbon": [
      0.0,
      10.88,
@@ -2426,10 +2620,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    43.36,
+    47.0,
+    64.13,
+    "user"
+   ],
    "eua_scen": [
     72.5,
     90.51,
@@ -2455,6 +2653,11 @@
    "conservative": 164.68,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     16.05,
+     33.76,
+     7.17
+    ],
     "carbon": [
      0.0,
      10.88,
@@ -2484,10 +2687,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    38.75,
+    42.0,
+    57.31,
+    "user"
+   ],
    "eua_scen": [
     72.5,
     90.51,
@@ -2510,6 +2717,11 @@
    "conservative": 163.12,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     10.84,
+     31.36,
+     6.66
+    ],
     "carbon": [
      0.0,
      11.52,
@@ -2539,10 +2751,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    35.98,
+    39.0,
+    53.22,
+    "user"
+   ],
    "eua_scen": [
     72.0,
     90.51,
@@ -2565,6 +2781,11 @@
    "conservative": 177.49,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     19.34,
+     34.58,
+     7.34
+    ],
     "carbon": [
      0.0,
      11.52,
@@ -2594,10 +2815,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    39.67,
+    43.0,
+    58.68,
+    "user"
+   ],
    "eua_scen": [
     72.0,
     90.51,
@@ -2620,6 +2845,11 @@
    "conservative": 184.07,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     26.09,
+     36.98,
+     7.85
+    ],
     "carbon": [
      0.0,
      11.52,
@@ -2649,10 +2879,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    42.44,
+    46.0,
+    62.77,
+    "user"
+   ],
    "eua_scen": [
     72.0,
     90.51,
@@ -2675,6 +2909,11 @@
    "conservative": 209.01,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     41.52,
+     42.6,
+     9.04
+    ],
     "carbon": [
      0.0,
      12.16,
@@ -2704,10 +2943,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    48.9,
+    53.0,
+    72.32,
+    "user"
+   ],
    "eua_scen": [
     71.5,
     90.51,
@@ -2730,6 +2973,11 @@
    "conservative": 218.55,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     45.73,
+     44.21,
+     9.39
+    ],
     "carbon": [
      0.0,
      12.16,
@@ -2759,10 +3007,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    50.74,
+    55.0,
+    75.05,
+    "user"
+   ],
    "eua_scen": [
     71.5,
     90.51,
@@ -2785,6 +3037,11 @@
    "conservative": 204.26,
    "band": "driver panel",
    "contributions": {
+    "gas": [
+     38.17,
+     41.81,
+     8.86
+    ],
     "carbon": [
      0.0,
      12.16,
@@ -2814,10 +3071,14 @@
      0.0,
      3.03,
      3.03
-    ],
-    "fuel_gas_private": null
+    ]
    },
-   "ttf_scen": null,
+   "ttf_scen": [
+    47.98,
+    52.0,
+    70.96,
+    "user"
+   ],
    "eua_scen": [
     71.5,
     90.51,
@@ -2827,8 +3088,10 @@
   }
  ],
  "gas_input": {
-  "private": true,
-  "months": 24
+  "present": true,
+  "private": false,
+  "months": 24,
+  "first": "2027-01"
  },
  "changes": {
   "since": null,

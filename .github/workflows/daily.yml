@@ -36,11 +36,6 @@ jobs:
           if grep -qs backfill .github/run.txt; then python scripts/fetch_forwards.py --backfill; else python scripts/fetch_forwards.py; fi
       - name: Monthly history (from Spotrank)
         run: python scripts/build_history.py
-      - name: Private gas forecast (from secret, never committed)
-        env:
-          GAS_INPUT_CSV: ${{ secrets.GAS_INPUT_CSV }}
-        run: |
-          if [ -n "$GAS_INPUT_CSV" ]; then printf '%s\n' "$GAS_INPUT_CSV" > drivers/gas_input.csv; echo "gas input: $(($(wc -l < drivers/gas_input.csv) - 1)) months"; else echo "no private gas forecast"; fi
       - name: Driver panel views
         run: |
           if ls drivers/agents/*.json >/dev/null 2>&1; then python scripts/compose_views.py; fi

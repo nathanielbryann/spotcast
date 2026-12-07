@@ -201,7 +201,8 @@ def gas_effective(t, level, p):
     return min(t, level) + (1 - p) * max(t - level, 0.0)
 
 
-GAS_INPUT = os.environ.get("SPOTCAST_GAS_INPUT", "drivers/gas_input.csv")   # private: written from a secret, never committed
+GAS_INPUT = os.environ.get("SPOTCAST_GAS_INPUT", "drivers/gas_input.csv")   # the user's own TTF forecast (base, optimistic, conservative)
+GAS_INPUT_PRIVATE = False   # True would keep the figures off the site
 
 
 def load_gas_input():
@@ -363,8 +364,13 @@ def main():
         "tiles": tiles, "history": history, "forecast": rows,
     }
 
-    out["gas_input"] = {"private": bool(gas_private), "months": len(gas_private)}
-    if gas_private:   # keep the user's gas path out of everything that gets published
+    out["gas_input"] = {"present": bool(gas_private), "private": bool(gas_private) and GAS_INPUT_PRIVATE,
+                        "months": len(gas_private), "first": min(gas_private) if gas_private else None}
+    if gas_private:
+        for r in rows:
+            if r["month"] in gas_private and r.get("ttf_scen"):
+                r["ttf_scen"][3] = "user"
+    if gas_private and GAS_INPUT_PRIVATE:   # keep the user's gas path out of everything that gets published
         for r in rows:
             if r["month"] in gas_private:
                 r["ttf_scen"] = None
