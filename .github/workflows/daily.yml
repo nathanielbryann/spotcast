@@ -39,7 +39,7 @@ jobs:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
           PYTHONUNBUFFERED: "1"
         run: |
-          if grep -qs fundbackfill .github/run.txt; then python scripts/fetch_fundamentals.py --backfill; else python scripts/fetch_fundamentals.py; fi
+          python scripts/fetch_fundamentals.py
       - name: Monthly history (from Spotrank)
         run: python scripts/build_history.py
       - name: Driver panel views

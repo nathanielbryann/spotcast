@@ -1,0 +1,41 @@
+name: Fundamentals backfill
+
+# One job per ENTSO-E series (plus weather), in parallel, each saving its own file. Run once, or to repair history.
+on:
+  push:
+    branches: [main]
+    paths: [".github/backfill.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  series:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        series: ["generation", "load", "CH>IT_NORD", "IT_NORD>CH", "FR>IT_NORD", "IT_NORD>FR", "AT>IT_NORD", "IT_NORD>AT",
+                 "SI>IT_NORD", "IT_NORD>SI", "IT_CNOR>IT_NORD", "IT_NORD>IT_CNOR", "weather"]
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Fetch
+        env:
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/fetch_fundamentals.py --backfill --series "${{ matrix.series }}"
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fundamentals/raw data/fundamentals/weather_daily.csv data/fundamentals/fetch_log_*.md 2>/dev/null || true
+          git commit -m "Backfill ${{ matrix.series }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 20 + 5)); done

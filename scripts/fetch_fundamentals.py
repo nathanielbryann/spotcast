@@ -96,27 +96,6 @@ def flow_fn(frm, to):
     return f
 
 
-def fetch_entsoe(start, end):
-    jobs = [("generation", gen_fn, start, end), ("load", load_fn, start, end)]
-    for b in BORDERS:
-        jobs.append((f"{b}>IT_NORD", flow_fn(b, "IT_NORD"), start, end))
-        jobs.append((f"IT_NORD>{b}", flow_fn("IT_NORD", b), start, end))
-    frames = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for name, parts in pool.map(fetch, jobs):
-            if not parts:
-                say(f"- {name}: no data")
-                continue
-            df = pd.concat(parts)
-            df = df[~df.index.duplicated()]
-            d = daily(df) if isinstance(df, pd.Series) else df.apply(daily)
-            frames.append(d.to_frame() if isinstance(d, pd.Series) else d)
-            say(f"- {name}: {len(d)} days")
-    out = pd.concat(frames, axis=1)
-    out.index = out.index.date
-    return out
-
-
 def fetch_weather(start, end):
     def get(url):
         for _ in range(3):
@@ -175,40 +154,80 @@ def merge_csv(path, new_rows, key="date"):
     return len(old)
 
 
+RAW = os.path.join(OUT, "raw")
+
+
+def jobs_for(start, end):
+    jobs = [("generation", gen_fn, start, end), ("load", load_fn, start, end)]
+    for b in BORDERS:
+        jobs.append((f"{b}>IT_NORD", flow_fn(b, "IT_NORD"), start, end))
+        jobs.append((f"IT_NORD>{b}", flow_fn("IT_NORD", b), start, end))
+    return jobs
+
+
+def save_raw(name, parts):
+    df = pd.concat(parts)
+    df = df[~df.index.duplicated()]
+    d = daily(df) if isinstance(df, pd.Series) else df.apply(daily)
+    d = d.to_frame() if isinstance(d, pd.Series) else d
+    rows = []
+    for idx, r in d.iterrows():
+        rec = {"date": str(idx.date())}
+        for c, v in r.items():
+            rec[c] = round(float(v), 1) if pd.notna(v) else None
+        rows.append(rec)
+    os.makedirs(RAW, exist_ok=True)
+    n = merge_csv(os.path.join(RAW, name.replace(">", "_to_") + ".csv"), rows)
+    say(f"- {name}: {len(rows)} days fetched, {n} stored")
+
+
+def combine():
+    """Join the raw series into data/fundamentals/itnord_daily.csv with derived columns."""
+    frames = []
+    for fn in sorted(os.listdir(RAW)) if os.path.isdir(RAW) else []:
+        df = pd.read_csv(os.path.join(RAW, fn)).set_index("date")
+        frames.append(df)
+    if not frames:
+        return 0
+    df = pd.concat(frames, axis=1).sort_index()
+    df.columns = [c.replace("_to_", ">") for c in df.columns]
+    fin = [b for b in BORDERS if b != "IT_CNOR"]
+    cols_in = [f"{b}>IT_NORD" for b in fin]
+    cols_out = [f"IT_NORD>{b}" for b in fin]
+    if all(c in df for c in cols_in + cols_out):
+        df["net_import_foreign"] = df[cols_in].sum(axis=1, min_count=len(fin)) - df[cols_out].sum(axis=1, min_count=len(fin))
+    if "IT_CNOR>IT_NORD" in df and "IT_NORD>IT_CNOR" in df:
+        df["net_import_cnor"] = df["IT_CNOR>IT_NORD"] - df["IT_NORD>IT_CNOR"]
+    hyd = [c for c in ("hydro_ror", "hydro_res", "hydro_pump") if c in df]
+    if hyd:
+        df["hydro"] = df[hyd].sum(axis=1, min_count=1)
+    df.round(1).to_csv(os.path.join(OUT, "itnord_daily.csv"), index_label="date")
+    return len(df)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    ent_path, w_path = os.path.join(OUT, "itnord_daily.csv"), os.path.join(OUT, "weather_daily.csv")
     today = dt.date.today()
-    full = "--backfill" in sys.argv or not os.path.exists(ent_path)
+    args = sys.argv[1:]
+    only = args[args.index("--series") + 1] if "--series" in args else None
+    full = "--backfill" in args
     start = pd.Timestamp(START if full else str(today - dt.timedelta(days=21)), tz=TZ)
     end = pd.Timestamp(str(today + dt.timedelta(days=1)), tz=TZ)
-    say(f"# Fundamentals fetch · {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC · from {start.date()}")
-    try:
-        df = fetch_entsoe(start, end)
-        rows = []
-        for d, r in df.iterrows():
-            rec = {"date": str(d)}
-            for c, v in r.items():
-                rec[c] = round(float(v), 1) if pd.notna(v) else None
-            fin = [b for b in BORDERS if b != "IT_CNOR"]
-            vin = [rec.get(f"{b}>IT_NORD") for b in fin]
-            vout = [rec.get(f"IT_NORD>{b}") for b in fin]
-            if all(v is not None for v in vin + vout):
-                rec["net_import_foreign"] = round(sum(vin) - sum(vout), 1)
-            ci, co = rec.get("IT_CNOR>IT_NORD"), rec.get("IT_NORD>IT_CNOR")
-            if ci is not None and co is not None:
-                rec["net_import_cnor"] = round(ci - co, 1)
-            hyd = [rec.get(k) for k in ("hydro_ror", "hydro_res", "hydro_pump")]
-            if any(v is not None for v in hyd):
-                rec["hydro"] = round(sum(v or 0 for v in hyd), 1)
-            rows.append(rec)
-        say(f"- ENTSO-E rows: {merge_csv(ent_path, rows)}")
-    except Exception as e:   # noqa: BLE001
-        say(f"- ENTSO-E failed: {type(e).__name__}: {e}")
-    wstart = dt.date.fromisoformat(START) if full or not os.path.exists(w_path) else today - dt.timedelta(days=30)
-    w = fetch_weather(wstart, today)
-    say(f"- weather rows: {merge_csv(w_path, w)}")
-    with open(os.path.join(OUT, "fetch_log.md"), "w", encoding="utf-8") as f:
+    say(f"# Fundamentals fetch · {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC · from {start.date()} · {only or 'all'}")
+    if only != "weather":
+        jobs = [j for j in jobs_for(start, end) if only in (None, j[0])]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for name, parts in pool.map(fetch, jobs):
+                if parts:
+                    save_raw(name, parts)
+                else:
+                    say(f"- {name}: no data")
+    if only in (None, "weather"):
+        w_path = os.path.join(OUT, "weather_daily.csv")
+        wstart = dt.date.fromisoformat(START) if full or not os.path.exists(w_path) else today - dt.timedelta(days=30)
+        say(f"- weather rows: {merge_csv(w_path, fetch_weather(wstart, today))}")
+    say(f"- combined days: {combine()}")
+    with open(os.path.join(OUT, f"fetch_log_{(only or 'all').replace('>', '_to_')}.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(log) + "\n")
 
 
