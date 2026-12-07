@@ -175,10 +175,16 @@ def main():
     log(f"# Forwards fetch · {now} · window {start} to {end}")
     problems = 0
     for key, (commodity, area, products, mtypes, unit) in MARKETS.items():
-        try:
-            rows = contracts(commodity, area)
-        except Exception as e:   # noqa: BLE001
-            log(f"- {key}: contract list failed: {e}")
+        rows = None
+        for attempt in range(3):   # EEX answers 429 when called too fast; wait and retry
+            try:
+                rows = contracts(commodity, area)
+                break
+            except Exception as e:   # noqa: BLE001
+                err = e
+                time.sleep(20 * (attempt + 1))
+        if rows is None:
+            log(f"- {key}: contract list failed: {err}")
             problems += 1
             continue
         product, picked = pick(rows, products, mtypes, today)

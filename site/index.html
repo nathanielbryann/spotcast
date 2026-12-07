@@ -113,10 +113,12 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
     <div class="tag"><a href="method.html">How it works</a></div>
   </header>
 
-  <nav class="tabs" aria-label="Zones">
-    <button class="tab" aria-current="true">Italy North</button>
-    <button class="tab" disabled title="Phase 3">Germany · soon</button>
-    <button class="tab" disabled title="Phase 3">Finland · soon</button>
+  <nav class="tabs" aria-label="Zones" id="zoneTabs">
+    <button class="tab" data-z="IT-NORD">Italy North</button>
+    <button class="tab" data-z="CZ">Czechia</button>
+    <button class="tab" data-z="GR">Greece</button>
+    <button class="tab" disabled title="Next">Germany · soon</button>
+    <button class="tab" disabled title="Next">Finland · soon</button>
   </nav>
 
   <div class="status" id="status">Loading…</div>
@@ -129,7 +131,7 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
       <span><i style="border-color:var(--ink)"></i>Actual (ENTSO-E day-ahead)</span>
       <span><i style="border-color:var(--accent)"></i>Base (fundamental model)</span>
       <span><i class="band"></i>Optimistic – conservative</span>
-      <label><input type="checkbox" id="showFwd" checked> <i style="border-color:var(--fwd);border-top-style:dashed"></i>EEX forward, Nord (benchmark)</label>
+      <label><input type="checkbox" id="showFwd" checked> <i style="border-color:var(--fwd);border-top-style:dashed"></i><span id="fwdLbl">EEX forward, Nord</span> (benchmark)</label>
       <input type="checkbox" id="showFair" hidden>
     </div>
     <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
@@ -141,10 +143,7 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
     <div class="chart" id="nowChart"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px">
       <h3 style="margin:0">Solar and wind, daily average</h3>
-      <div class="tabs" style="margin:0" id="resTabs">
-        <button class="tab" aria-current="true" data-r="nord">Italy North</button>
-        <button class="tab" data-r="it">All Italy (context)</button>
-      </div>
+      <div class="tabs" style="margin:0" id="resTabs"></div>
     </div>
     <div class="sub" id="resNote" style="margin-top:6px"></div>
     <div class="chart" id="resChart"></div>
@@ -184,14 +183,14 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
 
   <h2>Monthly table</h2>
   <div class="card">
-    <div class="sub">Baseload, €/MWh. <a href="data/IT-NORD.csv" download>Download CSV</a></div>
+    <div class="sub">Baseload, €/MWh. <a id="csvLink" href="data/IT-NORD.csv" download>Download CSV</a></div>
     <div class="scroll"><table id="table"></table></div>
   </div>
 
   <footer>
     Sources: forward prices from <a href="https://www.eex.com/en/market-data/power/futures">EEX market data</a> (settlement prices);
     day-ahead prices, load, wind and solar from the <a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform</a> via Spotrank;
-    PUN reference: <a href="https://www.mercatoelettrico.org/">GME</a>. Personal use. <a href="method.html">Method</a>.
+    PUN reference: <a href="https://www.mercatoelettrico.org/">GME</a>; weather from <a href="https://open-meteo.com/">Open-Meteo</a>. Personal use. <a href="method.html">Method</a>.
   </footer>
 </div>
 
@@ -213,22 +212,39 @@ const fmt = (v, d = 1) => v == null ? "–" : v.toLocaleString("en-GB", {minimum
 const mlabel = m => new Date(m + "-15").toLocaleDateString("en-GB", {month: "short", year: "2-digit"});
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-fetch("data/forecast.json", {cache: "no-store"}).then(r => r.json()).then(render).catch(e => {
-  document.getElementById("status").textContent = "Could not load the forecast data.";
-  console.error(e);
-});
+const ZONES = {"IT-NORD": "data/forecast.json", CZ: "data/CZ/forecast.json", GR: "data/GR/forecast.json"};
+const fw = r => r.forward ?? r.forward_nord ?? r.forward_pun;
+let ZONE = ZONES[location.hash.slice(1)] ? location.hash.slice(1) : "IT-NORD";
+function loadZone(z) {
+  ZONE = z;
+  document.querySelectorAll("#zoneTabs .tab[data-z]").forEach(b => b.setAttribute("aria-current", b.dataset.z === z ? "true" : "false"));
+  document.getElementById("status").textContent = "Loading…";
+  fetch(ZONES[z], {cache: "no-store"}).then(r => r.json()).then(render).catch(e => {
+    document.getElementById("status").textContent = "Could not load the forecast data for this zone.";
+    console.error(e);
+  });
+}
+document.querySelectorAll("#zoneTabs .tab[data-z]").forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.z); loadZone(b.dataset.z); });
+window.addEventListener("hashchange", () => { const z = location.hash.slice(1); if (ZONES[z] && z !== ZONE) loadZone(z); });
+loadZone(ZONE);
 
 function render(d) {
+  const LB = Object.assign({zone: "Italy North", forward: "EEX forward, Nord", temp_cities: "Milan, Turin, Padua, Bologna",
+    res_regions: [{key: "nord", label: "Italy North", rl: true}, {key: "it", label: "All Italy (context)", rl: false}], agent_desc: {},
+    rl_def: "residual load of Italy North: load − solar − wind − hydro − net imports"}, d.labels || {});
+  d.LB = LB;
+  document.getElementById("fwdLbl").textContent = LB.forward;
+  document.getElementById("csvLink").href = d.zone === "IT-NORD" ? "data/IT-NORD.csv" : `data/${d.zone}/${d.zone}.csv`;
   const views = d.views && d.views.present;
   document.getElementById("status").innerHTML =
-    `<b>${d.label}</b> · forwards settled <b>${d.anchor.trade_date}</b> · updated ${d.generated.replace("T", " ").slice(0, 16)} UTC · ` +
+    `<b>${d.label}</b> · forwards settled <b>${d.anchor.trade_date || "– (no EEX settlement yet)"}</b> · updated ${d.generated.replace("T", " ").slice(0, 16)} UTC · ` +
     `scenarios: <span class="pill">${views ? "driver panel" : "market default band"}</span>`;
 
   document.getElementById("tiles").innerHTML = d.tiles.map(t => `
     <div class="card tile"><div class="lbl">${t.label}</div>
       <div class="big">${fmt(t.base, 0)}<small>€/MWh</small></div>
       <div class="rng"><span class="o">${fmt(t.optimistic, 0)}</span> – <span class="c">${fmt(t.conservative, 0)}</span> opt – cons</div>
-      <div class="fw">EEX forward (Nord) ${fmt(t.forward_nord ?? t.forward_pun, 1)}</div></div>`).join("");
+      <div class="fw">${esc(LB.forward)} ${fmt(fw(t), 1)}</div></div>`).join("");
 
   document.getElementById("panelNote").textContent = views
     ? `Views as of ${d.views.as_of}. Rating: what each driver is doing to prices now. Forecast effect: how far its view moves the forecast, and its 1-in-5 range before combining.`
@@ -257,10 +273,11 @@ function render(d) {
   }).join("");
   document.getElementById("agents").innerHTML = AGENTS.map(([k, n, w]) => {
     const a = va[k];
+    w = LB.agent_desc[k] || w;
     if (!a) return `<div class="card agent idle"><div class="head"><h3>${n}</h3></div><p>${w}</p></div>`;
     const b = avgC(k, 0), u = avgC(k, 1), dn = avgC(k, 2);
     return `<div class="card agent" id="ag-${k}"><div class="top"><span class="r r${rc(a.rating)}" title="${LBL(a.rating)}">${rf(a.rating)}</span>
-        <div><h3>${esc(a.title || n)}</h3><div class="meta"><span class="pill">${esc(a.confidence)} confidence</span> <span class="pill">risk skew ${esc(a.skew)}</span></div></div></div>
+        <div><h3>${esc(a.title || n)}</h3><div class="meta"><span class="pill">${esc(a.confidence)} confidence</span> <span class="pill">risk skew ${esc(a.skew)}</span>${a.shared ? ` <span class="pill" title="The same view is used for every zone">shared</span>` : ""}</div></div></div>
       <p class="sum">${esc(a.summary || a.headline)}</p>
       <div class="chg"><b>Latest:</b> ${latest(a)}</div>
       ${a.kind === "context" ? `<div class="eff">Context only: explains the gap to the EEX forward; does not move the forecast.</div>` : k === "gas" && d.gas_input && d.gas_input.present ? `<div class="eff">Gas base and range come from your own TTF forecast${d.gas_input.private ? " (private)" : ""}; the agent reviews it and gives the rating.</div>` : `<div class="eff">Forecast effect, next 12 months: base ${Math.abs(b) < 0.05 ? "±0.0" : (b > 0 ? "+" : "") + fmt(b, 1)} · range −${fmt(dn, 1)} / +${fmt(u, 1)} €/MWh</div>`}
@@ -277,7 +294,8 @@ function render(d) {
   drawDriver(d, "ttfChart", "ttf", "ttf_fwd", "ttf_scen", d.views && d.views.gas_cap ? d.views.gas_cap.level : null);
   drawDriver(d, "euaChart", "eua", "eua_fwd", "eua_scen", null);
   drawNow(d);
-  drawRes(d, "nord");
+  document.getElementById("resTabs").innerHTML = LB.res_regions.map((r, i) => `<button class="tab" aria-current="${i === 0}" data-r="${r.key}">${esc(r.label)}</button>`).join("");
+  drawRes(d, LB.res_regions[0].key);
   document.querySelectorAll("#resTabs .tab").forEach(b => b.onclick = () => {
     document.querySelectorAll("#resTabs .tab").forEach(x => x.setAttribute("aria-current", x === b ? "true" : "false"));
     drawRes(d, b.dataset.r);
@@ -285,13 +303,15 @@ function render(d) {
   const s = d.sensitivities, f12 = d.forecast.slice(1, 13);
 
   document.getElementById("sens").innerHTML = `
-    <dt>TTF +1 €/MWh</dt><dd>${fmt(s.ttf, 2)} €/MWh on Italy North (at the next 12 months' residual load)</dd>
-    <dt>EUA +1 €/t</dt><dd>${fmt(s.eua, 2)} €/MWh on Italy North</dd>
-    <dt>Fit</dt><dd>${d.fit ? `daily R² ${fmt(d.fit.daily_r2, 2)} · ${s.n} days (${s.window}) · monthly error ±${fmt(d.fit.monthly_rmse_in_sample, 1)} in sample, ±${fmt(d.fit.monthly_rmse_out_of_sample, 1)} €/MWh on 2026 out of sample` : `R² ${fmt(s.r2, 2)} · error ±${fmt(s.rmse, 1)} €/MWh · ${s.n} months (${s.window})`}</dd>
+    <dt>TTF +1 €/MWh</dt><dd>${fmt(s.ttf, 2)} €/MWh on ${esc(LB.zone)} (at the next 12 months' residual load)</dd>
+    <dt>EUA +1 €/t</dt><dd>${fmt(s.eua, 2)} €/MWh on ${esc(LB.zone)}</dd>
+    ${f12.length ? `<dt>1 GW residual load</dt><dd>${fmt(f12.reduce((a, r) => a + r.drivers.eur_per_gw, 0) / f12.length, 1)} €/MWh on average over the next 12 months (${esc(LB.rl_def)})</dd>` : ""}
+    <dt>Fit</dt><dd>${d.fit ? `daily R² ${fmt(d.fit.daily_r2, 2)} · ${s.n} days (${s.window}${d.fit.half_life_days ? `, recent days weighted more` : ""}) · monthly error ±${fmt(d.fit.monthly_rmse_in_sample, 1)} ${d.fit.in_sample_window ? "over the " + d.fit.in_sample_window : "in sample"}, ±${fmt(d.fit.monthly_rmse_out_of_sample, 1)} €/MWh on 2026 out of sample` : `R² ${fmt(s.r2, 2)} · error ±${fmt(s.rmse, 1)} €/MWh · ${s.n} months (${s.window})`}</dd>
+    ${d.fit && d.fit.capacity_growth ? `<dt>Capacity growth used</dt><dd>${Object.entries(d.fit.capacity_growth).map(([p, g]) => `${p} solar ${fmt(g.solar * 100, 0)}%/yr, wind ${fmt(g.wind * 100, 0)}%/yr`).join(" · ")} (ENTSO-E installed capacity, 2024→2026)</dd>` : ""}
     ${d.views && d.views.gas_cap ? `<dt>Italian gas cap</dt><dd>${fmt(d.views.gas_cap.level, 1)} €/MWh from Jan-27 (DL 207/2026): above it, TTF moves Italy North by ${Object.entries(d.views.gas_cap.passthrough).map(([k, v]) => `${fmt(s.ttf * (1 - v), 2)} (${k})`).join(", ")}</dd>` : ""}
-    <dt>Model vs market</dt><dd>${(() => { const g = f12.filter(r => r.forward_nord != null); const v = g.reduce((a, r) => a + (r.base - r.forward_nord), 0) / (g.length || 1); return `${v >= 0 ? "+" : ""}${fmt(v, 1)} €/MWh: fundamental base minus the EEX forward (Nord), next 12 months`; })()}</dd>
-    <dt>Nord – PUN spread</dt><dd>${fmt(Math.min(...d.forecast.map(r => r.nord_spread)), 1)} to ${fmt(Math.max(...d.forecast.map(r => r.nord_spread)), 1)} €/MWh by calendar month (last ${d.settings.spread_months} months)</dd>
-    <dt>Forward dates</dt><dd>power ${d.anchor.trade_date} · TTF ${d.anchor.ttf_trade_date} · EUA ${d.anchor.eua_trade_date}</dd>`;
+    <dt>Model vs market</dt><dd>${(() => { const g = f12.filter(r => fw(r) != null); if (!g.length) return "no EEX forward yet"; const v = g.reduce((a, r) => a + (r.base - fw(r)), 0) / g.length; return `${v >= 0 ? "+" : ""}${fmt(v, 1)} €/MWh: fundamental base minus the ${esc(LB.forward)}, next 12 months`; })()}</dd>
+    ${d.forecast[0].nord_spread != null ? `<dt>Nord – PUN spread</dt><dd>${fmt(Math.min(...d.forecast.map(r => r.nord_spread)), 1)} to ${fmt(Math.max(...d.forecast.map(r => r.nord_spread)), 1)} €/MWh by calendar month (last ${d.settings.spread_months} months)</dd>` : ""}
+    <dt>Forward dates</dt><dd>power ${d.anchor.trade_date || "–"} · TTF ${d.anchor.ttf_trade_date} · EUA ${d.anchor.eua_trade_date}</dd>`;
 
   const ch = d.changes;
   if (!ch || !ch.since) {
@@ -299,13 +319,13 @@ function render(d) {
   } else {
     const items = [...ch.items].sort((a, b) => Math.abs(b.base_change) - Math.abs(a.base_change)).slice(0, 8);
     document.getElementById("changes").innerHTML = `<div class="sub">Base case vs the vintage of ${ch.since}, largest moves first.</div>
-      <div class="scroll"><table><tr><th>Month</th><th>Base change</th><th>from PUN forward</th><th>from Nord spread</th><th>from views</th><th>TTF forward change</th><th style="text-align:left">Views detail</th></tr>
+      <div class="scroll"><table><tr><th>Month</th><th>Base change</th><th>from forward</th><th>from spread</th><th>from views</th><th>TTF forward change</th><th style="text-align:left">Views detail</th></tr>
       ${items.map(i => `<tr><td>${mlabel(i.month)}</td>${[i.base_change, i.from_forward, i.from_spread, i.from_views, i.ttf_change].map(v => `<td class="num ${v > 0.05 ? "pos" : v < -0.05 ? "neg" : ""}">${v > 0 ? "+" : ""}${fmt(v, 1)}</td>`).join("")}<td class="src">${Object.entries(i.by_agent || {}).map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${fmt(v, 1)}`).join(", ")}</td></tr>`).join("")}</table></div>`;
   }
 
-  document.getElementById("table").innerHTML = `<tr><th>Month</th><th>Base</th><th>Optimistic</th><th>Conservative</th><th>EEX fwd Nord</th><th>TTF used</th><th>EUA used</th><th>Residual load GW</th><th style="text-align:left">Gas source</th></tr>` +
+  document.getElementById("table").innerHTML = `<tr><th>Month</th><th>Base</th><th>Optimistic</th><th>Conservative</th><th>${d.zone === "IT-NORD" ? "EEX fwd Nord" : "EEX fwd"}</th><th>TTF used</th><th>EUA used</th><th>Residual load GW</th><th style="text-align:left">Gas source</th></tr>` +
     d.forecast.map(r => `<tr><td>${mlabel(r.month)}</td><td class="num"><b>${fmt(r.base)}</b></td><td class="num">${fmt(r.optimistic)}</td><td class="num">${fmt(r.conservative)}</td>
-      <td class="num">${fmt(r.forward_nord ?? r.forward_pun)}</td><td class="num">${fmt(r.ttf_scen ? r.ttf_scen[1] : r.ttf_fwd)}</td><td class="num">${fmt(r.eua_scen ? r.eua_scen[1] : r.eua_fwd)}</td><td class="num">${r.drivers ? fmt(r.drivers.rl_gw, 1) : "–"}</td><td class="src">${r.ttf_scen ? {user: "your forecast", view: "gas agent", default: "forward"}[r.ttf_scen[3]] || "" : ""}</td></tr>`).join("");
+      <td class="num">${fmt(fw(r))}</td><td class="num">${fmt(r.ttf_scen ? r.ttf_scen[1] : r.ttf_fwd)}</td><td class="num">${fmt(r.eua_scen ? r.eua_scen[1] : r.eua_fwd)}</td><td class="num">${r.drivers ? fmt(r.drivers.rl_gw, 1) : "–"}</td><td class="src">${r.ttf_scen ? {user: "your forecast", view: "gas agent", default: "forward"}[r.ttf_scen[3]] || "" : ""}</td></tr>`).join("");
 
   document.getElementById("showFwd").onchange = () => drawMain(d);
   document.getElementById("showFair").onchange = () => drawMain(d);
@@ -325,7 +345,7 @@ function drawMain(d) {
   const W = 1060, H = 380, L = 46, R = 14, T = 14, B = 34;
   const x = i => L + i * (W - L - R) / (months.length - 1);
   const idx = Object.fromEntries(months.map((m, i) => [m, i]));
-  const vals = [...hist.map(h => h.actual), ...d.forecast.flatMap(r => [r.optimistic, r.conservative, showFwd ? (r.forward_nord ?? r.forward_pun ?? r.base) : r.base])];
+  const vals = [...hist.map(h => h.actual), ...d.forecast.flatMap(r => [r.optimistic, r.conservative, showFwd ? (fw(r) ?? r.base) : r.base])];
   const sc = scaleY(Math.min(...vals), Math.max(...vals), T, H - B);
   const line = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${x(idx[p[0]]).toFixed(1)},${sc.y(p[1]).toFixed(1)}`).join("");
   let g = "";
@@ -336,7 +356,7 @@ function drawMain(d) {
   const nowX = x(idx[f[0].month]);
   g += `<rect x="${nowX}" y="${T}" width="${W - R - nowX}" height="${H - B - T}" fill="${css("--surface-2")}" opacity=".6"/>`;
   g += `<path d="${band}" fill="${css("--band")}"/>`;
-  if (showFwd) g += `<path d="${line(f.filter(r => (r.forward_nord ?? r.forward_pun) != null).map(r => [r.month, r.forward_nord ?? r.forward_pun]))}" fill="none" stroke="${css("--fwd")}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  if (showFwd && f.some(r => fw(r) != null)) g += `<path d="${line(f.filter(r => fw(r) != null).map(r => [r.month, fw(r)]))}" fill="none" stroke="${css("--fwd")}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
   if (showFair) g += `<path d="${line(f.map(r => [r.month, r.fair_value]))}" fill="none" stroke="${css("--good")}" stroke-width="1.6" stroke-dasharray="2 3"/>`;
   const mtd = d.history.find(h => h.month === f[0].month);
   g += `<path d="${line(hist.filter(h => idx[h.month] !== undefined && h.month < f[0].month).map(h => [h.month, h.actual]).concat(mtd ? [[mtd.month, mtd.actual]] : []))}" fill="none" stroke="${css("--ink")}" stroke-width="2"/>`;
@@ -347,7 +367,7 @@ function drawMain(d) {
   g += `<line id="hover" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="${css("--line-strong")}" visibility="hidden"/>`;
   const el = document.getElementById("chart");
   el.querySelector("svg")?.remove();
-  el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Italy North monthly price: actual and forecast scenarios">${g}</svg>`);
+  el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(d.label)} monthly price: actual and forecast scenarios">${g}</svg>`);
   const svg = el.querySelector("svg"), tip = document.getElementById("tip"), hv = svg.querySelector("#hover");
   const byM = Object.fromEntries(f.map(r => [r.month, r])), hm = Object.fromEntries(hist.map(h => [h.month, h]));
   svg.onmousemove = ev => {
@@ -355,8 +375,8 @@ function drawMain(d) {
     const i = Math.max(0, Math.min(months.length - 1, Math.round((px - L) / ((W - L - R) / (months.length - 1)))));
     const m = months[i], r = byM[m], h = hm[m];
     hv.setAttribute("x1", x(i)); hv.setAttribute("x2", x(i)); hv.setAttribute("visibility", "visible");
-    tip.innerHTML = `<b>${mlabel(m)}</b><br>` + (r && h ? `Month to date ${fmt(h.actual)} (${h.days} days)<br>` : "") + (r ? `Conservative ${fmt(r.conservative)}<br>Base ${fmt(r.base)}<br>Optimistic ${fmt(r.optimistic)}<br>EEX fwd (Nord) ${fmt(r.forward_nord ?? r.forward_pun)}`
-      : `Actual ${fmt(h.actual)}<br>PUN ${fmt(h.pun)}<br>TTF ${fmt(h.ttf)}`);
+    tip.innerHTML = `<b>${mlabel(m)}</b><br>` + (r && h ? `Month to date ${fmt(h.actual)} (${h.days} days)<br>` : "") + (r ? `Conservative ${fmt(r.conservative)}<br>Base ${fmt(r.base)}<br>Optimistic ${fmt(r.optimistic)}<br>${esc(d.LB.forward)} ${fmt(fw(r))}`
+      : `Actual ${fmt(h.actual)}<br>${h.pun != null ? `PUN ${fmt(h.pun)}<br>` : ""}TTF ${fmt(h.ttf)}`);
     tip.style.display = "block";
     const left = x(i) / W * pt.width;
     tip.style.left = (left > pt.width * .6 ? left - tip.offsetWidth - 12 : left + 12) + "px"; tip.style.top = "20px";
@@ -373,7 +393,8 @@ function drawRes(d, region) {
   const tot = x => (get(x, "solar")?.v || 0) + (get(x, "wind")?.v || 0);
   const hiv = x => (get(x, "solar")?.hi ?? get(x, "solar")?.v ?? 0) + (get(x, "wind")?.hi ?? get(x, "wind")?.v ?? 0);
   const sc = scaleY(0, Math.max(...n.map(hiv)) * 1.1, T, H - B);
-  const rls = n.filter(x => x.rl_gw != null), showRl = region === "nord" && rls.length;
+  const reg = d.LB.res_regions.find(r => r.key === region) || {};
+  const rls = n.filter(x => x.rl_gw != null), showRl = reg.rl && rls.length;
   const sr = showRl ? scaleY(Math.min(...rls.map(x => x.rl_gw)) * 0.9, Math.max(...rls.map(x => x.rl_gw)) * 1.05, T, H - B) : null;
   const op = {actual: 1, official: .85, forecast: .7, normal: .35};
   let g = "";
@@ -391,7 +412,7 @@ function drawRes(d, region) {
   });
   if (showRl) g += `<path d="${rls.map((x, j) => `${j ? "L" : "M"}${L + n.indexOf(x) * bw + bw / 2},${sr.y(x.rl_gw)}`).join("")}" fill="none" stroke="${css("--bad")}" stroke-width="2"/>`;
   const fit = d.renewables_fit || {}, fs = fit[region + "_solar"], fw = fit[region + "_wind"];
-  document.getElementById("resNote").innerHTML = `GW, ENTSO-E definition (grid-visible solar; rooftop PV shows up as lower demand). Solid: actual · strong colour: ENTSO-E official day-ahead or weather forecast (Open-Meteo ECMWF, fitted to the last ${fs ? fs.days : 45} days of actuals; error about ±${fs ? fmt(fs.rmse_mw / 1000, 2) : "–"} GW solar, ±${fw ? fmt(fw.rmse_mw / 1000, 2) : "–"} GW wind) · whiskers: ECMWF ensemble 10–90% · faint: normal (2024–26)${region === "nord" ? ". Red line: residual load, GW (right axis), the driver of the price bars above." : ". Italy-wide wind and solar drive national prices and flows into the North."}`;
+  document.getElementById("resNote").innerHTML = `GW, ENTSO-E definition (grid-visible solar; rooftop PV shows up as lower demand). Solid: actual · strong colour: ENTSO-E official day-ahead or weather forecast (Open-Meteo ECMWF, fitted to the last ${fs ? fs.days : 45} days of actuals; error about ±${fs ? fmt(fs.rmse_mw / 1000, 2) : "–"} GW solar, ±${fw ? fmt(fw.rmse_mw / 1000, 2) : "–"} GW wind) · whiskers: ECMWF ensemble 10–90% · faint: normal (2024–26)${showRl ? `. Red line: ${esc(d.LB.rl_def)}, GW (right axis), the driver of the price bars above.` : d.zone === "IT-NORD" ? ". Italy-wide wind and solar drive national prices and flows into the North." : `. ${esc(reg.label)} is part of the price region; its wind and solar are in the residual load (red line on the first tab).`}`;
   el.innerHTML = `<div class="legend"><span><i style="border-color:#e0a526;border-top-width:8px"></i>Solar</span><span><i style="border-color:#2a9d8f;border-top-width:8px"></i>Wind</span>${showRl ? `<span><i style="border-color:var(--bad)"></i>Residual load (right)</span>` : ""}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily solar and wind generation this month">${g}</svg>`;
 }
 
@@ -414,7 +435,7 @@ function drawNow(d) {
     if (x.t_mean != null) g += `<text x="${x0 + (bw - 4) / 2}" y="${y - 6}" text-anchor="middle" style="fill:${x.source === "normal" ? css("--muted") : css("--ink")}">${Math.round(x.t_mean)}°</text>`;
   });
   g += `<line x1="${L}" x2="${W - R}" y1="${sc.y(avg)}" y2="${sc.y(avg)}" stroke="${css("--bad")}" stroke-dasharray="4 3"/><text x="${W - R}" y="${sc.y(avg) - 5}" text-anchor="end" style="fill:${css("--bad")}">month ${fmt(avg, 0)}</text>`;
-  el.innerHTML = `<div class="legend"><span><i style="border-color:${col.actual};border-top-width:8px"></i>Actual</span><span><i style="border-color:${col["weather forecast"]};border-top-width:8px"></i>Weather forecast + model</span><span><i style="border-color:${col.normal};border-top-width:8px"></i>Normal weather</span><span>Numbers above bars: daily mean temperature, °C (Milan, Turin, Padua, Bologna; actual, forecast, or 2024–26 normal in grey)</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Current month daily prices">${g}</svg>`;
+  el.innerHTML = `<div class="legend"><span><i style="border-color:${col.actual};border-top-width:8px"></i>Actual</span><span><i style="border-color:${col["weather forecast"]};border-top-width:8px"></i>Weather forecast + model</span><span><i style="border-color:${col.normal};border-top-width:8px"></i>Normal weather</span><span>Numbers above bars: daily mean temperature, °C (${esc(d.LB.temp_cities)}; actual, forecast, or 2024–26 normal in grey)</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Current month daily prices">${g}</svg>`;
 }
 
 function drawDriver(d, elId, histKey, fwdKey, scenKey, capLevel) {

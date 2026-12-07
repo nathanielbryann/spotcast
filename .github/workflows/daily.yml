@@ -54,10 +54,15 @@ jobs:
       - name: Driver panel views
         run: |
           if ls drivers/agents/*.json >/dev/null 2>&1; then python scripts/compose_views.py; fi
+          for z in CZ GR; do python scripts/compose_views.py --zone $z || echo "$z composer failed"; done
       - name: Forecast model
         run: python scripts/model_v2.py
+      - name: Zone forecasts (Czechia, Greece)
+        run: python scripts/model_zone.py
       - name: Context pack for the agents
-        run: python scripts/build_context.py
+        run: |
+          python scripts/build_context.py
+          python scripts/build_context_zone.py
       - name: Save data
         if: always()
         run: |
