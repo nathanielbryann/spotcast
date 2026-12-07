@@ -5,7 +5,7 @@ For each market it lists the live contracts (filter-data-with-scope), then reads
 (table-data). EEX shows roughly the last 45 days, so the first run backfills that window and later runs keep the
 archive growing.
 
-Markets: German, Italian (settles on PUN Index GME) and Finnish (Helsinki) power base futures, the Nordic system
+Markets: German, Italian (settles on PUN Index GME), Finnish (Helsinki), Czech and Greek power base futures, the Nordic system
 price, TTF and PSV gas futures, EUA futures.
 
 Writes:
@@ -44,6 +44,8 @@ MARKETS = {
     "IT": ("POWER", "IT", ["Base"], ["Month", "Quarter", "Year"], "EUR/MWh"),
     "FI": ("POWER", "FI", ["Base"], ["Month", "Quarter", "Year"], "EUR/MWh"),
     "NORDIC": ("POWER", "Nordic", ["Base"], ["Month", "Quarter", "Year"], "EUR/MWh"),
+    "CZ": ("POWER", "CZ", ["Base"], ["Month", "Quarter", "Year"], "EUR/MWh"),
+    "GR": ("POWER", "GR", ["Base"], ["Month", "Quarter", "Year"], "EUR/MWh"),
     "TTF": ("NATGAS", "TTF", ["Physical"], ["Month", "Quarter", "Year"], "EUR/MWh"),
     "PSV": ("NATGAS", "PSV", ["Physical", "Financial"], ["Month", "Quarter", "Year"], "EUR/MWh"),
     "EUA": ("ENVIRONMENTALS", "EU", ["EUA"], ["Month"], "EUR/t"),

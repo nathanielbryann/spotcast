@@ -19,7 +19,7 @@ RAW = "https://raw.githubusercontent.com/nathanielbryann/spotrank/main/site/data
 OUT = "data/history_monthly.csv"
 IT_ZONES = ["IT-NORD", "IT-CNOR", "IT-CSUD", "IT-SUD", "IT-CALA", "IT-SICI", "IT-SARD"]
 PRICE_ZONES = ["IT-NORD", "IT-CNOR", "IT-CSUD", "IT-SUD", "IT-CALA", "IT-SICI", "IT-SARD",
-               "DE-LU", "FI", "SE1", "SE3", "EE", "FR", "CH", "AT", "SI"]
+               "DE-LU", "FI", "SE1", "SE3", "EE", "FR", "CH", "AT", "SI", "CZ", "GR", "BG", "SK", "HU", "RO"]
 DRIVER_ZONES = ["IT-NORD", "DE-LU", "FI", "IT-ALL"]
 
 
