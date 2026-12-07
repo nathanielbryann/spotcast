@@ -100,8 +100,10 @@ def main():
             a["previous"] = {"as_of": prev.get("as_of"), "rating": prev.get("rating"),
                              "base_12m": base_12m(prev, periods), "low_12m": base_12m(prev, periods, "low"),
                              "high_12m": base_12m(prev, periods, "high")}
-        if not isinstance(a.get("rating"), int) or not 1 <= a["rating"] <= 5:
-            flags.append(f"rating {a.get('rating')!r} is not an integer 1-5")
+        if not isinstance(a.get("rating"), (int, float)) or not 1 <= a["rating"] <= 5:
+            flags.append(f"rating {a.get('rating')!r} is not a number 1.0-5.0")
+        else:
+            a["rating"] = round(float(a["rating"]), 1)
         archive(name, a)
         agents[name] = a
         lines.append(f"- **{name}** ({a.get('confidence')} confidence, direction {a.get('direction')}, skew {a.get('skew')}): "

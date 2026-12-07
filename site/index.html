@@ -79,11 +79,11 @@ h3 { font-size: 15px; margin: 0 0 6px; }
 .tilet { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .tilet .nm { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .tilet .rt { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
-.tilet .rt .r { width: 34px; height: 34px; font-size: 20px; border-radius: 9px; }
+.tilet .rt .r { width: 46px; height: 34px; font-size: 18px; border-radius: 9px; }
 .tilet .lb { font-size: 12px; color: var(--ink-2); line-height: 1.2; }
 .tilet .dl { font: 500 11.5px var(--f-mono); color: var(--muted); margin-top: 4px; }
 .agent .top { display: flex; gap: 10px; align-items: flex-start; }
-.agent .top .r { width: 30px; height: 30px; font-size: 17px; border-radius: 8px; flex: none; }
+.agent .top .r { width: 40px; height: 30px; font-size: 15px; border-radius: 8px; flex: none; }
 .agent .sum { margin: 6px 0 0; color: var(--ink); font-size: 13.5px; }
 .agent .chg { margin-top: 6px; font-size: 12.5px; color: var(--ink-2); border-left: 3px solid var(--accent); padding-left: 8px; border-radius: 0; }
 .agent .hl { color: var(--ink); font-size: 14px; }
@@ -146,7 +146,7 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
   <div class="scale" aria-label="Rating scale">
     <span class="r r1">1</span> strong push up <span class="r r2">2</span> push up <span class="r r3">3</span> neutral
     <span class="r r4">4</span> pull down <span class="r r5">5</span> strong pull down
-    <span class="scale-note">· condition of each driver vs a normal year, next 6–12 months</span>
+    <span class="scale-note">· one decimal, e.g. 1.4; condition of each driver vs a normal year, next 6–12 months; updated weekly with the change</span>
   </div>
   <section class="strip" id="strip"></section>
   <section class="agents" id="agents"></section>
@@ -221,31 +221,35 @@ function render(d) {
       <div class="fw">EEX forward (Nord) ${fmt(t.forward_nord ?? t.forward_pun, 1)}</div></div>`).join("");
 
   document.getElementById("panelNote").textContent = views
-    ? `Views as of ${d.views.as_of}. Rating: what each driver is doing to prices now. Forecast effect: how far its view moves the forecast from the market, and its 1-in-5 range before combining.`
+    ? `Views as of ${d.views.as_of}. Rating: what each driver is doing to prices now. Forecast effect: how far its view moves the forecast, and its 1-in-5 range before combining.`
     : "The specialist views start in phase 2. Until then the scenarios use the market default band: 1-in-5 outcomes for TTF and EUA around their forwards.";
   const next12 = d.forecast.slice(1, 13);
   const avgC = (k, i) => next12.reduce((a, r) => a + ((r.contributions || {})[k] || [0, 0, 0])[i], 0) / next12.length;
   const va = (d.views && d.views.agents) || {};
   const LABEL = {1: "Strong push up", 2: "Push up", 3: "Neutral", 4: "Pull down", 5: "Strong pull down"};
   const sd = t => t ? new Date(t + "T12:00").toLocaleDateString("en-GB", {day: "numeric", month: "short"}) : "";
+  const rf = x => Number(x).toFixed(1);
+  const rc = x => Math.min(5, Math.max(1, Math.round(x)));
+  const LBL = x => LABEL[rc(x)];
   const delta = a => {
     if (!a.previous || a.previous.rating == null) return `First view · ${sd(a.as_of || d.views.as_of)}`;
-    const p = a.previous.rating, r = a.rating;
-    return r === p ? `Rating unchanged since ${sd(a.previous.as_of)}` : `Rating ${p} → ${r} since ${sd(a.previous.as_of)}`;
+    const p = a.previous.rating, r = a.rating, dlt = Math.round((r - p) * 10) / 10;
+    if (dlt === 0) return `${rf(r)}, unchanged since ${sd(a.previous.as_of)}`;
+    return `${rf(p)} → ${rf(r)} (${dlt > 0 ? "+" : ""}${dlt.toFixed(1)}) since ${sd(a.previous.as_of)} · ${dlt < 0 ? "more upward pressure" : "less upward pressure"}`;
   };
   const latest = a => `${a.changes && !/^first view/i.test(a.changes) ? esc(a.changes) + " · " : ""}${delta(a)}`;
   document.getElementById("strip").innerHTML = AGENTS.map(([k, n]) => {
     const a = va[k];
     if (!a || a.rating == null) return `<div class="tilet"><div class="nm">${n}</div><div class="rt"><span class="r r3">–</span><span class="lb">No view yet</span></div></div>`;
     return `<a class="tilet" href="#ag-${k}" style="text-decoration:none;color:inherit"><div class="nm">${esc(a.title || n)}</div>
-      <div class="rt"><span class="r r${a.rating}">${a.rating}</span><span class="lb">${LABEL[a.rating]}</span></div>
+      <div class="rt"><span class="r r${rc(a.rating)}">${rf(a.rating)}</span><span class="lb">${LBL(a.rating)}</span></div>
       <div class="dl">${delta(a)}</div></a>`;
   }).join("");
   document.getElementById("agents").innerHTML = AGENTS.map(([k, n, w]) => {
     const a = va[k];
     if (!a) return `<div class="card agent idle"><div class="head"><h3>${n}</h3></div><p>${w}</p></div>`;
     const b = avgC(k, 0), u = avgC(k, 1), dn = avgC(k, 2);
-    return `<div class="card agent" id="ag-${k}"><div class="top"><span class="r r${a.rating}" title="${LABEL[a.rating]}">${a.rating}</span>
+    return `<div class="card agent" id="ag-${k}"><div class="top"><span class="r r${rc(a.rating)}" title="${LBL(a.rating)}">${rf(a.rating)}</span>
         <div><h3>${esc(a.title || n)}</h3><div class="meta"><span class="pill">${esc(a.confidence)} confidence</span> <span class="pill">risk skew ${esc(a.skew)}</span></div></div></div>
       <p class="sum">${esc(a.summary || a.headline)}</p>
       <div class="chg"><b>Latest:</b> ${latest(a)}</div>
@@ -255,7 +259,6 @@ function render(d) {
         ${a.composer_edit ? `<p><b>Composer:</b> ${esc(a.composer_edit)}</p>` : ""}
         <p class="srcs">${(a.sources || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.publisher || x.title)}${x.date ? ", " + esc(x.date) : ""}</a>`).join(" · ")}</p></details></div>`;
   }).join("");
-  if (d.views && d.views.note) document.getElementById("panelNote").textContent = d.views.note;
 
   drawMain(d);
   if (d.gas_input && d.gas_input.present) document.getElementById("ttfNote").textContent = d.gas_input.private
