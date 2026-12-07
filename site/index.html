@@ -129,7 +129,7 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
       <span><i style="border-color:var(--accent)"></i>Base</span>
       <span><i class="band"></i>Optimistic – conservative</span>
       <label><input type="checkbox" id="showFwd" checked> <i style="border-color:var(--fwd);border-top-style:dashed"></i>EEX PUN forward</label>
-      <label><input type="checkbox" id="showFair"> <i style="border-color:var(--good);border-top-style:dotted"></i>Fundamentals at forward fuels (incl. gas cap)</label>
+      <label title="Price the fuel model gives at forward TTF and EUA (with the Italian gas cap), plus the usual seasonal pattern. A cross-check, not the forecast."><input type="checkbox" id="showFair"> <i style="border-color:var(--good);border-top-style:dotted"></i>Fuel-model check (TTF + EUA, incl. gas cap)</label>
     </div>
     <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
   </div>
@@ -288,7 +288,7 @@ function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x))); const 
 
 function drawMain(d) {
   const showFwd = document.getElementById("showFwd").checked, showFair = document.getElementById("showFair").checked;
-  const hist = d.history.filter(h => h.days >= 28 || h.month < d.forecast[0].month);
+  const hist = d.history;
   const months = [...hist.map(h => h.month).filter(m => m < d.forecast[0].month), ...d.forecast.map(r => r.month)];
   const W = 1060, H = 380, L = 46, R = 14, T = 14, B = 34;
   const x = i => L + i * (W - L - R) / (months.length - 1);
@@ -306,8 +306,11 @@ function drawMain(d) {
   g += `<path d="${band}" fill="${css("--band")}"/>`;
   if (showFwd) g += `<path d="${line(f.map(r => [r.month, r.forward_pun]))}" fill="none" stroke="${css("--fwd")}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
   if (showFair) g += `<path d="${line(f.map(r => [r.month, r.fair_value]))}" fill="none" stroke="${css("--good")}" stroke-width="1.6" stroke-dasharray="2 3"/>`;
-  g += `<path d="${line(hist.filter(h => idx[h.month] !== undefined).map(h => [h.month, h.actual]))}" fill="none" stroke="${css("--ink")}" stroke-width="2"/>`;
+  const mtd = d.history.find(h => h.month === f[0].month);
+  g += `<path d="${line(hist.filter(h => idx[h.month] !== undefined && h.month < f[0].month).map(h => [h.month, h.actual]).concat(mtd ? [[mtd.month, mtd.actual]] : []))}" fill="none" stroke="${css("--ink")}" stroke-width="2"/>`;
+  const mtdDot = (v, lbl) => `<circle cx="${nowX}" cy="${sc.y(v)}" r="4.5" fill="${css("--surface")}" stroke="${css("--ink")}" stroke-width="2"/><text x="${nowX - 7}" y="${sc.y(v) - 8}" text-anchor="end" style="fill:${css("--ink")}">${lbl}</text>`;
   g += `<path d="${line(f.map(r => [r.month, r.base]))}" fill="none" stroke="${css("--accent")}" stroke-width="2.6"/>`;
+  if (mtd) g += mtdDot(mtd.actual, `month to date ${fmt(mtd.actual, 0)} (${mtd.days} d)`);
   g += `<text x="${nowX + 6}" y="${T + 12}" text-anchor="start">forecast →</text>`;
   g += `<line id="hover" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="${css("--line-strong")}" visibility="hidden"/>`;
   const el = document.getElementById("chart");
@@ -320,7 +323,7 @@ function drawMain(d) {
     const i = Math.max(0, Math.min(months.length - 1, Math.round((px - L) / ((W - L - R) / (months.length - 1)))));
     const m = months[i], r = byM[m], h = hm[m];
     hv.setAttribute("x1", x(i)); hv.setAttribute("x2", x(i)); hv.setAttribute("visibility", "visible");
-    tip.innerHTML = `<b>${mlabel(m)}</b><br>` + (r ? `Conservative ${fmt(r.conservative)}<br>Base ${fmt(r.base)}<br>Optimistic ${fmt(r.optimistic)}<br>PUN fwd ${fmt(r.forward_pun)}`
+    tip.innerHTML = `<b>${mlabel(m)}</b><br>` + (r && h ? `Month to date ${fmt(h.actual)} (${h.days} days)<br>` : "") + (r ? `Conservative ${fmt(r.conservative)}<br>Base ${fmt(r.base)}<br>Optimistic ${fmt(r.optimistic)}<br>PUN fwd ${fmt(r.forward_pun)}`
       : `Actual ${fmt(h.actual)}<br>PUN ${fmt(h.pun)}<br>TTF ${fmt(h.ttf)}`);
     tip.style.display = "block";
     const left = x(i) / W * pt.width;
@@ -335,7 +338,7 @@ function drawDriver(d, elId, histKey, fwdKey, scenKey, capLevel) {
   const idx = Object.fromEntries(months.map((m, i) => [m, i]));
   const W = 520, H = 250, L = 38, R = 12, T = 12, B = 26;
   const x = i => L + i * (W - L - R) / (months.length - 1);
-  const vals = [...hist.map(h => h[histKey]), ...f.flatMap(r => [r[scenKey][0], r[scenKey][2], r[fwdKey]]), ...(capLevel ? [capLevel] : [])];
+  const vals = [...d.history.slice(-25).map(h => h[histKey]), ...f.flatMap(r => [r[scenKey][0], r[scenKey][2], r[fwdKey]]), ...(capLevel ? [capLevel] : [])];
   const sc = scaleY(Math.min(...vals), Math.max(...vals), T, H - B);
   const path = pts => pts.map((p, i) => `${i ? "L" : "M"}${x(idx[p[0]]).toFixed(1)},${sc.y(p[1]).toFixed(1)}`).join("");
   let g = "";
@@ -349,7 +352,10 @@ function drawDriver(d, elId, histKey, fwdKey, scenKey, capLevel) {
     g += `<line x1="${cx}" x2="${W - R}" y1="${sc.y(capLevel)}" y2="${sc.y(capLevel)}" stroke="${css("--bad")}" stroke-dasharray="2 3"/><text x="${W - R - 2}" y="${sc.y(capLevel) - 4}" text-anchor="end" style="fill:${css("--bad")}">IT gas cap ${capLevel}</text>`;
   }
   g += `<path d="${path(f.map(r => [r.month, r[fwdKey]]))}" fill="none" stroke="${css("--fwd")}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-  g += `<path d="${path(hist.map(h => [h.month, h[histKey]]))}" fill="none" stroke="${css("--ink")}" stroke-width="2"/>`;
+  const mtd = d.history.find(h => h.month === f[0].month);
+  const actualPts = hist.map(h => [h.month, h[histKey]]).concat(mtd ? [[mtd.month, mtd[histKey]]] : []);
+  g += `<path d="${path(actualPts)}" fill="none" stroke="${css("--ink")}" stroke-width="2"/>`;
+  if (mtd) g += `<circle cx="${nowX}" cy="${sc.y(mtd[histKey])}" r="4" fill="${css("--surface")}" stroke="${css("--ink")}" stroke-width="2"/><text x="${nowX - 6}" y="${sc.y(mtd[histKey]) - 8}" text-anchor="end" style="fill:${css("--ink")}">MTD ${fmt(mtd[histKey], 1)}</text>`;
   g += `<path d="${path(f.map(r => [r.month, r[scenKey][1]]))}" fill="none" stroke="${css("--accent")}" stroke-width="2.4"/>`;
   g += `<line class="hv" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="${css("--line-strong")}" visibility="hidden"/>`;
   const el = document.getElementById(elId);
@@ -362,7 +368,8 @@ function drawDriver(d, elId, histKey, fwdKey, scenKey, capLevel) {
     const i = Math.max(0, Math.min(months.length - 1, Math.round((px - L) / ((W - L - R) / (months.length - 1)))));
     const m = months[i], r = byM[m], h = hm[m];
     hv.setAttribute("x1", x(i)); hv.setAttribute("x2", x(i)); hv.setAttribute("visibility", "visible");
-    tip.innerHTML = `<b>${mlabel(m)}</b><br>` + (r ? `High ${fmt(r[scenKey][2])}<br>Base ${fmt(r[scenKey][1])}<br>Low ${fmt(r[scenKey][0])}<br>Forward ${fmt(r[fwdKey])}` : `Actual ${fmt(h[histKey])}`);
+    const mt = m === f[0].month ? d.history.find(x => x.month === m) : null;
+    tip.innerHTML = `<b>${mlabel(m)}</b><br>` + (mt ? `Month to date ${fmt(mt[histKey])} (${mt.days} days)<br>` : "") + (r ? `High ${fmt(r[scenKey][2])}<br>Base ${fmt(r[scenKey][1])}<br>Low ${fmt(r[scenKey][0])}<br>Forward ${fmt(r[fwdKey])}` : `Actual ${fmt(h[histKey])}`);
     tip.style.display = "block";
     const left = x(i) / W * bb.width;
     tip.style.left = (left > bb.width * .55 ? left - tip.offsetWidth - 10 : left + 10) + "px"; tip.style.top = "34px";
