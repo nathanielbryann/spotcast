@@ -396,11 +396,11 @@ function drawDriver(d, elId, histKey, fwdKey, scenKey, capLevel) {
   const mtd = d.history.find(h => h.month === f[0].month);
   const actualPts = hist.map(h => [h.month, h[histKey]]).concat(mtd ? [[mtd.month, mtd[histKey]]] : []);
   g += `<path d="${path(actualPts)}" fill="none" stroke="${css("--ink")}" stroke-width="2"/>`;
-  if (mtd) g += `<circle cx="${nowX}" cy="${sc.y(mtd[histKey])}" r="4" fill="${css("--surface")}" stroke="${css("--ink")}" stroke-width="2"/><text x="${nowX - 6}" y="${sc.y(mtd[histKey]) - 8}" text-anchor="end" style="fill:${css("--ink")}">MTD ${fmt(mtd[histKey], 1)}</text>`;
+  if (mtd) g += `<circle cx="${nowX}" cy="${sc.y(mtd[histKey])}" r="4" fill="${css("--surface")}" stroke="${css("--ink")}" stroke-width="2"/>`;
   if (fs.length > 1) g += `<path d="${path(fs.map(r => [r.month, r[scenKey][1]]))}" fill="none" stroke="${css("--accent")}" stroke-width="2.4"/>`;
   g += `<line class="hv" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="${css("--line-strong")}" visibility="hidden"/>`;
   const el = document.getElementById(elId);
-  el.innerHTML = `<div class="legend"><span><i style="border-color:var(--ink)"></i>Actual</span><span><i style="border-color:var(--accent)"></i>Base</span><span><i class="band"></i>1-in-5 range</span><span><i style="border-color:var(--fwd);border-top-style:dashed"></i>EEX forward</span></div>
+  el.innerHTML = `<div class="legend"><span><i style="border-color:var(--ink)"></i>Actual</span><span><i style="border-color:var(--accent)"></i>Base</span><span><i class="band"></i>1-in-5 range</span><span><i style="border-color:var(--fwd);border-top-style:dashed"></i>EEX forward</span>${mtd ? `<span>○ Month to date ${fmt(mtd[histKey], 1)} (${mtd.days} d)</span>` : ""}</div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${histKey.toUpperCase()} actual and forecast">${g}</svg><div class="tip"></div>`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), hv = svg.querySelector(".hv");
   const byM = Object.fromEntries(f.map(r => [r.month, r])), hm = Object.fromEntries(hist.map(h => [h.month, h]));
