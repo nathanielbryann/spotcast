@@ -22,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
@@ -34,6 +34,12 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           if grep -qs backfill .github/run.txt; then python scripts/fetch_forwards.py --backfill; else python scripts/fetch_forwards.py; fi
+      - name: Fundamentals (ENTSO-E flows and generation, Open-Meteo weather)
+        env:
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if grep -qs fundbackfill .github/run.txt; then python scripts/fetch_fundamentals.py --backfill; else python scripts/fetch_fundamentals.py; fi
       - name: Monthly history (from Spotrank)
         run: python scripts/build_history.py
       - name: Driver panel views
