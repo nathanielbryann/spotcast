@@ -393,10 +393,10 @@ def main():
             json.dump(out, f, indent=1)
     with open(os.path.join(OUT_DIR, f"{ZONE['key']}.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["month", "optimistic", "base", "conservative", "forward_pun", "nord_spread", "ttf_fwd", "eua_fwd",
+        w.writerow(["month", "base", "optimistic", "conservative", "forward_pun", "nord_spread", "ttf_fwd", "eua_fwd",
                     "fair_value", "band", "forward_source"])
         for r in rows:
-            w.writerow([r["month"], r["optimistic"], r["base"], r["conservative"], r["forward_pun"], r["nord_spread"],
+            w.writerow([r["month"], r["base"], r["optimistic"], r["conservative"], r["forward_pun"], r["nord_spread"],
                         r["ttf_fwd"], r["eua_fwd"], r["fair_value"], r["band"], r["forward_source"]])
     os.makedirs(os.path.dirname(SITE_DATA), exist_ok=True)
     shutil.copyfile(os.path.join(OUT_DIR, "latest.json"), SITE_DATA)

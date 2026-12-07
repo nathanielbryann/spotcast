@@ -275,8 +275,8 @@ function render(d) {
       ${items.map(i => `<tr><td>${mlabel(i.month)}</td>${[i.base_change, i.from_forward, i.from_spread, i.from_views, i.ttf_change].map(v => `<td class="num ${v > 0.05 ? "pos" : v < -0.05 ? "neg" : ""}">${v > 0 ? "+" : ""}${fmt(v, 1)}</td>`).join("")}<td class="src">${Object.entries(i.by_agent || {}).map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${fmt(v, 1)}`).join(", ")}</td></tr>`).join("")}</table></div>`;
   }
 
-  document.getElementById("table").innerHTML = `<tr><th>Month</th><th>Optimistic</th><th>Base</th><th>Conservative</th><th>PUN forward</th><th>Nord spread</th><th>TTF fwd</th><th>EUA fwd</th><th style="text-align:left">Forward source</th></tr>` +
-    d.forecast.map(r => `<tr><td>${mlabel(r.month)}</td><td class="num">${fmt(r.optimistic)}</td><td class="num"><b>${fmt(r.base)}</b></td><td class="num">${fmt(r.conservative)}</td>
+  document.getElementById("table").innerHTML = `<tr><th>Month</th><th>Base</th><th>Optimistic</th><th>Conservative</th><th>PUN forward</th><th>Nord spread</th><th>TTF fwd</th><th>EUA fwd</th><th style="text-align:left">Forward source</th></tr>` +
+    d.forecast.map(r => `<tr><td>${mlabel(r.month)}</td><td class="num"><b>${fmt(r.base)}</b></td><td class="num">${fmt(r.optimistic)}</td><td class="num">${fmt(r.conservative)}</td>
       <td class="num">${fmt(r.forward_pun)}</td><td class="num">${r.nord_spread > 0 ? "+" : ""}${fmt(r.nord_spread)}</td><td class="num">${fmt(r.ttf_fwd)}</td><td class="num">${fmt(r.eua_fwd)}</td><td class="src">${r.forward_source}</td></tr>`).join("");
 
   document.getElementById("showFwd").onchange = () => drawMain(d);
