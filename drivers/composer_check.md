@@ -8,3 +8,4 @@
 - **flows** (low confidence, direction up, skew up): no flags · composer edit: Accepted. December's +1.5 GW is not added to the base: the current-month nowcast already uses the last two weeks' imports.
 - **demand** (medium confidence, direction up, skew balanced): no flags
 - **stats** (medium confidence, direction up, skew up): only 4 sources with links
+- **market** (medium confidence, direction flat, skew up): no flags

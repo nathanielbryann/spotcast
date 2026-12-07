@@ -1357,6 +1357,91 @@
     "Gas coefficient drift: refit slope outside 2.0-2.6"
    ],
    "sources": []
+  },
+  "market": {
+   "agent": "market",
+   "title": "Market & positioning",
+   "as_of": "2026-12-07",
+   "zone": "IT-NORD",
+   "kind": "context",
+   "unit": "EUR/MWh",
+   "rating": 3.7,
+   "rating_reason": "Curve fell 8-15% since 30 Oct peak with open interest rising, so hedgers and shorts are unwinding the risk premium",
+   "summary": "Italian, TTF and EUA forwards have slid since late October while open interest rose about 30%, a risk premium unwinding into steep backwardation. The model sits 7-11 €/MWh above the forward to Cal-27 and 29 above for Cal-28",
+   "changes": "First view.",
+   "direction": "flat",
+   "skew": "up",
+   "confidence": "medium",
+   "headline": "The market is pricing a fading gas risk premium and a steep fall into 2028; the model stays above it, most of all where liquidity is thin",
+   "base_reason": "Context agent: no price shift; the base is the fundamental model and the EEX forward is only the benchmark",
+   "key_points": [
+    "2026-12: model − forward +6.7 €/MWh (242.4 vs 235.7): the nowcast's tight residual load (+1.8 GW, near-zero net imports, actual days 240-328 €/MWh) adds about +11, partly offset by a gas view 2 €/MWh below the TTF forward (−4) (forecast/latest.json, EEX settle 2026-12-04)",
+    "2027: model − forward +10.8 €/MWh (Cal-27 177.5 vs 166.7): the user's TTF (65.4) is in line with the forward (64.8), so the gap comes from panel residual-load views (+0.25 to +1.15 GW, about +3), the statistician's Q3 +3 adder (about +1) and about +7 of model structure, largest in Q2-Q4 (+9 to +17); the market likely prices the 58.9 €/MWh gas cap more fully than the model's 40/30% keep-out, while the model's recent under-prediction (Aug-Nov 2026 actuals 12-33 above model) suggests the forward may be too lean",
+    "2028: model − forward +28.7 €/MWh (Cal-28 153.1 vs 124.4): mostly gas, as the user's TTF averages 50.5 vs a 39.8 forward (about +21 €/MWh in power, Q4-28 TTF 53 vs 34 drives a +47 gap); 2028 quarters have no traded volume and open interest of 0-280 lots, so the benchmark is Cal-28 shaped and weak",
+    "Archive 23 Oct-4 Dec 2026: IT Cal-27 180.1 to 166.1 (peak 193.8 on 30 Oct), IT Q1-27 218.6 to 202.8, TTF Q1-27 92.2 to 78.9 (peak 101.8), TTF Cal-28 48.0 to 39.8, EUA Dec-26 86.3 to 84.0 after a 81.2 low on 20 Nov (EEX/ICE settlement archive)",
+    "Open interest rose while prices fell: Italian power +33% (80.2k to 106.5k lots), TTF excluding the expired Dec-26 +34% (242.5k to 326.2k), EUA +30% (251k to 327k), consistent with new hedges and shorts rather than long liquidation (settlements_2026.csv)",
+    "Last week the curve flattened: IT Jan-27 −7.9 and TTF Q1-27 −2.7 while IT Q2-Q4-27 rose 3-7 and Cal-28 +2.8; trend CTAs flipped EUA to net short on 18 Nov with the largest one-day selling since 2012 (Kpler, 2026-11-18)"
+   ],
+   "risks_up": [
+    "Hormuz LNG transit stays constrained into Jan-Feb while EU storage is the lowest for the season since 2011, forcing short cover in TTF and Italian Q1",
+    "December spot keeps printing above 250 €/MWh, dragging the front of the Italian curve up toward the model",
+    "EUA trend CTAs near max short, so a policy surprise could trigger a fast short squeeze"
+   ],
+   "risks_down": [
+    "A Middle East settlement reopening Hormuz would unwind the remaining gas risk premium quickly",
+    "Mild El Niño winter and strong wind confirm the late-November sell-off and extend backwardation",
+    "Market prices the gas-for-power cap fully from Jan-27, keeping Italian forwards below the model in H1-27"
+   ],
+   "watch": [
+    "IT Cal-27 vs model: gap above 15 €/MWh or below 5 €/MWh would change the read on who is mispricing",
+    "TTF Q1-27 settle: below 75 €/MWh means premium unwinding continues, above 90 means it is rebuilding",
+    "Open interest in IT and TTF: a fall while prices rise would signal short covering and upside momentum",
+    "EUA Dec-26 near the 81.5 €/t CTA sell trigger flagged by Kpler"
+   ],
+   "sources": [
+    {
+     "title": "EEX/ICE forward settlement archive (IT, TTF, PSV, EUA, DE; settle, volume, open interest)",
+     "publisher": "EEX / ICE Endex via Spotcast data/forwards/settlements_2026.csv",
+     "date": "2026-12-04",
+     "url": "https://www.eex.com/en/market-data/power/futures"
+    },
+    {
+     "title": "Italy approves temporary gas-for-power price cap at €58.90/MWh",
+     "publisher": "S&P Global Commodity Insights (news; no primary decree text found)",
+     "date": "2026-11-10",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/111026-italy-approves-temporary-gas-for-power-price-cap-at-5890mwh"
+    },
+    {
+     "title": "European gas price tops €100/MWh intraday",
+     "publisher": "S&P Global Commodity Insights (news)",
+     "date": "2026-10-28",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/102826-european-gas-price-tops-100mwh-intraday-ice"
+    },
+    {
+     "title": "Natural gas: Europe faces winter supply risks while US traders bet on lower prices",
+     "publisher": "Saxo (news; date from URL)",
+     "date": "2026-11-04",
+     "url": "https://www.home.saxo/en-gb/content/articles/commodities/natural-gas-europe-faces-winter-supply-risks-while-us-traders-bet-on-lower-prices-04112026"
+    },
+    {
+     "title": "Largest one-day trend CTA selling in EU carbon since 2012",
+     "publisher": "Kpler",
+     "date": "2026-11-18",
+     "url": "https://www.kpler.com/blog/largest-one-day-trend-cta-selling-in-eu-carbon-since-2012"
+    },
+    {
+     "title": "Euro Markets: EUAs advance for a third day after surprise COT shows funds built length despite price drop",
+     "publisher": "Carbon Pulse (news)",
+     "date": "2026-11-11",
+     "url": "https://carbon-pulse.com/?p=569786"
+    },
+    {
+     "title": "Is TTF gas fairly priced as Hormuz, winter risks keep prices elevated? (Citi analysis)",
+     "publisher": "Hellenic Shipping News / Investing.com",
+     "date": "2026-09-06",
+     "url": "https://www.hellenicshippingnews.com/is-ttf-gas-fairly-priced-as-hormuz-winter-risks-keep-prices-elevated/"
+    }
+   ]
   }
  }
 }

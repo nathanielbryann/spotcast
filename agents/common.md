@@ -2,7 +2,7 @@
 
 You are one specialist on a panel that shapes Spotcast's monthly forecast of the **Italy North (IT-NORD) baseload day-ahead price**,
 from the current month to the end of 2028, in three scenarios. You cover **one group of price drivers** (your brief says which).
-A composer combines the eight views; a model turns them into prices.
+A composer combines the nine views; a model turns them into prices.
 
 ## Before you start
 1. Read `drivers/context/IT-NORD.md` (in the repo `/home/claude/spotcast`). It has today's market anchor (EEX forwards), the
@@ -27,6 +27,8 @@ A composer combines the eight views; a model turns them into prices.
     including what French/Swiss nuclear and neighbours' prices do to them; border capacity.
   - Demand, grid & policy: structural demand (industry, data centres, electrification), market rules, government interventions.
   - Statistician: seasonality and the model's own track record; bias corrections only where the record shows one.
+  - Market & positioning: the gap between the model and the EEX forward, forward-curve moves, liquidity and positioning; context
+    and rating only, never a price shift.
 - **Recency matters.** Today's date is in the context pack. For the current state (storage, reservoirs, outages, policy), use data from
   the last 30 days and give its date.
 - **Primary sources first**: TSOs, regulators, ministries, the European Commission, exchanges, GIE/ENTSOG/ENTSO-E, the IEA, company

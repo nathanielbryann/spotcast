@@ -10,9 +10,9 @@ import json
 import os
 
 AGENT_DIR = "drivers/agents"
-ORDER = ["gas", "carbon", "hydro", "weather", "supply", "flows", "demand", "stats"]
+ORDER = ["gas", "carbon", "hydro", "weather", "supply", "flows", "demand", "stats", "market"]
 KIND = {"gas": "ttf", "carbon": "eua", "hydro": "physical", "weather": "physical", "supply": "physical", "flows": "physical",
-        "demand": "physical", "stats": "physical"}
+        "demand": "physical", "stats": "physical", "market": "context"}
 
 
 def load(path, default=None):
@@ -62,10 +62,10 @@ def main():
         flags = []
         if a.get("kind") != KIND[name]:
             flags.append(f"kind is {a.get('kind')!r}, expected {KIND[name]!r}")
-        missing = [p for p in periods if p not in a.get("periods", {})]
+        missing = [] if KIND[name] == "context" else [p for p in periods if p not in (a.get("periods") or {})]
         if missing:
             flags.append(f"missing periods {missing}")
-        for p, v in a.get("periods", {}).items():
+        for p, v in (a.get("periods") or {}).items():
             for pre in ("", "rl_", "adder_"):
                 if f"{pre}base" in v and not (v.get(f"{pre}low", v[f"{pre}base"]) <= v[f"{pre}base"] <= v.get(f"{pre}high", v[f"{pre}base"])):
                     flags.append(f"{p}: {pre}low/base/high out of order")

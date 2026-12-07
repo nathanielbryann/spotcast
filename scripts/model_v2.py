@@ -195,7 +195,9 @@ def nowcast(df, beta, today, ttf_now, eua_now):
     out = []
     for d in days:
         if d in known.index:
-            out.append({"date": d.date().isoformat(), "price": round(float(known[d]), 2), "source": "actual"})
+            t = w.loc[d, "t_mean"] if d in w.index else None
+            out.append({"date": d.date().isoformat(), "price": round(float(known[d]), 2), "source": "actual",
+                        "t_mean": round(float(t), 1) if t is not None and pd.notna(t) else None})
             continue
         if pd.notna(w.loc[d, "t_mean"]) and d >= pd.Timestamp(today):
             row = pd.DataFrame(index=[d])
@@ -213,7 +215,9 @@ def nowcast(df, beta, today, ttf_now, eua_now):
         else:
             same = analog[(analog.index.day == d.day)]
             p = month_price(beta, same if len(same) else analog, ttf_now, eua_now, None, 0)
-            out.append({"date": d.date().isoformat(), "price": round(p, 2), "source": "normal"})
+            clim = wf[(wf.index.month == d.month) & (wf.index.day == d.day) & (wf.index.year.isin(ANALOG_YEARS))]["t_mean"]
+            out.append({"date": d.date().isoformat(), "price": round(p, 2), "source": "normal",
+                        "t_mean": round(float(clim.mean()), 1) if len(clim) else None})
     return out
 
 
@@ -306,7 +310,8 @@ def main():
             if "adder_high" in v:
                 up = math.hypot(up, max(v["adder_high"] - v.get("adder_base", 0), 0))
                 dn = math.hypot(dn, max(v.get("adder_base", 0) - v["adder_low"], 0))
-            contrib[n] = (0.0, up, dn)
+            b_eff = (b0 - pr(rl=rl_b - v.get("rl_base", 0.0))) + v.get("adder_base", 0.0)   # this agent's share of the base shift
+            contrib[n] = (0.0 if m == cur else b_eff, up, dn)   # the current month is the nowcast, not shifted by views
         t = max((dt.date(int(m[:4]), cm, 15) - today).days / 365.25, 0)
         contrib["model"] = (0.0, Z * model_sd, Z * model_sd)
         if m == cur:
