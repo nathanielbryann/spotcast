@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T14:37:40Z",
+ "generated": "2026-12-07T15:25:59Z",
  "vintage": "2026-12-04",
  "zone": "IT-NORD",
  "label": "Italy North (IT-NORD)",
@@ -11,9 +11,9 @@
   "eua_trade_date": "2026-12-04"
  },
  "sensitivities": {
-  "intercept": -12.06964781545425,
-  "ttf": 2.205103181442735,
-  "eua": 0.6402999533262974,
+  "intercept": -12.06964781545432,
+  "ttf": 2.205103181442734,
+  "eua": 0.6402999533262992,
   "rmse": 7.196660050859821,
   "r2": 0.956556592015127,
   "n": 47,
@@ -224,54 +224,9 @@
       "url": "https://wmo.int/ar/node/39321"
      }
     ],
-    "periods": {
-     "2026-12": {
-      "low": 77.1,
-      "base": 83.08,
-      "high": 90.1
-     },
-     "2027-Q1": {
-      "low": 67.5,
-      "base": 78.89,
-      "high": 96.0
-     },
-     "2027-Q2": {
-      "low": 49.0,
-      "base": 63.78,
-      "high": 81.0
-     },
-     "2027-Q3": {
-      "low": 45.0,
-      "base": 59.41,
-      "high": 79.0
-     },
-     "2027-Q4": {
-      "low": 41.0,
-      "base": 56.96,
-      "high": 80.0
-     },
-     "2028-Q1": {
-      "low": 38.0,
-      "base": 53.9,
-      "high": 78.0
-     },
-     "2028-Q2": {
-      "low": 26.0,
-      "base": 36.74,
-      "high": 55.0
-     },
-     "2028-Q3": {
-      "low": 24.5,
-      "base": 34.16,
-      "high": 52.0
-     },
-     "2028-Q4": {
-      "low": 24.5,
-      "base": 34.37,
-      "high": 53.0
-     }
-    },
-    "composer_edit": "December base set back to the model's December gas reference (83.08). The agent's lower month estimate (80.5, after the front month fell to ~78.9) is already in the December PUN forward of 4 Dec, so moving it again would count it twice. Range kept at the agent's width."
+    "periods": null,
+    "composer_edit": "December base set back to the model's December gas reference (83.08). The agent's lower month estimate (80.5, after the front month fell to ~78.9) is already in the December PUN forward of 4 Dec, so moving it again would count it twice. Range kept at the agent's width.",
+    "input_note": "The model uses your private gas forecast as the base and range for these months; the agent's own numbers are not used there."
    },
    "carbon": {
     "title": "Carbon & coal",
@@ -1106,30 +1061,30 @@
  "tiles": [
   {
    "label": "Next month \u00b7 2027-01",
-   "base": 218.7,
-   "optimistic": 194.13,
-   "conservative": 249.29,
+   "base": 227.76,
+   "optimistic": 197.41,
+   "conservative": 259.04,
    "forward_pun": 217.92
   },
   {
    "label": "Next quarter \u00b7 2027-Q1",
-   "base": 203.61,
-   "optimistic": 179.19,
-   "conservative": 233.91,
+   "base": 207.72,
+   "optimistic": 173.57,
+   "conservative": 238.25,
    "forward_pun": 202.79
   },
   {
    "label": "Cal-27",
-   "base": 166.71,
-   "optimistic": 132.15,
-   "conservative": 202.21,
+   "base": 167.37,
+   "optimistic": 137.4,
+   "conservative": 193.76,
    "forward_pun": 166.07
   },
   {
    "label": "Cal-28",
-   "base": 123.44,
-   "optimistic": 90.05,
-   "conservative": 171.81,
+   "base": 146.9,
+   "optimistic": 126.71,
+   "conservative": 190.33,
    "forward_pun": 123.81
   }
  ],
@@ -1509,16 +1464,11 @@
     "level": 58.9,
     "passthrough": 0.4
    },
-   "base": 218.7,
-   "optimistic": 194.13,
-   "conservative": 249.29,
+   "base": 227.76,
+   "optimistic": 197.41,
+   "conservative": 259.04,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.0,
-     23.0,
-     15.31
-    ],
     "carbon": [
      0.0,
      4.05,
@@ -1548,14 +1498,10 @@
      0.0,
      1.84,
      1.84
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    68.58,
-    80.15,
-    97.54,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     79.5,
     87.17,
@@ -1576,16 +1522,11 @@
     "level": 58.9,
     "passthrough": 0.4
    },
-   "base": 208.74,
-   "optimistic": 184.22,
-   "conservative": 239.21,
+   "base": 211.9,
+   "optimistic": 175.77,
+   "conservative": 243.2,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.0,
-     22.84,
-     15.21
-    ],
     "carbon": [
      0.0,
      4.05,
@@ -1615,14 +1556,10 @@
      0.0,
      2.09,
      2.09
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    68.12,
-    79.61,
-    96.88,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     79.5,
     87.17,
@@ -1643,16 +1580,11 @@
     "level": 58.9,
     "passthrough": 0.4
    },
-   "base": 183.88,
-   "optimistic": 159.72,
-   "conservative": 213.73,
+   "base": 183.91,
+   "optimistic": 147.73,
+   "conservative": 212.99,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.0,
-     22.09,
-     14.7
-    ],
     "carbon": [
      0.0,
      4.05,
@@ -1682,14 +1614,10 @@
      0.0,
      2.33,
      2.33
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    65.86,
-    76.98,
-    93.67,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     79.5,
     87.17,
@@ -1710,16 +1638,11 @@
     "level": 58.9,
     "passthrough": 0.4
    },
-   "base": 148.58,
-   "optimistic": 114.56,
-   "conservative": 179.81,
+   "base": 148.18,
+   "optimistic": 114.11,
+   "conservative": 175.52,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.0,
-     24.04,
-     26.98
-    ],
     "carbon": [
      0.0,
      6.29,
@@ -1749,14 +1672,10 @@
      0.0,
      2.58,
      2.58
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    51.71,
-    67.3,
-    85.47,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     76.5,
     87.17,
@@ -1777,16 +1696,11 @@
     "level": 58.9,
     "passthrough": 0.4
    },
-   "base": 145.0,
-   "optimistic": 109.39,
-   "conservative": 174.8,
+   "base": 148.02,
+   "optimistic": 102.74,
+   "conservative": 167.35,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.0,
-     22.4,
-     28.68
-    ],
     "carbon": [
      0.0,
      6.29,
@@ -1816,14 +1730,10 @@
      0.0,
      2.83,
      2.83
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    48.18,
-    62.72,
-    79.65,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     76.5,
     87.17,
@@ -1844,16 +1754,11 @@
     "level": 58.9,
     "passthrough": 0.4
    },
-   "base": 150.8,
-   "optimistic": 114.7,
-   "conservative": 180.19,
+   "base": 149.0,
+   "optimistic": 112.86,
+   "conservative": 166.78,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.0,
-     21.92,
-     29.19
-    ],
     "carbon": [
      0.0,
      6.29,
@@ -1883,14 +1788,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    47.14,
-    61.36,
-    77.92,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     76.5,
     87.17,
@@ -1911,16 +1812,11 @@
     "level": 58.9,
     "passthrough": 0.3
    },
-   "base": 152.86,
-   "optimistic": 115.48,
-   "conservative": 191.37,
+   "base": 142.41,
+   "optimistic": 110.24,
+   "conservative": 166.03,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     30.59,
-     31.35
-    ],
     "carbon": [
      0.0,
      7.89,
@@ -1950,14 +1846,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    45.52,
-    60.1,
-    79.92,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     74.0,
     87.17,
@@ -1978,16 +1870,11 @@
     "level": 58.9,
     "passthrough": 0.3
    },
-   "base": 157.2,
-   "optimistic": 119.73,
-   "conservative": 195.36,
+   "base": 152.27,
+   "optimistic": 124.95,
+   "conservative": 175.71,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     30.22,
-     31.44
-    ],
     "carbon": [
      0.0,
      7.89,
@@ -2017,14 +1904,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    44.97,
-    59.38,
-    78.95,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     74.0,
     87.17,
@@ -2045,16 +1928,11 @@
     "level": 58.9,
     "passthrough": 0.3
    },
-   "base": 153.8,
-   "optimistic": 116.36,
-   "conservative": 191.77,
+   "base": 147.78,
+   "optimistic": 126.95,
+   "conservative": 175.95,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     30.01,
-     31.41
-    ],
     "carbon": [
      0.0,
      7.89,
@@ -2084,14 +1962,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    44.48,
-    58.73,
-    78.09,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     74.0,
     87.17,
@@ -2112,16 +1986,11 @@
     "level": 58.9,
     "passthrough": 0.3
    },
-   "base": 159.44,
-   "optimistic": 118.44,
-   "conservative": 202.6,
+   "base": 163.57,
+   "optimistic": 143.33,
+   "conservative": 189.9,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.01,
-     36.84,
-     35.28
-    ],
     "carbon": [
      0.0,
      9.18,
@@ -2151,14 +2020,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    41.1,
-    57.1,
-    80.19,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.0,
     87.17,
@@ -2179,16 +2044,11 @@
     "level": 58.9,
     "passthrough": 0.3
    },
-   "base": 164.36,
-   "optimistic": 123.49,
-   "conservative": 207.54,
+   "base": 172.04,
+   "optimistic": 150.72,
+   "conservative": 201.08,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.01,
-     36.85,
-     35.15
-    ],
     "carbon": [
      0.0,
      9.18,
@@ -2218,14 +2078,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    40.95,
-    56.89,
-    79.9,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.0,
     87.17,
@@ -2246,16 +2102,11 @@
     "level": 58.9,
     "passthrough": 0.3
    },
-   "base": 159.61,
-   "optimistic": 118.73,
-   "conservative": 202.78,
+   "base": 164.19,
+   "optimistic": 144.31,
+   "conservative": 194.61,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.01,
-     36.85,
-     35.15
-    ],
     "carbon": [
      0.0,
      9.18,
@@ -2285,14 +2136,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    40.95,
-    56.89,
-    79.91,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.0,
     87.17,
@@ -2313,16 +2160,11 @@
     "level": 58.9,
     "passthrough": 0.2
    },
-   "base": 167.54,
-   "optimistic": 124.36,
-   "conservative": 219.48,
+   "base": 181.79,
+   "optimistic": 148.94,
+   "conservative": 211.15,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     45.35,
-     36.24
-    ],
     "carbon": [
      0.0,
      10.24,
@@ -2352,14 +2194,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    39.28,
-    55.72,
-    80.63,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     73.5,
     90.51,
@@ -2380,16 +2218,11 @@
     "level": 58.9,
     "passthrough": 0.2
    },
-   "base": 160.61,
-   "optimistic": 118.59,
-   "conservative": 211.93,
+   "base": 171.91,
+   "optimistic": 152.06,
+   "conservative": 216.74,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     44.7,
-     35.03
-    ],
     "carbon": [
      0.0,
      10.24,
@@ -2419,14 +2252,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    37.97,
-    53.86,
-    77.94,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     73.5,
     90.51,
@@ -2447,16 +2276,11 @@
     "level": 58.9,
     "passthrough": 0.2
    },
-   "base": 139.56,
-   "optimistic": 98.6,
-   "conservative": 190.29,
+   "base": 145.91,
+   "optimistic": 126.54,
+   "conservative": 189.92,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     44.1,
-     33.9
-    ],
     "carbon": [
      0.0,
      10.24,
@@ -2486,14 +2310,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    36.74,
-    52.12,
-    75.42,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     73.5,
     90.51,
@@ -2514,16 +2334,11 @@
     "level": 58.9,
     "passthrough": 0.2
    },
-   "base": 107.89,
-   "optimistic": 73.8,
-   "conservative": 158.1,
+   "base": 134.78,
+   "optimistic": 114.89,
+   "conservative": 178.44,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     43.32,
-     25.66
-    ],
     "carbon": [
      0.0,
      10.88,
@@ -2553,14 +2368,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    28.17,
-    39.8,
-    59.59,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.5,
     90.51,
@@ -2581,16 +2392,11 @@
     "level": 58.9,
     "passthrough": 0.2
    },
-   "base": 100.24,
-   "optimistic": 68.54,
-   "conservative": 146.45,
+   "base": 125.1,
+   "optimistic": 105.81,
+   "conservative": 167.79,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     39.15,
-     23.03
-    ],
     "carbon": [
      0.0,
      10.88,
@@ -2620,14 +2426,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    25.28,
-    35.73,
-    53.48,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.5,
     90.51,
@@ -2648,16 +2450,11 @@
     "level": 58.9,
     "passthrough": 0.2
    },
-   "base": 107.57,
-   "optimistic": 76.45,
-   "conservative": 152.72,
+   "base": 123.62,
+   "optimistic": 104.92,
+   "conservative": 164.68,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.01,
-     38.06,
-     22.38
-    ],
     "carbon": [
      0.0,
      10.88,
@@ -2687,14 +2484,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    24.57,
-    34.72,
-    51.98,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.5,
     90.51,
@@ -2712,16 +2505,11 @@
    "eua_fwd": 90.51,
    "fair_value": 124.44,
    "gas_cap": null,
-   "base": 112.6,
-   "optimistic": 82.84,
-   "conservative": 159.71,
+   "base": 123.44,
+   "optimistic": 105.46,
+   "conservative": 163.12,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.0,
-     39.25,
-     21.25
-    ],
     "carbon": [
      0.0,
      11.52,
@@ -2751,14 +2539,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    24.44,
-    34.08,
-    51.88,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.0,
     90.51,
@@ -2776,16 +2560,11 @@
    "eua_fwd": 90.51,
    "fair_value": 123.32,
    "gas_cap": null,
-   "base": 115.46,
-   "optimistic": 85.62,
-   "conservative": 162.73,
+   "base": 134.8,
+   "optimistic": 116.36,
+   "conservative": 177.49,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.0,
-     39.42,
-     21.34
-    ],
     "carbon": [
      0.0,
      11.52,
@@ -2815,14 +2594,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    24.55,
-    34.23,
-    52.11,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.0,
     90.51,
@@ -2840,16 +2615,11 @@
    "eua_fwd": 90.51,
    "fair_value": 120.85,
    "gas_cap": null,
-   "base": 113.03,
-   "optimistic": 83.22,
-   "conservative": 160.23,
+   "base": 139.12,
+   "optimistic": 120.32,
+   "conservative": 184.07,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     0.0,
-     39.35,
-     21.31
-    ],
     "carbon": [
      0.0,
      11.52,
@@ -2879,14 +2649,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    24.51,
-    34.17,
-    52.01,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     72.0,
     90.51,
@@ -2904,16 +2670,11 @@
    "eua_fwd": 90.51,
    "fair_value": 121.0,
    "gas_cap": null,
-   "base": 118.23,
-   "optimistic": 88.84,
-   "conservative": 165.78,
+   "base": 159.76,
+   "optimistic": 140.81,
+   "conservative": 209.01,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.01,
-     40.84,
-     21.63
-    ],
     "carbon": [
      0.0,
      12.16,
@@ -2943,14 +2704,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    24.35,
-    34.16,
-    52.68,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     71.5,
     90.51,
@@ -2968,16 +2725,11 @@
    "eua_fwd": 90.51,
    "fair_value": 126.57,
    "gas_cap": null,
-   "base": 122.02,
-   "optimistic": 92.57,
-   "conservative": 169.68,
+   "base": 167.75,
+   "optimistic": 148.55,
+   "conservative": 218.55,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.01,
-     40.95,
-     21.69
-    ],
     "carbon": [
      0.0,
      12.16,
@@ -3007,14 +2759,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    24.42,
-    34.26,
-    52.83,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     71.5,
     90.51,
@@ -3032,16 +2780,11 @@
    "eua_fwd": 90.51,
    "fair_value": 130.12,
    "gas_cap": null,
-   "base": 117.58,
-   "optimistic": 87.9,
-   "conservative": 165.73,
+   "base": 155.77,
+   "optimistic": 136.95,
+   "conservative": 204.26,
    "band": "driver panel",
    "contributions": {
-    "gas": [
-     -0.01,
-     41.46,
-     21.96
-    ],
     "carbon": [
      0.0,
      12.16,
@@ -3071,14 +2814,10 @@
      0.0,
      3.03,
      3.03
-    ]
+    ],
+    "fuel_gas_private": null
    },
-   "ttf_scen": [
-    24.72,
-    34.68,
-    53.48,
-    "view"
-   ],
+   "ttf_scen": null,
    "eua_scen": [
     71.5,
     90.51,
@@ -3087,6 +2826,10 @@
    ]
   }
  ],
+ "gas_input": {
+  "private": true,
+  "months": 24
+ },
  "changes": {
   "since": null,
   "items": []

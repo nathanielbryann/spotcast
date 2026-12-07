@@ -6,3 +6,4 @@
 - **weather** (medium confidence, direction flat, skew balanced): no flags · composer edit: Accepted. The -2 €/MWh in 2028-Q2/Q3 rests on a shape argument for illiquid 2028 quarters; treat it as low confidence and revisit when the 2028 quarters trade more.
 - **supply** (medium confidence, direction flat, skew up): no flags
 - **demand** (medium confidence, direction flat, skew balanced): no flags
+- **gas input**: 24 months from /home/claude/private/gas_input.csv replace the agent's base and range

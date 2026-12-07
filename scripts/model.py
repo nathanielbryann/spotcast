@@ -201,6 +201,17 @@ def gas_effective(t, level, p):
     return min(t, level) + (1 - p) * max(t - level, 0.0)
 
 
+GAS_INPUT = os.environ.get("SPOTCAST_GAS_INPUT", "drivers/gas_input.csv")   # private: written from a secret, never committed
+
+
+def load_gas_input():
+    if not os.path.exists(GAS_INPUT):
+        return {}
+    with open(GAS_INPUT, newline="", encoding="utf-8") as f:
+        return {r["month"].strip(): {"low": float(r["optimistic"]), "base": float(r["base"]), "high": float(r["conservative"])}
+                for r in csv.DictReader(f) if r.get("month")}
+
+
 def load_views():
     if not os.path.exists(VIEWS):
         return None
@@ -241,6 +252,10 @@ def main():
         corr[frozenset((a, b))] = v
     expanded = {name: expand_views(a.get("periods")) for name, a in agents.items()}
     adder_agents = [n for n in ADDERS if n in agents]
+    gas_private = load_gas_input()
+    if gas_private:   # the user's own gas forecast replaces the gas agent's base and range for its months
+        expanded.setdefault("gas", {}).update(gas_private)
+        agents.setdefault("gas", {"title": "Gas & geopolitics", "kind": "ttf", "periods": {}})
 
     rows = []
     for m in months:
@@ -267,7 +282,7 @@ def main():
         for name, kind, fwd_level, sens_k, sig in (("gas", "ttf", ttf[m], sens["ttf"], st), ("carbon", "eua", eua[m], sens["eua"], se)):
             v = expanded.get(name, {}).get(m)
             if v:
-                pk = period_key(agents[name], m)
+                pk = m if (name == "gas" and m in gas_private) else period_key(agents[name], m)
                 blk = [x for x in block_months(pk) if ttf.get(x) is not None] if kind == "ttf" else []
                 ref = hw_mean([ttf[x] for x in blk], blk) if len(blk) > 1 else fwd_level
                 scale = fwd_level / ref if ref else 1.0     # keep the forward's month shape inside a quarter or year view
@@ -348,6 +363,18 @@ def main():
         "tiles": tiles, "history": history, "forecast": rows,
     }
 
+    out["gas_input"] = {"private": bool(gas_private), "months": len(gas_private)}
+    if gas_private:   # keep the user's gas path out of everything that gets published
+        for r in rows:
+            if r["month"] in gas_private:
+                r["ttf_scen"] = None
+                c = r["contributions"].pop("gas", None)
+                if c:
+                    r["contributions"]["fuel_gas_private"] = None
+        if "gas" in out["views"]["agents"]:
+            out["views"]["agents"]["gas"]["periods"] = None
+            out["views"]["agents"]["gas"]["input_note"] = "The model uses your private gas forecast as the base and range for these months; the agent's own numbers are not used there."
+
     os.makedirs(os.path.join(OUT_DIR, "vintages"), exist_ok=True)
     prev = None
     olds = sorted(f for f in os.listdir(os.path.join(OUT_DIR, "vintages")) if f.endswith(".json") and f[:-5] < trade_date)
@@ -387,7 +414,7 @@ def changes(prev, cur):
                       "from_views": round(d - (r["anchor"] - o["anchor"]), 2),
                       "by_agent": {k: round(v[0] - (o.get("contributions", {}).get(k, [0])[0]), 2)
                                    for k, v in r.get("contributions", {}).items()
-                                   if abs(v[0] - (o.get("contributions", {}).get(k, [0])[0])) >= 0.05},
+                                   if v is not None and k in o.get("contributions", {}) and o["contributions"][k] is not None and abs(v[0] - (o.get("contributions", {}).get(k, [0])[0])) >= 0.05},
                       "ttf_change": round(r["ttf_fwd"] - o["ttf_fwd"], 2)})
     return {"since": prev.get("vintage"), "items": items}
 
