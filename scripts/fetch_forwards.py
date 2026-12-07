@@ -26,6 +26,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 API = "https://api.eex-group.com/pub"
 HEADERS = {
@@ -63,12 +64,12 @@ def get(url, data=None, extra=None, tries=3):
         time.sleep(0.35)
         req = urllib.request.Request(url, data=data, headers={**HEADERS, **(extra or {})}, method="POST" if data else "GET")
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read())
-        except Exception as e:   # noqa: BLE001
+        except Exception:   # noqa: BLE001
             if i == tries - 1:
                 raise
-            time.sleep(3 * (i + 1))
+            time.sleep(2 * (i + 1))
     return None
 
 
@@ -116,6 +117,13 @@ def settlements(r, start, end):
               "startDate": start.isoformat(), "endDate": end.isoformat(), "isRolling": "true"}
     j = get(f"{API}/market-data/table-data?" + urllib.parse.urlencode(params))
     return [dict(zip(j["header"], d)) for d in j.get("data") or []]
+
+
+def _safe_settlements(r, start, end):
+    try:
+        return settlements(r, start, end), None
+    except Exception as e:   # noqa: BLE001
+        return None, e
 
 
 def read_archive():
@@ -177,11 +185,12 @@ def main():
         log(f"- {key}: product {product!r}, {len(picked)} contracts "
             f"({', '.join(sorted({r['shortCode'] for r in picked}))})")
         got = 0
-        for r in picked:
-            try:
-                data = settlements(r, start, end)
-            except Exception as e:   # noqa: BLE001
-                log(f"  - {r['shortCode']} {r['maturity']}: failed {e}")
+        t0 = time.time()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(lambda r: _safe_settlements(r, start, end), picked))
+        for r, (data, err) in zip(picked, results):
+            if err:
+                log(f"  - {r['shortCode']} {r['maturity']}: failed {err}")
                 problems += 1
                 continue
             mtype = "Y" if key == "EUA" else TYPE[r["maturityType"]]
@@ -196,7 +205,8 @@ def main():
                               "open_interest": d.get("grossOpenInt") if d.get("grossOpenInt") is not None else "",
                               "fetched_at": now}
                 got += 1
-        log(f"  - {got} settlement rows")
+        log(f"  - {got} settlement rows in {time.time() - t0:.0f}s")
+        write_archive(archive)   # save after each market, so a timeout keeps what was fetched
     write_archive(archive)
     curves = latest_curves(archive)
     with open(os.path.join(OUT_DIR, "latest.json"), "w", encoding="utf-8") as f:

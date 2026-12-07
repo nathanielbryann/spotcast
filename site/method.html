@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotcast · method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #edf0f3; --surface: #fff; --ink: #0f1722; --ink-2: #4b5664; --line: #d8dee5; --accent: #2443c8;
+  --f-display: "Big Shoulders Display", Impact, sans-serif; --f-body: "Instrument Sans", system-ui, sans-serif; --f-mono: "JetBrains Mono", monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b1016; --surface: #131a22; --ink: #e8edf2; --ink-2: #aab4bf; --line: #25303b; --accent: #8399ff; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); }
+.wrap { max-width: 820px; margin: 0 auto; padding: 22px 18px 60px; }
+a { color: var(--accent); }
+h1 { font: 800 44px/1 var(--f-display); text-transform: uppercase; margin: 0 0 6px; }
+h2 { font: 800 24px var(--f-display); text-transform: uppercase; margin: 28px 0 6px; }
+code, .m { font-family: var(--f-mono); font-size: 13px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+td, th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./">← Forecast</a></p>
+  <h1>How Spotcast works</h1>
+  <p>Monthly baseload day-ahead price forecast for 24 months ahead, in three scenarios. Version 1 covers Italy North (IT-NORD); Germany and Finland follow.</p>
+
+  <h2>1. Market anchor</h2>
+  <p>The starting point is the futures market. EEX Italian Power Base futures settle on the PUN Index GME (the national price), not on the North zone.
+  Month contracts are used as they are. Quarter and year contracts are split into months with a seasonal shape (each calendar month's ratio to its year's average PUN, 2023–2025),
+  so that every block's hour-weighted average still equals its settlement price. TTF month futures and EUA December futures are read the same way.
+  Settlements come from EEX's public market data each evening; EEX shows about 45 days, so Spotcast keeps its own archive from the first run onwards.</p>
+
+  <h2>2. From PUN to Italy North</h2>
+  <p>Italy North = PUN forward + the North–PUN spread for that calendar month, averaged over the last 24 months.
+  The PUN history is rebuilt as the daily load-weighted average of the seven Italian bidding-zone prices (ENTSO-E prices and day-ahead load forecasts).
+  Check against GME: October 2025 <span class="m">110.93</span> vs GME <span class="m">111.04</span>; year 2025 <span class="m">115.89</span> vs GME <span class="m">115.94</span> €/MWh.</p>
+
+  <h2>3. Drivers and sensitivities</h2>
+  <p>A monthly regression of the Italy North price on TTF and EUA, from January 2023 (after the 2022 crisis), gives how much the price moves per unit of each driver.
+  These sensitivities turn a driver view into a price change: if the gas view for a month is 5 €/MWh above the TTF forward, the price moves by 5 × the TTF sensitivity.
+  The same regression, run with forward fuel prices, gives a fundamentals cross-check: a large gap between it and the market anchor shows a risk premium or a view the market holds that the fuel prices alone don't explain.</p>
+
+  <h2>4. Scenarios</h2>
+  <table>
+    <tr><th>Scenario</th><th>Meaning</th></tr>
+    <tr><td>Base</td><td>Best estimate. The market anchor, moved only where the driver panel gives a written reason.</td></tr>
+    <tr><td>Optimistic</td><td>Lower prices: a plausible "1 in 5" good outcome (calmer gas market, good hydro and wind, mild weather). Not a best case.</td></tr>
+    <tr><td>Conservative</td><td>Higher prices: a plausible "1 in 5" bad outcome (supply disruption, cold or dry spell, outages). Not a worst case.</td></tr>
+  </table>
+  <p>Until the driver panel runs, the band is a market default: the 20th and 80th percentile outcomes of TTF (45% annual volatility of monthly averages, 2023–2026) and EUA (22%) around their forwards,
+  plus the regression's residual error, combined with a 0.3 correlation. Uncertainty grows with the square root of time for the first year and more slowly after that, since commodity prices tend to revert.</p>
+
+  <h2>5. Driver panel (phase 2)</h2>
+  <p>Six specialist views (gas and geopolitics, carbon and coal, hydro, weather and renewables, nuclear and supply, demand and grid) each write driver assumptions for low, base and high cases, with reasons and sources,
+  into <code>drivers/views.json</code>. A composer checks they are consistent with each other. The model turns them into prices through the sensitivities above.
+  Market data updates the forecast every day; the views refresh weekly, and sooner when the news changes a driver.</p>
+
+  <h2>6. Daily rhythm and track record</h2>
+  <p>Every update is saved as a dated vintage (<code>forecast/vintages/</code>), so the forecast can be scored against actual prices as months settle, and each day's change can be split into market moves and view changes.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.eex.com/en/market-data/power/futures">EEX market data: power, gas and EUA futures settlement prices</a></li>
+    <li><a href="https://transparency.entsoe.eu/">ENTSO-E Transparency Platform: day-ahead prices, load and wind/solar forecasts</a> (collected by Spotrank)</li>
+    <li><a href="https://www.mercatoelettrico.org/">GME: PUN Index GME</a></li>
+  </ul>
+</div>
+</body>
+</html>

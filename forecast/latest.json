@@ -1,0 +1,725 @@
+{
+ "generated": "2026-12-07T12:57:50Z",
+ "vintage": "2026-12-04",
+ "zone": "IT-NORD",
+ "label": "Italy North (IT-NORD)",
+ "unit": "EUR/MWh",
+ "anchor": {
+  "market": "EEX Italian Power Base futures (settle on PUN Index GME)",
+  "trade_date": "2026-12-04",
+  "ttf_trade_date": "2026-12-04",
+  "eua_trade_date": "2026-12-04"
+ },
+ "sensitivities": {
+  "intercept": -12.06964781545432,
+  "ttf": 2.205103181442734,
+  "eua": 0.6402999533262992,
+  "rmse": 7.196660050859821,
+  "r2": 0.956556592015127,
+  "n": 47,
+  "window": "2023-01 to 2026-11"
+ },
+ "settings": {
+  "horizon_months": 24,
+  "spread_months": 24,
+  "shape_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "vol": {
+   "ttf": 0.45,
+   "eua": 0.22
+  },
+  "rho": 0.3,
+  "percentiles": "20th / 80th"
+ },
+ "views": {
+  "as_of": null,
+  "present": false
+ },
+ "tiles": [
+  {
+   "label": "Next month \u00b7 2027-01",
+   "base": 218.7,
+   "optimistic": 196.61,
+   "conservative": 243.53,
+   "forward_pun": 217.92
+  },
+  {
+   "label": "Next quarter \u00b7 2027-Q1",
+   "base": 203.61,
+   "optimistic": 175.88,
+   "conservative": 236.1,
+   "forward_pun": 202.79
+  },
+  {
+   "label": "Cal-27",
+   "base": 166.71,
+   "optimistic": 130.9,
+   "conservative": 213.65,
+   "forward_pun": 166.07
+  },
+  {
+   "label": "Cal-28",
+   "base": 124.44,
+   "optimistic": 88.72,
+   "conservative": 176.86,
+   "forward_pun": 123.81
+  }
+ ],
+ "history": [
+  {
+   "month": "2023-12",
+   "actual": 115.77,
+   "pun": 115.43,
+   "ttf": 34.93,
+   "eua": 71.35,
+   "days": 31
+  },
+  {
+   "month": "2024-01",
+   "actual": 99.34,
+   "pun": 99.15,
+   "ttf": 29.93,
+   "eua": 65.65,
+   "days": 31
+  },
+  {
+   "month": "2024-02",
+   "actual": 87.91,
+   "pun": 87.6,
+   "ttf": 25.64,
+   "eua": 55.78,
+   "days": 29
+  },
+  {
+   "month": "2024-03",
+   "actual": 89.43,
+   "pun": 88.82,
+   "ttf": 26.68,
+   "eua": 58.02,
+   "days": 31
+  },
+  {
+   "month": "2024-04",
+   "actual": 87.28,
+   "pun": 86.76,
+   "ttf": 29.03,
+   "eua": 64.16,
+   "days": 30
+  },
+  {
+   "month": "2024-05",
+   "actual": 94.16,
+   "pun": 94.85,
+   "ttf": 31.54,
+   "eua": 71.21,
+   "days": 31
+  },
+  {
+   "month": "2024-06",
+   "actual": 101.39,
+   "pun": 103.18,
+   "ttf": 34.16,
+   "eua": 68.31,
+   "days": 30
+  },
+  {
+   "month": "2024-07",
+   "actual": 107.61,
+   "pun": 112.24,
+   "ttf": 32.18,
+   "eua": 67.09,
+   "days": 31
+  },
+  {
+   "month": "2024-08",
+   "actual": 124.47,
+   "pun": 128.44,
+   "ttf": 37.74,
+   "eua": 70.45,
+   "days": 31
+  },
+  {
+   "month": "2024-09",
+   "actual": 115.78,
+   "pun": 117.08,
+   "ttf": 36.25,
+   "eua": 64.95,
+   "days": 30
+  },
+  {
+   "month": "2024-10",
+   "actual": 114.42,
+   "pun": 116.65,
+   "ttf": 40.13,
+   "eua": 63.62,
+   "days": 31
+  },
+  {
+   "month": "2024-11",
+   "actual": 130.67,
+   "pun": 130.88,
+   "ttf": 44.13,
+   "eua": 67.39,
+   "days": 30
+  },
+  {
+   "month": "2024-12",
+   "actual": 135.34,
+   "pun": 135.02,
+   "ttf": 44.89,
+   "eua": 67.19,
+   "days": 31
+  },
+  {
+   "month": "2025-01",
+   "actual": 143.32,
+   "pun": 142.99,
+   "ttf": 48.52,
+   "eua": 76.19,
+   "days": 31
+  },
+  {
+   "month": "2025-02",
+   "actual": 150.56,
+   "pun": 150.34,
+   "ttf": 50.66,
+   "eua": 75.47,
+   "days": 28
+  },
+  {
+   "month": "2025-03",
+   "actual": 121.2,
+   "pun": 120.44,
+   "ttf": 41.54,
+   "eua": 68.62,
+   "days": 31
+  },
+  {
+   "month": "2025-04",
+   "actual": 100.27,
+   "pun": 99.83,
+   "ttf": 34.93,
+   "eua": 64.33,
+   "days": 30
+  },
+  {
+   "month": "2025-05",
+   "actual": 93.79,
+   "pun": 93.55,
+   "ttf": 34.91,
+   "eua": 70.25,
+   "days": 31
+  },
+  {
+   "month": "2025-06",
+   "actual": 110.3,
+   "pun": 111.77,
+   "ttf": 36.28,
+   "eua": 72.2,
+   "days": 30
+  },
+  {
+   "month": "2025-07",
+   "actual": 112.64,
+   "pun": 113.06,
+   "ttf": 33.28,
+   "eua": 70.34,
+   "days": 31
+  },
+  {
+   "month": "2025-08",
+   "actual": 107.38,
+   "pun": 108.79,
+   "ttf": 32.1,
+   "eua": 71.31,
+   "days": 31
+  },
+  {
+   "month": "2025-09",
+   "actual": 107.49,
+   "pun": 109.07,
+   "ttf": 31.96,
+   "eua": 75.81,
+   "days": 30
+  },
+  {
+   "month": "2025-10",
+   "actual": 112.15,
+   "pun": 110.93,
+   "ttf": 31.94,
+   "eua": 78.31,
+   "days": 31
+  },
+  {
+   "month": "2025-11",
+   "actual": 118.25,
+   "pun": 117.01,
+   "ttf": 30.44,
+   "eua": 81.05,
+   "days": 30
+  },
+  {
+   "month": "2025-12",
+   "actual": 115.5,
+   "pun": 115.45,
+   "ttf": 27.64,
+   "eua": 84.19,
+   "days": 31
+  },
+  {
+   "month": "2026-01",
+   "actual": 133.8,
+   "pun": 132.56,
+   "ttf": 34.62,
+   "eua": 86.19,
+   "days": 31
+  },
+  {
+   "month": "2026-02",
+   "actual": 115.89,
+   "pun": 114.3,
+   "ttf": 32.78,
+   "eua": 73.57,
+   "days": 28
+  },
+  {
+   "month": "2026-03",
+   "actual": 144.12,
+   "pun": 143.31,
+   "ttf": 51.99,
+   "eua": 68.72,
+   "days": 31
+  },
+  {
+   "month": "2026-04",
+   "actual": 121.06,
+   "pun": 119.38,
+   "ttf": 45.12,
+   "eua": 72.62,
+   "days": 30
+  },
+  {
+   "month": "2026-05",
+   "actual": 122.53,
+   "pun": 119.22,
+   "ttf": 46.87,
+   "eua": 75.04,
+   "days": 31
+  },
+  {
+   "month": "2026-06",
+   "actual": 133.66,
+   "pun": 132.47,
+   "ttf": 44.6,
+   "eua": 78.03,
+   "days": 30
+  },
+  {
+   "month": "2026-07",
+   "actual": 156.22,
+   "pun": 157.02,
+   "ttf": 53.74,
+   "eua": 80.4,
+   "days": 31
+  },
+  {
+   "month": "2026-08",
+   "actual": 177.1,
+   "pun": 180.05,
+   "ttf": 61.72,
+   "eua": 81.67,
+   "days": 31
+  },
+  {
+   "month": "2026-09",
+   "actual": 205.78,
+   "pun": 207.62,
+   "ttf": 75.71,
+   "eua": 85.1,
+   "days": 30
+  },
+  {
+   "month": "2026-10",
+   "actual": 235.58,
+   "pun": 230.61,
+   "ttf": 87.21,
+   "eua": 86.35,
+   "days": 31
+  },
+  {
+   "month": "2026-11",
+   "actual": 254.61,
+   "pun": 248.43,
+   "ttf": 88.25,
+   "eua": 86.07,
+   "days": 30
+  },
+  {
+   "month": "2026-12",
+   "actual": 270.9,
+   "pun": 267.2,
+   "ttf": 83.08,
+   "eua": 83.75,
+   "days": 7
+  }
+ ],
+ "forecast": [
+  {
+   "month": "2026-12",
+   "forward_pun": 235.55,
+   "forward_source": "month contract",
+   "nord_spread": 0.19,
+   "anchor": 235.74,
+   "ttf_fwd": 83.08,
+   "eua_fwd": 84.02,
+   "fair_value": 232.69,
+   "base": 235.74,
+   "optimistic": 223.88,
+   "conservative": 248.47,
+   "band": "market default"
+  },
+  {
+   "month": "2027-01",
+   "forward_pun": 217.92,
+   "forward_source": "month contract",
+   "nord_spread": 0.78,
+   "anchor": 218.7,
+   "ttf_fwd": 80.16,
+   "eua_fwd": 87.17,
+   "fair_value": 224.77,
+   "base": 218.7,
+   "optimistic": 196.61,
+   "conservative": 243.53,
+   "band": "market default"
+  },
+  {
+   "month": "2027-02",
+   "forward_pun": 207.84,
+   "forward_source": "month contract",
+   "nord_spread": 0.9,
+   "anchor": 208.74,
+   "ttf_fwd": 79.61,
+   "eua_fwd": 87.17,
+   "fair_value": 223.49,
+   "base": 208.74,
+   "optimistic": 180.01,
+   "conservative": 242.38,
+   "band": "market default"
+  },
+  {
+   "month": "2027-03",
+   "forward_pun": 183.1,
+   "forward_source": "month contract",
+   "nord_spread": 0.78,
+   "anchor": 183.88,
+   "ttf_fwd": 76.98,
+   "eua_fwd": 87.17,
+   "fair_value": 212.93,
+   "base": 183.88,
+   "optimistic": 151.41,
+   "conservative": 223.01,
+   "band": "market default"
+  },
+  {
+   "month": "2027-04",
+   "forward_pun": 147.52,
+   "forward_source": "month contract",
+   "nord_spread": 1.06,
+   "anchor": 148.58,
+   "ttf_fwd": 67.3,
+   "eua_fwd": 87.17,
+   "fair_value": 185.11,
+   "base": 148.58,
+   "optimistic": 116.03,
+   "conservative": 188.8,
+   "band": "market default"
+  },
+  {
+   "month": "2027-05",
+   "forward_pun": 143.22,
+   "forward_source": "month contract",
+   "nord_spread": 1.78,
+   "anchor": 145.0,
+   "ttf_fwd": 62.72,
+   "eua_fwd": 87.17,
+   "fair_value": 170.51,
+   "base": 145.0,
+   "optimistic": 111.44,
+   "conservative": 187.38,
+   "band": "market default"
+  },
+  {
+   "month": "2027-06",
+   "forward_pun": 150.93,
+   "forward_source": "month contract",
+   "nord_spread": -0.14,
+   "anchor": 150.8,
+   "ttf_fwd": 61.35,
+   "eua_fwd": 87.17,
+   "fair_value": 174.02,
+   "base": 150.8,
+   "optimistic": 115.21,
+   "conservative": 196.72,
+   "band": "market default"
+  },
+  {
+   "month": "2027-07",
+   "forward_pun": 153.46,
+   "forward_source": "quarter 2027-Q3, shaped",
+   "nord_spread": -0.61,
+   "anchor": 152.86,
+   "ttf_fwd": 60.1,
+   "eua_fwd": 87.17,
+   "fair_value": 179.67,
+   "base": 152.86,
+   "optimistic": 115.67,
+   "conservative": 201.8,
+   "band": "market default"
+  },
+  {
+   "month": "2027-08",
+   "forward_pun": 159.37,
+   "forward_source": "quarter 2027-Q3, shaped",
+   "nord_spread": -2.18,
+   "anchor": 157.19,
+   "ttf_fwd": 59.37,
+   "eua_fwd": 87.17,
+   "fair_value": 176.63,
+   "base": 157.19,
+   "optimistic": 118.3,
+   "conservative": 209.37,
+   "band": "market default"
+  },
+  {
+   "month": "2027-09",
+   "forward_pun": 155.5,
+   "forward_source": "quarter 2027-Q3, shaped",
+   "nord_spread": -1.71,
+   "anchor": 153.79,
+   "ttf_fwd": 58.73,
+   "eua_fwd": 87.17,
+   "fair_value": 172.86,
+   "base": 153.79,
+   "optimistic": 113.36,
+   "conservative": 209.02,
+   "band": "market default"
+  },
+  {
+   "month": "2027-10",
+   "forward_pun": 156.34,
+   "forward_source": "quarter 2027-Q4, shaped",
+   "nord_spread": 3.1,
+   "anchor": 159.44,
+   "ttf_fwd": 57.1,
+   "eua_fwd": 87.17,
+   "fair_value": 169.42,
+   "base": 159.44,
+   "optimistic": 118.3,
+   "conservative": 216.54,
+   "band": "market default"
+  },
+  {
+   "month": "2027-11",
+   "forward_pun": 160.66,
+   "forward_source": "quarter 2027-Q4, shaped",
+   "nord_spread": 3.71,
+   "anchor": 164.37,
+   "ttf_fwd": 56.89,
+   "eua_fwd": 87.17,
+   "fair_value": 174.33,
+   "base": 164.37,
+   "optimistic": 121.73,
+   "conservative": 224.51,
+   "band": "market default"
+  },
+  {
+   "month": "2027-12",
+   "forward_pun": 159.43,
+   "forward_source": "quarter 2027-Q4, shaped",
+   "nord_spread": 0.19,
+   "anchor": 159.61,
+   "ttf_fwd": 56.9,
+   "eua_fwd": 87.17,
+   "fair_value": 176.95,
+   "base": 159.61,
+   "optimistic": 115.67,
+   "conservative": 222.42,
+   "band": "market default"
+  },
+  {
+   "month": "2028-01",
+   "forward_pun": 166.75,
+   "forward_source": "quarter 2028-Q1, shaped",
+   "nord_spread": 0.78,
+   "anchor": 167.53,
+   "ttf_fwd": 55.72,
+   "eua_fwd": 90.51,
+   "fair_value": 173.01,
+   "base": 167.53,
+   "optimistic": 123.48,
+   "conservative": 230.88,
+   "band": "market default"
+  },
+  {
+   "month": "2028-02",
+   "forward_pun": 159.7,
+   "forward_source": "quarter 2028-Q1, shaped",
+   "nord_spread": 0.9,
+   "anchor": 160.61,
+   "ttf_fwd": 53.85,
+   "eua_fwd": 90.51,
+   "fair_value": 168.83,
+   "base": 160.61,
+   "optimistic": 117.14,
+   "conservative": 223.51,
+   "band": "market default"
+  },
+  {
+   "month": "2028-03",
+   "forward_pun": 138.76,
+   "forward_source": "quarter 2028-Q1, shaped",
+   "nord_spread": 0.78,
+   "anchor": 139.55,
+   "ttf_fwd": 52.12,
+   "eua_fwd": 90.51,
+   "fair_value": 160.25,
+   "base": 139.55,
+   "optimistic": 96.68,
+   "conservative": 201.94,
+   "band": "market default"
+  },
+  {
+   "month": "2028-04",
+   "forward_pun": 108.82,
+   "forward_source": "quarter 2028-Q2, shaped",
+   "nord_spread": 1.06,
+   "anchor": 109.88,
+   "ttf_fwd": 39.8,
+   "eua_fwd": 90.51,
+   "fair_value": 126.6,
+   "base": 109.88,
+   "optimistic": 75.1,
+   "conservative": 160.26,
+   "band": "market default"
+  },
+  {
+   "month": "2028-05",
+   "forward_pun": 100.46,
+   "forward_source": "quarter 2028-Q2, shaped",
+   "nord_spread": 1.78,
+   "anchor": 102.23,
+   "ttf_fwd": 35.72,
+   "eua_fwd": 90.51,
+   "fair_value": 113.12,
+   "base": 102.23,
+   "optimistic": 69.85,
+   "conservative": 149.17,
+   "band": "market default"
+  },
+  {
+   "month": "2028-06",
+   "forward_pun": 109.7,
+   "forward_source": "quarter 2028-Q2, shaped",
+   "nord_spread": -0.14,
+   "anchor": 109.56,
+   "ttf_fwd": 34.72,
+   "eua_fwd": 90.51,
+   "fair_value": 117.43,
+   "base": 109.56,
+   "optimistic": 77.44,
+   "conservative": 156.35,
+   "band": "market default"
+  },
+  {
+   "month": "2028-07",
+   "forward_pun": 115.21,
+   "forward_source": "quarter 2028-Q3, shaped",
+   "nord_spread": -0.61,
+   "anchor": 114.6,
+   "ttf_fwd": 34.08,
+   "eua_fwd": 90.51,
+   "fair_value": 124.44,
+   "base": 114.6,
+   "optimistic": 82.53,
+   "conservative": 161.56,
+   "band": "market default"
+  },
+  {
+   "month": "2028-08",
+   "forward_pun": 119.64,
+   "forward_source": "quarter 2028-Q3, shaped",
+   "nord_spread": -2.18,
+   "anchor": 117.46,
+   "ttf_fwd": 34.23,
+   "eua_fwd": 90.51,
+   "fair_value": 123.32,
+   "base": 117.46,
+   "optimistic": 84.87,
+   "conservative": 165.5,
+   "band": "market default"
+  },
+  {
+   "month": "2028-09",
+   "forward_pun": 116.74,
+   "forward_source": "quarter 2028-Q3, shaped",
+   "nord_spread": -1.71,
+   "anchor": 115.03,
+   "ttf_fwd": 34.17,
+   "eua_fwd": 90.51,
+   "fair_value": 120.85,
+   "base": 115.03,
+   "optimistic": 82.08,
+   "conservative": 163.9,
+   "band": "market default"
+  },
+  {
+   "month": "2028-10",
+   "forward_pun": 115.14,
+   "forward_source": "quarter 2028-Q4, shaped",
+   "nord_spread": 3.1,
+   "anchor": 118.24,
+   "ttf_fwd": 34.17,
+   "eua_fwd": 90.51,
+   "fair_value": 121.0,
+   "base": 118.24,
+   "optimistic": 84.91,
+   "conservative": 167.98,
+   "band": "market default"
+  },
+  {
+   "month": "2028-11",
+   "forward_pun": 118.32,
+   "forward_source": "quarter 2028-Q4, shaped",
+   "nord_spread": 3.71,
+   "anchor": 122.03,
+   "ttf_fwd": 34.26,
+   "eua_fwd": 90.51,
+   "fair_value": 126.57,
+   "base": 122.03,
+   "optimistic": 88.25,
+   "conservative": 172.77,
+   "band": "market default"
+  },
+  {
+   "month": "2028-12",
+   "forward_pun": 117.41,
+   "forward_source": "quarter 2028-Q4, shaped",
+   "nord_spread": 0.19,
+   "anchor": 117.59,
+   "ttf_fwd": 34.69,
+   "eua_fwd": 90.51,
+   "fair_value": 130.12,
+   "base": 117.59,
+   "optimistic": 83.12,
+   "conservative": 169.72,
+   "band": "market default"
+  }
+ ],
+ "changes": {
+  "since": null,
+  "items": []
+ }
+}
