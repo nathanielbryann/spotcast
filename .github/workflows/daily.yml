@@ -1,0 +1,64 @@
+name: Daily update
+
+# Forward curves from EEX, monthly history from Spotrank's data, the forecast model, then the site.
+on:
+  schedule:
+    - cron: "40 18 * * 1-5"   # after EEX settlements
+    - cron: "20 5 * * *"      # morning catch-up (GitHub's schedule can skip runs)
+  push:
+    branches: [main]
+    paths: [".github/run.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: spotcast-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Forward curves (EEX)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if grep -qs backfill .github/run.txt; then python scripts/fetch_forwards.py --backfill; else python scripts/fetch_forwards.py; fi
+      - name: Monthly history (from Spotrank)
+        run: python scripts/build_history.py
+      - name: Forecast model
+        run: |
+          if [ -f scripts/model.py ]; then python scripts/model.py; fi
+      - name: Save data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in data forecast site; do [ -e "$p" ] && git add "$p"; done
+          git commit -m "Daily update $(date -u +%FT%H%MZ)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 10; done
+      - name: Prepare site
+        if: hashFiles('site/index.html') != ''
+        uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+  deploy:
+    needs: update
+    if: always() && needs.update.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
