@@ -51,6 +51,10 @@ Write **one JSON file**: `/home/claude/spotcast/drivers/agents/<name>.json`, the
     "2027-Q1": {"low": 0, "base": 0, "high": 0},
     "...": "every period from the context pack, through 2028-Q4"
   },
+  "rating": 3,
+  "rating_reason": "One sentence, at most 20 words.",
+  "summary": "At most 2 short sentences (40 words): what is happening and what it means for the price.",
+  "changes": "What changed since your previous view and why, in 1-2 sentences; 'First view.' if there is none.",
   "direction": "up | down | flat",
   "skew": "up | down | balanced",
   "confidence": "low | medium | high",
@@ -63,7 +67,10 @@ Write **one JSON file**: `/home/claude/spotcast/drivers/agents/<name>.json`, the
   "sources": [{"title": "", "publisher": "", "date": "YYYY-MM-DD", "url": ""}]
 }
 ```
-Rules: `low <= base <= high` in every period; all nine periods present; `direction` = how your base moves the price vs the forward
+Rules: `rating` is an integer 1-5 for how your driver is pushing Italy North prices over the next 6-12 months compared with a
+normal year: 1 = strong upward pressure, 2 = moderate upward, 3 = neutral, 4 = moderate downward, 5 = strong downward. It describes
+the driver's current condition, not whether the forward is wrong (that is `direction`). If `drivers/agents/<name>.json` already
+exists, it is your previous view: read it first, then say in `changes` what moved (rating, base, range) and why. `low <= base <= high` in every period; all nine periods present; `direction` = how your base moves the price vs the forward
 over the next 12 months; `skew` = which side your range is wider on.
 
 Keep the research focused: about 10 to 20 searches or page reads. Create no files other than your JSON.

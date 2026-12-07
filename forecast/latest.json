@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T13:27:23Z",
+ "generated": "2026-12-07T14:20:09Z",
  "vintage": "2026-12-04",
  "zone": "IT-NORD",
  "label": "Italy North (IT-NORD)",
@@ -82,6 +82,12 @@
     "title": "Gas & geopolitics",
     "kind": "ttf",
     "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 1,
+    "rating_reason": "TTF near 79 \u20ac/MWh, more than double pre-war levels, on record-low storage and Hormuz-curtailed Qatari LNG.",
+    "summary": "Europe's gas storage is at a record low and Qatari LNG is still half-blocked by the Hormuz closure, so gas costs more than double a normal winter. That keeps Italy North power prices very high through 2027.",
+    "changes": "First view.",
+    "previous": null,
     "direction": "flat",
     "skew": "up",
     "confidence": "medium",
@@ -271,6 +277,12 @@
     "title": "Carbon & coal",
     "kind": "eua",
     "unit": "EUR/t",
+    "as_of": "2026-12-07",
+    "rating": 2,
+    "rating_reason": "EUAs at 84-87 EUR/t sit above the 76 two-year average, and 2027 auction supply falls about 12%.",
+    "summary": "Carbon permits cost about 84-87 EUR/t, above recent years, because EU auction supply shrinks in 2027. That adds roughly 5-7 EUR/MWh to Italy North prices; the main risk is political pressure to loosen supply.",
+    "changes": "First view.",
+    "previous": null,
     "direction": "flat",
     "skew": "down",
     "confidence": "medium",
@@ -475,6 +487,12 @@
     "title": "Hydro",
     "kind": "adder",
     "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 2,
+    "rating_reason": "Italian hydro ran 22% below normal in 2026; Alpine reservoirs and groundwater are low; the 2027 melt is unknown.",
+    "summary": "Italy and the Swiss Alps head into winter with low reservoirs, lakes and groundwater after a very dry 2026. Less hydro means more gas burn, so prices get moderate upward support unless winter snow is generous.",
+    "changes": "First view.",
+    "previous": null,
     "direction": "flat",
     "skew": "up",
     "confidence": "low",
@@ -626,6 +644,12 @@
     "title": "Weather & renewables",
     "kind": "adder",
     "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 4,
+    "rating_reason": "Solar output up about 20% a year and a mild winter signal outweigh cold early December and hot-summer demand.",
+    "summary": "Italy keeps adding about 1 GW of solar a month and the winter outlook leans mild, though early December is cold. That eases prices, mostly in spring and summer, but the forward already prices most of it.",
+    "changes": "First view.",
+    "previous": null,
     "direction": "flat",
     "skew": "balanced",
     "confidence": "medium",
@@ -770,6 +794,12 @@
     "title": "Nuclear & supply",
     "kind": "adder",
     "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 3,
+    "rating_reason": "French nuclear near normal (48.5 GW winter, guidance unchanged) and Swiss units all running; only mildly weaker than last winter.",
+    "summary": "French nuclear is running close to normal this winter, slightly below last year, and all Swiss reactors are online. Supply is not pushing Italy North prices much either way, but outages, strikes or summer heat could lift them.",
+    "changes": "First view.",
+    "previous": null,
     "direction": "flat",
     "skew": "up",
     "confidence": "medium",
@@ -910,6 +940,12 @@
     "title": "Demand, grid & policy",
     "kind": "adder",
     "unit": "EUR/MWh",
+    "as_of": "2026-12-07",
+    "rating": 4,
+    "rating_reason": "The January gas-for-power cap should cut prices by about 15 EUR/MWh; demand is flat and grid unchanged.",
+    "summary": "From January, Italy will pay gas plants part of their fuel cost above 58.9 EUR/MWh, which should lower Italy North prices by roughly 15 EUR/MWh. Demand is flat and industry weak, so nothing else pushes prices up.",
+    "changes": "First view.",
+    "previous": null,
     "direction": "flat",
     "skew": "balanced",
     "confidence": "medium",
@@ -1446,7 +1482,19 @@
      1.27,
      1.27
     ]
-   }
+   },
+   "ttf_scen": [
+    77.1,
+    83.08,
+    90.1,
+    "view"
+   ],
+   "eua_scen": [
+    81.0,
+    84.02,
+    87.0,
+    "view"
+   ]
   },
   {
    "month": "2027-01",
@@ -1501,7 +1549,19 @@
      1.84,
      1.84
     ]
-   }
+   },
+   "ttf_scen": [
+    68.58,
+    80.15,
+    97.54,
+    "view"
+   ],
+   "eua_scen": [
+    79.5,
+    87.17,
+    93.5,
+    "view"
+   ]
   },
   {
    "month": "2027-02",
@@ -1556,7 +1616,19 @@
      2.09,
      2.09
     ]
-   }
+   },
+   "ttf_scen": [
+    68.12,
+    79.61,
+    96.88,
+    "view"
+   ],
+   "eua_scen": [
+    79.5,
+    87.17,
+    93.5,
+    "view"
+   ]
   },
   {
    "month": "2027-03",
@@ -1611,7 +1683,19 @@
      2.33,
      2.33
     ]
-   }
+   },
+   "ttf_scen": [
+    65.86,
+    76.98,
+    93.67,
+    "view"
+   ],
+   "eua_scen": [
+    79.5,
+    87.17,
+    93.5,
+    "view"
+   ]
   },
   {
    "month": "2027-04",
@@ -1666,7 +1750,19 @@
      2.58,
      2.58
     ]
-   }
+   },
+   "ttf_scen": [
+    51.71,
+    67.3,
+    85.47,
+    "view"
+   ],
+   "eua_scen": [
+    76.5,
+    87.17,
+    97.0,
+    "view"
+   ]
   },
   {
    "month": "2027-05",
@@ -1721,7 +1817,19 @@
      2.83,
      2.83
     ]
-   }
+   },
+   "ttf_scen": [
+    48.18,
+    62.72,
+    79.65,
+    "view"
+   ],
+   "eua_scen": [
+    76.5,
+    87.17,
+    97.0,
+    "view"
+   ]
   },
   {
    "month": "2027-06",
@@ -1776,7 +1884,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    47.14,
+    61.36,
+    77.92,
+    "view"
+   ],
+   "eua_scen": [
+    76.5,
+    87.17,
+    97.0,
+    "view"
+   ]
   },
   {
    "month": "2027-07",
@@ -1831,7 +1951,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    45.52,
+    60.1,
+    79.92,
+    "view"
+   ],
+   "eua_scen": [
+    74.0,
+    87.17,
+    99.5,
+    "view"
+   ]
   },
   {
    "month": "2027-08",
@@ -1886,7 +2018,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    44.97,
+    59.38,
+    78.95,
+    "view"
+   ],
+   "eua_scen": [
+    74.0,
+    87.17,
+    99.5,
+    "view"
+   ]
   },
   {
    "month": "2027-09",
@@ -1941,7 +2085,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    44.48,
+    58.73,
+    78.09,
+    "view"
+   ],
+   "eua_scen": [
+    74.0,
+    87.17,
+    99.5,
+    "view"
+   ]
   },
   {
    "month": "2027-10",
@@ -1996,7 +2152,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    41.1,
+    57.1,
+    80.19,
+    "view"
+   ],
+   "eua_scen": [
+    72.0,
+    87.17,
+    101.5,
+    "view"
+   ]
   },
   {
    "month": "2027-11",
@@ -2051,7 +2219,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    40.95,
+    56.89,
+    79.9,
+    "view"
+   ],
+   "eua_scen": [
+    72.0,
+    87.17,
+    101.5,
+    "view"
+   ]
   },
   {
    "month": "2027-12",
@@ -2106,7 +2286,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    40.95,
+    56.89,
+    79.91,
+    "view"
+   ],
+   "eua_scen": [
+    72.0,
+    87.17,
+    101.5,
+    "view"
+   ]
   },
   {
    "month": "2028-01",
@@ -2161,7 +2353,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    39.28,
+    55.72,
+    80.63,
+    "view"
+   ],
+   "eua_scen": [
+    73.5,
+    90.51,
+    106.5,
+    "view"
+   ]
   },
   {
    "month": "2028-02",
@@ -2216,7 +2420,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    37.97,
+    53.86,
+    77.94,
+    "view"
+   ],
+   "eua_scen": [
+    73.5,
+    90.51,
+    106.5,
+    "view"
+   ]
   },
   {
    "month": "2028-03",
@@ -2271,7 +2487,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    36.74,
+    52.12,
+    75.42,
+    "view"
+   ],
+   "eua_scen": [
+    73.5,
+    90.51,
+    106.5,
+    "view"
+   ]
   },
   {
    "month": "2028-04",
@@ -2326,7 +2554,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    28.17,
+    39.8,
+    59.59,
+    "view"
+   ],
+   "eua_scen": [
+    72.5,
+    90.51,
+    107.5,
+    "view"
+   ]
   },
   {
    "month": "2028-05",
@@ -2381,7 +2621,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    25.28,
+    35.73,
+    53.48,
+    "view"
+   ],
+   "eua_scen": [
+    72.5,
+    90.51,
+    107.5,
+    "view"
+   ]
   },
   {
    "month": "2028-06",
@@ -2436,7 +2688,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    24.57,
+    34.72,
+    51.98,
+    "view"
+   ],
+   "eua_scen": [
+    72.5,
+    90.51,
+    107.5,
+    "view"
+   ]
   },
   {
    "month": "2028-07",
@@ -2488,7 +2752,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    24.44,
+    34.08,
+    51.88,
+    "view"
+   ],
+   "eua_scen": [
+    72.0,
+    90.51,
+    108.5,
+    "view"
+   ]
   },
   {
    "month": "2028-08",
@@ -2540,7 +2816,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    24.55,
+    34.23,
+    52.11,
+    "view"
+   ],
+   "eua_scen": [
+    72.0,
+    90.51,
+    108.5,
+    "view"
+   ]
   },
   {
    "month": "2028-09",
@@ -2592,7 +2880,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    24.51,
+    34.17,
+    52.01,
+    "view"
+   ],
+   "eua_scen": [
+    72.0,
+    90.51,
+    108.5,
+    "view"
+   ]
   },
   {
    "month": "2028-10",
@@ -2644,7 +2944,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    24.35,
+    34.16,
+    52.68,
+    "view"
+   ],
+   "eua_scen": [
+    71.5,
+    90.51,
+    109.5,
+    "view"
+   ]
   },
   {
    "month": "2028-11",
@@ -2696,7 +3008,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    24.42,
+    34.26,
+    52.83,
+    "view"
+   ],
+   "eua_scen": [
+    71.5,
+    90.51,
+    109.5,
+    "view"
+   ]
   },
   {
    "month": "2028-12",
@@ -2748,7 +3072,19 @@
      3.03,
      3.03
     ]
-   }
+   },
+   "ttf_scen": [
+    24.72,
+    34.68,
+    53.48,
+    "view"
+   ],
+   "eua_scen": [
+    71.5,
+    90.51,
+    109.5,
+    "view"
+   ]
   }
  ],
  "changes": {

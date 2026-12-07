@@ -21,6 +21,31 @@ def load(path, default=None):
         return json.load(f)
 
 
+HIST_DIR = "drivers/history"
+
+
+def archive(name, a):
+    """Keep each agent's view by its as_of date, so the next run can say what changed."""
+    d = os.path.join(HIST_DIR, str(a.get("as_of") or dt.date.today()))
+    os.makedirs(d, exist_ok=True)
+    keep = {k: v for k, v in a.items() if k != "previous"}
+    with open(os.path.join(d, f"{name}.json"), "w", encoding="utf-8") as f:
+        json.dump(keep, f, indent=1, ensure_ascii=False)
+
+
+def previous_view(name, as_of):
+    if not os.path.isdir(HIST_DIR):
+        return None
+    dates = sorted(x for x in os.listdir(HIST_DIR) if x < str(as_of) and os.path.exists(os.path.join(HIST_DIR, x, f"{name}.json")))
+    return load(os.path.join(HIST_DIR, dates[-1], f"{name}.json")) if dates else None
+
+
+def base_12m(a, periods, key="base"):
+    """Simple average of the first five periods (current month + four quarters) for quick comparisons."""
+    vals = [a["periods"][p][key] for p in periods[:5] if p in a.get("periods", {})]
+    return round(sum(vals) / len(vals), 2) if vals else None
+
+
 def main():
     ctx = load("drivers/context/IT-NORD.json")
     comp = load("drivers/composer.json", {}) or {}
@@ -67,6 +92,14 @@ def main():
                     a[k] = edit[k]
             a["composer_edit"] = edit.get("reason")
         a["sources"] = [x for x in a.get("sources") or [] if str(x.get("url", "")).startswith("http")]   # drop local file references
+        prev = previous_view(name, a.get("as_of"))
+        if prev:
+            a["previous"] = {"as_of": prev.get("as_of"), "rating": prev.get("rating"),
+                             "base_12m": base_12m(prev, periods), "low_12m": base_12m(prev, periods, "low"),
+                             "high_12m": base_12m(prev, periods, "high")}
+        if not isinstance(a.get("rating"), int) or not 1 <= a["rating"] <= 5:
+            flags.append(f"rating {a.get('rating')!r} is not an integer 1-5")
+        archive(name, a)
         agents[name] = a
         lines.append(f"- **{name}** ({a.get('confidence')} confidence, direction {a.get('direction')}, skew {a.get('skew')}): "
                      + ("no flags" if not flags else "; ".join(flags))

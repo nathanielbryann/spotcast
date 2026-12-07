@@ -262,6 +262,7 @@ def main():
                "gas_cap": {"level": cap_level, "passthrough": cap_p} if cap_p else None}
 
         contrib = {}   # agent -> (base deviation, upside, downside) in EUR/MWh on the zone price
+        levels = {}    # driver -> [low, base, high, source] in its own unit
         st, se = sigma_at(VOL["ttf"], t), sigma_at(VOL["eua"], t)
         for name, kind, fwd_level, sens_k, sig in (("gas", "ttf", ttf[m], sens["ttf"], st), ("carbon", "eua", eua[m], sens["eua"], se)):
             v = expanded.get(name, {}).get(m)
@@ -273,10 +274,12 @@ def main():
                 lo, ba, hi = (v["low"] * scale, v["base"] * scale, v["high"] * scale) if kind == "ttf" else (v["low"], v["base"], v["high"])
                 f = g if kind == "ttf" else (lambda x: x)
                 contrib[name] = (sens_k * (f(ba) - f(fwd_level)), sens_k * max(f(hi) - f(ba), 0), sens_k * max(f(ba) - f(lo), 0))
+                levels[kind] = [lo, ba, hi, "view"]
             else:   # market default: 1-in-5 moves around the forward
                 f = g if kind == "ttf" else (lambda x: x)
                 hi, lo = fwd_level * math.exp(Z * sig), fwd_level * math.exp(-Z * sig)
                 contrib[name] = (0.0, sens_k * (f(hi) - f(fwd_level)), sens_k * (f(fwd_level) - f(lo)))
+                levels[kind] = [lo, fwd_level, hi, "default"]
         for name in ADDERS:
             v = expanded.get(name, {}).get(m)
             if v:
@@ -296,7 +299,9 @@ def main():
         base = anchor + sum(c[0] for c in contrib.values())
         row.update(base=base, optimistic=max(base - combine(2), 0.0), conservative=base + combine(1),
                    band="driver panel" if agents else "market default",
-                   contributions={k: [round(b, 2), round(u, 2), round(d, 2)] for k, (b, u, d) in contrib.items()})
+                   contributions={k: [round(b, 2), round(u, 2), round(d, 2)] for k, (b, u, d) in contrib.items()},
+                   ttf_scen=[round(x, 2) for x in levels["ttf"][:3]] + [levels["ttf"][3]],
+                   eua_scen=[round(x, 2) for x in levels["eua"][:3]] + [levels["eua"][3]])
         for k in ("base", "optimistic", "conservative"):
             row[k] = round(row[k], 2)
         rows.append(row)
@@ -336,7 +341,8 @@ def main():
         "views": {"as_of": (views or {}).get("as_of"), "present": bool(agents), "note": (views or {}).get("composer_note"),
                   "gas_cap": (views or {}).get("gas_cap"),
                   "correlations": {"|".join(sorted(k)): v for k, v in corr.items()},
-                  "agents": {n: {k: a.get(k) for k in ("title", "kind", "unit", "direction", "skew", "confidence", "headline",
+                  "agents": {n: {k: a.get(k) for k in ("title", "kind", "unit", "as_of", "rating", "rating_reason", "summary",
+                                                        "changes", "previous", "direction", "skew", "confidence", "headline",
                                                         "base_reason", "key_points", "risks_up", "risks_down", "watch", "sources",
                                                         "periods", "composer_edit")} for n, a in agents.items()}},
         "tiles": tiles, "history": history, "forecast": rows,

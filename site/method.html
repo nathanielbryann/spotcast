@@ -60,6 +60,7 @@ th { color: var(--ink-2); font-weight: 600; }
   and EUA (22%) around their forwards plus the full residual error. Uncertainty grows with the square root of time for the first year and more slowly after that.</p>
 
   <h2>5. Driver panel</h2>
+  <p><b>Ratings.</b> Each specialist rates its driver 1 to 5 for how it is pushing Italy North prices over the next 6–12 months compared with a normal year: 1 strong push up, 2 push up, 3 neutral, 4 pull down, 5 strong pull down. The rating describes the driver's condition; the forecast effect line shows how far the view moves the forecast away from the market. Each view is archived by date in <code>drivers/history/</code>, so the panel shows what changed since the previous view.</p>
   <p>Six specialists (gas and geopolitics, carbon and coal, hydro, weather and renewables, nuclear and supply, demand grid and policy) write their views with reasons and sources
   to <code>drivers/agents/</code>, following <code>agents/common.md</code> and their own brief, from a context pack the pipeline rebuilds daily (<code>drivers/context/IT-NORD.md</code>).
   A composer checks them against the market and each other, records any edit with its reason in <code>drivers/composer.json</code>, and writes <code>drivers/views.json</code>.
