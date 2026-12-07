@@ -40,6 +40,11 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           python scripts/fetch_fundamentals.py
+      - name: Renewables inputs (ENTSO-E, Open-Meteo forecast and ensemble)
+        env:
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/fetch_renewables.py
       - name: Monthly history (from Spotrank)
         run: python scripts/build_history.py
       - name: Driver panel views
