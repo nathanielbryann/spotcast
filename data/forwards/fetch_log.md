@@ -1,17 +1,21 @@
-# Forwards fetch · 2026-12-07T21:51:14Z · window 2026-10-08 to 2026-12-08
+# Forwards fetch · 2026-12-07T22:06:17Z · window 2026-11-25 to 2026-12-08
 - DE: product 'Base', 40 contracts (DEBM, DEBQ, DEBY)
-  - 1247 settlement rows in 16s
+  - 356 settlement rows in 13s
 - IT: product 'Base', 22 contracts (FDBM, FDBQ, FDBY)
   - FDBY 202701: failed HTTP Error 429: Too Many Requests
   - FDBY 202801: failed HTTP Error 429: Too Many Requests
   - FDBY 202901: failed HTTP Error 429: Too Many Requests
   - FDBY 203001: failed HTTP Error 429: Too Many Requests
-  - 543 settlement rows in 15s
-- FI: contract list failed: HTTP Error 429: Too Many Requests
-- NORDIC: contract list failed: HTTP Error 429: Too Many Requests
-- CZ: contract list failed: HTTP Error 429: Too Many Requests
+  - 158 settlement rows in 15s
+- FI: product 'Base', 18 contracts (FNBM, FNBQ, FNBY)
+  - 158 settlement rows in 6s
+- NORDIC: product 'Base', 22 contracts (FBBM, FBBQ, FBBY)
+  - 194 settlement rows in 8s
+- CZ: product 'Base', 18 contracts (FXBM, FXBQ, FXBY)
+  - FXBY 203001: failed HTTP Error 429: Too Many Requests
+  - 149 settlement rows in 13s
 - GR: product 'Base', 18 contracts (FFBM, FFBQ, FFBY)
-  - 543 settlement rows in 6s
+  - 158 settlement rows in 7s
 - TTF: product 'Physical', 56 contracts (G3BM, G3BQ, G3BY)
   - G3BQ 202704: failed HTTP Error 429: Too Many Requests
   - G3BQ 202707: failed HTTP Error 429: Too Many Requests
@@ -29,18 +33,19 @@
   - G3BY 202801: failed HTTP Error 429: Too Many Requests
   - G3BY 202901: failed HTTP Error 429: Too Many Requests
   - G3BY 203001: failed HTTP Error 429: Too Many Requests
-  - 1275 settlement rows in 48s
+  - 355 settlement rows in 49s
 - PSV: product 'Physical', 56 contracts (GCBM, GCBQ, GCBY)
-  - 1787 settlement rows in 19s
+  - 499 settlement rows in 19s
 - EUA: product 'EUA', 4 contracts (FEUA)
-  - FEUA 202712: failed HTTP Error 429: Too Many Requests
+  - FEUA 202612: failed HTTP Error 429: Too Many Requests
   - FEUA 202812: failed HTTP Error 429: Too Many Requests
-  - 64 settlement rows in 9s
-- archive rows: 6736 -> 7318
+  - 18 settlement rows in 9s
+- archive rows: 7318 -> 7507
 - DE: latest trade date 2026-12-07, 40 contracts
 - IT: latest trade date 2026-12-07, 19 contracts
-- FI: latest trade date 2026-12-04, 18 contracts
-- NORDIC: latest trade date 2026-12-04, 22 contracts
+- FI: latest trade date 2026-12-07, 18 contracts
+- NORDIC: latest trade date 2026-12-07, 22 contracts
+- CZ: latest trade date 2026-12-07, 17 contracts
 - GR: latest trade date 2026-12-07, 18 contracts
 - TTF: latest trade date 2026-12-07, 39 contracts
 - PSV: latest trade date 2026-12-07, 55 contracts
