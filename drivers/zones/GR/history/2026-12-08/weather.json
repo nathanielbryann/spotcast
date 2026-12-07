@@ -1,0 +1,126 @@
+{
+ "agent": "weather",
+ "title": "Weather & renewables",
+ "as_of": "2026-12-08",
+ "zone": "GR",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "rl_low": -0.4,
+   "rl_base": 0.0,
+   "rl_high": 0.5
+  },
+  "2027-Q1": {
+   "rl_low": -0.35,
+   "rl_base": 0.0,
+   "rl_high": 0.5
+  },
+  "2027-Q2": {
+   "rl_low": -0.25,
+   "rl_base": 0.1,
+   "rl_high": 0.45
+  },
+  "2027-Q3": {
+   "rl_low": -0.3,
+   "rl_base": 0.1,
+   "rl_high": 0.6
+  },
+  "2027-Q4": {
+   "rl_low": -0.35,
+   "rl_base": 0.0,
+   "rl_high": 0.4
+  },
+  "2028-Q1": {
+   "rl_low": -0.35,
+   "rl_base": 0.1,
+   "rl_high": 0.6
+  },
+  "2028-Q2": {
+   "rl_low": -0.2,
+   "rl_base": 0.2,
+   "rl_high": 0.6
+  },
+  "2028-Q3": {
+   "rl_low": -0.25,
+   "rl_base": 0.3,
+   "rl_high": 0.8
+  },
+  "2028-Q4": {
+   "rl_low": -0.3,
+   "rl_base": 0.1,
+   "rl_high": 0.5
+  }
+ },
+ "rating": 2.9,
+ "rating_reason": "Curtailment slows effective solar growth versus model; wind additions offset in winter; heat and cold risks skew up.",
+ "summary": "Greek solar capacity grows ~20%/yr, but curtailment (8% of RES) holds regional grid-visible solar growth to ~14%/yr, below the model's 20%; extra Greek wind offsets this in winter. Small upward base from 2027-Q2; heat/cold risks skew up.",
+ "changes": "First view.",
+ "direction": "up",
+ "skew": "up",
+ "confidence": "low",
+ "headline": "Solar curtailment keeps Greek-Bulgarian solar below the model's 20%/yr path; small upward base from 2027-Q2, with heat and cold risks skewing up.",
+ "base_reason": "The model scales GR and BG solar by 20%/yr (capped) from each analog year, but grid-visible GR+BG solar rose only ~14%/yr (Jan-Nov mean 1.93 -> 2.12 -> 2.51 GW, 2024-2026) as curtailment climbed (3.4% 2024, 7% 2025, 8.1% Jan-Aug 2026) and BG additions slowed to ~0.4 GW in H1 2026. Assuming ~15%/yr effective growth (storage of 0.8 GW now, 4 GW targeted by 2028, gives partial relief), the model's regional solar is ~7% too high in 2027 and ~12% in 2028; after a 30% haircut that is +0.1 to +0.2 GW (2027) and +0.2 to +0.4 GW (2028), largest in Q2-Q3. Greek wind is growing faster than the model's 4%/yr (+0.6 GW Jan-Oct 2026, ~+11%), worth about -0.1 GW (2027) and -0.15 GW (2028). Net: 0 in Q1/Q4-27, +0.1 in Q2-Q3-27, +0.1 to +0.3 in 2028. No temperature shift: C3S favours a mild Europe but the signal is weak for the south-east, and 2024-2026 summers (the normal) were already very hot.",
+ "key_points": [
+  "IPTO: 2.7 GW of RES connected to the transmission grid in Jan-Oct 2026 (0.6 GW wind, ~2.1 GW PV), 3.2 GW expected for 2026; total RES >19 GW (Balkan Green Energy News reporting IPTO, 23 Oct 2026).",
+  "Curtailment: 1,905 GWh or 8.1% of RES output by Aug 2026 (same source), after 7% in 2025 and 3.4% in 2024 (Ricardo, 2 Feb 2026); AUTh simulations project ~3.5 TWh for full-year 2026 (powergame.gr, 2 Mar 2026).",
+  "Grid-visible GR+BG solar (ENTSO-E via Spotrank): Jan-Nov mean 1.93/2.12/2.51 GW in 2024/2025/2026, ~14%/yr vs the model's 20%/yr; April output flat at ~2.0 GW in all three years (spring curtailment).",
+  "Bulgaria: solar ~6.64 GW with only >0.4 GW added in H1 2026, but ~4.8 GW/14 GWh of batteries by mid-June 2026 absorbing midday surplus (Capital.bg, Jul 2026).",
+  "Weather: C3S (10 Nov 2026) favours above-normal DJF temperatures across Europe; NOAA CPC (8 Oct 2026) expects a strong-to-very-strong El Nino through JFM 2027, a weak signal for SE Europe.",
+  "Cold sensitivity is real: GR and BG load averaged 6.84 and 6.64 GW on 1-8 Dec 2026 vs 5.68 and 5.12 GW in Dec 2025 (context pack); at ~25 EUR/MWh per GW, a 1-in-5 cold Q1 (+0.5 GW) adds ~12 EUR/MWh."
+ ],
+ "risks_up": [
+  "Cold spell in Jan-Feb 2027 (El Nino/stratospheric disruption) hitting Bulgaria's electric heating: +0.5 GW regional RL.",
+  "Record heat in Jul-Aug 2027/2028 with weak meltemi: +0.5-0.8 GW RL in Q3 (cooling load in GR and BG).",
+  "Spring curtailment above 12% of RES if storage connections slip: extra solar adds little, Q2 base toward +0.3 GW."
+ ],
+ "risks_down": [
+  "Fast BESS roll-out (4 GW by 2028 target) cuts curtailment, so effective solar growth returns to ~20%/yr and the upward base disappears.",
+  "Windy winter and mild Balkan temperatures as C3S favours: -0.3 GW RL in Q1.",
+  "Greek wind additions keep running at ~0.6 GW/yr: a further -0.1 GW in 2028."
+ ],
+ "watch": [
+  "IPTO monthly curtailment in Mar-May 2027: above 12% of RES output, raise Q2-27 base to +0.3 GW; below 6% with >2 GW BESS online, set base to 0.",
+  "C3S seasonal update for summer 2027 (May 2027 issue): high probability of above-normal temperature in SE Europe, raise Q3-27 base by +0.2 GW.",
+  "Bulgarian ESO load in Jan 2027: a monthly mean above 6.3 GW signals a cold winter; move Q1-27 toward the high case.",
+  "IPTO RES connections: 2026 total below 2.5 GW (vs 3.2 GW expected) removes the wind offset in 2027-2028."
+ ],
+ "sources": [
+  {
+   "title": "Greece to reach 20 GW of renewables this year (reporting IPTO data)",
+   "publisher": "Balkan Green Energy News (news; IPTO figures)",
+   "date": "2026-10-23",
+   "url": "https://balkangreenenergynews.com/greece-nearing-20-gw-of-renewables/"
+  },
+  {
+   "title": "Renewable curtailments at 7% in 2025: mounting pressure on Greek renewables and the case for storage",
+   "publisher": "Ricardo",
+   "date": "2026-02-02",
+   "url": "https://www.ricardo.com/en/news-and-insights/industry-insights/renewable-curtailments-at-7-in-2025-mounting-pressure-on-greek-renewables-and-the-case-for-storage"
+  },
+  {
+   "title": "3.5 TWh of green energy wasted in 2026 (AUTh projection)",
+   "publisher": "powergame.gr (news)",
+   "date": "2026-03-02",
+   "url": "https://www.powergame.gr/energygame/1312629/sta-skoupidia-35-twh-prasinis-energeias-to-2026-ta-metra-pou-dromologei-to-ypen/"
+  },
+  {
+   "title": "Bulgaria's energy mix has reached a turning point",
+   "publisher": "Capital.bg (news; ENTSO-E/ESO figures)",
+   "date": "2026-07-20",
+   "url": "https://www.capital.bg/en/energy/2026/07/20/4937325_bulgarias_energy_mix_has_reached_a_turning_point/"
+  },
+  {
+   "title": "Seasonal forecasts (November 2026 issue, DJF)",
+   "publisher": "Copernicus Climate Change Service (C3S)",
+   "date": "2026-11-10",
+   "url": "https://climate.copernicus.eu/seasonal-forecasts"
+  },
+  {
+   "title": "ENSO Diagnostic Discussion",
+   "publisher": "NOAA Climate Prediction Center",
+   "date": "2026-10-08",
+   "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml?unit=m"
+  }
+ ]
+}

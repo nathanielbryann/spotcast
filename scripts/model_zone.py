@@ -414,7 +414,9 @@ def run(z, today):
                 dn = math.hypot(dn, max(v.get("adder_base", 0) - v["adder_low"], 0))
             b_eff = (b0 - pr(rl=rl_b - v.get("rl_base", 0.0))) + v.get("adder_base", 0.0)
             contrib[n] = (0.0 if m == cur else b_eff, up, dn)
-        contrib["model"] = (0.0, Z * model_sd, Z * model_sd)
+        sv = expanded.get("stats", {}).get(m) or {}
+        if "adder_high" not in sv:   # the statistician's range already is the model's own error; don't count it twice
+            contrib["model"] = (0.0, Z * model_sd, Z * model_sd)
         if m == cur:
             contrib = {k: (b * left, u * left, d * left) for k, (b, u, d) in contrib.items()}
         names = list(contrib)

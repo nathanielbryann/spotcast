@@ -1,0 +1,132 @@
+{
+ "agent": "flows",
+ "title": "Cross-border flows",
+ "as_of": "2026-12-08",
+ "zone": "GR",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "rl_low": -0.1,
+   "rl_base": 0.2,
+   "rl_high": 0.6
+  },
+  "2027-Q1": {
+   "rl_low": -0.25,
+   "rl_base": 0.15,
+   "rl_high": 0.6
+  },
+  "2027-Q2": {
+   "rl_low": -0.25,
+   "rl_base": 0.0,
+   "rl_high": 0.3
+  },
+  "2027-Q3": {
+   "rl_low": -0.2,
+   "rl_base": 0.1,
+   "rl_high": 0.55
+  },
+  "2027-Q4": {
+   "rl_low": -0.25,
+   "rl_base": 0.05,
+   "rl_high": 0.5
+  },
+  "2028-Q1": {
+   "rl_low": -0.3,
+   "rl_base": 0.0,
+   "rl_high": 0.45
+  },
+  "2028-Q2": {
+   "rl_low": -0.3,
+   "rl_base": 0.0,
+   "rl_high": 0.3
+  },
+  "2028-Q3": {
+   "rl_low": -0.25,
+   "rl_base": 0.0,
+   "rl_high": 0.45
+  },
+  "2028-Q4": {
+   "rl_low": -0.3,
+   "rl_base": 0.0,
+   "rl_high": 0.45
+  }
+ },
+ "rating": 2.8,
+ "rating_reason": "Stronger northbound pull from Romania and Ukraine, muted by GR-BG congestion and partly offset by Italian imports.",
+ "summary": "Romania's Danube-hit nuclear and hydro and Ukraine's winter deficit raise northbound demand on Bulgaria above normal. Greece's congested border to Bulgaria mutes it, and Italy's gas cap may add imports: about +4 EUR/MWh in Q1-27.",
+ "changes": "First view.",
+ "direction": "up",
+ "skew": "up",
+ "confidence": "low",
+ "headline": "Romanian nuclear and hydro shortfalls and Ukraine's winter deficit pull power north from Bulgaria; Greece feels it only partly behind a congested border.",
+ "base_reason": "I could not reach GR/BG border-level flows for the last 30 days, so this rests on neighbours' data and price spreads. Romania's net imports rose to 16.3% of October demand, against 1.7% a year earlier, and BG-to-RO flows rose to 0.5 TWh from 0.1 TWh. Cernavoda unit 2 (651 MW) was still offline on 9 Nov. Ukraine faces a peak gap of several GW this winter, with imports again near the 2.1 GW allocation. I put the extra pull on the region at about +0.4 GW for Dec-Q1 compared with the 2024-26 winters. I apply only about half of it because GR traded 35, 25 and 91 EUR/MWh below BG in Oct, Nov and 1-7 Dec 2026 while BG tracked RO, which means the GR-to-BG border is congested northbound and the GR price only partly sees the pull. From January, Italy's gas cap may hold IT-SUD below GR (already 19 EUR/MWh below on 1-7 Dec) and add about 0.05 GW of imports over the 0.5 GW cable. Result: Dec +0.2 (+4.4 EUR/MWh) and Q1-27 +0.15 (+3.7). Q3-27 is +0.1 for the risk of another summer Danube drought, and Q2/Q4-27 are 0/+0.05. 2028 is 0: no new interconnector reaches the region by 2028 (second TR-GR line 2031), and Ukraine's and Romania's deficits should ease. The statistician's December adder may partly overlap with my December value.",
+ "key_points": [
+  "Greece exported 9.24 TWh in Jan-Aug 2026 (+70% y/y) and imported 3.14 TWh (-27%), a 6.1 TWh net export against about 1.1 TWh a year earlier (IPTO data via Powergame, 24 Oct 2026). Much of it goes to Bulgaria, which is inside the region.",
+  "GR traded 35, 25 and 91 EUR/MWh below BG in Oct, Nov and 1-7 Dec 2026, against single-digit gaps in 2024-25, while BG stayed within about 7 EUR/MWh of RO (ENTSO-E day-ahead, Spotcast history). So the GR-to-BG border is congested and the northern pull lifts BG far more than GR.",
+  "Romania: net imports were 16.3% of October demand (1.7% a year earlier), and BG-to-RO flows were 0.5 TWh in Oct-26 against 0.1 TWh in Oct-25 (S&P Global, 26 Oct 2026). Cernavoda unit 1 returned on 6 Nov; unit 2 (651 MW) was still out on 9 Nov waiting for the Danube to rise (oEnergetice, 9 Nov 2026).",
+  "Ukraine: with domestic capacity of about 11 GW against a 17 GW mild-weather peak, the gap stays at several GW even with imports. The UA+MD import limit is 2,450 MW (2,100 for Ukraine). Imports averaged about 1,800 MW from late Jan to early Mar 2026 and rose again from mid-October (IEA, Nov 2026).",
+  "Turkiye is capacity-bound and already in the normal: EU export NTC is 500 MW (BG 334, GR 166). It exported 1.2 TWh to Bulgaria in Jan-Jul 2026 and has been a net exporter there since 2024. The second TR-GR line is due in 2031 (Ember, 10 Nov 2026)."
+ ],
+ "risks_up": [
+  "Cernavoda unit 2 offline into Q1-27, or a repeat of the summer Danube drought in 2027 (Cernavoda, Kozloduy and Paks cooling limits)",
+  "Further damage to Ukraine's grid keeping UA/MD imports at the 2.45 GW limit for longer",
+  "GR-BG re-coupling (fewer congested hours) passing the full northern pull through to Greece",
+  "EU conditions on Italy's gas cap neutralising its effect on cross-border flows, which removes the import offset"
+ ],
+ "risks_down": [
+  "A mild SEE winter, with both Cernavoda units back and Ukraine importing less",
+  "Italy's gas cap holding IT-SUD more than 15 EUR/MWh below GR and filling the 0.5 GW GR-IT cable with imports",
+  "More Turkish exports if TEIAS raises export capacity (plan: 4.6 GW across all borders by 2028)"
+ ],
+ "watch": [
+  "Cernavoda unit 2 restart and the Danube level at Cernavoda (minimum 275 cm): unit 2 back before January means cutting Q1-27 to +0.05",
+  "Romania's net imports as a share of demand (Transelectrica): above 10% in Jan-27 means raising Q1 to +0.3",
+  "GR minus BG monthly spread: back within 5 EUR/MWh means the pull reaches GR fully, so Q1 goes to +0.3 and the high case widens",
+  "IT-SUD minus GR spread after the cap starts in January: more than 15 EUR/MWh below GR means cutting Q1/Q2-27 by 0.1"
+ ],
+ "sources": [
+  {
+   "title": "Revma: Anodos stis exagoges ilektrikis energeias (IPTO data Jan-Aug 2026; news)",
+   "publisher": "Powergame.gr",
+   "date": "2026-10-24",
+   "url": "https://www.powergame.gr/green-power/1441070/revma-anodos-stis-exagoges-ilektrikis-energeias/"
+  },
+  {
+   "title": "Romania's net power imports rise as Cernavoda nuclear power plant outages extend (news)",
+   "publisher": "S&P Global Commodity Insights",
+   "date": "2026-10-26",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/102626-romanias-net-power-imports-rise-as-cernavoda-nuclear-power-plant-outages-extend"
+  },
+  {
+   "title": "Romania reconnects its nuclear power plant after more than 3 months of drought (news)",
+   "publisher": "oEnergetice.cz",
+   "date": "2026-11-09",
+   "url": "https://oenergetice.cz/en/nuclear-power/romania-reconnects-its-nuclear-power-plant-after-more-than-3-months-of-drought"
+  },
+  {
+   "title": "Ukraine's energy security 2026: pre-winter assessment 2026-2027 (Nov 2026; data to 3 Nov)",
+   "publisher": "IEA",
+   "date": "2026-11-03",
+   "url": "https://www.iea.org/files/d3823d5d-4dc9-420f-8f5a-f5a26763c319/Ukrainesenergysecurity2026Pre-winterassessment2026-2027.pdf"
+  },
+  {
+   "title": "Turkiye generated $500 million in exports through interconnections in 20 months",
+   "publisher": "Ember",
+   "date": "2026-11-10",
+   "url": "https://ember-energy.org/app/uploads/2026/11/EN-Turkiye-generated-500-million-in-exports-through-interconnections-in-20-months.pdf"
+  },
+  {
+   "title": "Winter Outlook 2026-2027: Europe is prepared, some risks remain in specific areas",
+   "publisher": "ENTSO-E",
+   "date": "2026-11-13",
+   "url": "https://www.entsoe.eu/news/2026/11/13/entso-e-winter-outlook-2026-2027-europe-is-prepared-some-risks-remain-in-specific-areas/"
+  },
+  {
+   "title": "Italy's Bollette Bis decree: a cost-of-gas price cap (not re-read here; cited in the Spotcast IT-NORD flows view)",
+   "publisher": "Watson Farley & Williams",
+   "date": "2026-12-01",
+   "url": "https://www.wfw.com/articles/italys-bollette-bis-decree-a-cost-of-gas-price-cap-and-new-rules-for-energy-producers/"
+  }
+ ]
+}

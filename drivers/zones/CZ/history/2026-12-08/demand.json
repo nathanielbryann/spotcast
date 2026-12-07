@@ -1,0 +1,150 @@
+{
+ "agent": "demand",
+ "title": "Demand & policy",
+ "as_of": "2026-12-08",
+ "zone": "CZ",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "rl_low": -0.3,
+   "rl_base": 0.0,
+   "rl_high": 0.2
+  },
+  "2027-Q1": {
+   "rl_low": -1.2,
+   "rl_base": -0.2,
+   "rl_high": 0.5
+  },
+  "2027-Q2": {
+   "rl_low": -0.9,
+   "rl_base": 0.0,
+   "rl_high": 0.5
+  },
+  "2027-Q3": {
+   "rl_low": -0.8,
+   "rl_base": 0.0,
+   "rl_high": 0.5
+  },
+  "2027-Q4": {
+   "rl_low": -0.8,
+   "rl_base": 0.1,
+   "rl_high": 0.7
+  },
+  "2028-Q1": {
+   "rl_low": -0.8,
+   "rl_base": 0.3,
+   "rl_high": 1.0
+  },
+  "2028-Q2": {
+   "rl_low": -0.7,
+   "rl_base": 0.3,
+   "rl_high": 0.9
+  },
+  "2028-Q3": {
+   "rl_low": -0.7,
+   "rl_base": 0.3,
+   "rl_high": 0.9
+  },
+  "2028-Q4": {
+   "rl_low": -0.7,
+   "rl_base": 0.4,
+   "rl_high": 1.1
+  }
+ },
+ "rating": 3.2,
+ "rating_reason": "Shrinking German energy-intensive output slightly outweighs 3% Czech demand growth; policy support is retail-only.",
+ "summary": "German industry is cutting power use under high gas prices while Czech demand grows about 3% a year. Regional load sits near normal, slightly soft this winter and firmer in 2028 as electrification resumes.",
+ "changes": "First view.",
+ "direction": "flat",
+ "skew": "down",
+ "confidence": "medium",
+ "headline": "German industrial demand is shrinking under high gas while Czech demand grows 3%; regional load stays near normal, slightly soft in Q1-27.",
+ "base_reason": "December stays 0 because the nowcast already uses the latest load level. Q1-27 is -0.2 GW: German demand is below last year (BDEW October -0.9%, energy-intensive output -3.5% q/q in Q3) and TTF in Q1-27 is far above every analog year, partly offset by Czech growth (+0.15 GW vs normal). Q2-Q3 2027 net to 0. From Q4-27 the base turns positive (+0.1 to +0.4 GW by 2028-Q4) as gas eases and the Czech trend (+0.12 GW/yr) plus German electrification push load above a normal centred on 2025. Price effect is small: -0.9 EUR/MWh in Q1-27, about +1 EUR/MWh in 2028.",
+ "key_points": [
+  "German net electricity consumption in October 2026 was 41.6 TWh, 0.9% below October 2025 (1.3% below after working-day adjustment); gas use fell 14.2% (BDEW, 30 Nov 2026).",
+  "German energy-intensive production fell 3.5% q/q in Q3 2026 and was 1.9% lower y/y in September (Destatis, 6 Nov 2026); chemical-pharma output fell 4.0% q/q, with utilisation at 76.6% after capacity cuts (VCI via CHEManager, 13 Nov 2026).",
+  "Czech net consumption was 13.6 TWh in Q3 2026, up 3.2% y/y, evenly across segments (ERU via TZB-info, 23 Nov 2026); Q1 2026 was also +3.2%, but industry was -5% (ERU via Ekonomicky denik, 20 May 2026).",
+  "Our weather-adjusted fit of ENTSO-E day-ahead load (Apr-Oct, to 7 Dec 2026) puts Germany in 2026 at the 2024-26 mean, with Jul-Nov 2026 about 0.5 GW below 2025; Czechia is about +0.11 GW above the mean and rising about 0.12 GW a year.",
+  "German relief for 2027 is retail-side: grid-fee subsidy EUR 5.5bn (EUR 1bn less than 2026), Industriestrompreis EUR 2.4bn, Strompreiskompensation EUR 5bn (ZFK, 13 Aug 2026). Czechia keeps paying POZE in 2027 (CZK 41bn, CTK 21 Sep 2026).",
+  "No rule change touches day-ahead price formation: the Czech Energy Act amendment of 9 Nov 2026 only enables ex-post producer revenue caps and consumer price regulation, and the EU Council text of 30 Nov 2026 (16449/26) is structural, with no emergency caps or demand-reduction targets."
+ ],
+ "risks_up": [
+  "Faster industrial recovery once TTF eases, helped by the EUR 2.4bn Industriestrompreis and EUR 5bn Strompreiskompensation in 2027 (+0.5 GW).",
+  "Faster German electrification (heat pumps, EVs, data centres) than the 2024-26 trend, pushing 2028 load 1 GW or more above normal.",
+  "Czech consumer price regulation, if triggered under the 9 Nov 2026 amendment, would blunt demand response to high wholesale prices."
+ ],
+ "risks_down": [
+  "2022-style demand destruction if TTF stays above 90-100 EUR/MWh through Q1-27: German load 2% or more below normal (-1.2 GW).",
+  "Further permanent chemical and steel capacity closures in Germany; VCI already reports capacity cuts lifting utilisation to 76.6%.",
+  "Slower Czech growth if the 2026 increase was mostly cold-weather and pumped-storage consumption rather than structural demand."
+ ],
+ "watch": [
+  "BDEW monthly German consumption: two months below -2% y/y would lower the Q1-27 base to about -0.6 GW; back above 0% y/y would lift it to 0.",
+  "Destatis energy-intensive production index (October data due early December): another quarter below -3% q/q would widen the low side.",
+  "ERU Q4 2026 Czech consumption: growth below +1% y/y would cut the Czech structural add from 2028.",
+  "Czech government activating the price-regulation and revenue-cap powers, or Germany changing the 2027 Industriestrompreis budget."
+ ],
+ "sources": [
+  {
+   "title": "Konjunktur und Energieverbrauch (October 2026 electricity and gas consumption)",
+   "publisher": "BDEW",
+   "date": "2026-11-30",
+   "url": "https://bdew.de/service/anwendungshilfen/konjunktur-und-energieverbrauch"
+  },
+  {
+   "title": "Production in September 2026: +0.7% on the previous month",
+   "publisher": "Destatis",
+   "date": "2026-11-06",
+   "url": "https://www.destatis.de/EN/Press/2026/11/PE26_389_421.html"
+  },
+  {
+   "title": "VCI: Produktionsanstieg im 3. Quartal durch Sondereffekte, aber Geschaeft weiter unter Druck (news report of VCI quarterly report)",
+   "publisher": "CHEManager",
+   "date": "2026-11-13",
+   "url": "https://chemanager-online.com/de/news/vci-produktionsanstieg-im-3-quartal-durch-sondereffekte-aber-geschaeft-weiter-unter-druck"
+  },
+  {
+   "title": "Domacnosti ve tretim ctvrtleti roku 2026 spotrebovaly vice elektriny, ale mene plynu (ERU press release)",
+   "publisher": "TZB-info / ERU",
+   "date": "2026-11-23",
+   "url": "https://www.tzb-info.cz/ceny-paliv-a-energii/30688-domacnosti-ve-tretim-ctvrtleti-roku-2026-spotrebovaly-vice-elektriny-ale-mene-plynu"
+  },
+  {
+   "title": "Spotreba elektriny roste, prumysl odber snizuje (ERU Q1 2026 data)",
+   "publisher": "Ekonomicky denik / ERU",
+   "date": "2026-05-20",
+   "url": "https://ekonomickydenik.cz/spotreba-elektriny-roste-prumysl-odber-snizuje/"
+  },
+  {
+   "title": "Reiches Strompreis-Entlastungen: Zeitplan mit Grafiken",
+   "publisher": "ZFK",
+   "date": "2026-08-13",
+   "url": "https://www.zfk.de/deutschland/strompreis-2027-reiche-entlastungen-ueberblick"
+  },
+  {
+   "title": "Stat pristi rok opet prevezme poplatky za POZE, zaplati zhruba 41 miliard Kc",
+   "publisher": "CTK / Ceske noviny",
+   "date": "2026-09-21",
+   "url": "https://www.ceskenoviny.cz/zpravy/stat-pristi-rok-opet-prevezme-poplatky-za-poze-zaplati-zhruba-41-miliard-kc/2877544"
+  },
+  {
+   "title": "Czech state can step in against high electricity prices: Government approves new energy amendment",
+   "publisher": "oEnergetice",
+   "date": "2026-11-09",
+   "url": "https://oenergetice.cz/en/power-engineering/czech-state-can-step-in-against-high-electricity-prices-government-approves-new-energy-amendment"
+  },
+  {
+   "title": "Proposal amending Regulation (EU) 2019/943 (future-proofing electricity bills), Presidency text REV 5, 16449/26",
+   "publisher": "Council of the EU",
+   "date": "2026-11-30",
+   "url": "https://data.consilium.europa.eu/doc/document/ST-16449-2026-INIT/en/pdf"
+  },
+  {
+   "title": "Day-ahead total load forecast, DE-LU and CZ (via Spotrank; weather-adjusted fit by this agent)",
+   "publisher": "ENTSO-E Transparency Platform",
+   "date": "2026-12-08",
+   "url": "https://transparency.entsoe.eu/"
+  }
+ ]
+}

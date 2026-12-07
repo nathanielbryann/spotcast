@@ -27,7 +27,7 @@ th { color: var(--ink-2); font-weight: 600; }
 <div class="wrap">
   <p><a href="./">← Forecast</a></p>
   <h1>How Spotcast works</h1>
-  <p>Monthly baseload day-ahead price forecast for 24 months ahead, in three scenarios, from a fundamental model. Italy North (IT-NORD) first; Germany and Finland follow.</p>
+  <p>Monthly baseload day-ahead price forecast for 24 months ahead, in three scenarios, from a fundamental model. Italy North (IT-NORD), Czechia (CZ) and Greece (GR); Germany and Finland follow.</p>
 
   <h2>1. A fundamental model, with the market as benchmark</h2>
   <p>The forecast is built from fundamentals; EEX forwards are shown only as a benchmark. A daily model of Italy North's day-ahead price is fitted on
@@ -82,6 +82,31 @@ th { color: var(--ink-2); font-weight: 600; }
 
   <h2>6. Daily rhythm and track record</h2>
   <p>Every update is saved as a dated vintage (<code>forecast/vintages/</code>), so the forecast can be scored against actual prices as months settle, and each day's change can be split into market moves and view changes.</p>
+
+  <h2>7. Czechia and Greece</h2>
+  <p>The same daily model, with three differences that come from how these markets work.</p>
+  <p><b>A price region, not one country.</b> Czechia trades at or near the German price most hours, and Greece is tightly coupled to
+  Bulgaria, so each is priced on the residual load of its region: <b>Czechia + Germany</b> and <b>Greece + Bulgaria</b>.
+  RL = Σ (load − solar − wind − hydro − nuclear − biomass) over both countries, in GW: the demand left for fossil plants and for imports
+  from outside the region. Out of sample on 2025, this regional RL cut the Czech monthly error from ±12 to ±8 €/MWh compared with
+  Czechia alone. For Greece, Greece + Bulgaria matched Greece alone on 2025 (±14) and did better in sample and on 2026; a wider region adding Romania and Hungary was worse on 2025.</p>
+  <p><b>Recent days weigh more.</b> 2026 moved to a high-gas regime (TTF 75–90 €/MWh from September), so the fit weights each day by
+  half every year back. Over the last 12 full months the monthly error is about ±9 €/MWh for both zones; fitted before 2026 and tested
+  on 2026 it is ±19 (Greece) to ±25 (Czechia), mostly from under-predicting October–November. The scenario band uses the
+  out-of-sample error.</p>
+  <p><b>Scarcity.</b> On the tightest 10% of days (RL above its 90th percentile) prices rise faster than the fuel cost; a gas × scarcity
+  term captures this. It matters for Czechia: German wind droughts in early December 2026 took Czech prices above 400 €/MWh.</p>
+  <p class="m">price = a + b·gas + c·EUA + d·gas·(RL − RL0) + e·(RL − RL0) + f·solar share + weekend + holiday + g·gas·max(RL − RL90, 0)</p>
+  <p><b>Data.</b> Everything comes from Spotrank's ENTSO-E data (day-ahead prices, day-ahead load / wind / solar forecasts, actual
+  generation by type and installed capacity), so no extra ENTSO-E calls are needed. Load is the day-ahead load forecast. Future months
+  scale solar and wind by each country's installed-capacity growth from 2024 to 2026 (capped at 20% a year). The current month uses the
+  Open-Meteo forecast per country (temperature-driven load; solar and wind from weather indices fitted to the last 45 days) and the
+  ENTSO-E day-ahead values for tomorrow. Gas is the same TTF forecast as Italy North; Italy's gas cap does not apply.</p>
+  <p><b>Driver panel.</b> Gas and carbon views are shared with Italy North. Hydro, weather, supply, flows, demand, the statistician and
+  the market view are rated separately for each zone, against its region's residual load. One GW moves the Czech price by roughly
+  2–4 €/MWh (large region) and the Greek price by roughly 15–25 €/MWh (small region).</p>
+  <p><b>Forwards.</b> EEX Czech and Greek base futures are the benchmark. Both are thinly traded; Greek quarter and year settlements are
+  sometimes inconsistent with each other (the Cal-28 settlement implies an unusually low Q4-28), so the benchmark is shown as settled.</p>
 
   <h2>Sources</h2>
   <ul>

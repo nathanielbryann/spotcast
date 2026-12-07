@@ -1,0 +1,60 @@
+{
+  "agent": "stats",
+  "title": "Statistician",
+  "as_of": "2026-12-08",
+  "zone": "CZ",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"adder_low": -4, "adder_base": 8, "adder_high": 24},
+    "2027-Q1": {"adder_low": -12, "adder_base": 0, "adder_high": 16},
+    "2027-Q2": {"adder_low": -10, "adder_base": 0, "adder_high": 8},
+    "2027-Q3": {"adder_low": -5, "adder_base": 2, "adder_high": 10},
+    "2027-Q4": {"adder_low": -6, "adder_base": 4, "adder_high": 18},
+    "2028-Q1": {"adder_low": -10, "adder_base": 0, "adder_high": 13},
+    "2028-Q2": {"adder_low": -8, "adder_base": 0, "adder_high": 6},
+    "2028-Q3": {"adder_low": -4, "adder_base": 2, "adder_high": 8},
+    "2028-Q4": {"adder_low": -6, "adder_base": 4, "adder_high": 16}
+  },
+  "rating": 2.4,
+  "rating_reason": "Winter-heavy next six months (Q1 1.12x annual mean in 2023-25) plus December and Q4 adders that lean up.",
+  "summary": "After the refit, high-gas months fit well except Nov-Dec, which the model under-predicts every year as CZ's premium over Germany widens. I add +4 EUR/MWh in Q4, +2 in Q3 and +8 to the rest of December.",
+  "changes": "First view.",
+  "direction": "up",
+  "skew": "up",
+  "confidence": "medium",
+  "headline": "Refit fixed most of the high-gas miss, but Q4 is under-predicted every year (CZ's winter premium over Germany): +4 in Q4, +8 for December.",
+  "base_reason": "0 in Q1 and Q2, where 2024-26 residuals change sign (Q1 +5.5/-15.2/+1.2, Q2 -5.1/+0.1/-2.8). Q4 +4: positive in every analog year in sample (+8.5/+2.4/+1.9, 2026 = Oct-Nov), leave-one-year-out (+14.1/+3.2/+44.8) and in an analog-normal backtest (+3.9/+3.7/+7.6), consistent with CZ's Oct-Dec premium over DE-LU (13.2 vs 5.7 EUR/MWh in Jan-Sep) that the regional fit treats as one constant. Q3 +2: positive in all three years in sample (+0.2/+6.2/+2.4) and leave-one-year-out (+2.8/+7.4/+12.3), but 2024 is flat, so I take about half the mean. December +8 applies to the 23 days still to come: Dec 1-8 ran about +36 above the full fit, and errors persist within a month (rest-of-month slope 0.48 on the first 8 days, 0.23 on the past 30 days), implying +4 to +16.",
+  "key_points": [
+    "The refit absorbed most of the 2026 out-of-sample miss: Aug-Nov errors +21.4/+8.8/+17.8/+71.8 EUR/MWh (fit before 2026) become +13.0/-5.8/-8.8/+12.6 in sample; the gas slope rose from 1.19 to 1.67 and the daily residual at TTF above 75 is +2.5 (fit.json; daily model inputs, 2023-01 to 2026-12-06).",
+    "Q4 is the only season with the same sign in every analog year (in sample +8.5/+2.4/+1.9; leave-one-year-out +14.1/+3.2/+44.8), driven by Nov-Dec; CZ trades 13.2 EUR/MWh over DE-LU in Oct-Dec vs 5.7 in Jan-Sep (2024-01 to 2026-11, history_monthly.csv).",
+    "High-gas winter margins are still under-fitted: spark-spread proxy (price - TTF/0.52 - 0.37 EUA) was 51.0 in Nov and 163.4 in Dec 1-6 vs 38.5 and 131.5 from the model; Dec 1-8 residual about +36 (Dec 7-8 on nowcast RL).",
+    "The 2024-26 normal is fair on average: a backtest pricing each month 2024-01 to 2026-11 on the other analog years shows a mean RL gap of 0.05 GW, but Q1-27 at 2027 fuels spans 173 (2024 analog), 209 (2025) and 203 EUR/MWh (2026).",
+    "The scarcity term is reasonable: it adds +5.1 EUR/MWh to the Q1-27 normal (16% of days above 38.6 GW); top-decile RL days were over-predicted by 10.6 on average (2025 -21.5, 2024 -1.7, 2026 -2.6), so it is not too weak.",
+    "Bands are about 1 in-sample monthly error by season (2024-26 relative RMSE Q1 9.9%, Q2 8.6%, Q3 6.1%, Q4 7.7%), skewed up in winter; they overlap partly with the model's own band (0.84 x 24.46 OOS RMSE = 20.6)."
+  ],
+  "risks_up": [
+    "Q1-27 at TTF 82 is outside the Q1 sample; if it behaves like Nov-Dec 2026 (margins 12-32 EUR/MWh above the model), the error is +15 to +30.",
+    "Dunkelflaute days: Dec 3-4 2026 errors were +120 and +76 at RL 55.5-55.9 GW.",
+    "A wider CZ-DE winter premium, as in Nov-Dec 2024 (19-24 EUR/MWh)."
+  ],
+  "risks_down": [
+    "The steeper refit gas slope may overstate prices at TTF 43-60 (2027-Q2 to 2028): 2024-26 days at TTF 45-55 were over-predicted by 14.6 in Q1 and 7.8 in Q2.",
+    "The scarcity term over-predicted the tightest days in 2025 (-21.5), and Nov 24/30 2026 (-81, -44).",
+    "October is negative in 2024 and 2026 (-7.7, -8.8), so the Q4 adder could overshoot in Oct."
+  ],
+  "watch": [
+    "Dec 2026 full-fit monthly error at month end: above +20 means a winter margin the model misses, so raise Q1-27 base to about +5; below +5 means the December adder was too high.",
+    "CZ-DE spread in Nov-Dec 2027: below 8 EUR/MWh removes the case for the Q4 adder.",
+    "Jul-Sep 2027 full-fit errors: all within +/-2 means drop the Q3 adder.",
+    "Gas slope on the next refits: above 2.0 means the high-gas regime is still being absorbed, so widen the upside."
+  ],
+  "sources": [
+    {"title": "CZ model fit, coefficients and out-of-sample test", "publisher": "Spotcast (internal analysis of repo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/forecast/zones/CZ/fit.json"},
+    {"title": "CZ context pack (model normal, per-GW sensitivity, recent drivers)", "publisher": "Spotcast (internal analysis of repo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/drivers/zones/CZ/context.md"},
+    {"title": "CZ forecast output and December nowcast", "publisher": "Spotcast (internal analysis of repo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/forecast/zones/CZ/latest.json"},
+    {"title": "Daily model inputs (ENTSO-E prices, load and generation for CZ and DE-LU; TTF; EUA) via model_zone.load_daily", "publisher": "Spotcast / Spotrank (ENTSO-E data)", "date": "2026-12-08", "url": "/home/claude/nathanielbryann/spotrank/site/data"},
+    {"title": "Monthly price history (CZ and DE-LU day-ahead)", "publisher": "Spotcast (internal analysis of repo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/data/history_monthly.csv"},
+    {"title": "Zone model code (fit, analog-year simulation, nowcast, band combination)", "publisher": "Spotcast", "date": "2026-12-08", "url": "/home/claude/spotcast/scripts/model_zone.py"}
+  ]
+}

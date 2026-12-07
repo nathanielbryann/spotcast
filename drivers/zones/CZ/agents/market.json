@@ -1,0 +1,51 @@
+{
+  "agent": "market",
+  "title": "Market & positioning",
+  "as_of": "2026-12-08",
+  "zone": "CZ",
+  "kind": "context",
+  "unit": "GW",
+  "rating": 3.5,
+  "rating_reason": "Curve fell 10% with gas in six weeks and sits 5 €/MWh below the model; Czech premium steady.",
+  "summary": "CZ forwards price a gas-led fall from December's crisis-level spot and sit 5-6 €/MWh below the model for Q1-27 and Cal-27. The user's above-forward gas explains more than the gap; the Czech premium over Germany offsets part.",
+  "changes": "First view.",
+  "direction": "flat",
+  "skew": "down",
+  "confidence": "medium",
+  "headline": "CZ forwards sit about 5 €/MWh below the model for 2027; the user's gas adds +9, the Czech premium over Germany takes back 6.",
+  "base_reason": "Context only: no periods and no effect on the base. The gap to EEX comes from inputs other agents already own (the user's TTF file, panel RL shifts and adders), not from evidence the market knows something the model misses. The one signal the model lacks is the CZ-DE premium (Q1-27 forward +13.5 vs a 2024-26 realised Q1 average of +8.9); the statistician covers it for Q4 only, so I flag it here rather than move anything.",
+  "key_points": [
+    "2026 (Dec): model - forward = +7.9 (236.2 vs 228.3, EEX 7 Dec). CZ averaged 351.6 on 1-8 Dec (ENTSO-E); the forward implies about 185 for 9-31 Dec against the model's 188, so the gap is mostly the statistician's +8 adder on the remaining days.",
+    "2027: model - forward = +5.3 (151.7 vs 146.4; Q1-27 +5.8, 196.3 vs 190.6). After the 7 Dec sell-off the user's TTF (Cal-27 65.3, Q1 82.0) sits 4.4 and 8.7 above EEX (60.9, 73.4), worth +8.6 (+16.7 in Q1); panel views add +2.9; the Czech premium takes off about 6 (12 in Q1). My repricing of the model at forward fuels.",
+    "2028: model - forward = +15.7 (125.5 vs 109.8). Almost all of it is gas: the user's 2028 TTF averages 50.5 against 38.3 on EEX (+19.0). No CZ Q4-28 is listed, so the 114.7 benchmark is backed out of Cal-28; it is consistent with DE Q4-28 (104.6) plus a normal Q4 spread of about 10.",
+    "At EEX TTF/EUA and without panel views, the model reproduces the liquid German forward within 2 €/MWh (Q1-27 178.3 vs 177.1, Cal-27 140.2 vs 139.3, Cal-28 104.1 vs 102.2), so it shows no bias against Germany; the residual against the CZ curve is the CZ-DE spread (Q1-27 +13.5, Cal-27 +7.1, Cal-28 +7.6; realised 2024/25/26 +6.6/+7.5/+9.3).",
+    "Liquidity: CZ Cal-27 open interest is 1,990 MW against 131,542 MW for German Cal-27 (1.5%); 2028 quarters hold 0-1 MW. CZ settlements move one-for-one with DE (daily-change correlation 0.997, 8 sessions) and the CZ-DE spread held at 13.4-14.5 (Q1-27) and 6.9-8.2 (Cal-27) from 25 Nov to 7 Dec. EEX reports Czech volume only within 'Other CSEE' (11.2 TWh in Oct-26 vs 684.6 TWh German). Weight: treat CZ as DE plus spread, fair to Cal-28, weak for single months beyond Q1.",
+    "Sentiment: since 23 Oct EEX TTF Cal-27 fell 20% (76.3 to 60.9) and German Cal-27 9.8% (154.4 to 139.3); CZ Cal-27 fell 4.0% since 25 Nov (152.6 to 146.4). On 7 Dec alone CZ Q1-27 fell 9.2 as TTF Q1 lost 5.5. Power fell less than gas: the DE Q1-27 baseload clean spark spread (P - TTF/0.5 - 0.365 EUA) rose from -16.5 to -1.1, so the market keeps a winter scarcity premium."
+  ],
+  "risks_up": [
+    "A renewed gas shock (Hormuz, EU storage heading below 30% by end-winter): CZ Q1-27 has moved about 2.0 €/MWh per 1 €/MWh of TTF Q1 day to day, Cal-27 about 1.3-1.5.",
+    "Further January Dunkelflaute like 1-8 Dec (CZ 351.6, German day-ahead near 500 on low wind) would reprice Q1-27 towards the model or above it.",
+    "The Czech premium widens if Czech net exports stay at 2026 levels: the Q1-27 CZ-DE spread at 13.5 is already above its 2024-26 realised Q1 average of 8.9."
+  ],
+  "risks_down": [
+    "Gas normalisation: the TTF curve already falls to 38.3 for 2028, and any Hormuz or Qatar LNG relief pulls 2027 towards it, widening the model's gas-led premium over the forward.",
+    "Position unwinding in a thin CZ book: a 9 €/MWh one-day drop in Q1-27 on 7 Dec shows how fast the curve reprices; Kpler (29 Oct) already saw downside risk to German/French Q1-27.",
+    "Mild, windy late winter: the model's nowcast already shows CZ falling to about 180-210 from 9 Dec as wind returns."
+  ],
+  "watch": [
+    "EEX TTF Q1-27 (73.4 on 7 Dec): below 70 keeps the user's 82 more than 12 above the market; above 80 closes most of the Q1 gas gap.",
+    "CZ-DE Q1-27 forward spread (13.5): above 16 or below 10 means the market is repricing Czech-specific scarcity or exports.",
+    "CZ Cal-27 open interest (1,990 MW): below about 1,500 MW, or settlements that move without volume, means giving the CZ curve less weight than DE plus a historical spread.",
+    "DE Q1-27 clean spark spread (-1.1): back below -10 means the market is dropping its winter scarcity premium."
+  ],
+  "sources": [
+    {"title": "EEX Czech, German and Greek Power Base futures settlements, 23 Oct to 7 Dec 2026 (Spotcast archive data/forwards/settlements_2026.csv)", "publisher": "EEX", "date": "2026-12-07", "url": "https://www.eex.com/en/market-data/power/futures"},
+    {"title": "EEX TTF natural gas and EUA futures settlements (Spotcast archive)", "publisher": "EEX", "date": "2026-12-07", "url": "https://www.eex.com/en/market-data/natural-gas/futures"},
+    {"title": "EEX Group monthly volumes, October 2026", "publisher": "EEX Group", "date": "2026-11-06", "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/261106_EEX_Group_Volumes_Oct_2026.pdf"},
+    {"title": "EEX Group half-year 2026 volume report", "publisher": "EEX Group", "date": "2026-07-09", "url": "https://www.eex-group.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/20260709_EEX_Group_HY_2026_Volume_Report.pdf"},
+    {"title": "Day-ahead prices CZ and DE-LU, Dec 1-8 and 2024-2026 monthly (via Spotcast history_monthly.csv)", "publisher": "ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "https://transparency.entsoe.eu/"},
+    {"title": "Spotcast CZ model output (base, forward, fuels per month; repriced at EEX TTF/EUA in my scratch run)", "publisher": "Spotcast", "date": "2026-12-08", "url": "file:///home/claude/spotcast/forecast/zones/CZ/latest.json"},
+    {"title": "European winter power prices: has the market priced in too much risk? (analyst view, no primary source)", "publisher": "Kpler", "date": "2026-10-29", "url": "https://www.kpler.com/blog/european-winter-power-prices-has-the-market-priced-in-too-much-risk"},
+    {"title": "Europe's extreme power prices to last into next week on low wind (Bloomberg; news, no primary source)", "publisher": "Energy Connects", "date": "2026-12-04", "url": "https://www.energyconnects.com/news/utilities/2026/december/europe-s-extreme-power-prices-to-last-into-next-week-on-low-wind/"}
+  ]
+}

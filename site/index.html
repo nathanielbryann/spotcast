@@ -422,7 +422,7 @@ function drawNow(d) {
   if (!n.length) { el.innerHTML = ""; document.getElementById("nowNote").textContent = "Daily view of the current month appears with the fundamental model."; return; }
   const cnt = k => n.filter(x => x.source === k).length;
   const avg = n.reduce((a, x) => a + x.price, 0) / n.length;
-  document.getElementById("nowNote").innerHTML = `Daily day-ahead price, €/MWh. Month average <b>${fmt(avg, 1)}</b>: ${cnt("actual")} days actual, ${cnt("weather forecast")} days from the weather forecast (Open-Meteo, ECMWF) through the model, ${cnt("normal")} days at normal weather.`;
+  document.getElementById("nowNote").innerHTML = `Daily day-ahead price, €/MWh. Month average <b>${fmt(avg, 1)}</b>: ${cnt("actual")} days actual, ${cnt("weather forecast")} days from the weather forecast (Open-Meteo, ECMWF) through the model, ${cnt("normal")} days at normal weather.${(() => { const r = d.forecast[0], a = r.drivers && r.drivers.adder; return a && Math.abs(a) >= 0.05 ? ` The driver panel adds ${a > 0 ? "+" : ""}${fmt(a, 1)} €/MWh to the days not yet published, so the month tile shows ${fmt(r.base, 1)}.` : ""; })()}`;
   const W = 1060, H = 240, L = 46, R = 14, T = 26, B = 30, bw = (W - L - R) / n.length;
   const sc = scaleY(Math.min(...n.map(x => x.price)) * 0.9, Math.max(...n.map(x => x.price)) * 1.05, T, H - B);
   const col = {actual: css("--ink"), "weather forecast": css("--accent"), normal: css("--line-strong")};

@@ -394,7 +394,9 @@ def main():
             b_eff = (b0 - pr(rl=rl_b - v.get("rl_base", 0.0))) + v.get("adder_base", 0.0)   # this agent's share of the base shift
             contrib[n] = (0.0 if m == cur else b_eff, up, dn)   # the current month is the nowcast, not shifted by views
         t = max((dt.date(int(m[:4]), cm, 15) - today).days / 365.25, 0)
-        contrib["model"] = (0.0, Z * model_sd, Z * model_sd)
+        sv = expanded.get("stats", {}).get(m) or {}
+        if "adder_high" not in sv:   # the statistician's range already is the model's own error; don't count it twice
+            contrib["model"] = (0.0, Z * model_sd, Z * model_sd)
         if m == cur:
             contrib = {k: (b * left, u * left, d * left) for k, (b, u, d) in contrib.items()}
         names = list(contrib)

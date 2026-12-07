@@ -1,0 +1,65 @@
+{
+  "agent": "demand",
+  "title": "Demand & policy",
+  "as_of": "2026-12-08",
+  "zone": "GR",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -0.05, "rl_base": 0.0, "rl_high": 0.05},
+    "2027-Q1": {"rl_low": -0.2, "rl_base": 0.05, "rl_high": 0.25},
+    "2027-Q2": {"rl_low": -0.15, "rl_base": 0.1, "rl_high": 0.3},
+    "2027-Q3": {"rl_low": -0.15, "rl_base": 0.1, "rl_high": 0.35},
+    "2027-Q4": {"rl_low": -0.15, "rl_base": 0.1, "rl_high": 0.3},
+    "2028-Q1": {"rl_low": -0.15, "rl_base": 0.15, "rl_high": 0.4},
+    "2028-Q2": {"rl_low": -0.15, "rl_base": 0.15, "rl_high": 0.4},
+    "2028-Q3": {"rl_low": -0.15, "rl_base": 0.2, "rl_high": 0.45},
+    "2028-Q4": {"rl_low": -0.15, "rl_base": 0.2, "rl_high": 0.45}
+  },
+  "rating": 2.8,
+  "rating_reason": "Greek-Bulgarian load runs above the 2024-26 normal and keeps growing; subsidies are retail-only, no wholesale cap.",
+  "summary": "Greek and Bulgarian weather-adjusted load is about 0.1 GW above the 2024-26 normal and growing, with Crete now on the mainland grid. Support schemes are small and retail-only, so a slight upward push on price.",
+  "changes": "First view.",
+  "direction": "up",
+  "skew": "up",
+  "confidence": "low",
+  "headline": "Greek-Bulgarian demand runs about 0.1 GW above normal and keeps growing; support is retail-only, so a small upward push of 1-3 EUR/MWh.",
+  "base_reason": "Our weather-adjusted fit of ENTSO-E load puts 2026 about 0.1 GW (Apr-Oct) to 0.2 GW (full year) above the 2024-26 mean that the model replays, with the regional trend near +0.1 GW a year. Crete joined the mainland market on 17 Dec 2025, so only the 2026 analog carries it. I add +0.1 GW for 2027 and +0.15-0.2 GW for 2028, and only +0.05 GW in Q1-27 because high prices are curbing industrial use (Greek industrial gas -16.8% y/y). December stays 0 (nowcast). Effect: about +1 EUR/MWh in Q1-27, +2 EUR/MWh in Q2-Q4 2027 and +3 EUR/MWh in 2028.",
+  "key_points": [
+    "Our weather-adjusted fit of ENTSO-E day-ahead load (to 7 Dec 2026) puts Greece about +0.09 GW and Bulgaria about +0.10 GW above their 2024-26 means in 2026; Greek load was about +0.11 GW y/y on average over Jan-Nov 2026.",
+    "The Crete-Attica link has been in commercial operation since 17 Dec 2025, supplying up to 500 MW, almost all of Crete's winter demand (IPTO via Naftemporiki, 17 Feb 2026); the 2024-25 analog years do not include it.",
+    "Greek data centres: about 30 MW operating and 40-60 MW under construction; the roughly 11 GW of connection requests are largely speculative (Greek Data Center Association via iefimerida, 16 Nov 2026). The Nov 2026 bill adds a EUR 200,000/MW guarantee and a 60% new-renewables rule.",
+    "Greek winter support (2 Dec 2026): a EUR 55m package from the Energy Transition Fund, EUR 20/MWh on SME electricity on variable tariffs and EUR 10/MWh on household gas, Dec-Feb. There is no producer levy or wholesale cap.",
+    "Bulgaria compensates non-household customers for up to 80% of the IBEX price above EUR 122.71/MWh from 1 Sep 2026 to 30 Jun 2027, within a budget of at most EUR 140m (BTA, 17 Sep 2026). That is small next to the exposure, so the shielding is weak.",
+    "Greek industrial gas use fell 16.8% y/y in Jan-Oct 2026 (Green Tank via To Vima, 9 Nov 2026): industry is cutting back under high prices, so Q1-27 is kept near 0."
+  ],
+  "risks_up": [
+    "If more of Crete's load (an average of roughly 0.3 GW) moves into the mainland ENTSO-E series than the 2026 data show, RL rises by 0.2-0.3 GW.",
+    "Faster data-centre commissioning (more than 100 MW by 2028) or desalination and island electrification add load.",
+    "Extended or larger retail subsidies in Greece or Bulgaria blunt the demand response to wholesale prices above 200 EUR/MWh."
+  ],
+  "risks_down": [
+    "Electricity-intensive industry (aluminium, cement, steel) curtails if regional prices stay above 200 EUR/MWh into Q1-27, cutting 0.1-0.2 GW.",
+    "The 2026 load uplift may be partly cold-winter effects rather than structural, which would leave 2027-28 load at the normal.",
+    "A Greek or Bulgarian wholesale intervention (bid cap or revenue clawback) could appear if prices stay high; none is announced as of 8 Dec 2026."
+  ],
+  "watch": [
+    "IPTO monthly energy balance: Greek load above +3% y/y weather-adjusted would raise the 2027 base to +0.2 GW; below 0% would cut it to 0.",
+    "ESO Bulgarian consumption: a y/y decline in Q1-27 would point to industrial demand destruction and widen the low side.",
+    "Data-centre commissioning in Greece: more than 100 MW energised by end-2027 would raise 2028 by about +0.1 GW.",
+    "Any Greek ministerial decision or RAAEY rule on wholesale bidding caps or producer clawbacks, which would need a negative adder."
+  ],
+  "sources": [
+    {"title": "ADMIE: Full coverage of Crete's demand from the new interconnection with Attica", "publisher": "Naftemporiki (IPTO statement)", "date": "2026-02-17", "url": "https://www.naftemporiki.gr/finance/economy/2074088/admie-pliris-kalypsi-tis-zitisis-tis-kritis-apo-ti-nea-diasyndesi-me-attiki/"},
+    {"title": "Crete-Attica Power Link Enters Continuous Operation", "publisher": "To Vima", "date": "2025-08-25", "url": "https://www.tovima.com/climate/crete-attica-power-link-enters-continuous-operation/"},
+    {"title": "The six pillars behind the gradual 30% cut in electricity prices by 2029", "publisher": "Proto Thema", "date": "2026-09-08", "url": "https://en.protothema.gr/2026/09/08/the-six-pillars-behind-the-gradual-30-cut-in-electricity-prices-by-2029-measures-detailed-live-at-the-environment-ministry/"},
+    {"title": "Greece Announces EUR 55 Million Energy Support Packages (YPEN, via AMNA)", "publisher": "Greek City Times", "date": "2026-12-02", "url": "https://greekcitytimes.com/2026/12/02/greece-announces-e55-million-energy-support-packages/"},
+    {"title": "EUR 10 per megawatt hour subsidy for all households until February 2027", "publisher": "Proto Thema", "date": "2026-12-01", "url": "https://en.protothema.gr/2026/12/01/e10-per-megawatt-hour-subsidy-for-all-households-until-february-2027/"},
+    {"title": "Greece Introduces Sweeping Changes to its Electricity Market", "publisher": "Greek City Times", "date": "2026-11-11", "url": "https://greekcitytimes.com/2026/11/11/greece-introduces-sweeping-changes-to-its-electricity-market/"},
+    {"title": "Greece's Data Center Boom: 1 Billion Euros Under Way, but Power Is the Bottleneck", "publisher": "iefimerida", "date": "2026-11-16", "url": "https://www.iefimerida.gr/english/greeces-data-center-boom-1-billion-euros-under-way-power-bottleneck"},
+    {"title": "Government Adopts Electricity Compensation Programme for Non-Household Customers", "publisher": "BTA", "date": "2026-09-17", "url": "https://www.bta.bg/en/news/1206422-government-adopts-electricity-compensation-programme-for-non-household-customers"},
+    {"title": "Green Tank: Greek gas exports nearly triple in 10 months of 2026", "publisher": "To Vima", "date": "2026-11-09", "url": "https://www.tovima.com/society/green-tank-greek-gas-exports-nearly-triple-in-10-months-of-2026/"},
+    {"title": "Proposal amending Regulation (EU) 2019/943 (future-proofing electricity bills), Presidency text REV 5, 16449/26", "publisher": "Council of the EU", "date": "2026-11-30", "url": "https://data.consilium.europa.eu/doc/document/ST-16449-2026-INIT/en/pdf"},
+    {"title": "Day-ahead total load forecast, GR and BG (via Spotrank; weather-adjusted fit by this agent)", "publisher": "ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "https://transparency.entsoe.eu/"}
+  ]
+}

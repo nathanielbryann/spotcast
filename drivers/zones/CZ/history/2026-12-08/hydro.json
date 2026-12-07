@@ -1,0 +1,150 @@
+{
+ "agent": "hydro",
+ "title": "Hydro",
+ "as_of": "2026-12-08",
+ "zone": "CZ",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "rl_low": -0.15,
+   "rl_base": 0.0,
+   "rl_high": 0.2
+  },
+  "2027-Q1": {
+   "rl_low": 0.0,
+   "rl_base": 0.35,
+   "rl_high": 0.7
+  },
+  "2027-Q2": {
+   "rl_low": -0.2,
+   "rl_base": 0.2,
+   "rl_high": 0.6
+  },
+  "2027-Q3": {
+   "rl_low": -0.3,
+   "rl_base": 0.1,
+   "rl_high": 0.5
+  },
+  "2027-Q4": {
+   "rl_low": -0.3,
+   "rl_base": 0.0,
+   "rl_high": 0.35
+  },
+  "2028-Q1": {
+   "rl_low": -0.35,
+   "rl_base": 0.0,
+   "rl_high": 0.45
+  },
+  "2028-Q2": {
+   "rl_low": -0.4,
+   "rl_base": 0.0,
+   "rl_high": 0.45
+  },
+  "2028-Q3": {
+   "rl_low": -0.4,
+   "rl_base": 0.0,
+   "rl_high": 0.45
+  },
+  "2028-Q4": {
+   "rl_low": -0.3,
+   "rl_base": 0.0,
+   "rl_high": 0.35
+  }
+ },
+ "rating": 2.6,
+ "rating_reason": "Regional hydro runs 0.3-0.5 GW below normal after the 2026 drought; small price effect in a big region.",
+ "summary": "The 2026 drought left German and Czech rivers and the Vltava reservoirs near record lows. With slow groundwater recovery, regional hydro likely stays about 0.35 GW below normal in Q1 2027, adding roughly 1.5 EUR/MWh.",
+ "changes": "First view.",
+ "direction": "up",
+ "skew": "up",
+ "confidence": "medium",
+ "headline": "Central Europe's 2026 drought keeps Rhine, Danube and Vltava flows near record lows; CZ+DE hydro about 0.35 GW short into Q1 2027.",
+ "base_reason": "Hydro is persistent: in 2021-26 regional Q1 hydro ended within -0.17/+0.32 GW of the preceding Q4. Q4 2026 is running at 2.44 GW (lowest Q4 of 2021-26) against a Q1 normal of 3.15 GW, which the wet 2024 inflates. Even with a normal winter, Q1 2027 points to about 2.8 GW, so base is +0.35 GW. Q2 is +0.2 (after a similar dry winter, Q2 2026 was 0.21 GW below normal) and Q3 +0.1, fading to 0 from Q4 2027. December base stays 0 because the nowcast already carries the last two weeks' hydro.",
+ "key_points": [
+  "Regional hydro (CZ+DE-LU, ENTSO-E) averaged 2.38 GW in Oct and 2.42 GW in Nov 2026, the lowest November of 2021-26 and 0.35-0.45 GW below 2025. Dec 1-7 was 2.79 GW against 3.23-3.60 GW in the same week of 2023-25 (Spotcast context pack / ENTSO-E via Spotrank).",
+  "The Rhine at Kaub read 89 cm on 7 Dec 2026 and was falling, only 12 cm above the equivalent low-water mark (GlW 77 cm). Maxau (371 vs GlW 372) and Koeln (153 vs GlW 139) were at or near low-water marks too (ELWIS/GDWS, 7 Dec 2026).",
+  "Verbund's hydro coefficient for Q1-3 2026 was 0.61, against 0.79 a year earlier and 1.0 in a normal year: a historically weak run-of-river year on the Danube and Inn, including the Bavarian border plants (Verbund IR, Nov 2026).",
+  "Copernicus reports October 2026 river flows exceptionally low across Germany and Czechia, with Czech flows the lowest since at least 1992 and the Danube at Bratislava at its lowest daily discharge since 1900. EDO has southwestern Germany and the middle Danube basin on Alert (C3S, Nov 2026; JRC EDO, 28 Oct 2026).",
+  "Czech precipitation for Jan-Sep 2026 was 395 mm, 73% of normal and the third driest since 1961 (CHMU, 2 Oct). Orlik was at a historic minimum on 19 Nov and Slapy reserve water was released for the first time in 60 years; Lipno was 50.7% full on 30 Sep (Povodi Vltavy via CTK).",
+  "German autumn 2026 rain was about 181 l/m2, 5% below the 1991-2020 normal, which is too little to rebuild groundwater after the summer's record-low rivers (DWD preliminary, via wetterdienst.de, 3 Dec 2026). Early-December snow was average in the Bavarian Alps and below average on the Austrian main ridge (DAV, 3 Dec 2026)."
+ ],
+ "risks_up": [
+  "A dry, cold January-February that locks precipitation in snow and keeps baseflow low. A Q1 like 2022 (Q4-to-Q1 flat at about 2.5 GW) would mean +0.6 GW RL.",
+  "Czech operators hold back Vltava cascade water to refill Orlik/Lipno and protect South Bohemian drinking water, cutting Czech output further.",
+  "A thin Alpine snowpack by March means a weak spring melt on the Inn, Lech, Isar and Upper Rhine in Q2 2027, a repeat of Verbund's 0.6-0.8 coefficients."
+ ],
+ "risks_down": [
+  "A wet, mild Atlantic winter with rain-on-snow events, as in Dec 2023 to Q1 2024 (regional Q1 hydro 3.60 GW), would close the gap within weeks.",
+  "A well above normal Alpine snowpack by March would lift Q2-Q3 2027 run-of-river towards the wet 2024 level (Q2 3.78 GW).",
+  "Low groundwater can still produce fast surface runoff from heavy rain events, though this is short-lived."
+ ],
+ "watch": [
+  "CZ+DE hydro (ENTSO-E) January 2027 average: below 2.7 GW lifts the Q1 base to +0.5; above 3.1 GW cuts it to 0.",
+  "Rhine at Kaub (ELWIS): still below about 120 cm through mid-January confirms the deficit; repeated winter highs above mean water would cut Q1-Q2.",
+  "Alpine snow water equivalent (SLF/GeoSphere/LfU Bayern) on 1 March 2027: below about 70% of normal lifts the Q2 base to +0.4; above 120% cuts it to 0.",
+  "Verbund FY2026 hydro coefficient (March 2027) and Povodi Vltavy storage at Orlik/Lipno by end-February: storage still near minimum keeps the Czech part of the deficit."
+ ],
+ "sources": [
+  {
+   "title": "Wasserstaende Rheingebiet (Kaub, Maxau, Koeln, Ruhrort, Basel)",
+   "publisher": "GDWS / ELWIS",
+   "date": "2026-12-07",
+   "url": "https://www.elwis.de/DE/dynamisch/Wasserstaende/SetDaysListe:1:all:RHEINGEBIET"
+  },
+  {
+   "title": "Latest financial results Q1-3/2026 (hydro coefficient 0.61 vs 0.79)",
+   "publisher": "VERBUND AG",
+   "date": "2026-11-05",
+   "url": "https://www.verbund.com/en/group/investor-relations/latest-financial-results-and-5-year-comparison/latest-financial-results"
+  },
+  {
+   "title": "Precipitation, relative humidity, soil moisture and river flow - October 2026 (published November 2026; exact day not shown)",
+   "publisher": "Copernicus Climate Change Service (C3S)",
+   "date": "2026-11-01",
+   "url": "https://climate.copernicus.eu/precipitation-relative-humidity-soil-moisture-and-river-flow-october-2026"
+  },
+  {
+   "title": "Current drought situation in Europe (mid-October 2026 analysis)",
+   "publisher": "JRC European Drought Observatory",
+   "date": "2026-10-28",
+   "url": "https://joint-research-centre.ec.europa.eu/european-and-global-drought-observatories/current-drought-situation-europe_en"
+  },
+  {
+   "title": "CHMU: Letosni rok je zatim treti nejsussi od roku 1961 (news; cites CHMU)",
+   "publisher": "CTK / Ceske noviny",
+   "date": "2026-10-02",
+   "url": "https://www.ceskenoviny.cz/zpravy/chmu-letosni-rok-je-zatim-treti-nejsussi-od-roku-1961/2882320"
+  },
+  {
+   "title": "Srazky zastavily pokles rimovske prehrady (Orlik at historic minimum, Slapy releases; news, cites Povodi Vltavy)",
+   "publisher": "CTK / Ceske noviny",
+   "date": "2026-11-19",
+   "url": "https://www.ceskenoviny.cz/zpravy/2903972"
+  },
+  {
+   "title": "V Lipenske prehrade chybi vice nez 124 milionu m3 vody (news, cites Povodi Vltavy)",
+   "publisher": "CTK / Ceske noviny",
+   "date": "2026-09-30",
+   "url": "https://www.ceskenoviny.cz/zpravy/v-lipenske-prehrade-chybi-vice-nez-124-milionu-krychlovych-metru-vody/2881117"
+  },
+  {
+   "title": "Deutschlandwetter im Herbst 2026 (DWD preliminary figures)",
+   "publisher": "wetterdienst.de (citing DWD)",
+   "date": "2026-12-03",
+   "url": "https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/6773/deutschlandwetter-im-herbst-2026"
+  },
+  {
+   "title": "Bergbericht 4. bis 6. Dezember 2026 (Alpine snow conditions)",
+   "publisher": "Deutscher Alpenverein",
+   "date": "2026-12-03",
+   "url": "https://www.alpenverein.de/artikel/bergbericht-4-bis-6-dezember-2026_2dbc034c-f054-4adf-a448-a56d83f6b945"
+  },
+  {
+   "title": "Actual generation per production type, hydro run-of-river and reservoir, CZ and DE-LU (via Spotrank; Spotcast CZ context pack)",
+   "publisher": "ENTSO-E Transparency Platform",
+   "date": "2026-12-08",
+   "url": "https://transparency.entsoe.eu/"
+  }
+ ]
+}

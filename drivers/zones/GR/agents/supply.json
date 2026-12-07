@@ -1,0 +1,60 @@
+{
+  "agent": "supply",
+  "title": "Nuclear & supply",
+  "as_of": "2026-12-08",
+  "zone": "GR",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -0.1, "rl_base": 0.0, "rl_high": 0.3, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0},
+    "2027-Q1": {"rl_low": -0.1, "rl_base": 0.0, "rl_high": 0.3, "adder_low": 0.0, "adder_base": 1.0, "adder_high": 3.0},
+    "2027-Q2": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.35, "adder_low": -0.5, "adder_base": 1.0, "adder_high": 2.5},
+    "2027-Q3": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.3, "adder_low": -0.5, "adder_base": 1.5, "adder_high": 3.0},
+    "2027-Q4": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.35, "adder_low": -0.5, "adder_base": 2.0, "adder_high": 4.0},
+    "2028-Q1": {"rl_low": -0.1, "rl_base": 0.0, "rl_high": 0.3, "adder_low": -0.5, "adder_base": 2.0, "adder_high": 4.0},
+    "2028-Q2": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.35, "adder_low": -0.5, "adder_base": 1.0, "adder_high": 2.5},
+    "2028-Q3": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.3, "adder_low": -0.5, "adder_base": 1.0, "adder_high": 2.5},
+    "2028-Q4": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.35, "adder_low": -0.5, "adder_base": 1.5, "adder_high": 3.5}
+  },
+  "rating": 2.8,
+  "rating_reason": "Kozloduy on its normal outage calendar; Greece's last lignite unit exits from 2027, a small upward push.",
+  "summary": "Kozloduy is back at about 1.94 GW after Unit 6's autumn refuelling and should keep its usual May and October outages. Greece's last lignite unit, Ptolemaida 5, leaves the market from 2027, adding about 1-2 €/MWh.",
+  "changes": "First view.",
+  "direction": "up",
+  "skew": "up",
+  "confidence": "medium",
+  "headline": "Kozloduy is on its normal calendar; Greece's last lignite unit exits from 2027, a small upward push of about 1-2 €/MWh.",
+  "base_reason": "RL base is 0. The region's only nuclear plant, Kozloduy 5-6 in Bulgaria, has kept the same calendar in 2024, 2025 and 2026: Unit 5 in May-June and Unit 6 in October-November. Its 2027-28 outages should therefore match the model's 2024-26 normal. The adder covers the fossil merit order, which is not an RL quantity. Greek lignite averaged about 0.32 GW in 2026 (0.45-0.5 GW in winter), and that falls to near zero once Ptolemaida 5 goes to reserve and then to gas conversion. Fully RL-equivalent, that would be +6 to +9 €/MWh. I take only about 25-30%, because Bulgarian lignite with spare room, imports and the Greek CCGT fleet absorb most of it. The Q1-27 adder is half weight because IPTO wants the unit kept until March 2027, and in a gas crisis it may keep running.",
+  "key_points": [
+    "Kozloduy 6 went into annual maintenance and refuelling on 8 Oct 2026, with return expected at the end of November (Agerpres, 8 Oct). ENTSO-E shows Bulgarian nuclear at 1.10 GW in Oct, 1.38 GW in Nov and 1.94 GW on 1-8 Dec 2026, so both ~1,000 MW units are back (Spotrank data).",
+    "Kozloduy 5 was offline from 9 May to 15 Jun 2026 (about 37 days) for its third Westinghouse fuel load (BTA, 15 Jun). Bulgarian nuclear was 1.14/1.07/1.16 GW in May 2024/25/26 and 1.23/0.99/1.38 GW in November, the same calendar each year, which supports base 0 (ENTSO-E via Spotrank).",
+    "Unplanned risk: Unit 6 was shut on 3 Mar 2026 for turbine-side repairs on its moisture separator reheaters (BTA, 3 Mar). Unit 5 output depends on Danube water levels (Agerpres, 8 Oct). Both are behind the +0.3 GW high case, which is about one unit for a month per quarter (+6-7 €/MWh).",
+    "Greek lignite: Agios Dimitrios (about 1.6 GW, five units) closed on 15 May 2026. Ptolemaida 5 (660 MW) is the last unit. PPC planned to close it by end-2026, IPTO asked to keep it in reserve until March 2027, and gas conversion is planned (Balkan Green Energy News, 15 May 2026). ENTSO-E shows Greek lignite at 0.32 GW in Dec 2026.",
+    "Bulgarian lignite is running harder at high TTF: 1.44/1.67/1.92 GW in Oct/Nov/Dec 2026, against 0.99/1.21/1.39 GW a year earlier (ENTSO-E via Spotrank). This spare lignite is why I apply only a fraction of the Greek lignite loss. I found no Maritsa East closure in the horizon, but did not verify that against ESO or the ministry.",
+    "Price check: Q1-27 base +1.0 €/MWh, with RL -0.1/+0.3 GW x 24.95 = -2.5/+7.5 €/MWh. Cal-27 adder averages +1.4 €/MWh, with a combined range of about -2.4 to +8.4 €/MWh (my calculation from the context-pack €/MWh per GW)."
+  ],
+  "risks_up": [
+    "An unplanned Kozloduy outage, or a refuelling overrun as in summer 2025 (Bulgarian nuclear 1.52/1.46 GW in Jun/Jul 2025). One unit for a month is about +0.33 GW of quarterly RL, or +6-8 €/MWh.",
+    "Low Danube water in a hot, dry summer forces Kozloduy derating in Q3.",
+    "Ptolemaida 5 leaves on 1 Jan 2027 with no reserve, or Bulgarian coal units (Maritsa East) face outages or policy-driven cuts."
+  ],
+  "risks_down": [
+    "Greece keeps Ptolemaida 5 generating through 2027 because of the gas crisis (PPC said it would do so only if Greek gas imports were hit).",
+    "New efficient Greek CCGT capacity (e.g. the 840 MW Alexandroupolis plant, commissioning date not verified) flattens the gas stack and offsets the lignite exit.",
+    "Kozloduy refuelling outages are shorter than the 2024-26 average (the 2026 Unit 5 outage was about 37 days)."
+  ],
+  "watch": [
+    "Kozloduy 5's 2027 outage start and length (BTA/NPP Kozloduy): over 50 days, or any unplanned outage over 2 weeks, means raising that quarter's rl_base to +0.2 GW.",
+    "PPC/IPTO decision on Ptolemaida 5 after March 2027: if it keeps generating, set the adders to 0.",
+    "Greek lignite output on ENTSO-E: if it stays above 0.2 GW in Q2-27, my adder is too high.",
+    "Danube level at Kozloduy and summer Unit 5 derating notices (REMIT/UMM)."
+  ],
+  "sources": [
+    {"title": "Kozloduy NPP Unit 6 shutdown for annual maintenance and refuelling (news)", "publisher": "Agerpres", "date": "2026-10-08", "url": "https://agerpres.ro/english/2026/10/08/x--1601228"},
+    {"title": "Kozloduy NPP Unit 5 Annual Maintenance Completed", "publisher": "BTA", "date": "2026-06-15", "url": "https://www.bta.bg/en/news/bulgaria/1147646-kozloduy-npp-unit-5-annual-maintenance-completed"},
+    {"title": "Kozloduy NPP Unit 6 Shut Down for Turbine Equipment Replacement", "publisher": "BTA", "date": "2026-03-03", "url": "https://www.bta.bg/en/news/1075721-kozloduy-npp-unit-6-shut-down-for-turbine-equipment-replacement"},
+    {"title": "Emblematic Ag. Dimitrios lignite plant shuts down today in Greece (news; no PPC primary release found)", "publisher": "Balkan Green Energy News", "date": "2026-05-15", "url": "https://balkangreenenergynews.com/ag-dimitrios-shutdown-today-leaves-greece-with-last-coal-plant/"},
+    {"title": "Poslednja grčka termoelektrana na ugalj radiće najdalje do marta (news)", "publisher": "Balkan Green Energy News", "date": "2026-05-15", "url": "https://balkangreenenergynews.com/rs/poslednja-grcka-termoelektrana-na-ugalj-radice-najdalje-do-marta/"},
+    {"title": "ENTSO-E actual generation per type (BG nuclear and lignite, GR lignite), via Spotrank data", "publisher": "ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "https://transparency.entsoe.eu/"}
+  ]
+}

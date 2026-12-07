@@ -1,0 +1,50 @@
+{
+  "agent": "market",
+  "title": "Market & positioning",
+  "as_of": "2026-12-08",
+  "zone": "GR",
+  "kind": "context",
+  "unit": "GW",
+  "rating": 3.7,
+  "rating_reason": "Curve fell 9% with gas, sits 15 €/MWh below the model and prices Greece at Germany's level.",
+  "summary": "Greek forwards sit 15-16 €/MWh below the model for Q1-27 and Cal-27, mostly the user's above-forward gas plus panel adders. The thin GR curve is marked at Germany's level; its 2028 quarters contradict Cal-28.",
+  "changes": "First view.",
+  "direction": "flat",
+  "skew": "down",
+  "confidence": "low",
+  "headline": "Greek forwards sit 15 €/MWh below the model for 2027 and are marked at Germany's price; trust Cal-27, not the 2028 quarters.",
+  "base_reason": "Context only: no periods and no effect on the base. At EEX TTF/EUA and without panel views the model lands within 2-4 €/MWh of the GR forward for Q1-27, Cal-27 and Cal-28, so the gap is the user's gas file and the panel's own views, not a market signal the model misses. The thin, Germany-marked GR curve gives no independent reason to move the base.",
+  "key_points": [
+    "2026 (Dec): model - forward = -8.0 (242.0 vs 250.0, EEX 7 Dec). GR averaged 270.9 and Bulgaria 361.6 on 1-8 Dec (ENTSO-E); the forward implies about 243 for 9-31 Dec against the model's 222 plus the +10 adder, so the market prices more SEE tightness than the model. The GR Dec contract is 42 above DE Dec (207.7).",
+    "2027: model - forward = +14.6 (153.1 vs 138.5; Q1-27 +16.0, 196.3 vs 180.4). The user's TTF above EEX (Cal-27 65.3 vs 60.9, Q1 82.0 vs 73.4) is worth +8.6 (+17.4 in Q1); panel views add +4.1 (supply and stats adders, demand RL); the model at forward fuels is within 2 of the GR forward (Cal-27 140.4 vs 138.5). My repricing of the model at forward fuels.",
+    "2028: model - forward = +22.8 against Cal-28 103.25, of which +18.8 is the user's TTF (50.5 vs 38.3 on EEX). The GR 2028 quarters (149.83/93.30/103.59) and Cal-28 cannot both hold: together they imply Q4-28 = 66.7, 38 below DE Q4-28 (104.6). Pricing Q4 at DE plus the Q1-Q3 GR-DE spread gives a Cal-28 strip near 116.3, so the gap is about +10 on quarters and +23 on Cal-28; the model's Q4-28 gap of +81 is an artefact.",
+    "Liquidity: EEX Greek futures traded 2.8 TWh in Oct-26 (+61% y/y) against 684.6 TWh German, and 9.4 TWh in H1-26. Since 23 Oct, GR Cal-27 traded in 19 of 32 sessions (open interest 501 MW) and Q1-27 in 14 (161 MW); Q2-Q4-27 traded in 1-2 sessions, the 2028 quarters in none (OI 0) and Cal-28 in 11 (51 MW).",
+    "The GR curve is marked off Germany: GR Cal-28 settled within 2.3 €/MWh of DE Cal-28 in all 32 sessions (daily-change correlation 0.94), GR Cal-27 within -4.1/+5.6 of DE. Realised GR-DE was +22.3 in 2024, +14.4 in 2025 and -5.0 in 2026 (ENTSO-E); the forward (Cal-27 -0.8, Q3-27 -1.7) assumes 2026 repeats. Weight: Cal-27 medium, Jan and Q1-27 medium-low, other 2027 quarters low, all 2028 contracts very low.",
+    "Sentiment: GR Q1-27 fell 9.0% and Cal-27 8.7% since 23 Oct (198.3 to 180.4; 151.7 to 138.5), tracking EEX TTF Cal-27 (-20%); on 7 Dec alone GR Q1-27 fell 9.9 as TTF Q1 lost 5.5. The day-to-day beta to TTF is about 1.8 for Q1-27 and 1.4 for Cal-27."
+  ],
+  "risks_up": [
+    "The summer premium returns: realised GR-DE averaged +21 in Q3 over 2024-26, yet Q3-27 trades 1.7 below Germany; a hot, dry summer reprices it.",
+    "A renewed gas shock lifts the GR curve with Germany (beta about 1.4-1.8 to TTF) and the continued SEE tightness seen in December (Bulgaria 361.6 on 1-8 Dec) feeds into Jan and Q1-27.",
+    "If EEX re-marks Cal-28 up towards the quarters (strip about 116), the 2028 benchmark rises by about 13."
+  ],
+  "risks_down": [
+    "Greece keeps clearing below Germany as in 2026 (-5.0 on average, -60 on 1-8 Dec): GR forwards at Germany's level would then drift lower.",
+    "Gas normalisation toward the 2028 TTF curve (38.3) widens the model's gas-led premium over the forward.",
+    "If the 2028 quarters are re-marked down to Cal-28's level (DE +1), the Q1-Q3 2028 benchmarks fall by 10-18."
+  ],
+  "watch": [
+    "EEX TTF Q1-27 (73.4 on 7 Dec): below 70 keeps the user's 82 more than 12 above the market; above 80 closes most of the Q1 gas gap.",
+    "GR-DE Jan-27 and Q1-27 forward spreads (+9.0 and +3.3): a move below 0 means the market prices a Greek discount; above +15 means SEE scarcity is being priced.",
+    "First trades in any GR 2028 quarter, or a re-mark that makes the quarters and Cal-28 consistent (implied Q4-28 above 95): until then treat the 66.7 Q4-28 benchmark as an artefact.",
+    "EEX Greek monthly volume (2.8 TWh in Oct-26) and GR Cal-27 open interest (501 MW): below 1.5 TWh or 400 MW means giving the curve even less weight."
+  ],
+  "sources": [
+    {"title": "EEX Greek and German Power Base futures settlements, 23 Oct to 7 Dec 2026 (Spotcast archive data/forwards/settlements_2026.csv)", "publisher": "EEX", "date": "2026-12-07", "url": "https://www.eex.com/en/market-data/power/futures"},
+    {"title": "EEX TTF natural gas and EUA futures settlements (Spotcast archive)", "publisher": "EEX", "date": "2026-12-07", "url": "https://www.eex.com/en/market-data/natural-gas/futures"},
+    {"title": "EEX Group monthly volumes, October 2026", "publisher": "EEX Group", "date": "2026-11-06", "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/261106_EEX_Group_Volumes_Oct_2026.pdf"},
+    {"title": "EEX Group half-year 2026 volume report", "publisher": "EEX Group", "date": "2026-07-09", "url": "https://www.eex-group.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/20260709_EEX_Group_HY_2026_Volume_Report.pdf"},
+    {"title": "Day-ahead prices GR, BG and DE-LU, Dec 1-8 and 2024-2026 monthly (via Spotcast history_monthly.csv)", "publisher": "ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "https://transparency.entsoe.eu/"},
+    {"title": "Spotcast GR model output (base, forward, fuels per month; repriced at EEX TTF/EUA in my scratch run)", "publisher": "Spotcast", "date": "2026-12-08", "url": "file:///home/claude/spotcast/forecast/zones/GR/latest.json"},
+    {"title": "European winter power prices: has the market priced in too much risk? (analyst view, no primary source)", "publisher": "Kpler", "date": "2026-10-29", "url": "https://www.kpler.com/blog/european-winter-power-prices-has-the-market-priced-in-too-much-risk"}
+  ]
+}

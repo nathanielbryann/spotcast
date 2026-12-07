@@ -1,0 +1,183 @@
+{
+ "agent": "supply",
+ "title": "Nuclear & supply",
+ "as_of": "2026-12-08",
+ "zone": "CZ",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "rl_low": -0.4,
+   "rl_base": -0.1,
+   "rl_high": 0.4,
+   "adder_low": 0.0,
+   "adder_base": 0.0,
+   "adder_high": 0.0
+  },
+  "2027-Q1": {
+   "rl_low": -0.5,
+   "rl_base": -0.2,
+   "rl_high": 0.3,
+   "adder_low": 0.0,
+   "adder_base": 0.0,
+   "adder_high": 0.5
+  },
+  "2027-Q2": {
+   "rl_low": -0.6,
+   "rl_base": -0.3,
+   "rl_high": 0.2,
+   "adder_low": 0.0,
+   "adder_base": 0.5,
+   "adder_high": 1.5
+  },
+  "2027-Q3": {
+   "rl_low": -0.2,
+   "rl_base": 0.3,
+   "rl_high": 0.8,
+   "adder_low": 0.0,
+   "adder_base": 0.5,
+   "adder_high": 1.5
+  },
+  "2027-Q4": {
+   "rl_low": -0.5,
+   "rl_base": -0.2,
+   "rl_high": 0.4,
+   "adder_low": 0.0,
+   "adder_base": 1.5,
+   "adder_high": 3.0
+  },
+  "2028-Q1": {
+   "rl_low": -0.5,
+   "rl_base": -0.2,
+   "rl_high": 0.4,
+   "adder_low": 0.0,
+   "adder_base": 1.5,
+   "adder_high": 3.0
+  },
+  "2028-Q2": {
+   "rl_low": -0.3,
+   "rl_base": 0.2,
+   "rl_high": 0.7,
+   "adder_low": 0.0,
+   "adder_base": 0.5,
+   "adder_high": 1.5
+  },
+  "2028-Q3": {
+   "rl_low": -0.4,
+   "rl_base": -0.1,
+   "rl_high": 0.4,
+   "adder_low": 0.0,
+   "adder_base": 0.5,
+   "adder_high": 1.5
+  },
+  "2028-Q4": {
+   "rl_low": -0.6,
+   "rl_base": -0.3,
+   "rl_high": 0.4,
+   "adder_low": 0.0,
+   "adder_base": 1.0,
+   "adder_high": 2.5
+  }
+ },
+ "rating": 3.0,
+ "rating_reason": "Fewer Temelín outages in 2027 roughly offset Sev.en's 1.8 GW lignite exit after March 2027.",
+ "summary": "Temelín's move to 16-month runs leaves one outage in 2027, against about 1.7 a year in 2024-26, while Sev.en's 1.8 GW of lignite may close after March 2027. The net effect on CZ is about +0.2 €/MWh in 2027.",
+ "changes": "First view.",
+ "direction": "flat",
+ "skew": "up",
+ "confidence": "medium",
+ "headline": "Fewer Temelín outages in 2027 offset Sev.en's lignite exit after March: CZ supply is about neutral, with slight upside risk.",
+ "base_reason": "RL base follows the Temelín outage calendar. Unit 1 runs from about mid-December 2026 for 16 months, so its next outage is around Apr-Jun 2028. Unit 2 runs 16 months from April 2026, so its next outage is around Aug-Oct 2027. My 2024-26 averages put Temelín outages at about 0.19/0.39/0.17/0.45 GW in Q1/Q2/Q3/Q4, which gives -0.2 to -0.3 GW in quarters with no outage and +0.2/+0.3 GW in the outage quarters (Q3-27, Q2-28), trimmed for timing uncertainty. Dukovany stays at normal. The adder from Q2-27 covers Sev.en's 1.82 GW lignite exit (Počerady and Chvaletice), which is not an RL quantity. I count about 0.6 GW (summer) to 1.1 GW (winter) of lost lignite output, priced at about half the model's €/MWh per GW, because German lignite, coal and imports partly replace it. December: forecast days hold Czech nuclear at the last two weeks, with Temelín 1 offline. A mid-December restart would make that about 0.1-0.2 GW too tight.",
+ "key_points": [
+  "Temelín 1 has been in a planned refuelling outage since 16 Oct 2026, planned at about two months (ČEZ via Kurzy.cz, 16 Oct). It was still at 0% on 4 Nov (ČEZ JE Temelín 210/2026). ENTSO-E shows Czech nuclear at 2.90 GW for 1-8 Dec, against 3.64-3.65 GW in Dec 2024/25 (Spotrank data).",
+  "Unit 1 is moving to an 18-month campaign of 16 months' operation plus about two months' outage, and unit 2 already runs on it. Unit 2 came back about 10 Apr 2026 for 16 months, so its next outage is around Aug 2027 (ČEZ, 13 Apr 2026). That makes one Temelín outage in 2027 and one in 2028, against about 5 in 2024-26 (my reading of ČEZ releases and ENTSO-E monthly nuclear output).",
+  "All four Dukovany units were at 100% (512-517 MWe each) on 16 Nov 2026 (ČEZ). Dukovany has run 16-month campaigns since 2024, so I keep it at the 2024-26 normal.",
+  "Sev.en's Počerady (1,000 MW lignite) and Chvaletice (820 MW) will run at least until 31 Mar 2027, possibly longer. On 20 Oct 2026 ČEPS revised its view to say Chvaletice is no longer needed for grid security, and ERÚ expects no must-run order (Seznam Zprávy and ČTK, 20 Oct 2026). Czech lignite ran at 4.25 GW in Dec 2026 (ENTSO-E via Spotrank).",
+  "Germany: the 2029 coal-exit target capacity is already clearly undershot, and no new statutory coal ban was needed in 2026 (BNetzA, 1 Sep 2026). The TSOs need 7,407 MW of Netzreserve plants for Apr 2026-Mar 2027 (ZfK, 1 Sep 2026). A draft standby law for coal and oil plants in a gas shortage would run to 31 Mar 2028 (cleanthinking/Handelsblatt, 12 Nov 2026).",
+  "Price check: Q1-27 -0.2 GW x 4.26 = -0.9 €/MWh. Cal-27 RL is about -0.4 €/MWh and the adder about +0.6 €/MWh, so the net is about +0.2 €/MWh. The range is about -1.4 to +2.6 €/MWh (my calculation from the context-pack €/MWh per GW)."
+ ],
+ "risks_up": [
+  "Temelín 1 restart slips into January, or an unplanned trip during cold spells. Each Temelín unit is about 1.0 GW, about +4 €/MWh in Q1.",
+  "Temelín 2's 2027 outage runs long (new 16-month campaign, more scope) or moves into Q4-27, where €/MWh per GW is higher.",
+  "Sev.en closes both plants on 1 Apr 2027 and German lignite or hard-coal units leave on schedule at end-2027 with no reserve return."
+ ],
+ "risks_down": [
+  "Sev.en keeps Počerady and Chvaletice running beyond March 2027 because winter clean dark spreads stay high with TTF near 60-80 €/MWh.",
+  "Germany passes the standby law and lets Netzreserve coal back into the market in a gas emergency, displacing gas plants.",
+  "Shorter Dukovany outages (16-month campaigns, about one month each) than in 2024-26, which included two-month outages such as unit 1 in Dec 2025-Feb 2026."
+ ],
+ "watch": [
+  "Temelín 1 grid reconnection: if not back by 31 Dec 2026, raise Q1-27 rl_base to +0.2 GW.",
+  "ČEZ announcement of Temelín 2's 2027 outage start: a start before July or after September moves the +0.3 GW from Q3-27 to Q2 or Q4.",
+  "Sev.en/ERÚ decision on Počerady and Chvaletice beyond 31 Mar 2027: if they run through 2027, set Q2-Q4 adders to 0.",
+  "German standby law (Ersatzkraftwerke) adopted with market return allowed: if so, cut Q1-28 adder base to 0 and widen the low side."
+ ],
+ "sources": [
+  {
+   "title": "Temelín čeká plánovaná odstávka prvního bloku. Energetici mají v plánu 70 investičních akcí",
+   "publisher": "ČEZ (via Kurzy.cz)",
+   "date": "2026-10-16",
+   "url": "https://zpravy.kurzy.cz/878521-temelin-ceka-planovana-odstavka-prvniho-bloku-energetici-maji-v-planu-70-investicnich-akci/"
+  },
+  {
+   "title": "Informace z JE Temelín 210/2026",
+   "publisher": "ČEZ",
+   "date": "2026-11-04",
+   "url": "https://www.cez.cz/cs/pro-media/aktuality-z-jadernych-elektraren/informace-z-je-temelin-210-2026-241464"
+  },
+  {
+   "title": "Druhý temelínský blok opět vyrábí elektřinu. V provozu bude šestnáct měsíců, o šest déle než před třemi roky",
+   "publisher": "ČEZ",
+   "date": "2026-04-13",
+   "url": "https://www.cez.cz/cs/pro-media/tiskove-zpravy/druhy-temelinsky-blok-opet-vyrabi-elektrinu.-v-provozu-bude-sestnact-mesicu-o-sest-dele-nez-pred-tremi-roky-233399"
+  },
+  {
+   "title": "Informace z JE Dukovany 16. 11. 2026",
+   "publisher": "ČEZ",
+   "date": "2026-11-16",
+   "url": "https://www.cez.cz/cs/pro-media/aktuality-z-jadernych-elektraren/informace-z-je-dukovany-16-11-2026-242340"
+  },
+  {
+   "title": "Informace z JE Dukovany 3. 11. 2026",
+   "publisher": "ČEZ",
+   "date": "2026-11-03",
+   "url": "https://www.cez.cz/cs/pro-media/aktuality-z-jadernych-elektraren/informace-z-je-dukovany-3-11-2026-241333"
+  },
+  {
+   "title": "ČEPS: uzavření Chvaletic a Počerad neohrozí přenosovou soustavu (news; ČEPS analysis itself not found online)",
+   "publisher": "ČTK / České noviny",
+   "date": "2026-10-20",
+   "url": "https://www.ceskenoviny.cz/zpravy/2890397"
+  },
+  {
+   "title": "Stát otočil a řekl, že Tykačovy uhelné elektrárny nepotřebuje (news)",
+   "publisher": "Seznam Zprávy",
+   "date": "2026-10-20",
+   "url": "https://www.seznamzpravy.cz/clanek/ekonomika-finance-stat-otocil-a-rekl-ze-tykacovy-uhelne-elektrarny-nepotrebuje-318337"
+  },
+  {
+   "title": "Kohleausstieg: Erneut kein Kohleverfeuerungsverbot erforderlich",
+   "publisher": "Bundesnetzagentur",
+   "date": "2026-09-01",
+   "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260901_Kohle.html"
+  },
+  {
+   "title": "Kohlekraftwerke aus der Netzreserve: Ministerium prüft Einsatz am Strommarkt (news)",
+   "publisher": "ZfK",
+   "date": "2026-09-01",
+   "url": "https://www.zfk.de/politik/deutschland/kohlekraftwerke-netzreserve-strompreis"
+  },
+  {
+   "title": "Kohle und Öl sollen in Gasmangellage wieder Strom liefern (news, citing Handelsblatt 11 Nov)",
+   "publisher": "cleanthinking.de",
+   "date": "2026-11-12",
+   "url": "https://www.cleanthinking.de/?p=1075908"
+  },
+  {
+   "title": "ENTSO-E actual generation per type (CZ nuclear, lignite), via Spotrank data",
+   "publisher": "ENTSO-E Transparency Platform",
+   "date": "2026-12-08",
+   "url": "https://transparency.entsoe.eu/"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "agent": "flows",
+ "title": "Cross-border flows",
+ "as_of": "2026-12-08",
+ "zone": "CZ",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "rl_low": -0.5,
+   "rl_base": 0.7,
+   "rl_high": 2.2
+  },
+  "2027-Q1": {
+   "rl_low": -0.3,
+   "rl_base": 1.0,
+   "rl_high": 2.8
+  },
+  "2027-Q2": {
+   "rl_low": -0.4,
+   "rl_base": 0.6,
+   "rl_high": 1.7
+  },
+  "2027-Q3": {
+   "rl_low": -0.3,
+   "rl_base": 0.8,
+   "rl_high": 2.0
+  },
+  "2027-Q4": {
+   "rl_low": -0.4,
+   "rl_base": 0.7,
+   "rl_high": 2.0
+  },
+  "2028-Q1": {
+   "rl_low": -0.7,
+   "rl_base": 0.4,
+   "rl_high": 1.9
+  },
+  "2028-Q2": {
+   "rl_low": -0.7,
+   "rl_base": 0.3,
+   "rl_high": 1.3
+  },
+  "2028-Q3": {
+   "rl_low": -0.6,
+   "rl_base": 0.3,
+   "rl_high": 1.4
+  },
+  "2028-Q4": {
+   "rl_low": -0.7,
+   "rl_base": 0.3,
+   "rl_high": 1.6
+  }
+ },
+ "rating": 2.6,
+ "rating_reason": "The region now exports at the margin, and weak Nordic, French and Alpine supply keeps imports below normal.",
+ "summary": "Germany's net imports fell from 22-28 TWh a year to about zero in Jan-Sep 2026 while Czech exports rose. I expect about 1 GW less import support than normal in 2027, adding roughly 1.5-4 EUR/MWh.",
+ "changes": "First view.",
+ "direction": "up",
+ "skew": "up",
+ "confidence": "medium",
+ "headline": "The Czech-German region turned net exporter in 2026; with gas dear and Nordic, French and Alpine supply short, imports stay below normal.",
+ "base_reason": "Net imports into CZ+DE from outside the region were about +2.6 GW in 2024 (DE 28.3 TWh net import minus CZ 5.34 TWh net export), about +1.7 GW in 2025 (DE 21.9 TWh, CZ about 7 TWh) and about -1.0 GW in Jan-Sep 2026 (DE about 0.4 TWh, CZ about 7.5 TWh). The 2024-26 normal is therefore about +1.1 GW (my arithmetic; German data from BNetzA/Destatis, Czech data from oEnergetice). About half of the 2026 drop matches lower regional RL (Q3-26 RL 16.5 GW vs 21.1 GW in Q3-25), which the model already carries. The model's fit also weights 2026 most. That leaves about 0.8-1.0 GW of genuine shift in relative prices. Coal-heavy DE/CZ are cheaper than gas-heavy AT/CH/NL/HU while TTF stays high, and Norway and France have less to sell. I hold that through 2027: Q1-27 +1.0 because French nuclear is 2 GW below last winter (RTE) and Nordic and French reservoirs are low; Q2-27 +0.6 assumes a partial Nordic spring refill. In 2028 it fades to +0.3/+0.4 as the user's TTF falls to 42-59 and hydro normalises, with NeuConnect (1.4 GW to GB) adding export capacity. Dec +0.7 is the same pattern. I add nothing for the CZ-over-DE winter spread, which the statistician's December adder covers. Price effect: about +4.3 EUR/MWh in Q1-27, +1.4 to +2.1 in Q2-Q4-27 and +0.5 to +1.1 in 2028.",
+ "key_points": [
+  "Germany's net imports fell from 28.3 TWh (2024) and 21.9 TWh (2025; BNetzA, 5 Jan 2026) to about 0.4 TWh in Jan-Sep 2026: exports were 48.8 TWh (+25.5%) and imports 49.2 TWh (-13.3%) (Destatis, 20 Nov 2026). Q1-26 was a 2.6 TWh net export and Q3-26 a 1.0 TWh net export (BNetzA/SMARD).",
+  "Czech net exports reached 9.25 TWh by late Nov 2026, against 6.83 TWh a year earlier and 5.34 TWh in all of 2024, led by higher coal output (oEnergetice, 26 Nov 2026). For CZ+DE together this swings from about +2.6 GW of net imports (2024) to about -1.0 GW (Jan-Sep 2026) (my arithmetic).",
+  "Relative prices favour exports. In Q3-26, German wholesale prices rose 51.7% and neighbours' 64.7%, and gas plants fell behind coal in the merit order more often (BNetzA via ZfK, 23 Oct 2026). AT traded 51, 22 and 32 EUR/MWh above DE in Oct, Nov and 1-7 Dec 2026 (ENTSO-E day-ahead, Spotcast history).",
+  "Import sources are weaker. Norway's net exports were 3.8 TWh in weeks 1-36 of 2026 against 16.0 TWh in 2025, with reservoirs at 63.6%, 17.4 points below the median (NVE, week 36). Nordic hydro was about 13 TWh below normal in late August (Vaasan Sahko, 26 Aug 2026).",
+  "France: nuclear availability is forecast at 48.5 GW for Nov-Mar, against 50.5 GW last winter. Flamanville 3 is offline until Sep 2027, and hydro reservoirs are below 50% against about 70% normal. Cal-27 France is about 35 EUR/MWh below Germany (RTE, 18 Nov 2026), so the FR-DE border stays full whenever France has power to spare.",
+  "Capacity: I found no new import line into DE/CZ before 2028. NeuConnect (1.4 GW DE-GB) was halfway built in July 2026 and is due in 2028 (IWR, 24 Jul 2026); GB is gas-priced, so it adds export capacity."
+ ],
+ "risks_up": [
+  "French nuclear below RTE's 48.5 GW, or cold spells that make France a net importer (France was importing from Italy on 7 Dec per the IT-NORD flows view)",
+  "A dry winter or late snowmelt keeping Norway near zero net exports into Q2-27",
+  "Scarcity in AT/SK/HU/CH widening spreads and pulling more CZ/DE output south and east",
+  "Higher Core flow-based capacity (70% minRAM), or NeuConnect arriving early, adding export room into a high-priced neighbourhood"
+ ],
+ "risks_down": [
+  "A mild, windy winter in which Germany returns to heavy imports, as in Nov-25 (record 2.5 TWh net import)",
+  "TTF falling faster than the user's path, which erodes coal's edge over neighbours' gas plants",
+  "A strong Nordic spring flood and a French nuclear recovery (Flamanville 3 back from Sep 2027) restoring imports",
+  "The Italian gas cap from Jan-27 cutting Italy's pull on CH/AT, leaving them less need for German power"
+ ],
+ "watch": [
+  "German monthly commercial net trade (SMARD/Energy-Charts): net imports above 2.5 TWh in Jan-27 mean cutting the Q1 base to 0; a net export means raising it to +1.8",
+  "NVE reservoir fill vs median: a gap above 20 points in Feb-27 keeps Q2-27 at or above +0.6; a gap below 8 points by May means cutting Q2/Q3-27 toward +0.2",
+  "RTE weekly nuclear availability: below 46 GW in Jan-27 means moving Q1 toward the high case",
+  "AT minus DE monthly spread: below 10 EUR/MWh for two months means the export pull is fading, so 2027 Q2-Q4 move to about +0.3"
+ ],
+ "sources": [
+  {
+   "title": "Electricity worth 4.3 billion euros exported in the first to third quarters of 2026 (press release 406)",
+   "publisher": "Destatis",
+   "date": "2026-11-20",
+   "url": "https://www.destatis.de/EN/Press/2026/11/PE26_406_51.html"
+  },
+  {
+   "title": "Bundesnetzagentur publishes 2025 electricity market data (imports/exports 2025 vs 2024)",
+   "publisher": "Bundesnetzagentur / SMARD",
+   "date": "2026-01-05",
+   "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260104_SMARD.html"
+  },
+  {
+   "title": "Net export of electricity in the first quarter (Q1 2026; page undated, reported 10 Apr 2026)",
+   "publisher": "Bundesnetzagentur / SMARD",
+   "date": "2026-04-10",
+   "url": "https://www.smard.de/page/en/topic-article/5892/220422/net-export-of-electricity-in-the-first-quarter"
+  },
+  {
+   "title": "Strommarkt Q3 2026: Erzeugung und Export (BNetzA data; news)",
+   "publisher": "ZfK",
+   "date": "2026-10-23",
+   "url": "https://www.zfk.de/energie/strom/strommarkt-grafiken-erzeugung-export"
+  },
+  {
+   "title": "Deutschlands Stromexporte legen deutlich zu (Destatis Jan-Sep 2026 by partner; news)",
+   "publisher": "ZfK / dpa",
+   "date": "2026-11-20",
+   "url": "https://www.zfk.de/unternehmen/beschaffung/deutschlands-stromexporte-legen-deutlich-zu"
+  },
+  {
+   "title": "Stromimporte Deutschland: Rekord im November 2025 (Energy-Charts data; news)",
+   "publisher": "ZfK",
+   "date": "2025-12-01",
+   "url": "https://www.zfk.de/energie/strom/stromimporte-deutschland-rekord-november"
+  },
+  {
+   "title": "Zatracovane uhli vraci Cesko mezi hlavni evropske vyvozce elektriny (Czech net exports 2026; news)",
+   "publisher": "oEnergetice.cz",
+   "date": "2026-11-26",
+   "url": "https://oenergetice.cz/energetika-v-cr/zatracovane-uhli-vraci-cesko-mezi-hlavni-evropske-vyvozce-elektriny"
+  },
+  {
+   "title": "Kraftsituasjonen uke 36 2026 (week ending 6 Sep 2026)",
+   "publisher": "NVE",
+   "date": "2026-09-06",
+   "url": "https://www.nve.no/media/20328/2026_36_kraftsituasjonen.pdf"
+  },
+  {
+   "title": "Electricity market review autumn 2026 (Nordic hydro balance)",
+   "publisher": "Vaasan Sahko",
+   "date": "2026-08-26",
+   "url": "https://www.vaasansahko.fi/en/marketanalysis/electricity-market-review-autumn-2026/"
+  },
+  {
+   "title": "Perspectives pour le systeme electrique pour l'hiver 2026-2027",
+   "publisher": "RTE",
+   "date": "2026-11-18",
+   "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-18-synthese-passage-hiver-2026-2027.pdf"
+  },
+  {
+   "title": "Winter Outlook 2026-2027: Europe is prepared, some risks remain in specific areas",
+   "publisher": "ENTSO-E",
+   "date": "2026-11-13",
+   "url": "https://www.entsoe.eu/news/2026/11/13/entso-e-winter-outlook-2026-2027-europe-is-prepared-some-risks-remain-in-specific-areas/"
+  },
+  {
+   "title": "NeuConnect on track: first 1.4 GW power link between Germany and UK reaches construction halfway point (news)",
+   "publisher": "IWR / renewable-energy-industry.com",
+   "date": "2026-07-24",
+   "url": "https://www.renewable-energy-industry.com/news/world/article-7572-neuconnect-on-track-first-14-gw-power-link-between-germany-and-uk-reaches-construction-halfway-point"
+  }
+ ]
+}

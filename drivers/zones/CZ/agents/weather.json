@@ -1,0 +1,64 @@
+{
+  "agent": "weather",
+  "title": "Weather & renewables",
+  "as_of": "2026-12-08",
+  "zone": "CZ",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -2.0, "rl_base": 0.0, "rl_high": 3.0},
+    "2027-Q1": {"rl_low": -3.6, "rl_base": -0.6, "rl_high": 3.4},
+    "2027-Q2": {"rl_low": -1.9, "rl_base": -0.3, "rl_high": 1.3},
+    "2027-Q3": {"rl_low": -1.5, "rl_base": -0.3, "rl_high": 1.0},
+    "2027-Q4": {"rl_low": -4.0, "rl_base": -0.8, "rl_high": 2.6},
+    "2028-Q1": {"rl_low": -3.9, "rl_base": -0.8, "rl_high": 3.2},
+    "2028-Q2": {"rl_low": -1.6, "rl_base": 0.2, "rl_high": 2.0},
+    "2028-Q3": {"rl_low": -1.5, "rl_base": 0.0, "rl_high": 1.6},
+    "2028-Q4": {"rl_low": -4.5, "rl_base": -1.1, "rl_high": 2.5}
+  },
+  "rating": 3.3,
+  "rating_reason": "Wind build-out ahead of model and mild-winter signal lower prices slightly; Dunkelflaute risk limits the downside.",
+  "summary": "German wind is being built faster than the model's 6%/yr (offshore +1.9 GW, onshore +3.6 GW Jan-Oct 2026), while solar growth slows below 16%/yr. Net: slightly lower winter RL; cold/Dunkelflaute risk skews the range up.",
+  "changes": "First view.",
+  "direction": "down",
+  "skew": "up",
+  "confidence": "medium",
+  "headline": "Faster German wind build-out trims winter residual load ~0.6-0.8 GW; mild-winter signal, but Dunkelflaute and late-winter cold risk skew the range up.",
+  "base_reason": "Base differs from 0 only for build-out vs the model's capacity scaling (DE wind +6.1%/yr, DE solar +16.2%/yr from ENTSO-E 2024-2026). German wind capacity is growing ~9%/yr in 2026 (77.6 GW end-2025 + 5.5 GW net Jan-Oct, incl. 1.9 GW high-load-factor offshore), so winter wind output is ~5-7% (2027) and ~8-10% (2028) above the model; after a 40% haircut for delays and curtailment that is -0.7 GW (Q1-27) to -1.4 GW (Q4-28). Solar additions are flat at ~16-17 GW/yr, so percentage growth falls to ~12.5% (2027) and ~11% (2028): the model is ~2% too sunny in summer 2027 and ~6-7% in summer 2028 (+0.25 to +0.9 GW after a 30% haircut). Temperature: DWD/C3S point to a mild DJF, but 2024-2026 winters were already mild and the El Nino/early-SSW signal argues for late-winter cold, so no temperature shift in base. Current month: the nowcast covers to 22 Dec; base 0 for 23-31 Dec.",
+  "key_points": [
+    "Germany added ~14.9 GW PV, >3.6 GW onshore and >1.9 GW offshore wind net in Jan-Oct 2026 (AGEE-Stat/UBA, 16 Nov 2026): wind capacity +7% in ten months vs the model's 6.1%/yr.",
+    "End-2025 stock: PV 117 GW, onshore 68.1 GW, offshore 9.5 GW; 2025 additions PV 16.4 GW, onshore 4.6 GW (BNetzA, 8 Jan 2026). Flat ~16-17 GW/yr PV means growth falls toward ~12% in 2027 vs the model's 16%.",
+    "Onshore wind: 1.93 GW net in H1 2026, record 9.15 GW permits and 5.94 GW auction awards; gross 2026 could reach ~8 GW (FA Wind und Solar, 23 Jul 2026). Offshore: 10.8 GW at mid-2026, 2.2 GW more due in 2026, 0.66 GW in 2027 (Deutsche WindGuard, 21 Jul 2026).",
+    "DWD winter outlook (BNetzA, 24 Nov 2026): most runs put DJF mean at >=2 C with south-westerly flow, but cold intrusions possible in late winter as El Nino may weaken the polar vortex; C3S (10 Nov 2026) favours above-normal temperatures and a wetter Europe with a negative-AO-like pressure pattern.",
+    "NOAA CPC (8 Oct 2026): El Nino Advisory, Nino-3.4 +2.1 C, strong-to-very-strong event likely through JFM 2027. A record-early stratospheric warming around 11 Nov was reported (severe-weather.eu, news only, no primary source checked).",
+    "Dunkelflaute already hit on 3-6 Dec 2026: German wind 1.3-3.6 GW/day, regional RL 48-56 GW and CZ day-ahead 487-535 EUR/MWh on 3-4 Dec (ENTSO-E via Spotrank, context pack); at ~4.3 EUR/MWh per GW, a 1-in-5 low-wind Q1 (+4 GW RL) adds ~17 EUR/MWh."
+  ],
+  "risks_up": [
+    "Second or renewed polar-vortex disruption in Jan-Feb 2027 (El Nino late-winter signal): blocked, cold, low-wind weeks like 3-6 Dec could add +2-4 GW RL to Feb-Mar.",
+    "Onshore commissioning stalls (EEG 2027 / grid-package uncertainty, offshore grid delays): wind adjustment shrinks toward 0.",
+    "Hot, still summer 2027/2028 with low wind and heat-reduced PV efficiency: +1 GW RL in Q3."
+  ],
+  "risks_down": [
+    "Mild, stormy south-westerly winter as DWD's majority runs suggest: German Q1 wind load factor near 2024's ~32% would cut RL by ~3-4 GW.",
+    "Onshore gross additions reach 8 GW in 2026 and more in 2027 (record permits): wind adjustment could grow by a further 0.3-0.5 GW.",
+    "PV additions accelerate toward the 19.6 GW/yr path to 2030: the 2028 summer solar offset disappears."
+  ],
+  "watch": [
+    "C3S/ECMWF seasonal update (10 Dec 2026, 10 Jan 2027): if JFM shows below-normal temperature or blocking over Central Europe, raise Q1-27 base by ~+0.5 GW.",
+    "AGEE-Stat monthly net wind additions: full-year 2026 onshore+offshore below 6 GW halves the wind adjustment; above 8 GW deepens it by ~0.3 GW.",
+    "German mean wind in Jan 2027 (ENTSO-E): below 17 GW signals a Dunkelflaute-prone winter; push the Q1 range high side toward +4.5 GW.",
+    "BNetzA PV additions in 2027: a pace above 1.6 GW/month (19+ GW/yr) removes the +0.9 GW summer-2028 solar offset."
+  ],
+  "sources": [
+    {"title": "AGEE-Stat Monatsbericht 11/2026 (reporting month October 2026)", "publisher": "Umweltbundesamt / AGEE-Stat", "date": "2026-11-16", "url": "https://www.umweltbundesamt.de/system/files/document/11-2026_AGEE-Stat_Monatsbericht_0.pdf"},
+    {"title": "Ausbau Erneuerbarer Energien 2025", "publisher": "Bundesnetzagentur", "date": "2026-01-08", "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260108_EEG.html?nn=659906"},
+    {"title": "Status des Windenergieausbaus an Land, Halbjahr 2026 (factsheet)", "publisher": "Fachagentur Wind und Solar for BWE / VDMA Power Systems", "date": "2026-07-23", "url": "https://lee-nds-hb.de/wp-content/uploads/2026/07/Factsheet_Status_des_Windenergieausbaus_an_Land_Halbjahr_2026_DE.pdf"},
+    {"title": "Status of Offshore Wind Energy Development, First Half 2026", "publisher": "Deutsche WindGuard", "date": "2026-07-21", "url": "https://offshore-stiftung.de/dokumente/publikationen/Status_of_Offshore_Wind_Energy_Development_First_Half_2026.pdf"},
+    {"title": "Aktueller Ausblick des Deutschen Wetterdienstes auf den Winter 2026/2027 in Deutschland", "publisher": "Bundesnetzagentur / DWD", "date": "2026-11-24", "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261123_DWD.html"},
+    {"title": "Seasonal forecasts (November 2026 issue, DJF)", "publisher": "Copernicus Climate Change Service (C3S)", "date": "2026-11-10", "url": "https://climate.copernicus.eu/seasonal-forecasts"},
+    {"title": "ENSO Diagnostic Discussion", "publisher": "NOAA Climate Prediction Center", "date": "2026-10-08", "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml?unit=m"},
+    {"title": "The Polar Vortex Is Collapsing in November (news/blog; no primary source)", "publisher": "severe-weather.eu", "date": "2026-11-27", "url": "https://severe-weather.eu/long-range-2/polar-vortex-collapse-record-early-impact-winter-2026-2027-united-states-canada-fa"},
+    {"title": "V CR loni zacaly pribyvat velke solarni elektrarny (2024: +967 MW, 4.43 GW total; 2025: +696 MW per pv-magazine headline 2026-01-19)", "publisher": "oEnergetice.cz citing CSRES / Solarni asociace", "date": "2025-01-14", "url": "https://oenergetice.cz/obnovitelne-zdroje-energie/v-cr-loni-zacaly-pribyvat-velke-solarni-elektrarny-trh-domacnosti-zpomalil"},
+    {"title": "Spotcast context pack CZ: model normal, capacity growth, nowcast (ENTSO-E via Spotrank)", "publisher": "Spotcast", "date": "2026-12-08", "url": "file:///home/claude/spotcast/drivers/zones/CZ/context.md"}
+  ]
+}
