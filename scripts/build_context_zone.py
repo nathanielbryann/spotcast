@@ -56,12 +56,17 @@ def build(z):
     os.makedirs(zdir, exist_ok=True)
     with open(os.path.join(zdir, "context.json"), "w", encoding="utf-8") as f:
         json.dump(ctx, f, indent=1)
-    p0, p1 = cfg["parts"]
+    p0 = cfg["parts"][0]
+    p1 = cfg["parts"][1] if len(cfg["parts"]) > 1 else None
+    region_txt = (f"Price region: **{cfg['region_label']}** ({p0} is coupled to {p1} most hours, so the price follows the region's supply and demand). "
+                  if p1 else f"Price region: **{cfg['region_label']}** on its own. ")
     L = [f"# Context pack · {cfg['label']} · {fc['vintage']} · daily fundamental model", "",
-         f"Price region: **{cfg['region_label']}** ({p0} is coupled to {p1} most hours, so the price follows the region's supply and demand). "
-         "Residual load (RL) = Σ over both countries (load − solar − wind − hydro − nuclear − biomass), GW: the demand left for "
+         region_txt +
+         "Residual load (RL) = Σ over the region (load − solar − wind − hydro − nuclear − biomass), GW: the demand left for "
          "fossil plants and imports from outside the region. "
-         f"Model: price = f(gas, EUA, RL, gas×RL, solar share, weekday, holiday, gas×scarcity above RL {fit.get('rl_scarcity_gw')} GW), "
+         f"Model: price = f(gas, EUA, RL, gas×RL, solar share, weekday, holiday, gas×scarcity above RL {fit.get('rl_scarcity_gw')} GW"
+         + (f", scarcity above RL {fit.get('rl_scarcity_gw')} GW not tied to gas" if "scarcity" in fit.get("extra_terms", []) else "")
+         + (f", surplus below RL {fit.get('rl_surplus_gw')} GW" if "surplus" in fit.get("extra_terms", []) else "") + "), "
          f"fitted daily from {fit.get('fit_from', '')[:7]} with recent days weighted more (half-life {fit.get('half_life_days')} days). "
          "Each future month is simulated from the same month in 2024–2026 with solar and wind scaled by capacity growth "
          f"({', '.join(f'{p} solar {g['solar']:.0%}/yr, wind {g['wind']:.0%}/yr' for p, g in fit.get('capacity_growth', {}).items())}). "
@@ -78,13 +83,13 @@ def build(z):
     gi = fc.get("gas_input") or {}
     L += ["", f"Gas: from {gi.get('first')} the model uses the user's own TTF forecast (`drivers/gas_input.csv`), shared with every zone." if gi.get("present") else "",
           "No gas cap applies here (the Italian cap is Italy only).", "",
-          f"## Recent actual monthly drivers (ENTSO-E via Spotrank, GW; price €/MWh)", "",
-          f"| Month | {p0} price | {p0} load | {p0} solar | {p0} wind | {p0} hydro | {p0} nuclear+bio | {p1} load | {p1} solar | {p1} wind | {p1} hydro | {p1} nuclear+bio | RL |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          f"## Recent actual monthly drivers (ENTSO-E via Spotrank, GW; price €/MWh)", ""]
+    parts = cfg["parts"]
+    hdr = f"| Month | {p0} price | " + " | ".join(f"{p} {c}" for p in parts for c in ("load", "solar", "wind", "hydro", "nuclear+bio")) + " | RL |"
+    L += [hdr, "|" + "---|" * (3 + 5 * len(parts))]
     for k, r in recent.items():
         g = lambda c: r.get(c, "–")
-        L.append(f"| {k} | {g('price')} | {g(p0 + ':load')} | {g(p0 + ':solar')} | {g(p0 + ':wind')} | {g(p0 + ':hydro')} | {g(p0 + ':mustrun')} | "
-                 f"{g(p1 + ':load')} | {g(p1 + ':solar')} | {g(p1 + ':wind')} | {g(p1 + ':hydro')} | {g(p1 + ':mustrun')} | {g('rl')} |")
+        L.append(f"| {k} | {g('price')} | " + " | ".join(str(g(f'{p}:{c}')) for p in parts for c in ("load", "solar", "wind", "hydro", "mustrun")) + f" | {g('rl')} |")
     L += ["", f"Model fit: daily R² {fit.get('daily_r2')}; monthly error ±{fit.get('monthly_rmse_in_sample')} €/MWh over the last 12 full months "
           f"(in sample) and ±{fit.get('monthly_rmse_out_of_sample')} out of sample on 2026 (fit before {fit.get('test_from')}). "
           f"Out-of-sample months: {', '.join(f"{x['month']} {x['actual']}/{x['model']}" for x in fit.get('out_of_sample', []))} (actual/model).",

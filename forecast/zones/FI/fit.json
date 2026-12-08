@@ -1,0 +1,163 @@
+{
+ "coefficients": {
+  "const": -3.8908,
+  "gas": 0.0956,
+  "eua": 0.7138,
+  "rl": 27.2662,
+  "solar_share": -134.6027,
+  "weekend": -18.7552,
+  "holiday": -24.2409,
+  "scarcity": -5.232,
+  "surplus": -26.0256
+ },
+ "rl0_gw": 1.0,
+ "rl_scarcity_gw": 3.1,
+ "rl_surplus_gw": -0.3,
+ "extra_terms": [
+  "scarcity",
+  "surplus",
+  "no_gas_rl"
+ ],
+ "daily_r2": 0.473,
+ "monthly_rmse_in_sample": 17.14,
+ "in_sample_window": "last 12 full months",
+ "monthly_rmse_out_of_sample": 21.46,
+ "band_model_sd": 21.46,
+ "test_from": "2026-01-01",
+ "fit_from": "2023-01-01",
+ "half_life_days": 365,
+ "n_days": 1437,
+ "out_of_sample": [
+  {
+   "month": "2026-01",
+   "actual": 117.27,
+   "model": 92.22
+  },
+  {
+   "month": "2026-02",
+   "actual": 137.16,
+   "model": 93.55
+  },
+  {
+   "month": "2026-03",
+   "actual": 27.77,
+   "model": 37.05
+  },
+  {
+   "month": "2026-04",
+   "actual": 49.46,
+   "model": 51.2
+  },
+  {
+   "month": "2026-05",
+   "actual": 52.93,
+   "model": 31.95
+  },
+  {
+   "month": "2026-06",
+   "actual": 45.27,
+   "model": 25.3
+  },
+  {
+   "month": "2026-07",
+   "actual": 15.37,
+   "model": 34.71
+  },
+  {
+   "month": "2026-08",
+   "actual": 41.3,
+   "model": 32.79
+  },
+  {
+   "month": "2026-09",
+   "actual": 56.98,
+   "model": 50.48
+  },
+  {
+   "month": "2026-10",
+   "actual": 38.05,
+   "model": 49.77
+  },
+  {
+   "month": "2026-11",
+   "actual": 82.43,
+   "model": 51.07
+  }
+ ],
+ "in_sample_recent": [
+  {
+   "month": "2025-12",
+   "actual": 36.03,
+   "model": 57.54
+  },
+  {
+   "month": "2026-01",
+   "actual": 117.27,
+   "model": 109.36
+  },
+  {
+   "month": "2026-02",
+   "actual": 137.16,
+   "model": 110.09
+  },
+  {
+   "month": "2026-03",
+   "actual": 27.77,
+   "model": 36.69
+  },
+  {
+   "month": "2026-04",
+   "actual": 49.46,
+   "model": 55.09
+  },
+  {
+   "month": "2026-05",
+   "actual": 52.93,
+   "model": 35.25
+  },
+  {
+   "month": "2026-06",
+   "actual": 45.27,
+   "model": 29.43
+  },
+  {
+   "month": "2026-07",
+   "actual": 15.37,
+   "model": 40.35
+  },
+  {
+   "month": "2026-08",
+   "actual": 41.3,
+   "model": 37.97
+  },
+  {
+   "month": "2026-09",
+   "actual": 56.98,
+   "model": 57.97
+  },
+  {
+   "month": "2026-10",
+   "actual": 38.05,
+   "model": 55.93
+  },
+  {
+   "month": "2026-11",
+   "actual": 82.43,
+   "model": 57.16
+  }
+ ],
+ "capacity_growth": {
+  "FI": {
+   "solar": 0.2,
+   "wind": 0.187
+  }
+ },
+ "analog_years": [
+  2024,
+  2025,
+  2026
+ ],
+ "region": [
+  "FI"
+ ]
+}

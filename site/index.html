@@ -117,8 +117,8 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
     <button class="tab" data-z="IT-NORD">Italy North</button>
     <button class="tab" data-z="CZ">Czechia</button>
     <button class="tab" data-z="GR">Greece</button>
-    <button class="tab" disabled title="Next">Germany · soon</button>
-    <button class="tab" disabled title="Next">Finland · soon</button>
+    <button class="tab" data-z="DE">Germany</button>
+    <button class="tab" data-z="FI">Finland</button>
   </nav>
 
   <div class="status" id="status">Loading…</div>
@@ -154,7 +154,6 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
   <div class="scale" aria-label="Rating scale">
     <span class="r r1">1</span> strong push up <span class="r r2">2</span> push up <span class="r r3">3</span> neutral
     <span class="r r4">4</span> pull down <span class="r r5">5</span> strong pull down
-    <span class="scale-note">· one decimal, e.g. 1.4; condition of each driver vs a normal year, next 6–12 months; updated weekly with the change</span>
   </div>
   <section class="strip" id="strip"></section>
   <section class="agents" id="agents"></section>
@@ -212,7 +211,7 @@ const fmt = (v, d = 1) => v == null ? "–" : v.toLocaleString("en-GB", {minimum
 const mlabel = m => new Date(m + "-15").toLocaleDateString("en-GB", {month: "short", year: "2-digit"});
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-const ZONES = {"IT-NORD": "data/forecast.json", CZ: "data/CZ/forecast.json", GR: "data/GR/forecast.json"};
+const ZONES = {"IT-NORD": "data/forecast.json", CZ: "data/CZ/forecast.json", GR: "data/GR/forecast.json", DE: "data/DE/forecast.json", FI: "data/FI/forecast.json"};
 const fw = r => r.forward ?? r.forward_nord ?? r.forward_pun;
 let ZONE = ZONES[location.hash.slice(1)] ? location.hash.slice(1) : "IT-NORD";
 function loadZone(z) {

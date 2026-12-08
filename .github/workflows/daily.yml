@@ -45,19 +45,24 @@ jobs:
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
           PYTHONUNBUFFERED: "1"
         run: python scripts/fetch_renewables.py
-      - name: Zone weather (Open-Meteo, CZ and GR regions)
+      - name: Zone weather (Open-Meteo, CZ, GR, DE, FI)
         env:
           PYTHONUNBUFFERED: "1"
         run: python scripts/fetch_zone_weather.py || echo "zone weather failed"
+      - name: Nordic hydro reservoirs (ENTSO-E)
+        env:
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/fetch_reservoirs.py || echo "reservoirs failed"
       - name: Monthly history (from Spotrank)
         run: python scripts/build_history.py
       - name: Driver panel views
         run: |
           if ls drivers/agents/*.json >/dev/null 2>&1; then python scripts/compose_views.py; fi
-          for z in CZ GR; do python scripts/compose_views.py --zone $z || echo "$z composer failed"; done
+          for z in CZ GR DE FI; do python scripts/compose_views.py --zone $z || echo "$z composer failed"; done
       - name: Forecast model
         run: python scripts/model_v2.py
-      - name: Zone forecasts (Czechia, Greece)
+      - name: Zone forecasts (Czechia, Greece, Germany, Finland)
         run: python scripts/model_zone.py
       - name: Context pack for the agents
         run: |

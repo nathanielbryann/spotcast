@@ -122,8 +122,9 @@ def load_daily(z, cfg, today):
 
 # ---------- price model ----------
 def design(df, gas, k):
-    """k = (RL0, RL90): centring point and the 90th percentile of residual load, above which a scarcity term kicks in."""
-    rl0, rl_hi = k
+    """k = (RL0, RL90, RL15, extra terms): centring point, the 90th percentile of residual load (scarcity above it), the 15th
+    percentile (surplus below it) and the zone's extra terms (zones.py)."""
+    rl0, rl_hi = k[0], k[1]
     X = pd.DataFrame(index=df.index)
     X["const"] = 1.0
     X["gas"] = gas
@@ -134,6 +135,13 @@ def design(df, gas, k):
     X["weekend"] = df["weekend"]
     X["holiday"] = df["holiday"]
     X["gas_scarcity"] = gas * np.maximum(df["rl"] - rl_hi, 0)   # the merit order steepens on the tightest days
+    extra = k[3] if len(k) > 3 else ()
+    if "scarcity" in extra:      # scarcity that does not scale with gas (hydro/nuclear systems)
+        X["scarcity"] = np.maximum(df["rl"] - rl_hi, 0)
+    if "surplus" in extra:       # prices flatten towards zero when wind and nuclear exceed demand
+        X["surplus"] = np.minimum(df["rl"] - k[2], 0)
+    if "no_gas_rl" in extra:     # gas is rarely marginal: keep gas as a level, not as the slope of the merit order
+        X = X.drop(columns=["gas_rl", "gas_scarcity"])
     return X
 
 
@@ -189,12 +197,15 @@ def month_price(beta, rl0, cfg, days, ttf, eua, rl_shift=0.0):
 
 
 # ---------- renewables for the current month ----------
+# (one tab per country of the price region; "ctx" only when the region has a second country)
 def renewables(z, cfg, df, today, days):
     path = os.path.join("data", "zones", z, "res_weather_daily.csv")
     if not os.path.exists(path):
         return {}, {}
     w = pd.read_csv(path, parse_dates=["date"])
-    regions = {"zone": cfg["parts"][0], "ctx": cfg["parts"][1]}
+    regions = {"zone": cfg["parts"][0]}
+    if len(cfg["parts"]) > 1:
+        regions["ctx"] = cfg["parts"][1]
     out, fit = {}, {}
     for region, p in regions.items():
         for kind in ("solar", "wind"):
@@ -247,7 +258,7 @@ def nowcast(z, cfg, df, beta, rl0, today, ttf_now, eua_now):
     known = {d: allp[d.strftime("%Y-%m-%d")][cfg["price"]] for d in days
              if cfg["price"] in allp.get(d.strftime("%Y-%m-%d"), {})}
     res, res_fit = renewables(z, cfg, df, today, days)
-    region_of = {parts[0]: "zone", parts[1]: "ctx"}
+    region_of = {p: r for p, r in zip(parts, ("zone", "ctx", "ctx2", "ctx3", "ctx4"))}
     lm = {}
     for p in parts:   # load vs temperature per country (heating/cooling degree days, weekday, holiday)
         tcol = f"{p}:t"
@@ -336,7 +347,7 @@ def run(z, today):
     df = load_daily(z, cfg, today)
     fitd = df.dropna(subset=["price", "rl"])
     rlf = fitd[fitd.index >= FIT_FROM]["rl"]
-    rl0 = (round(float(rlf.median()), 1), round(float(rlf.quantile(0.9)), 1))
+    rl0 = (round(float(rlf.median()), 1), round(float(rlf.quantile(0.9)), 1), round(float(rlf.quantile(0.15)), 1), tuple(cfg.get("terms", ())))
     beta_test, _, _ = fit_price(df, rl0, until=TEST_FROM)
     oos = monthly_error(df[df.index >= TEST_FROM], beta_test, rl0)
     beta, resid, fitted = fit_price(df, rl0)
@@ -456,14 +467,14 @@ def run(z, today):
     history = [{"month": m, "actual": round(hist[m][pc], 2), "ttf": round(hist[m]["ttf"], 2), "eua": round(hist[m]["eua"], 2),
                 "days": int(hist[m]["days"])} for m in sorted(hist) if m >= v1.month_add(cur, -36) and hist[m].get(pc) not in (None, "")]
     gr = {p: {k: round(growth(p, k), 3) for k in ("solar", "wind")} for p in cfg["parts"]}
-    fitinfo = {"coefficients": {k: round(float(v), 4) for k, v in beta.items()}, "rl0_gw": rl0[0], "rl_scarcity_gw": rl0[1], "daily_r2": round(float(r2), 3),
+    fitinfo = {"coefficients": {k: round(float(v), 4) for k, v in beta.items()}, "rl0_gw": rl0[0], "rl_scarcity_gw": rl0[1], "rl_surplus_gw": rl0[2] if "surplus" in rl0[3] else None, "extra_terms": list(rl0[3]), "daily_r2": round(float(r2), 3),
                "monthly_rmse_in_sample": round(month_rmse, 2), "in_sample_window": "last 12 full months", "monthly_rmse_out_of_sample": round(oos_rmse, 2) if oos_rmse else None,
                "band_model_sd": round(model_sd, 2), "test_from": TEST_FROM, "fit_from": FIT_FROM, "half_life_days": HALF_LIFE, "n_days": int(len(fitted)),
                "out_of_sample": [{"month": str(i), "actual": round(r.actual, 2), "model": round(r.pred, 2)} for i, r in oos.iterrows()],
                "in_sample_recent": [{"month": str(i), "actual": round(r.actual, 2), "model": round(r.pred, 2)} for i, r in ins.tail(12).iterrows()],
                "capacity_growth": gr, "analog_years": list(ANALOG_YEARS), "region": cfg["parts"]}
     cities = ", ".join(c for *_, c in cfg["weather"][cfg["parts"][0]])
-    s_ttf = beta["gas"] + beta["gas_rl"] * (float(np.mean([r["drivers"]["rl_gw"] for r in rows[1:13]])) - rl0[0])
+    s_ttf = beta["gas"] + beta.get("gas_rl", 0.0) * (float(np.mean([r["drivers"]["rl_gw"] for r in rows[1:13]])) - rl0[0])
     out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "vintage": today.isoformat(),
            "model_version": 2, "zone": z, "label": cfg["label"], "unit": "EUR/MWh",
            "anchor": {"market": f"EEX {cfg['short']} Power Base futures (benchmark only)",
@@ -472,8 +483,7 @@ def run(z, today):
            "labels": {"zone": cfg["short"], "forward": f"EEX forward, {cfg['short']} base", "temp_cities": cities,
                       "region": cfg["region_label"],
                       "rl_def": f"residual load of {cfg['region_label']}: load − solar − wind − hydro − nuclear − biomass",
-                      "res_regions": [{"key": "zone", "label": cfg["res_labels"]["zone"], "rl": True},
-                                      {"key": "ctx", "label": cfg["res_labels"]["ctx"], "rl": True}],
+                      "res_regions": [{"key": k2, "label": cfg["res_labels"][k2], "rl": True} for k2 in ("zone", "ctx") if k2 in cfg["res_labels"]],
                       "agent_desc": cfg.get("agent_desc", {})},
            "fit": fitinfo, "nowcast": now, "renewables_fit": res_fit,
            "sensitivities": {"ttf": round(s_ttf, 3), "eua": round(beta["eua"], 3), "rmse": round(model_sd, 2), "r2": round(float(r2), 3),
@@ -511,7 +521,7 @@ def run(z, today):
     os.makedirs(sd, exist_ok=True)
     shutil.copyfile(os.path.join(od, "latest.json"), os.path.join(sd, "forecast.json"))
     shutil.copyfile(os.path.join(od, f"{z}.csv"), os.path.join(sd, f"{z}.csv"))
-    print(f"{z}: RL0/RL90 {rl0} GW, daily R² {r2:.2f}, monthly error in/out of sample {month_rmse:.1f}/{oos_rmse and round(oos_rmse, 1)}; "
+    print(f"{z}: RL0/RL90 {rl0[:2]} GW, daily R² {r2:.2f}, monthly error in/out of sample {month_rmse:.1f}/{oos_rmse and round(oos_rmse, 1)}; "
           + ", ".join(f"{t['label']} {t['base']} (fwd {t['forward']})" for t in tiles))
     return out
 

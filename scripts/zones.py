@@ -9,6 +9,8 @@ because in a coupled market the price is set by the region's supply and demand, 
     RL = Σ over parts (load − solar − wind − hydro − nuclear − biomass), GW
 Czechia trades at or near the German price most hours, so its region is CZ + DE-LU. Greece's is GR + BG (tested against
 GR alone and GR + BG + RO + HU; GR + BG had the smallest monthly error in and out of sample, see method page).
+Germany and Finland are priced on their own: for Germany, adding neighbours did not improve the fit; for Finland, adding SE1 or
+Estonia made it worse.
 """
 import datetime as dt
 
@@ -69,6 +71,48 @@ ZONES = {
     },
 }
 
+DE_WEATHER = [(52.52, 13.40, "Berlin"), (53.55, 9.99, "Hamburg"), (48.14, 11.58, "Munich"), (50.11, 8.68, "Frankfurt"),
+              (51.46, 7.01, "Essen"), (48.78, 9.18, "Stuttgart")]
+DE_SOLAR = [(48.14, 11.58), (48.78, 9.18), (49.45, 11.08), (50.11, 8.68), (51.34, 12.37), (52.52, 13.40), (52.37, 9.73), (50.94, 6.96)]
+DE_WIND = [(54.30, 9.50), (53.00, 8.00), (52.50, 13.90), (52.00, 11.60), (53.80, 12.40), (51.80, 7.00), (54.40, 6.50), (54.60, 13.90)]
+
+ZONES["DE"] = {
+    "label": "Germany (DE-LU)", "short": "Germany", "price": "DE-LU", "forward": "DE",
+    "parts": ["DE-LU"], "holidays": ["DE"], "region_label": "Germany",
+    "res_labels": {"zone": "Germany"},
+    "weather": {"DE-LU": DE_WEATHER},
+    "res_points": {("zone", "solar"): DE_SOLAR, ("zone", "wind"): DE_WIND},
+    "agent_desc": {
+        "hydro": "Alpine and Rhine run-of-river, pumped storage, river levels for coal barges",
+        "weather": "Temperature, wind and solar vs normal; Dunkelflaute risk; build-out vs the model",
+        "supply": "Coal and lignite closures and reserves, gas plant availability, new gas plants",
+        "flows": "Imports from France, the Nordics, the Alps and Poland; flow-based capacity",
+        "demand": "Industrial demand, heat pumps, EVs, grid fees and policy",
+    },
+    "tz": "Europe/Berlin",
+}
+ZONES["FI"] = {
+    "label": "Finland (FI)", "short": "Finland", "price": "FI", "forward": "FI",
+    "parts": ["FI"], "holidays": ["FI"], "region_label": "Finland",
+    "res_labels": {"zone": "Finland"},
+    # Finland's price is set by wind, nuclear and Nordic hydro more than by gas: two extra terms (see model_zone.design)
+    "terms": ("scarcity", "surplus", "no_gas_rl"),
+    "weather": {"FI": [(60.17, 24.94, "Helsinki"), (61.50, 23.79, "Tampere"), (60.45, 22.27, "Turku"), (62.24, 25.75, "Jyväskylä"),
+                       (65.01, 25.47, "Oulu")]},
+    "res_points": {
+        ("zone", "solar"): [(60.17, 24.94), (60.45, 22.27), (61.50, 23.79), (60.98, 25.66), (63.10, 21.62)],
+        ("zone", "wind"): [(63.00, 21.80), (63.84, 23.13), (64.68, 24.48), (62.27, 21.38), (65.85, 24.15), (61.48, 21.80)],
+    },
+    "agent_desc": {
+        "hydro": "Nordic hydro balance: Finnish, Swedish and Norwegian reservoirs, snow and inflow",
+        "weather": "Temperature (heating demand), wind and solar vs normal; wind build-out",
+        "supply": "Olkiluoto 3 and other nuclear availability, CHP, peak reserve",
+        "flows": "Links with Sweden (SE1, SE3) and Estonia (Estlink); Aurora line",
+        "demand": "Electric boilers, data centres, hydrogen, industry and policy",
+    },
+    "tz": "Europe/Helsinki",
+}
+
 ANALOG_YEARS = (2024, 2025, 2026)
 
 
@@ -101,15 +145,18 @@ FIXED = {
     "DE": {(1, 1), (5, 1), (10, 3), (12, 25), (12, 26)},
     "GR": {(1, 1), (1, 6), (3, 25), (5, 1), (8, 15), (10, 28), (12, 25), (12, 26)},
     "BG": {(1, 1), (3, 3), (5, 1), (5, 6), (5, 24), (9, 6), (9, 22), (12, 24), (12, 25), (12, 26)},
+    "FI": {(1, 1), (1, 6), (5, 1), (12, 6), (12, 24), (12, 25), (12, 26)},
 }
 MOVING = {   # days relative to (Western or Orthodox) Easter Sunday
-    "CZ": ("w", (-2, 1)), "DE": ("w", (-2, 1, 39, 50)), "GR": ("o", (-48, -2, 1, 50)), "BG": ("o", (-2, 1)),
+    "CZ": ("w", (-2, 1)), "DE": ("w", (-2, 1, 39, 50)), "GR": ("o", (-48, -2, 1, 50)), "BG": ("o", (-2, 1)), "FI": ("w", (-2, 1, 39)),
 }
 
 
 def is_holiday(d, countries):
     for c in countries:
         if (d.month, d.day) in FIXED[c]:
+            return True
+        if c == "FI" and d.month == 6 and 19 <= d.day <= 25 and d.weekday() == 4:   # Midsummer Eve
             return True
         kind, offs = MOVING[c]
         e = easter(d.year) if kind == "w" else orthodox_easter(d.year)
