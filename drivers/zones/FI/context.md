@@ -6,7 +6,7 @@ Price region: **Finland** on its own. Residual load (RL) = Σ over the region (l
 
 | Period | Model base | Opt–Cons | EEX fwd | TTF used (src) | TTF low–high | EUA | Region load | Region solar | Region wind | Region hydro | Nuclear+biomass | FI load | FI solar | FI wind | RL | €/MWh per GW |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12 | **57.62** | 44.74–76.78 | 79.77 | 76.56 (view) | 74.5–87.5 | 84.19 | 10.84 | 0.01 | 4.42 | 1.46 | 5.13 | 10.84 | 0.01 | 4.42 | -0.38 | 15.41 |
+| 2026-12 | **58.25** | 45.37–77.41 | 79.77 | 76.56 (view) | 74.5–87.5 | 84.19 | 10.84 | 0.01 | 4.42 | 1.46 | 5.13 | 10.84 | 0.01 | 4.42 | -0.38 | 15.41 |
 | 2027-Q1 | **85.11** | 56.89–125.74 | 100.17 | 82.0 (user) | 62.25–99.31 | 87.17 | 11.48 | 0.07 | 3.79 | 1.52 | 5.0 | 11.48 | 0.07 | 3.79 | 1.75 | 20.6 |
 | 2027-Q2 | **47.69** | 25.57–74.1 | 48.14 | 64.01 (user) | 47.54–72.96 | 87.17 | 8.7 | 0.41 | 2.58 | 1.57 | 3.94 | 8.7 | 0.41 | 2.58 | 0.61 | 22.32 |
 | 2027-Q3 | **45.61** | 23.15–71.97 | 33.22 | 56.0 (user) | 47.0–64.47 | 87.17 | 8.24 | 0.37 | 2.55 | 1.27 | 4.33 | 8.24 | 0.37 | 2.55 | 0.51 | 22.41 |
@@ -44,12 +44,12 @@ No gas cap applies here (the Italian cap is Italy only).
 | 2026-06 | 45.27 | 8.32 | 0.41 | 1.81 | 1.36 | 4.46 | 0.29 |
 | 2026-07 | 15.37 | 8.35 | 0.39 | 1.42 | 1.04 | 4.84 | 0.65 |
 | 2026-08 | 41.3 | 8.63 | 0.34 | 2.04 | 1.52 | 4.23 | 0.49 |
-| 2026-09 | 56.98 | 8.54 | 0.22 | 2.33 | 1.79 | 3.17 | 1.02 |
+| 2026-09 | 56.99 | 8.54 | 0.22 | 2.33 | 1.79 | 3.17 | 1.02 |
 | 2026-10 | 38.05 | 9.52 | 0.09 | 3.8 | 1.93 | 2.89 | 0.8 |
 | 2026-11 | 82.43 | 10.84 | 0.02 | 4.21 | 1.83 | 4.03 | 0.75 |
 | 2026-12 | 31.52 | 11.27 | 0.01 | 4.84 | 1.7 | 3.77 | 0.95 |
 
-Model fit: daily R² 0.473; monthly error ±17.14 €/MWh over the last 12 full months (in sample) and ±21.46 out of sample on 2026 (fit before 2026-01-01). Out-of-sample months: 2026-01 117.27/92.22, 2026-02 137.16/93.55, 2026-03 27.77/37.05, 2026-04 49.46/51.2, 2026-05 52.93/31.95, 2026-06 45.27/25.3, 2026-07 15.37/34.71, 2026-08 41.3/32.79, 2026-09 56.98/50.48, 2026-10 38.05/49.77, 2026-11 82.43/51.07 (actual/model).
+Model fit: daily R² 0.473; monthly error ±17.14 €/MWh over the last 12 full months (in sample) and ±21.46 out of sample on 2026 (fit before 2026-01-01). Out-of-sample months: 2026-01 117.27/92.22, 2026-02 137.16/93.55, 2026-03 27.77/37.05, 2026-04 49.46/51.2, 2026-05 52.93/31.95, 2026-06 45.27/25.3, 2026-07 15.37/34.71, 2026-08 41.3/32.79, 2026-09 56.99/50.48, 2026-10 38.05/49.77, 2026-11 82.43/51.07 (actual/model).
 Load is ENTSO-E's day-ahead load forecast (actual load is not in Spotrank); solar is grid-visible ENTSO-E generation.
 
 Current month: actual days, ENTSO-E day-ahead for tomorrow, then the 16-day Open-Meteo forecast through the model, then normal days (`nowcast` in the JSON).
