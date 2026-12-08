@@ -125,14 +125,18 @@ th { color: var(--ink-2); font-weight: 600; }
   are the benchmarks; German futures are liquid, Finnish ones much less so.</p>
 
   <h2>9. Your adjustment</h2>
-  <p>On top of the model and the driver panel you can set one adjustment per country, kept in <code>drivers/adjustments.csv</code>
-  (columns zone, level_pct, level_eur, range_scale, note):</p>
+  <p>On top of the model and the driver panel you can adjust each country with the sliders under the tiles: one set for the rest of
+  the current month, and one for each calendar year (2027, 2028).</p>
   <p class="m">adjusted base = base × (1 + level %) + level €/MWh<br>
   optimistic = adjusted base − (base − optimistic) × range width · conservative = adjusted base + (conservative − base) × range width</p>
-  <p>In the current month only the days not yet published are adjusted. Every month keeps the unadjusted model values (shown in the CSV
-  as model_base, model_optimistic, model_conservative), and "What changed" shows how much of a move came from the adjustment. The
-  sliders under the tiles start at the saved values and recompute the tiles, chart and table in the browser; they are a what-if and
-  are not saved. "Copy as CSV row" gives the row to paste into the file.</p>
+  <p>Moving a slider is a what-if in your browser. <b>Save</b> commits the values to <code>drivers/adjustments.csv</code> (zone, period,
+  level %, level €/MWh, range width, note, time saved) and appends the same to <code>drivers/adjustments_log.csv</code>, so every
+  adjustment and when it was made stays on record; the last ones show under the sliders. A save starts a short run that reprices the
+  published forecast and CSV with the adjustment (about 3 minutes). <b>Model only</b> sets the sliders back to the model and driver
+  panel; save it to clear an adjustment. In the current month only the days not yet published are adjusted. A month's own setting wins
+  over its year's. Every month keeps the unadjusted values (model_base, model_optimistic, model_conservative in the CSV), and "What
+  changed" shows how much of a move came from your adjustment. Saving needs a GitHub fine-grained token with Contents read and write on
+  this repository only, pasted once and kept in your browser.</p>
 
   <h2>Sources</h2>
   <ul>

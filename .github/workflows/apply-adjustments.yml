@@ -1,0 +1,52 @@
+name: Apply adjustment
+
+# Runs when you save the sliders on the site (a commit to drivers/adjustments.csv): reruns the models with the
+# saved adjustment and republishes the site, without fetching new market data (about 3 minutes).
+on:
+  push:
+    branches: [main]
+    paths: ["drivers/adjustments.csv"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: spotcast-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Forecast models with the saved adjustment
+        run: |
+          python scripts/model_v2.py
+          python scripts/model_zone.py
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forecast site
+          git commit -m "Apply adjustment $(date -u +%FT%H%MZ)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 10; done
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true

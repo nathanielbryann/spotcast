@@ -46,15 +46,23 @@ header { display: flex; align-items: flex-end; justify-content: space-between; g
 .tile .rng { font: 500 12px var(--f-mono); color: var(--ink-2); }
 .tile .rng .o { color: var(--good); } .tile .rng .c { color: var(--bad); }
 .tile .fw { font-size: 12px; color: var(--muted); margin-top: 4px; }
+[hidden] { display: none !important; }
 .adj { margin-top: 12px; }
 .adj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .adj-head h3 { margin: 0; font-size: 15px; }
-.adj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; margin: 10px 0 8px; }
-.adj-grid label { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.adj-grid { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 6px 22px; margin: 10px 0 8px; align-items: end; }
+.adj-grid .grp { font-weight: 700; font-size: 13px; padding-bottom: 4px; }
+.adj-grid .grp small { display: block; font-weight: 500; color: var(--muted); font: 500 11px var(--f-mono); }
+.adj-grid label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .adj-grid input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
-.adj-grid output { font: 600 13px var(--f-mono); color: var(--ink); }
-.adj-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.adj-grid output { font: 600 12px var(--f-mono); color: var(--ink); }
+.adj-grid output.mod { color: var(--accent); }
+.adj-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
 .adj-actions .tab { padding: 4px 11px; font-size: 13px; }
+.adj-actions .tab.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.adj-actions input[type=text], .adj-actions input[type=password] { font: 500 13px var(--f-body); padding: 5px 9px; border: 1px solid var(--line-strong); border-radius: 8px; min-width: 220px; }
+.adj-hist { margin-top: 10px; }
+.adj-hist table { font-size: 12px; }
 .pill.warn { background: #fdf0d5; color: #8a5a00; }
 @media (max-width: 720px) { .adj-grid { grid-template-columns: 1fr; } }
 h2 { font-family: var(--f-display); font-weight: 800; font-size: 26px; text-transform: uppercase; letter-spacing: .4px; margin: 26px 0 8px; }
@@ -137,15 +145,20 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
   <section class="grid4" id="tiles"></section>
   <section class="card adj" id="adjBox">
     <div class="adj-head"><h3>Adjust the forecast</h3><span id="adjState"></span></div>
-    <div class="adj-grid">
-      <label>Level, % <output id="adjPctV"></output><input type="range" id="adjPct" min="-30" max="30" step="1"></label>
-      <label>Level, €/MWh <output id="adjEurV"></output><input type="range" id="adjEur" min="-50" max="50" step="1"></label>
-      <label>Range width, × <output id="adjSV"></output><input type="range" id="adjS" min="0.5" max="2" step="0.05"></label>
-    </div>
+    <div class="adj-grid" id="adjGrid"></div>
     <div class="adj-actions">
-      <button class="tab" id="adjSaved">Saved values</button><button class="tab" id="adjModel">Model only</button><button class="tab" id="adjCopy">Copy as CSV row</button>
-      <span class="sub" id="adjHint">Applies to base, optimistic and conservative for this country: base × (1 + %) + €/MWh, range around the new base × width. Actual days are never adjusted.</span>
+      <button class="tab" id="adjModel">Model only</button>
+      <input type="text" id="adjNote" placeholder="Note (optional), e.g. why">
+      <button class="tab primary" id="adjSave">Save</button>
+      <span class="sub" id="adjMsg"></span>
     </div>
+    <div class="adj-actions" id="adjToken" hidden>
+      <input type="password" id="adjTokenIn" placeholder="GitHub token (fine-grained, Contents: read and write on spotcast)">
+      <button class="tab" id="adjTokenSet">Connect</button>
+      <span class="sub">One-time: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create a fine-grained token</a>, repository access <b>only spotcast</b>, permission <b>Contents: Read and write</b>. It stays in this browser.</span>
+    </div>
+    <div class="sub" style="margin-top:6px">base × (1 + %) + €/MWh; the range around the new base × width. The current month's sliders act only on the days not yet published. Saving commits to the repo; the published forecast and CSV follow in about 3 minutes. <a href="#" id="adjForget">Forget token</a></div>
+    <div class="adj-hist" id="adjHist"></div>
   </section>
 
   <h2>Forecast</h2>
@@ -355,12 +368,56 @@ function renderTiles(d) {
       <div class="fw">${esc(d.LB.forward)} ${fmt(fw(t), 1)}</div></div>`).join("");
 }
 
-// ---- your adjustment: saved values come from drivers/adjustments.csv; the sliders are a what-if in the browser
+// ---- your adjustment: saved in drivers/adjustments.csv (+ a timestamped log) from the Save button; sliders are a what-if until saved
+const GH = {owner: "nathanielbryann", repo: "spotcast", branch: "main", csv: "drivers/adjustments.csv", log: "drivers/adjustments_log.csv"};
+const ADJ_FIELDS = ["zone", "period", "level_pct", "level_eur", "range_scale", "note", "saved_at"];
+const LOG_FIELDS = ["saved_at", "zone", "period", "level_pct", "level_eur", "range_scale", "note"];
 const hoursIn = m => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo, 0).getDate() * 24; };
-function applyAdj(d, a) {
+const ZERO = {pct: 0, eur: 0, s: 1};
+const isZero = a => !a || (a.pct === 0 && a.eur === 0 && Math.abs(a.s - 1) < 1e-9);
+const sameA = (a, b) => (isZero(a) && isZero(b)) || (a && b && a.pct === b.pct && a.eur === b.eur && Math.abs(a.s - b.s) < 1e-9);
+const tok = () => { try { return localStorage.getItem("spotcast_gh_token") || ""; } catch (e) { return ""; } };
+function parseCSV(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { row.push(f); f = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += ch;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.filter(r => r.some(x => x !== "")).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+}
+const csvCell = v => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+const toCSV = (fields, rows) => [fields.join(","), ...rows.map(r => fields.map(k => csvCell(r[k])).join(","))].join("\n") + "\n";
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const b64e = s => { const b = new TextEncoder().encode(s); let t = ""; b.forEach(x => t += String.fromCharCode(x)); return btoa(t); };
+async function ghFile(path) {
+  const h = {Accept: "application/vnd.github+json"}; if (tok()) h.Authorization = "Bearer " + tok();
+  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}?ref=${GH.branch}&t=${Date.now()}`, {headers: h, cache: "no-store"});
+  if (r.status === 404) return {text: "", sha: null};
+  if (!r.ok) throw new Error(`GitHub ${r.status}`);
+  const j = await r.json(); return {text: b64d(j.content), sha: j.sha};
+}
+async function ghPut(path, text, sha, message) {
+  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`, {method: "PUT",
+    headers: {Accept: "application/vnd.github+json", Authorization: "Bearer " + tok(), "Content-Type": "application/json"},
+    body: JSON.stringify({message, content: b64e(text), sha: sha || undefined, branch: GH.branch})});
+  if (!r.ok) { const e = new Error(`GitHub ${r.status}`); e.status = r.status; throw e; }
+}
+const entryA = e => e ? {pct: +e.level_pct || 0, eur: +e.level_eur || 0, s: e.range_scale === "" || e.range_scale == null ? 1 : +e.range_scale} : null;
+function groupKey(d, m) { const cur = (d.adjustment || {}).current_month; return m === cur ? cur : m.slice(0, 4); }
+function defaultGroups(d) {
+  const cur = (d.adjustment || {}).current_month || d.forecast[0].month, ms = d.forecast.map(r => r.month);
+  return [{key: cur, label: "Current month", months: [cur]}, ...[...new Set(ms.filter(m => m !== cur).map(m => m.slice(0, 4)))].map(y => ({key: y, label: y}))];
+}
+function applyAdj(d, vals) {
   const A = d.adjustment || {}, cur = A.current_month, left = A.current_left ?? 1, am = A.current_actual_mean;
   d.forecast.forEach(r => {
     const m = r.model || (r.model = {base: r.base, optimistic: r.optimistic, conservative: r.conservative}), b = m.base;
+    const a = vals[groupKey(d, r.month)] || ZERO;
     const nb = r.month === cur && left < 1 && am != null
       ? b + left * ((left > 0 ? (b - am * (1 - left)) / left : b) * a.pct / 100 + a.eur)
       : b * (1 + a.pct / 100) + a.eur;
@@ -374,31 +431,87 @@ function applyAdj(d, a) {
   });
 }
 function setupAdj(d) {
-  const A = d.adjustment || {}, saved = {pct: A.level_pct || 0, eur: A.level_eur || 0, s: A.range_scale ?? 1};
   const el = id => document.getElementById(id), sign = v => (v > 0 ? "+" : "") + v;
-  const set = a => { el("adjPct").value = a.pct; el("adjEur").value = a.eur; el("adjS").value = a.s; };
-  const read = () => ({pct: +el("adjPct").value, eur: +el("adjEur").value, s: +el("adjS").value});
-  const same = (a, b) => a.pct === b.pct && a.eur === b.eur && Math.abs(a.s - b.s) < 1e-9;
+  const A = d.adjustment || {}, groups = A.groups || defaultGroups(d), cur = A.current_month;
+  let saved = {}, log = [];   // period -> {pct, eur, s, note, saved_at}
+  const fromEntries = es => Object.fromEntries(Object.entries(es || {}).map(([k, e]) => [k, {...entryA(e), note: e.note, saved_at: e.saved_at}]));
+  saved = fromEntries(A.entries);
+  const savedFor = g => saved[g.key] || (g.key === cur ? saved[cur.slice(0, 4)] : null) || null;
+  el("adjGrid").innerHTML = groups.map((g, i) => `<div class="grp">${esc(g.label)}<small>${g.key === cur ? "unpublished days" : ""}</small></div>` +
+    [["pct", "Level, %", -30, 30, 1], ["eur", "Level, €/MWh", -50, 50, 1], ["s", "Range width, ×", 0.5, 2, 0.05]].map(([k, lab, lo, hi, st]) =>
+      `<label>${lab} <output id="adjO_${i}_${k}"></output><input type="range" id="adjI_${i}_${k}" min="${lo}" max="${hi}" step="${st}"></label>`).join("")).join("");
+  const read = i => ({pct: +el(`adjI_${i}_pct`).value, eur: +el(`adjI_${i}_eur`).value, s: +el(`adjI_${i}_s`).value});
+  const set = (i, a) => { a = a || ZERO; el(`adjI_${i}_pct`).value = a.pct; el(`adjI_${i}_eur`).value = a.eur; el(`adjI_${i}_s`).value = a.s; };
+  const fmtT = t => t ? new Date(t.replace(/Z$/, ":00Z")).toLocaleString(undefined, {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : "";
+  const histHTML = () => {
+    const mine = log.filter(r => r.zone === d.zone).slice(-12).reverse();
+    el("adjHist").innerHTML = mine.length ? `<div class="sub">Saved adjustments for ${esc(d.LB.zone)} (your local time)</div><div class="scroll"><table><tr><th>Saved</th><th>Period</th><th>Level %</th><th>€/MWh</th><th>Range ×</th><th style="text-align:left">Note</th></tr>${
+      mine.map(r => `<tr><td>${fmtT(r.saved_at)}</td><td>${esc(r.period)}</td><td class="num">${sign(+r.level_pct)}</td><td class="num">${sign(+r.level_eur)}</td><td class="num">${(+r.range_scale).toFixed(2)}</td><td class="src">${esc(r.note || "")}</td></tr>`).join("")}</table></div>`
+      : `<div class="sub">No saved adjustments for ${esc(d.LB.zone)} yet.</div>`;
+  };
   const refresh = () => {
-    const a = read();
-    el("adjPctV").textContent = sign(a.pct) + "%"; el("adjEurV").textContent = sign(a.eur); el("adjSV").textContent = "×" + a.s.toFixed(2);
-    applyAdj(d, a);
+    const vals = {}; let dirty = false, any = false;
+    groups.forEach((g, i) => {
+      const a = read(i); vals[g.key] = a;
+      el(`adjO_${i}_pct`).textContent = sign(a.pct) + "%"; el(`adjO_${i}_eur`).textContent = sign(a.eur); el(`adjO_${i}_s`).textContent = "×" + a.s.toFixed(2);
+      ["pct", "eur", "s"].forEach(k => el(`adjO_${i}_${k}`).classList.toggle("mod", k === "s" ? Math.abs(a.s - 1) > 1e-9 : a[k] !== 0));
+      if (!sameA(a, savedFor(g))) dirty = true;
+      if (!isZero(a)) any = true;
+    });
+    applyAdj(d, vals);
     renderTiles(d); drawMain(d); renderTable(d); drawNow(d);
-    const isModel = same(a, {pct: 0, eur: 0, s: 1});
-    el("adjState").innerHTML = same(a, saved)
-      ? (isModel ? `<span class="pill">model and driver panel, no adjustment</span>` : `<span class="pill">saved adjustment${A.note ? ": " + esc(A.note) : ""}</span>`)
-      : `<span class="pill warn">what-if, not saved</span> <span class="sub">saved: ${sign(saved.pct)}% · ${sign(saved.eur)} €/MWh · ×${saved.s.toFixed(2)}</span>`;
+    const last = Object.values(saved).map(e => e.saved_at).filter(Boolean).sort().pop();
+    el("adjState").innerHTML = dirty ? `<span class="pill warn">what-if, not saved</span>`
+      : any ? `<span class="pill">saved ${fmtT(last)}</span>` : `<span class="pill">model and driver panel, no adjustment</span>`;
+    el("adjSave").disabled = !dirty;
   };
-  ["adjPct", "adjEur", "adjS"].forEach(id => el(id).oninput = refresh);
-  el("adjSaved").onclick = () => { set(saved); refresh(); };
-  el("adjModel").onclick = () => { set({pct: 0, eur: 0, s: 1}); refresh(); };
-  el("adjCopy").onclick = () => {
-    const a = read(), row = `${d.zone},${a.pct},${a.eur},${a.s},`;
-    (navigator.clipboard ? navigator.clipboard.writeText(row) : Promise.reject()).then(
-      () => { el("adjCopy").textContent = "Copied: " + row; setTimeout(() => el("adjCopy").textContent = "Copy as CSV row", 2500); },
-      () => { el("adjCopy").textContent = row; });
+  groups.forEach((g, i) => { set(i, savedFor(g)); ["pct", "eur", "s"].forEach(k => el(`adjI_${i}_${k}`).oninput = refresh); });
+  el("adjModel").onclick = () => { groups.forEach((g, i) => set(i, ZERO)); refresh(); };
+  el("adjForget").onclick = e => { e.preventDefault(); try { localStorage.removeItem("spotcast_gh_token"); } catch (x) {} el("adjMsg").textContent = "Token removed from this browser."; };
+  el("adjTokenSet").onclick = () => { try { localStorage.setItem("spotcast_gh_token", el("adjTokenIn").value.trim()); } catch (x) {} el("adjTokenIn").value = ""; el("adjToken").hidden = true; el("adjSave").click(); };
+  el("adjSave").onclick = async () => {
+    if (!tok()) { el("adjToken").hidden = false; el("adjMsg").textContent = "Connect GitHub once to save."; return; }
+    el("adjSave").disabled = true; el("adjMsg").textContent = "Saving…";
+    try {
+      const now = new Date().toISOString().slice(0, 16) + "Z", note = el("adjNote").value.trim();
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const [fc, fl] = [await ghFile(GH.csv), await ghFile(GH.log)];
+          let rows = parseCSV(fc.text), logRows = parseCSV(fl.text), changed = [];
+          groups.forEach((g, i) => {
+            const a = read(i); if (sameA(a, savedFor(g))) return;
+            changed.push(g.key);
+            rows = rows.filter(r => !(r.zone === d.zone && r.period === g.key));
+            if (!isZero(a)) rows.push({zone: d.zone, period: g.key, level_pct: a.pct, level_eur: a.eur, range_scale: a.s, note, saved_at: now});
+            logRows.push({saved_at: now, zone: d.zone, period: g.key, level_pct: a.pct, level_eur: a.eur, range_scale: a.s, note});
+          });
+          if (!changed.length) { el("adjMsg").textContent = "Nothing to save."; return; }
+          rows.sort((x, y) => (x.zone + x.period).localeCompare(y.zone + y.period));
+          const msg = `Adjustment ${d.zone} ${changed.join(", ")} (saved from the site)`;
+          await ghPut(GH.log, toCSV(LOG_FIELDS, logRows), fl.sha, msg + ": log");
+          await ghPut(GH.csv, toCSV(ADJ_FIELDS, rows), fc.sha, msg);
+          saved = fromEntries(Object.fromEntries(rows.filter(r => r.zone === d.zone).map(r => [r.period, r])));
+          log = logRows; histHTML(); refresh();
+          el("adjNote").value = "";
+          el("adjMsg").textContent = `Saved ${fmtT(now)}. The published forecast and CSV update in about 3 minutes.`;
+          return;
+        } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
+      }
+    } catch (e) {
+      el("adjMsg").textContent = e.status === 401 || e.status === 403 ? "GitHub refused the token (expired, or no Contents write access to spotcast)." : "Could not save: " + e.message;
+      if (e.status === 401) el("adjToken").hidden = false;
+      el("adjSave").disabled = false;
+    }
   };
-  set(saved); refresh();
+  groups.forEach((g, i) => set(i, savedFor(g))); refresh(); histHTML();
+  // the published JSON can lag a save by a few minutes: read the saved file and the log straight from the repo
+  Promise.all([ghFile(GH.csv), ghFile(GH.log)]).then(([fc, fl]) => {
+    if (d.zone !== ZONE) return;
+    const mine = parseCSV(fc.text).filter(r => r.zone === d.zone);
+    saved = fromEntries(Object.fromEntries(mine.map(r => [r.period, r])));
+    log = parseCSV(fl.text);
+    groups.forEach((g, i) => set(i, savedFor(g))); refresh(); histHTML();
+  }).catch(() => {});
 }
 
 function renderTable(d) {
