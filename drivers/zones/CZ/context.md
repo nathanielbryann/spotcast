@@ -1,12 +1,12 @@
 # Context pack · Czechia (CZ) · 2026-12-08 · daily fundamental model
 
-Price region: **Czechia + Germany** (CZ is coupled to DE-LU most hours, so the price follows the region's supply and demand). Residual load (RL) = Σ over both countries (load − solar − wind − hydro − nuclear − biomass), GW: the demand left for fossil plants and imports from outside the region. Model: price = f(gas, EUA, RL, gas×RL, solar share, weekday, holiday, gas×scarcity above RL 38.6 GW), fitted daily from 2023-01 with recent days weighted more (half-life 365 days). Each future month is simulated from the same month in 2024–2026 with solar and wind scaled by capacity growth (CZ solar 20%/yr, wind 6%/yr, DE-LU solar 16%/yr, wind 6%/yr). EEX forwards are only a benchmark. Your physical views shift **regional RL** against the **normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.
+Price region: **Czechia + Germany** (CZ is coupled to DE-LU most hours, so the price follows the region's supply and demand). Residual load (RL) = Σ over the region (load − solar − wind − hydro − nuclear − biomass), GW: the demand left for fossil plants and imports from outside the region. Model: price = f(gas, EUA, RL, gas×RL, solar share, weekday, holiday, gas×scarcity above RL 38.6 GW), fitted daily from 2023-01 with recent days weighted more (half-life 365 days). Each future month is simulated from the same month in 2024–2026 with solar and wind scaled by capacity growth (CZ solar 20%/yr, wind 6%/yr, DE-LU solar 16%/yr, wind 6%/yr). EEX forwards are only a benchmark. Your physical views shift **regional RL** against the **normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.
 
 ## Model normal and outputs per period (hour-weighted; GW, €/MWh, €/t)
 
 | Period | Model base | Opt–Cons | EEX fwd | TTF used (src) | TTF low–high | EUA | Region load | Region solar | Region wind | Region hydro | Nuclear+biomass | CZ load | CZ solar | CZ wind | RL | €/MWh per GW |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12 | **237.15** | 224.43–261.68 | 228.3 | 76.56 (view) | 74.5–87.5 | 84.19 | 63.26 | 2.28 | 23.75 | 2.92 | 9.47 | 7.57 | 0.16 | 0.09 | 25.44 | 3.88 |
+| 2026-12 | **237.15** | 224.44–261.68 | 228.3 | 76.56 (view) | 74.5–87.5 | 84.19 | 63.26 | 2.28 | 23.75 | 2.92 | 9.47 | 7.57 | 0.16 | 0.09 | 25.44 | 3.88 |
 | 2027-Q1 | **196.56** | 150.33–243.88 | 190.54 | 82.0 (user) | 62.25–99.31 | 87.17 | 65.56 | 7.02 | 21.76 | 3.16 | 9.13 | 7.96 | 0.47 | 0.1 | 24.84 | 4.38 |
 | 2027-Q2 | **128.58** | 96.86–151.28 | 118.98 | 64.01 (user) | 47.54–72.96 | 87.17 | 58.31 | 19.0 | 13.67 | 3.4 | 8.57 | 6.64 | 1.12 | 0.07 | 13.87 | 2.25 |
 | 2027-Q3 | **122.19** | 97.39–146.04 | 127.91 | 56.0 (user) | 47.0–64.47 | 87.17 | 57.2 | 17.57 | 14.1 | 3.21 | 8.57 | 6.34 | 1.08 | 0.07 | 14.65 | 1.97 |

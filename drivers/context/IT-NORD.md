@@ -7,7 +7,7 @@ The forecast is a daily fundamental model: price = f(gas, EUA, residual load, so
 | Period | Model base | Opt–Cons | EEX fwd Nord | TTF used (src) | TTF low–high | EUA | Load | Solar | Hydro | Net imports | RL | €/MWh per GW |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12 | **238.11** | 229.17–259.29 | 224.84 | 76.56 (view) | 74.5–87.5 | 84.19 | 17.57 | 0.61 | 2.11 | 4.04 | 12.53 | 5.89 |
-| 2027-Q1 | **208.61** | 177.33–237.99 | 192.85 | 82.0 (user) | 62.25–99.31 | 87.17 | 18.55 | 1.01 | 2.42 | 5.22 | 10.99 | 5.67 |
+| 2027-Q1 | **208.61** | 177.34–237.99 | 192.85 | 82.0 (user) | 62.25–99.31 | 87.17 | 18.55 | 1.01 | 2.42 | 5.22 | 10.99 | 5.67 |
 | 2027-Q2 | **160.72** | 129.13–177.48 | 141.03 | 64.01 (user) | 47.54–72.96 | 87.17 | 16.89 | 2.34 | 4.79 | 3.72 | 6.41 | 5.06 |
 | 2027-Q3 | **163.72** | 140.1–184.04 | 148.81 | 56.0 (user) | 47.0–64.47 | 87.17 | 18.34 | 2.43 | 4.15 | 3.35 | 8.64 | 4.71 |
 | 2027-Q4 | **177.77** | 158.95–204.38 | 154.57 | 59.65 (user) | 53.63–73.32 | 87.17 | 17.86 | 0.93 | 2.82 | 3.97 | 10.44 | 4.91 |
@@ -47,7 +47,7 @@ Gas cap: Italy's 58.9 €/MWh cap on gas for power from Jan-27 is applied (share
 | 2026-09 | 18.54 | 1.71 | 2.52 | 5.44 | -0.97 | 4.46 |
 | 2026-10 | 17.48 | 1.17 | 1.99 | 5.01 | -0.6 | 4.42 |
 | 2026-11 | 19.12 | 0.62 | 1.77 | 3.4 | 0.35 | 3.75 |
-| 2026-12 | 19.16 | 0.88 | 1.8 | -0.96 | 1.18 | 0.23 |
+| 2026-12 | 19.16 | 0.88 | 1.8 | -0.96 | 1.19 | 0.23 |
 
 Model fit: daily R² 0.943, monthly error ±3.94 in sample and ±13.81 €/MWh out of sample (fit before 2026-01-01, tested after). Details: `forecast/model_v2_fit.json`.
 Note: ENTSO-E solar for Italy North covers only part of the fleet (small rooftop PV shows up as lower load), so its GW look low; the model is consistent with that definition.
