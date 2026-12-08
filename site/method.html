@@ -124,6 +124,16 @@ th { color: var(--ink-2); font-weight: 600; }
   <p><b>Panel.</b> As for Czechia and Greece: gas and carbon shared, the other seven agents per country. EEX German and Finnish base futures
   are the benchmarks; German futures are liquid, Finnish ones much less so.</p>
 
+  <h2>9. Your adjustment</h2>
+  <p>On top of the model and the driver panel you can set one adjustment per country, kept in <code>drivers/adjustments.csv</code>
+  (columns zone, level_pct, level_eur, range_scale, note):</p>
+  <p class="m">adjusted base = base × (1 + level %) + level €/MWh<br>
+  optimistic = adjusted base − (base − optimistic) × range width · conservative = adjusted base + (conservative − base) × range width</p>
+  <p>In the current month only the days not yet published are adjusted. Every month keeps the unadjusted model values (shown in the CSV
+  as model_base, model_optimistic, model_conservative), and "What changed" shows how much of a move came from the adjustment. The
+  sliders under the tiles start at the saved values and recompute the tiles, chart and table in the browser; they are a what-if and
+  are not saved. "Copy as CSV row" gives the row to paste into the file.</p>
+
   <h2>Sources</h2>
   <ul>
     <li><a href="https://www.eex.com/en/market-data/power/futures">EEX market data: power, gas and EUA futures settlement prices</a></li>

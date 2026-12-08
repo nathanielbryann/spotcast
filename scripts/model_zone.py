@@ -30,6 +30,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
+import adjust                 # noqa: E402
 import build_history as bh   # noqa: E402
 import model as v1           # noqa: E402
 from zones import ANALOG_YEARS, ZONES, is_holiday   # noqa: E402
@@ -454,6 +455,9 @@ def run(z, today):
                      "gas_cap": None, "band": "driver panel" if agents else "market default",
                      "contributions": {k: [round(b, 2), round(u, 2), round(d, 2)] for k, (b, u, d) in contrib.items()}})
 
+    act = [d["price"] for d in now if d["source"] == "actual"]
+    adj = adjust.apply(rows, adjust.load(z), cur, left, float(np.mean(act)) if act else None)
+
     def avg(key, ms):
         vals = [next(r[key] for r in rows if r["month"] == m) for m in ms if any(r["month"] == m for r in rows)]
         vals = [v for v in vals if v is not None]
@@ -466,7 +470,7 @@ def run(z, today):
                       (f"Next quarter · {q_start[:4]}-Q{(int(q_start[5:7]) - 1) // 3 + 1}", nq),
                       (f"Cal-{str(today.year + 1)[2:]}", v1.block_months(str(today.year + 1))),
                       (f"Cal-{str(today.year + 2)[2:]}", v1.block_months(str(today.year + 2)))):
-        tiles.append({"label": label, "base": avg("base", ms), "optimistic": avg("optimistic", ms),
+        tiles.append({"label": label, "months": ms, "base": avg("base", ms), "optimistic": avg("optimistic", ms),
                       "conservative": avg("conservative", ms), "forward": avg("forward", ms)})
     history = [{"month": m, "actual": round(hist[m][pc], 2), "ttf": round(hist[m]["ttf"], 2), "eua": round(hist[m]["eua"], 2),
                 "days": int(hist[m]["days"])} for m in sorted(hist) if m >= v1.month_add(cur, -36) and hist[m].get(pc) not in (None, "")]
@@ -499,7 +503,7 @@ def run(z, today):
                                                          "risks_up", "risks_down", "watch", "sources", "periods", "composer_edit", "shared")}
                                 for n, a in agents.items()}},
            "gas_input": {"present": bool(gas_user), "private": False, "months": len(gas_user), "first": min(gas_user) if gas_user else None},
-           "tiles": tiles, "history": history, "forecast": rows}
+           "adjustment": adj, "tiles": tiles, "history": history, "forecast": rows}
     od = os.path.join("forecast", "zones", z)
     os.makedirs(os.path.join(od, "vintages"), exist_ok=True)
     olds = sorted(f for f in os.listdir(os.path.join(od, "vintages")) if f.endswith(".json") and f[:-5] < out["vintage"])
@@ -516,11 +520,13 @@ def run(z, today):
     with open(os.path.join(od, f"{z}.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["month", "base", "optimistic", "conservative", "forward_benchmark", "ttf_used", "eua_used",
-                    "region_load_gw", "region_solar_gw", "region_wind_gw", "region_hydro_gw", "region_nuclear_biomass_gw", "residual_load_gw"])
+                    "region_load_gw", "region_solar_gw", "region_wind_gw", "region_hydro_gw", "region_nuclear_biomass_gw", "residual_load_gw",
+                    "model_base", "model_optimistic", "model_conservative"])
         for r in rows:
             dr = r["drivers"]
             w.writerow([r["month"], r["base"], r["optimistic"], r["conservative"], r["forward"], r["ttf_scen"][1], r["eua_scen"][1],
-                        dr["load_gw"], dr["solar_gw"], dr["wind_gw"], dr["hydro_gw"], dr["mustrun_gw"], dr["rl_gw"]])
+                        dr["load_gw"], dr["solar_gw"], dr["wind_gw"], dr["hydro_gw"], dr["mustrun_gw"], dr["rl_gw"],
+                        r["model"]["base"], r["model"]["optimistic"], r["model"]["conservative"]])
     sd = os.path.join("site", "data", z)
     os.makedirs(sd, exist_ok=True)
     shutil.copyfile(os.path.join(od, "latest.json"), os.path.join(sd, "forecast.json"))
@@ -538,7 +544,9 @@ def changes(prev, cur):
     for r in cur["forecast"]:
         o = p.get(r["month"])
         if o:
-            items.append({"month": r["month"], "base_change": round(r["base"] - o["base"], 2),
+            adj_now = r["base"] - (r.get("model") or r)["base"]
+            adj_old = o["base"] - (o.get("model") or o)["base"]
+            items.append({"month": r["month"], "base_change": round(r["base"] - o["base"], 2), "from_adjustment": round(adj_now - adj_old, 2),
                           "from_forward": round((r.get("forward") or 0) - (o.get("forward") or 0), 2), "from_spread": 0.0,
                           "from_views": 0.0, "ttf_change": round(r["ttf_scen"][1] - o["ttf_scen"][1], 2), "by_agent": {}})
     return {"since": prev.get("vintage"), "items": items}

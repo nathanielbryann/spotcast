@@ -46,6 +46,17 @@ header { display: flex; align-items: flex-end; justify-content: space-between; g
 .tile .rng { font: 500 12px var(--f-mono); color: var(--ink-2); }
 .tile .rng .o { color: var(--good); } .tile .rng .c { color: var(--bad); }
 .tile .fw { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.adj { margin-top: 12px; }
+.adj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.adj-head h3 { margin: 0; font-size: 15px; }
+.adj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; margin: 10px 0 8px; }
+.adj-grid label { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.adj-grid input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.adj-grid output { font: 600 13px var(--f-mono); color: var(--ink); }
+.adj-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.adj-actions .tab { padding: 4px 11px; font-size: 13px; }
+.pill.warn { background: #fdf0d5; color: #8a5a00; }
+@media (max-width: 720px) { .adj-grid { grid-template-columns: 1fr; } }
 h2 { font-family: var(--f-display); font-weight: 800; font-size: 26px; text-transform: uppercase; letter-spacing: .4px; margin: 26px 0 8px; }
 h3 { font-size: 15px; margin: 0 0 6px; }
 .sub { color: var(--ink-2); font-size: 13px; margin: -2px 0 10px; }
@@ -124,6 +135,18 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
   <div class="status" id="status">Loading…</div>
 
   <section class="grid4" id="tiles"></section>
+  <section class="card adj" id="adjBox">
+    <div class="adj-head"><h3>Adjust the forecast</h3><span id="adjState"></span></div>
+    <div class="adj-grid">
+      <label>Level, % <output id="adjPctV"></output><input type="range" id="adjPct" min="-30" max="30" step="1"></label>
+      <label>Level, €/MWh <output id="adjEurV"></output><input type="range" id="adjEur" min="-50" max="50" step="1"></label>
+      <label>Range width, × <output id="adjSV"></output><input type="range" id="adjS" min="0.5" max="2" step="0.05"></label>
+    </div>
+    <div class="adj-actions">
+      <button class="tab" id="adjSaved">Saved values</button><button class="tab" id="adjModel">Model only</button><button class="tab" id="adjCopy">Copy as CSV row</button>
+      <span class="sub" id="adjHint">Applies to base, optimistic and conservative for this country: base × (1 + %) + €/MWh, range around the new base × width. Actual days are never adjusted.</span>
+    </div>
+  </section>
 
   <h2>Forecast</h2>
   <div class="card">
@@ -237,13 +260,10 @@ function render(d) {
   const views = d.views && d.views.present;
   document.getElementById("status").innerHTML =
     `<b>${d.label}</b> · forwards settled <b>${d.anchor.trade_date || "– (no EEX settlement yet)"}</b> · updated ${d.generated.replace("T", " ").slice(0, 16)} UTC · ` +
-    `scenarios: <span class="pill">${views ? "driver panel" : "market default band"}</span>`;
+    `scenarios: <span class="pill">${views ? "driver panel" : "market default band"}</span>` +
+    (d.adjustment && d.adjustment.active ? ` <span class="pill warn">your adjustment</span>` : "");
 
-  document.getElementById("tiles").innerHTML = d.tiles.map(t => `
-    <div class="card tile"><div class="lbl">${t.label}</div>
-      <div class="big">${fmt(t.base, 0)}<small>€/MWh</small></div>
-      <div class="rng"><span class="o">${fmt(t.optimistic, 0)}</span> – <span class="c">${fmt(t.conservative, 0)}</span> opt – cons</div>
-      <div class="fw">${esc(LB.forward)} ${fmt(fw(t), 1)}</div></div>`).join("");
+  setupAdj(d);
 
   document.getElementById("panelNote").textContent = views
     ? `Views as of ${d.views.as_of}. Rating: what each driver is doing to prices now. Forecast effect: how far its view moves the forecast, and its 1-in-5 range before combining.`
@@ -318,16 +338,73 @@ function render(d) {
   } else {
     const items = [...ch.items].sort((a, b) => Math.abs(b.base_change) - Math.abs(a.base_change)).slice(0, 8);
     document.getElementById("changes").innerHTML = `<div class="sub">Base case vs the vintage of ${ch.since}, largest moves first.</div>
-      <div class="scroll"><table><tr><th>Month</th><th>Base change</th><th>from forward</th><th>from spread</th><th>from views</th><th>TTF forward change</th><th style="text-align:left">Views detail</th></tr>
-      ${items.map(i => `<tr><td>${mlabel(i.month)}</td>${[i.base_change, i.from_forward, i.from_spread, i.from_views, i.ttf_change].map(v => `<td class="num ${v > 0.05 ? "pos" : v < -0.05 ? "neg" : ""}">${v > 0 ? "+" : ""}${fmt(v, 1)}</td>`).join("")}<td class="src">${Object.entries(i.by_agent || {}).map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${fmt(v, 1)}`).join(", ")}</td></tr>`).join("")}</table></div>`;
+      <div class="scroll"><table><tr><th>Month</th><th>Base change</th><th>from forward</th><th>from spread</th><th>from views</th><th>from your adjustment</th><th>TTF forward change</th><th style="text-align:left">Views detail</th></tr>
+      ${items.map(i => `<tr><td>${mlabel(i.month)}</td>${[i.base_change, i.from_forward, i.from_spread, i.from_views, i.from_adjustment || 0, i.ttf_change].map(v => `<td class="num ${v > 0.05 ? "pos" : v < -0.05 ? "neg" : ""}">${v > 0 ? "+" : ""}${fmt(v, 1)}</td>`).join("")}<td class="src">${Object.entries(i.by_agent || {}).map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${fmt(v, 1)}`).join(", ")}</td></tr>`).join("")}</table></div>`;
   }
 
+  renderTable(d);
+  document.getElementById("showFwd").onchange = () => drawMain(d);
+  document.getElementById("showFair").onchange = () => drawMain(d);
+}
+
+function renderTiles(d) {
+  document.getElementById("tiles").innerHTML = d.tiles.map(t => `
+    <div class="card tile"><div class="lbl">${t.label}</div>
+      <div class="big">${fmt(t.base, 0)}<small>€/MWh</small></div>
+      <div class="rng"><span class="o">${fmt(t.optimistic, 0)}</span> – <span class="c">${fmt(t.conservative, 0)}</span> opt – cons</div>
+      <div class="fw">${esc(d.LB.forward)} ${fmt(fw(t), 1)}</div></div>`).join("");
+}
+
+// ---- your adjustment: saved values come from drivers/adjustments.csv; the sliders are a what-if in the browser
+const hoursIn = m => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo, 0).getDate() * 24; };
+function applyAdj(d, a) {
+  const A = d.adjustment || {}, cur = A.current_month, left = A.current_left ?? 1, am = A.current_actual_mean;
+  d.forecast.forEach(r => {
+    const m = r.model || (r.model = {base: r.base, optimistic: r.optimistic, conservative: r.conservative}), b = m.base;
+    const nb = r.month === cur && left < 1 && am != null
+      ? b + left * ((left > 0 ? (b - am * (1 - left)) / left : b) * a.pct / 100 + a.eur)
+      : b * (1 + a.pct / 100) + a.eur;
+    r.base = nb; r.optimistic = Math.max(nb - (b - m.optimistic) * a.s, 0); r.conservative = nb + (m.conservative - b) * a.s;
+  });
+  d.tiles.forEach(t => {
+    const rs = (t.months || []).map(m => d.forecast.find(r => r.month === m));
+    if (!rs.length || rs.some(x => !x)) return;
+    const h = t.months.map(hoursIn), H = h.reduce((x, y) => x + y, 0);
+    ["base", "optimistic", "conservative"].forEach(k => t[k] = rs.reduce((acc, r, i) => acc + r[k] * h[i], 0) / H);
+  });
+}
+function setupAdj(d) {
+  const A = d.adjustment || {}, saved = {pct: A.level_pct || 0, eur: A.level_eur || 0, s: A.range_scale ?? 1};
+  const el = id => document.getElementById(id), sign = v => (v > 0 ? "+" : "") + v;
+  const set = a => { el("adjPct").value = a.pct; el("adjEur").value = a.eur; el("adjS").value = a.s; };
+  const read = () => ({pct: +el("adjPct").value, eur: +el("adjEur").value, s: +el("adjS").value});
+  const same = (a, b) => a.pct === b.pct && a.eur === b.eur && Math.abs(a.s - b.s) < 1e-9;
+  const refresh = () => {
+    const a = read();
+    el("adjPctV").textContent = sign(a.pct) + "%"; el("adjEurV").textContent = sign(a.eur); el("adjSV").textContent = "×" + a.s.toFixed(2);
+    applyAdj(d, a);
+    renderTiles(d); drawMain(d); renderTable(d); drawNow(d);
+    const isModel = same(a, {pct: 0, eur: 0, s: 1});
+    el("adjState").innerHTML = same(a, saved)
+      ? (isModel ? `<span class="pill">model and driver panel, no adjustment</span>` : `<span class="pill">saved adjustment${A.note ? ": " + esc(A.note) : ""}</span>`)
+      : `<span class="pill warn">what-if, not saved</span> <span class="sub">saved: ${sign(saved.pct)}% · ${sign(saved.eur)} €/MWh · ×${saved.s.toFixed(2)}</span>`;
+  };
+  ["adjPct", "adjEur", "adjS"].forEach(id => el(id).oninput = refresh);
+  el("adjSaved").onclick = () => { set(saved); refresh(); };
+  el("adjModel").onclick = () => { set({pct: 0, eur: 0, s: 1}); refresh(); };
+  el("adjCopy").onclick = () => {
+    const a = read(), row = `${d.zone},${a.pct},${a.eur},${a.s},`;
+    (navigator.clipboard ? navigator.clipboard.writeText(row) : Promise.reject()).then(
+      () => { el("adjCopy").textContent = "Copied: " + row; setTimeout(() => el("adjCopy").textContent = "Copy as CSV row", 2500); },
+      () => { el("adjCopy").textContent = row; });
+  };
+  set(saved); refresh();
+}
+
+function renderTable(d) {
   document.getElementById("table").innerHTML = `<tr><th>Month</th><th>Base</th><th>Optimistic</th><th>Conservative</th><th>${d.zone === "IT-NORD" ? "EEX fwd Nord" : "EEX fwd"}</th><th>TTF used</th><th>EUA used</th><th>Residual load GW</th><th style="text-align:left">Gas source</th></tr>` +
     d.forecast.map(r => `<tr><td>${mlabel(r.month)}</td><td class="num"><b>${fmt(r.base)}</b></td><td class="num">${fmt(r.optimistic)}</td><td class="num">${fmt(r.conservative)}</td>
       <td class="num">${fmt(fw(r))}</td><td class="num">${fmt(r.ttf_scen ? r.ttf_scen[1] : r.ttf_fwd)}</td><td class="num">${fmt(r.eua_scen ? r.eua_scen[1] : r.eua_fwd)}</td><td class="num">${r.drivers ? fmt(r.drivers.rl_gw, 1) : "–"}</td><td class="src">${r.ttf_scen ? {user: "your forecast", view: "gas agent", default: "forward"}[r.ttf_scen[3]] || "" : ""}</td></tr>`).join("");
-
-  document.getElementById("showFwd").onchange = () => drawMain(d);
-  document.getElementById("showFair").onchange = () => drawMain(d);
 }
 
 function scaleY(lo, hi, top, bot, neg) {
