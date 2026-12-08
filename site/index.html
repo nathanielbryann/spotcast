@@ -60,6 +60,7 @@ header { display: flex; align-items: flex-end; justify-content: space-between; g
 .adj-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
 .adj-actions .tab { padding: 4px 11px; font-size: 13px; }
 .adj-actions .tab.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.adj-actions select { font: 600 13px var(--f-body); padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 360px; }
 .adj-actions input[type=text], .adj-actions input[type=password] { font: 500 13px var(--f-body); padding: 5px 9px; border: 1px solid var(--line-strong); border-radius: 8px; min-width: 220px; }
 .adj-hist { margin-top: 10px; }
 .adj-hist table { font-size: 12px; }
@@ -147,7 +148,7 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
     <div class="adj-head"><h3>Adjust the forecast</h3><span id="adjState"></span></div>
     <div class="adj-grid" id="adjGrid"></div>
     <div class="adj-actions">
-      <button class="tab" id="adjModel">Model only</button>
+      <label class="sub" style="font-weight:600">Show <select id="adjView"></select></label>
       <input type="text" id="adjNote" placeholder="Note (optional), e.g. why">
       <button class="tab primary" id="adjSave">Save</button>
       <span class="sub" id="adjMsg"></span>
@@ -449,6 +450,29 @@ function setupAdj(d) {
   const read = i => ({pct: +el(`adjI_${i}_pct`).value, eur: +el(`adjI_${i}_eur`).value, s: +el(`adjI_${i}_s`).value});
   const set = (i, a) => { a = a || ZERO; el(`adjI_${i}_pct`).value = a.pct; el(`adjI_${i}_eur`).value = a.eur; el(`adjI_${i}_s`).value = a.s; };
   const fmtT = t => t ? new Date(t.replace(/Z$/, ":00Z")).toLocaleString(undefined, {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : "";
+  // every save, rebuilt from the log: the state of all periods for this country right after that save
+  const snapshots = () => {
+    const rows = log.filter(r => r.zone === d.zone).sort((a, b) => a.saved_at.localeCompare(b.saved_at)), out = []; let st = {};
+    rows.forEach((r, k) => {
+      st = {...st};
+      if (r.range_scale === "") delete st[r.period];
+      else st[r.period] = {...entryA(r), note: r.note, saved_at: r.saved_at};
+      if (k === rows.length - 1 || rows[k + 1].saved_at !== r.saved_at)
+        out.push({at: r.saved_at, note: [...new Set(rows.filter(x => x.saved_at === r.saved_at).map(x => x.note).filter(Boolean))].join("; "), state: st});
+    });
+    return out.reverse();   // newest first; the newest is what is saved now
+  };
+  let view = "saved";
+  const loadState = st => { linked = yi >= 0 && !st[cur];
+    groups.forEach((g, i) => set(i, st[g.key] || (g.key === cur ? st[cur.slice(0, 4)] : null) || ZERO)); linkNote(); };
+  const viewHTML = () => {
+    const snaps = snapshots(), hasSaved = Object.keys(saved).length > 0;
+    el("adjView").innerHTML = [`<option value="saved">${hasSaved ? "Saved adjustment (in use)" : "Saved: none (model only)"}</option>`,
+      `<option value="model">Model only</option>`,
+      ...snaps.slice(1).map((sn, k) => `<option value="snap${k + 1}">Earlier save · ${fmtT(sn.at)}${sn.note ? " · " + esc(sn.note.slice(0, 40)) : ""}</option>`),
+      `<option value="whatif" disabled>What-if (sliders moved)</option>`].join("");
+    el("adjView").value = view;
+  };
   const histHTML = () => {
     const mine = log.filter(r => r.zone === d.zone).slice(-12).reverse();
     el("adjHist").innerHTML = mine.length ? `<div class="sub">Saved adjustments for ${esc(d.LB.zone)} (your local time)</div><div class="scroll"><table><tr><th>Saved</th><th>Period</th><th>Level %</th><th>€/MWh</th><th>Range ×</th><th style="text-align:left">Note</th></tr>${
@@ -468,16 +492,26 @@ function setupAdj(d) {
     applyAdj(d, vals);
     renderTiles(d); drawMain(d); renderTable(d); drawNow(d);
     const last = Object.values(saved).map(e => e.saved_at).filter(Boolean).sort().pop();
-    el("adjState").innerHTML = dirty ? `<span class="pill warn">what-if, not saved</span>`
-      : any ? `<span class="pill">saved ${fmtT(last)}</span>` : `<span class="pill">model and driver panel, no adjustment</span>`;
+    const snapAt = view.startsWith("snap") ? (snapshots()[+view.slice(4)] || {}).at : null;
+    el("adjState").innerHTML = !dirty ? (any ? `<span class="pill">saved adjustment · ${fmtT(last)}</span>` : `<span class="pill">model and driver panel, no adjustment</span>`)
+      : view === "model" ? `<span class="pill warn">model only · not saved</span>`
+      : snapAt ? `<span class="pill warn">earlier save of ${fmtT(snapAt)} · not in use; Save to use it again</span>`
+      : `<span class="pill warn">what-if, not saved</span>`;
+    if (!dirty && view !== "saved") { view = "saved"; el("adjView").value = "saved"; }
     el("adjSave").disabled = !dirty;
   };
   groups.forEach((g, i) => { set(i, savedFor(g)); ["pct", "eur", "s"].forEach(k => el(`adjI_${i}_${k}`).oninput = () => {
     if (i === ci) linked = false;                    // moving the month's own slider gives it its own setting
     if (i === yi && linked) set(ci, read(yi));       // a linked month moves with its year
-    linkNote(); refresh();
+    view = "whatif"; el("adjView").value = "whatif"; linkNote(); refresh();
   }); });
-  el("adjModel").onclick = () => { groups.forEach((g, i) => set(i, ZERO)); refresh(); };   // keeps the month linked or not as it was
+  el("adjView").onchange = () => {
+    view = el("adjView").value;
+    if (view === "saved") loadState(saved);
+    else if (view === "model") groups.forEach((g, i) => set(i, ZERO));   // keeps the month linked or not as it was
+    else if (view.startsWith("snap")) loadState(snapshots()[+view.slice(4)].state);
+    refresh();
+  };
   el("adjForget").onclick = e => { e.preventDefault(); try { localStorage.removeItem("spotcast_gh_token"); } catch (x) {} el("adjMsg").textContent = "Token removed from this browser."; };
   el("adjTokenSet").onclick = () => { try { localStorage.setItem("spotcast_gh_token", el("adjTokenIn").value.trim()); } catch (x) {} el("adjTokenIn").value = ""; el("adjToken").hidden = true; el("adjSave").click(); };
   el("adjSave").onclick = async () => {
@@ -509,7 +543,7 @@ function setupAdj(d) {
           await ghPut(GH.log, toCSV(LOG_FIELDS, logRows), fl.sha, msg + ": log");
           await ghPut(GH.csv, toCSV(ADJ_FIELDS, rows), fc.sha, msg);
           saved = fromEntries(Object.fromEntries(rows.filter(r => r.zone === d.zone).map(r => [r.period, r])));
-          log = logRows; linked = yi >= 0 && !saved[cur]; linkNote(); histHTML(); refresh();
+          log = logRows; linked = yi >= 0 && !saved[cur]; view = "saved"; linkNote(); viewHTML(); histHTML(); refresh();
           el("adjNote").value = "";
           el("adjMsg").textContent = `Saved ${fmtT(now)}. The published forecast and CSV update in about 3 minutes.`;
           return;
@@ -521,15 +555,15 @@ function setupAdj(d) {
       el("adjSave").disabled = false;
     }
   };
-  groups.forEach((g, i) => set(i, savedFor(g))); linkNote(); refresh(); histHTML();
+  groups.forEach((g, i) => set(i, savedFor(g))); linkNote(); viewHTML(); refresh(); histHTML();
   // the published JSON can lag a save by a few minutes: read the saved file and the log straight from the repo
   Promise.all([ghFile(GH.csv), ghFile(GH.log)]).then(([fc, fl]) => {
     if (d.zone !== ZONE) return;
     const mine = parseCSV(fc.text).filter(r => r.zone === d.zone);
     saved = fromEntries(Object.fromEntries(mine.map(r => [r.period, r])));
     log = parseCSV(fl.text);
-    linked = yi >= 0 && !saved[cur];
-    groups.forEach((g, i) => set(i, savedFor(g))); linkNote(); refresh(); histHTML();
+    linked = yi >= 0 && !saved[cur]; view = "saved";
+    groups.forEach((g, i) => set(i, savedFor(g))); linkNote(); viewHTML(); refresh(); histHTML();
   }).catch(() => {});
 }
 

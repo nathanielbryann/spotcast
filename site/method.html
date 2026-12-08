@@ -132,8 +132,9 @@ th { color: var(--ink-2); font-weight: 600; }
   <p>Moving a slider is a what-if in your browser. <b>Save</b> commits the values to <code>drivers/adjustments.csv</code> (zone, period,
   level %, level €/MWh, range width, note, time saved) and appends the same to <code>drivers/adjustments_log.csv</code>, so every
   adjustment and when it was made stays on record; the last ones show under the sliders. A save starts a short run that reprices the
-  published forecast and CSV with the adjustment (about 3 minutes). <b>Model only</b> sets the sliders back to the model and driver
-  panel; save it to clear an adjustment. In the current month only the days not yet published are adjusted. A month's own setting wins
+  published forecast and CSV with the adjustment (about 3 minutes). The <b>Show</b> menu switches the page between the saved adjustment
+  in use, the model only (model and driver panel), and any earlier save, rebuilt from the log; picking one only changes what you see,
+  and Save makes it the one in use. Saving "Model only" clears the adjustment. In the current month only the days not yet published are adjusted. A month's own setting wins
   over its year's. Every month keeps the unadjusted values (model_base, model_optimistic, model_conservative in the CSV), and "What
   changed" shows how much of a move came from your adjustment. Saving needs a GitHub fine-grained token with Contents read and write on
   this repository only, pasted once and kept in your browser.</p>
