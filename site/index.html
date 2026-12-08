@@ -220,7 +220,14 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
 
   <h2>Monthly table</h2>
   <div class="card">
-    <div class="sub">Baseload, €/MWh. <a id="csvLink" href="data/IT-NORD.csv" download>Download CSV</a></div>
+    <div class="adj-actions" style="justify-content:space-between;margin:0 0 6px">
+      <div class="sub">Baseload, €/MWh. <a id="csvLink" href="data/IT-NORD.csv" download>Download CSV</a></div>
+      <div class="adj-actions" style="margin:0">
+        <label class="sub" style="font-weight:600">Decimal <select id="xlDec"><option value=",">comma (1,5)</option><option value=".">point (1.5)</option></select></label>
+        <button class="tab" id="xlCopy" title="Base, optimistic and conservative for every month, as shown, ready to paste into Excel">Copy for Excel</button>
+        <span class="sub" id="xlMsg"></span>
+      </div>
+    </div>
     <div class="scroll"><table id="table"></table></div>
   </div>
 
@@ -602,7 +609,24 @@ function setupAdj(d) {
   }).catch(() => {});
 }
 
+// base, optimistic, conservative for every month, tab-separated, as shown on the page (so including a saved adjustment or a what-if)
+function setupCopy(d) {
+  const sel = document.getElementById("xlDec"), btn = document.getElementById("xlCopy"), msg = document.getElementById("xlMsg");
+  let dec; try { dec = localStorage.getItem("spotcast_xl_dec"); } catch (e) {}
+  sel.value = dec || ",";   // default: decimal comma (Finnish Excel); switch to point for an English-locale Excel
+  sel.onchange = () => { try { localStorage.setItem("spotcast_xl_dec", sel.value); } catch (e) {} };
+  btn.onclick = () => {
+    const num = v => v == null ? "" : (Math.round(v * 100) / 100).toFixed(2).replace(".", sel.value);
+    const text = d.forecast.map(r => [r.base, r.optimistic, r.conservative].map(num).join("\t")).join("\r\n");
+    const done = () => { msg.textContent = `Copied ${d.forecast.length} rows × 3 columns (${mlabel(d.forecast[0].month)} to ${mlabel(d.forecast[d.forecast.length - 1].month)})`; setTimeout(() => msg.textContent = "", 4000); };
+    const fallback = () => { const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { msg.textContent = "Copy not allowed by the browser"; } t.remove(); };
+    navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text).then(done, fallback) : fallback();
+  };
+}
+
 function renderTable(d) {
+  setupCopy(d);
   document.getElementById("table").innerHTML = `<tr><th>Month</th><th>Base</th><th>Optimistic</th><th>Conservative</th><th>${d.zone === "IT-NORD" ? "EEX fwd Nord" : "EEX fwd"}</th><th>TTF used</th><th>EUA used</th><th>Residual load GW</th><th style="text-align:left">Gas source</th></tr>` +
     d.forecast.map(r => `<tr><td>${mlabel(r.month)}</td><td class="num"><b>${fmt(r.base)}</b></td><td class="num">${fmt(r.optimistic)}</td><td class="num">${fmt(r.conservative)}</td>
       <td class="num">${fmt(fw(r))}</td><td class="num">${fmt(r.ttf_scen ? r.ttf_scen[1] : r.ttf_fwd)}</td><td class="num">${fmt(r.eua_scen ? r.eua_scen[1] : r.eua_fwd)}</td><td class="num">${r.drivers ? fmt(r.drivers.rl_gw, 1) : "–"}</td><td class="src">${r.ttf_scen ? {user: "your forecast", view: "gas agent", default: "forward"}[r.ttf_scen[3]] || "" : ""}</td></tr>`).join("");
