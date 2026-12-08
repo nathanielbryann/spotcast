@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T17:11:54Z",
+ "generated": "2026-12-08T19:30:17Z",
  "vintage": "2026-12-08",
  "model_version": 2,
  "zone": "CZ",
@@ -416,10 +416,10 @@
   },
   {
    "date": "2026-12-09",
-   "price": 219.18,
-   "source": "weather forecast",
+   "price": 286.1,
+   "source": "actual",
    "t_mean": 0.4,
-   "rl_gw": 37.84,
+   "rl_gw": 29.03,
    "res": {
     "zone_solar": {
      "v": 0.033,
@@ -428,20 +428,20 @@
      "hi": 0.083
     },
     "zone_wind": {
-     "v": 0.124,
-     "src": "forecast",
+     "v": 0.107,
+     "src": "official",
      "lo": 0.1,
      "hi": 0.167
     },
     "ctx_solar": {
-     "v": 0.801,
-     "src": "forecast",
-     "lo": 0.566,
+     "v": 0.438,
+     "src": "official",
+     "lo": 0.438,
      "hi": 0.871
     },
     "ctx_wind": {
-     "v": 24.242,
-     "src": "forecast",
+     "v": 33.431,
+     "src": "official",
      "lo": 21.339,
      "hi": 33.961
     }
@@ -2623,8 +2623,8 @@
   "active": true,
   "last_saved": "2026-12-08T13:59:53Z",
   "current_month": "2026-12",
-  "current_left": 0.7419,
-  "current_actual_mean": 351.59
+  "current_left": 0.7097,
+  "current_actual_mean": 344.31
  },
  "tiles": [
   {
@@ -2632,9 +2632,9 @@
    "months": [
     "2026-12"
    ],
-   "base": 296.0,
-   "optimistic": 283.49,
-   "conservative": 320.76,
+   "base": 295.52,
+   "optimistic": 283.55,
+   "conservative": 319.2,
    "forward": 228.3
   },
   {
@@ -2966,9 +2966,9 @@
  "forecast": [
   {
    "month": "2026-12",
-   "base": 296.0,
-   "optimistic": 283.49,
-   "conservative": 320.76,
+   "base": 295.52,
+   "optimistic": 283.55,
+   "conservative": 319.2,
    "forward": 228.3,
    "forward_source": "month contract",
    "ttf_fwd": 82.15,
@@ -3005,43 +3005,43 @@
    "contributions": {
     "gas": [
      0.0,
-     15.16,
-     2.86
+     14.5,
+     2.74
     ],
     "carbon": [
      0.0,
-     3.28,
-     2.14
+     3.14,
+     2.05
     ],
     "hydro": [
      0.0,
-     0.58,
-     0.43
+     0.55,
+     0.41
     ],
     "weather": [
      0.0,
-     9.14,
-     5.71
+     8.74,
+     5.46
     ],
     "supply": [
-     -0.29,
-     1.44,
-     0.86
+     -0.28,
+     1.38,
+     0.83
     ],
     "flows": [
-     2.02,
-     4.38,
-     3.46
+     1.93,
+     4.19,
+     3.31
     ],
     "demand": [
      0.0,
-     0.58,
-     0.86
+     0.55,
+     0.83
     ],
     "stats": [
-     5.94,
-     11.87,
-     8.9
+     5.68,
+     11.35,
+     8.52
     ],
     "market": [
      0.0,
@@ -3050,9 +3050,9 @@
     ]
    },
    "model": {
-    "base": 246.92,
-    "optimistic": 234.41,
-    "conservative": 271.68
+    "base": 248.75,
+    "optimistic": 236.78,
+    "conservative": 272.43
    }
   },
   {
@@ -5245,8 +5245,8 @@
   "items": [
    {
     "month": "2026-12",
-    "base_change": 60.14,
-    "from_adjustment": 49.08,
+    "base_change": 59.66,
+    "from_adjustment": 46.77,
     "from_forward": 0.0,
     "from_spread": 0.0,
     "from_views": 0.0,

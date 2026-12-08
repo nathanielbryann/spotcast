@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T17:12:00Z",
+ "generated": "2026-12-08T19:30:21Z",
  "vintage": "2026-12-08",
  "model_version": 2,
  "zone": "DE",
@@ -338,20 +338,20 @@
   },
   {
    "date": "2026-12-09",
-   "price": 204.74,
-   "source": "weather forecast",
+   "price": 195.83,
+   "source": "actual",
    "t_mean": 3.5,
-   "rl_gw": 32.54,
+   "rl_gw": 23.71,
    "res": {
     "zone_solar": {
-     "v": 0.801,
-     "src": "forecast",
-     "lo": 0.566,
+     "v": 0.438,
+     "src": "official",
+     "lo": 0.438,
      "hi": 0.871
     },
     "zone_wind": {
-     "v": 24.242,
-     "src": "forecast",
+     "v": 33.431,
+     "src": "official",
      "lo": 21.339,
      "hi": 33.961
     }
@@ -2210,8 +2210,8 @@
   "active": false,
   "last_saved": null,
   "current_month": "2026-12",
-  "current_left": 0.7419,
-  "current_actual_mean": 331.44
+  "current_left": 0.7097,
+  "current_actual_mean": 316.37
  },
  "tiles": [
   {
@@ -2219,9 +2219,9 @@
    "months": [
     "2026-12"
    ],
-   "base": 226.6,
-   "optimistic": 212.87,
-   "conservative": 251.65,
+   "base": 226.06,
+   "optimistic": 212.93,
+   "conservative": 250.02,
    "forward": 207.66
   },
   {
@@ -2553,9 +2553,9 @@
  "forecast": [
   {
    "month": "2026-12",
-   "base": 226.6,
-   "optimistic": 212.87,
-   "conservative": 251.65,
+   "base": 226.06,
+   "optimistic": 212.93,
+   "conservative": 250.02,
    "forward": 207.66,
    "forward_source": "month contract",
    "ttf_fwd": 82.15,
@@ -2592,43 +2592,43 @@
    "contributions": {
     "gas": [
      0.0,
-     14.48,
-     2.73
+     13.85,
+     2.61
     ],
     "carbon": [
      0.0,
-     3.03,
-     1.98
+     2.9,
+     1.89
     ],
     "hydro": [
      0.0,
-     1.48,
-     0.57
+     1.41,
+     0.54
     ],
     "weather": [
-     -0.58,
-     11.29,
-     7.99
+     -0.56,
+     10.8,
+     7.64
     ],
     "supply": [
      0.0,
-     1.67,
-     0.84
+     1.6,
+     0.81
     ],
     "flows": [
-     1.89,
-     3.94,
-     3.0
+     1.81,
+     3.77,
+     2.87
     ],
     "demand": [
      0.0,
-     1.57,
-     0.76
+     1.5,
+     0.72
     ],
     "stats": [
-     4.45,
-     10.39,
-     8.9
+     4.26,
+     9.94,
+     8.52
     ],
     "market": [
      0.0,
@@ -2637,9 +2637,9 @@
     ]
    },
    "model": {
-    "base": 226.6,
-    "optimistic": 212.87,
-    "conservative": 251.65
+    "base": 226.06,
+    "optimistic": 212.93,
+    "conservative": 250.02
    }
   },
   {
