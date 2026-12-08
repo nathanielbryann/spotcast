@@ -1,0 +1,1456 @@
+{
+ "as_of": "2026-12-08",
+ "zone": "FI",
+ "composer_note": null,
+ "correlations": {},
+ "gas_cap": null,
+ "agents": {
+  "gas": {
+   "agent": "gas",
+   "title": "Gas & geopolitics",
+   "as_of": "2026-12-07",
+   "zone": "IT-NORD",
+   "kind": "ttf",
+   "unit": "EUR/MWh",
+   "periods": {
+    "2026-12": {
+     "low": 74.5,
+     "base": 80.5,
+     "high": 87.5
+    },
+    "2027-Q1": {
+     "low": 67.5,
+     "base": 78.89,
+     "high": 96.0
+    },
+    "2027-Q2": {
+     "low": 49.0,
+     "base": 63.78,
+     "high": 81.0
+    },
+    "2027-Q3": {
+     "low": 45.0,
+     "base": 59.41,
+     "high": 79.0
+    },
+    "2027-Q4": {
+     "low": 41.0,
+     "base": 56.96,
+     "high": 80.0
+    },
+    "2028-Q1": {
+     "low": 38.0,
+     "base": 53.9,
+     "high": 78.0
+    },
+    "2028-Q2": {
+     "low": 26.0,
+     "base": 36.74,
+     "high": 55.0
+    },
+    "2028-Q3": {
+     "low": 24.5,
+     "base": 34.16,
+     "high": 52.0
+    },
+    "2028-Q4": {
+     "low": 24.5,
+     "base": 34.37,
+     "high": 53.0
+    }
+   },
+   "direction": "flat",
+   "skew": "up",
+   "confidence": "medium",
+   "rating": 1.2,
+   "rating_reason": "TTF near 79-80 €/MWh, over double pre-war, on record-low EU storage and Hormuz-curtailed Qatari LNG.",
+   "summary": "Record-low EU storage and half-blocked Qatari LNG keep TTF near 80 this winter. The user's forecast tracks the forward for Cal-27 (65.4 vs 64.8) but sits 10.7 €/MWh above it for Cal-28, a defensible but bullish call.",
+   "changes": "My periods are unchanged from earlier today (4 Dec forwards; no newer data found). New: I review the user's TTF forecast. Q1-27 looks slightly high, Q3-27 slightly low, and 2028 high, with an optimistic band that does not include the forward.",
+   "headline": "Record-low EU storage and a still-shut Hormuz keep TTF near 80 into Q1-27. The user's forecast matches the forward for 2027 but is about 11 €/MWh above it in 2028.",
+   "base_reason": "2027-Q1 to 2028-Q4 sit at the EEX forwards of 4 Dec. The storage deficit, the Hormuz closure, the Ras Laffan damage and the Russian LNG ban are all public and already priced, and I found no specific evidence that the curve is mispricing them. Only December is lowered, from 83.08 to 80.5. The Dec-26 contract settled during the late-November cold snap (TTF 96 on 23 Nov). Since then the front month fell to a two-month low of about 78.9 on 4 Dec, which matches the pack's own Q1-27 of 78.89. The first week of December traded around 83 (month-ahead 83.27 on 1 Dec), so with the remaining ~24 days near 79 the month averages about 80.5 (my estimate). Review of the user's forecast (used from Jan-27): Q1-27 at 82 is 3.1 above the forward. That is justified only if storage is below about 50% on 1 Jan or the cold returns; with the front month at about 79 on 4 Dec, 78-80 is my central figure. Q3-27 at 56 vs 59.4 and Q4-27 at 59.7 vs 57.0 restore a normal summer-winter spread, which I think is reasonable, because the inverted forward spread discourages refill. In 2028 (Q2 47 vs 36.7, Q3 42.7 vs 34.2, Q4 53.3 vs 34.4), the forecast effectively assumes that Hormuz and the Ras Laffan losses do not normalise. That fits my upside, not my base, and the user's optimistic case (Q2-28 43.4, Q4-28 49.2) is above the forward, so the forward lies outside the user's range.",
+   "key_points": [
+    "User forecast vs EEX TTF forward (4 Dec), quarterly base: Q1-27 82.0 vs 78.9 (+3.1); Q2-27 64.0 vs 63.8 (+0.2); Q3-27 56.0 vs 59.4 (-3.4); Q4-27 59.7 vs 57.0 (+2.7); Q1-28 59.0 vs 53.9 (+5.1); Q2-28 47.0 vs 36.7 (+10.3); Q3-28 42.7 vs 34.2 (+8.5); Q4-28 53.3 vs 34.4 (+19.0). Cal-27 65.4 vs 64.8 (+0.7); Cal-28 50.5 vs 39.8 (+10.7). The forecast is in line for 2027 and bullish for 2028; the Q4-28 gap is the largest (my calculation from drivers/gas_input.csv and EEX).",
+    "Storage: EU stocks were 63% full on 3 Dec, against 74% a year earlier (GIE data via Oilprice, 4 Dec) and a five-year average of about 83% (Trading Economics, 4 Dec). They peaked at only 74.96% on 27 Oct, the lowest pre-winter level since records began in 2011 (S&P Global, 2 Dec). November net withdrawals were 114.8 TWh, the most for any November since 2015 (oEnergetice, 2 Dec). With normal weather I expect 15-23% by end-March. ENTSOG assumes 30%, while the IEA's cold-weather plus continued-Hormuz case goes below 10%.",
+    "Middle East: Qatar exported about 3.3 Mt in November, against more than 6.5 Mt a month before the war. Ras Laffan trains 4 and 6 (12.8 Mtpa) need 3-5 years of repairs, and long-term force majeure covers buyers including Italy (The National, 27 Nov). An LNG tanker was hit in Hormuz on 2 Dec, the June US-Iran memorandum has collapsed, and Iran says the strait stays closed until its seven conditions are met (Al Jazeera, 4 Dec). The IEA expects global LNG supply to fall about 3% (around 20 bcm) in 2026.",
+    "2027 refill: going from about 20% to 80% takes roughly 60 percentage points, or about 680 TWh (my calculation on ~1,130 TWh of capacity). In 2026 Europe managed only about 47 points (27.7% to 74.96%). The task gets harder from 1 Jan 2027, when Russian LNG under long-term contracts is banned; the EU took 1.30 Mt of it in November alone (Euronews, 2 Dec). ENTSOG finds that a 13% start reaches 86% only if LNG terminals run at full capacity, and 65% if LNG falls short. The 90% storage target lapses after 2027 (Euobserver, 2 Dec).",
+    "Curve shape: TTF falls from 78.89 in Q1-27 to 56.96 in Q4-27 and 36.74 in Q2-28 (EEX, 4 Dec). The 2028 level is close to the pre-war 33.7 average of Jan-Feb 2026 (context pack), so it assumes Hormuz normalises and the LNG wave arrives. That is credible as a mean, but the risk is skewed up, because the IEA puts cumulative LNG losses for 2026-2030 at about 150 bcm. Q4-27 also prices below Q3-27, an inverted summer-winter spread. Backwardation is the same signal that weakened storage injections in 2026 (S&P, 2 Dec), so Q4-27 and Q1-28 carry upside if it persists.",
+    "PSV-TTF spread: +1.07 in Q1-27, +1.74 in Q2-27, +2.98 in Q3-27 and +1.6 to +2.4 in 2028 (EEX, 4 Dec), which is within the normal range. The narrow Q1 spread fits Italy's well-stocked storage: about 89% after a 91% peak, against an EU average of 73% (Snam via Teleborsa, 11 Nov). The slightly wide Q3 spread reflects Qatari force majeure on Italian contracts. Italian gas burn for power rose 10.6% in the first nine months of 2026, and LNG supplied 32% of gas injected into the grid (Snam)."
+   ],
+   "risks_up": [
+    "Cold late winter or a mid-winter polar-vortex event while storage is below about 20%, when withdrawal capacity falls and price spikes follow (the IEA case goes below 10% by end-March).",
+    "Further escalation in Hormuz (mines, tanker strikes) pushing Qatari loadings back toward 30% of pre-war.",
+    "Unplanned Norwegian outages (Troll and Asgard in mid-November) during peak demand.",
+    "Asian cold or a demand recovery opening a JKM premium and pulling cargoes away from Europe.",
+    "The inverted 2027 summer-winter spread leaving storage short again for winter 2027/28; loss of Russian LNG (1 Jan 2027) and of TurkStream gas (end of 2027)."
+   ],
+   "risks_down": [
+    "A US-Iran deal that reopens Hormuz: Qatari exports could recover to about 80% of pre-war within months (trains 4 and 6 stay out), pulling 2027 TTF toward the mid-40s.",
+    "A mild, windy El Niño winter that leaves 25-30% in storage at end-March.",
+    "Continued weak Asian demand and gas-to-coal switching that send more US LNG to Europe; record US feedgas.",
+    "Demand destruction in EU industry at prices around 80 €/MWh; any derogation or delay to the Russian LNG ban."
+   ],
+   "watch": [
+    "EU storage (GIE AGSI+): below 50% on 1 Jan or below 35% on 1 Feb would raise my Q1-27 base toward 85-90; above 55% on 1 Jan would lower it.",
+    "Qatari LNG exports (Kpler or Bloomberg): above 5 Mt a month, or a signed agreement to reopen Hormuz, would cut my 2027 base by about 10 €/MWh; below 2.5 Mt a month would raise it.",
+    "User-forecast check: if Cal-28 TTF still trades below 42 at end-Q1 2027 while Hormuz reopens, move the user's 2028 base toward the forward. If Qatari exports stay below 4 Mt a month, the user's 2028 holds. If Summer-27 still prices above Winter-27/28 in March, the user's Q4-27 premium is right.",
+    "JKM premium over TTF: above $2/MMBtu for two weeks or more means Europe is losing cargoes, which puts upside on the next two quarters."
+   ],
+   "sources": [
+    {
+     "title": "Context pack: EEX forward settlements (TTF, PSV) and monthly history",
+     "publisher": "Spotcast / EEX",
+     "date": "2026-12-04",
+     "url": "https://www.eex.com/en/market-data/natural-gas/futures"
+    },
+    {
+     "title": "Europe is burning through its gas reserves at the fastest pace in a decade (cites GIE data)",
+     "publisher": "Oilprice.com",
+     "date": "2026-12-04",
+     "url": "https://oilprice.com/Latest-Energy-News/World-News/Europe-Is-Burning-Through-Its-Gas-Reserves-at-the-Fastest-Pace-in-a-Decade.html"
+    },
+    {
+     "title": "EU natural gas news stream (TTF two-month low, storage vs 5-year average, November LNG imports)",
+     "publisher": "Trading Economics (news, no primary source available)",
+     "date": "2026-12-04",
+     "url": "https://tradingeconomics.com/commodity/eu-natural-gas/news/590344"
+    },
+    {
+     "title": "EC pushes for more flexibility after gas storage law lapses",
+     "publisher": "S&P Global Commodity Insights",
+     "date": "2026-12-02",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/lng/120226-ec-pushes-for-more-flexibility-after-gas-storage-law-lapses"
+    },
+    {
+     "title": "Europe is draining its gas storage fastest since at least 2015",
+     "publisher": "oEnergetice.cz",
+     "date": "2026-12-02",
+     "url": "https://oenergetice.cz/en/natural-gas/europe-is-draining-its-gas-storage-fastest-since-at-least-2015"
+    },
+    {
+     "title": "EU Commission scraps gas storage target despite record low stocks (ENTSOG scenarios)",
+     "publisher": "EUobserver",
+     "date": "2026-12-02",
+     "url": "https://euobserver.com/253074/eu-commission-scraps-gas-storage-target-despite-record-low-stocks-ahead-of-winter/"
+    },
+    {
+     "title": "EU's Russian LNG bill hits €10bn as import ban looms",
+     "publisher": "Euronews",
+     "date": "2026-12-02",
+     "url": "https://euronews.com/2026/12/02/eus-russian-lng-bill-hits-10bn-as-import-ban-looms"
+    },
+    {
+     "title": "Why are attacks intensifying in the Strait of Hormuz and what's next?",
+     "publisher": "Al Jazeera",
+     "date": "2026-12-04",
+     "url": "https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next"
+    },
+    {
+     "title": "Qatar LNG exports hit highest level since war began despite disruption in Strait of Hormuz",
+     "publisher": "The National (Kpler data)",
+     "date": "2026-11-27",
+     "url": "https://thenationalnews.com/business/energy/2026/11/27/qatar-lng-exports-hit-highest-level-since-war-began-despite-disruption-in-strait-of-hormuz"
+    },
+    {
+     "title": "Qatar LNG loadings pick up to around half of pre-war levels",
+     "publisher": "gCaptain / Bloomberg",
+     "date": "2026-11-10",
+     "url": "https://gcaptain.com/qatar-lng-loadings-pick-up-to-around-half-of-pre-war-levels/"
+    },
+    {
+     "title": "Global Gas Security Review 2026 (incl. Q4-2026 Gas Market Report), executive summary",
+     "publisher": "IEA",
+     "date": "2026-11-03",
+     "url": "https://www.iea.org/reports/global-gas-security-review-2026/executive-summary"
+    },
+    {
+     "title": "Low EU gas stocks leave reduced buffer against supply shocks: IEA",
+     "publisher": "S&P Global Commodity Insights",
+     "date": "2026-11-03",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/110326-low-eu-gas-stocks-leave-reduced-buffer-against-supply-shocks-iea"
+    },
+    {
+     "title": "European gas price tops €100/MWh intraday on ICE",
+     "publisher": "S&P Global Commodity Insights",
+     "date": "2026-10-28",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/102826-european-gas-price-tops-100mwh-intraday-ice"
+    },
+    {
+     "title": "European natural gas prices surge as cold snap looms (TTF 96.075, storage 69.17%)",
+     "publisher": "Oilprice.com",
+     "date": "2026-11-23",
+     "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Natural-Gas-Prices-Surge-86-as-Cold-Snap-Looms.html"
+    },
+    {
+     "title": "Snam: Italian storage at 89%, Europe at 73%, gas demand growing for third year",
+     "publisher": "Teleborsa (Snam CFO, 9M results)",
+     "date": "2026-11-11",
+     "url": "https://www.teleborsa.it/DettaglioNews/195_2026-11-11_TLB/Snam-Passa-stoccaggi-italiani-all89-Europa-al-73-Domanda-gas-in-crescita-per-il-terzo-anno.html"
+    },
+    {
+     "title": "Natural gas prices weekly update: JKM, TTF and Henry Hub (16 November 2026)",
+     "publisher": "Global LNG Hub",
+     "date": "2026-11-16",
+     "url": "https://globallnghub.com/?p=20986"
+    },
+    {
+     "title": "Global Seasonal Climate Update, December 2026 - February 2027",
+     "publisher": "WMO",
+     "date": "2026-12-01",
+     "url": "https://wmo.int/ar/node/39321"
+    }
+   ],
+   "shared": true
+  },
+  "carbon": {
+   "agent": "carbon",
+   "title": "Carbon & coal",
+   "as_of": "2026-12-07",
+   "zone": "IT-NORD",
+   "kind": "eua",
+   "unit": "EUR/t",
+   "periods": {
+    "2026-12": {
+     "low": 81.0,
+     "base": 84.19,
+     "high": 87.0
+    },
+    "2027-Q1": {
+     "low": 79.5,
+     "base": 87.17,
+     "high": 93.5
+    },
+    "2027-Q2": {
+     "low": 76.5,
+     "base": 87.17,
+     "high": 97.0
+    },
+    "2027-Q3": {
+     "low": 74.0,
+     "base": 87.17,
+     "high": 99.5
+    },
+    "2027-Q4": {
+     "low": 72.0,
+     "base": 87.17,
+     "high": 101.5
+    },
+    "2028-Q1": {
+     "low": 73.5,
+     "base": 90.51,
+     "high": 106.5
+    },
+    "2028-Q2": {
+     "low": 72.5,
+     "base": 90.51,
+     "high": 107.5
+    },
+    "2028-Q3": {
+     "low": 72.0,
+     "base": 90.51,
+     "high": 108.5
+    },
+    "2028-Q4": {
+     "low": 71.5,
+     "base": 90.51,
+     "high": 109.5
+    }
+   },
+   "direction": "flat",
+   "skew": "down",
+   "confidence": "medium",
+   "headline": "EUA held at the forward: 2027 auctions fall about 12%, but energy-crisis politics put MSR intake at risk, widening 2027 downside.",
+   "base_reason": "Base equals the EEX forward used by the model (Dec-26 84.19, previously 84.02, Dec-27 87.17, Dec-28 90.51; settlements of 4 Dec 2026). The known supply squeeze is public and priced: 2027 auctions of 492.8m against 559.9m in 2026, the 190.5m MSR intake, and the Council's 16 Nov compromise restoring the 24% intake rate. It is offset by political intervention risk and by 2028 supply loosening in the Commission proposal (400m Investment Booster, 12% intake). I found no specific mispricing. The carry of about 3.8%/yr is about 1.3 pp over the 2.50% ECB deposit rate, which is normal. The pack uses Dec contracts for whole years, so Q1-Q3 levels sit about 1-2.5 EUR/t above interpolated spot-equivalents. I left that unchanged so it stays consistent with the IT-NORD anchor.",
+   "key_points": [
+    "Supply 2027: TNAC 2025 was 1,023.5m, which sends 190.5m allowances into the MSR from Sep 2026 to Aug 2027 (Commission C/2026/2957, 1 Jun 2026). EEX's 2027 calendar has 492.8m EUAs to auction, against 559.9m in 2026. The Sep-Dec 2027 volumes are indicative until the next MSR adjustment, due by 31 Jul 2027 (EEX 30 Sep 2026; S&P 22 Jun 2026). REPowerEU sales ended in 2026. The 2027 cap is 1,099m, against 1,185m in 2026 (COM(2026)596, 9 Nov 2026).",
+    "Policy, two-sided: the Commission's 17 Jul 2026 review would loosen 2028 supply. It halves MSR intake to 12% from 2028, takes about 173m off TNAC for aviation, funds a 400m-allowance Investment Booster for 2028-30, and adds about 80m of free allocation. The Council presidency compromise of 16 Nov 2026 restores 24% intake, and Council doc 16375/26 (28 Nov) lowers the 833m threshold to 650m. A general approach is due at the 11 Dec Environment Council, and leaders aim for a deal by the end of Q1 2027.",
+    "Political pressure: on 30 Sep 2026 Italy and Czechia asked to reduce or suspend the 190m MSR intake, limit carbon pass-through to power prices and delay ETS2. EU leaders (16 Oct 2026) asked for faster MSR reform to curb 'excessive volatility'. The Article 29a trigger is about 171.7 EUR/t (Commission, Oct 2026 update), far above any plausible range, so it does not bind.",
+    "Demand: 2025 verified emissions fell 2% to 1,163 Mt (power -1.7%, industry -3.3%; COM(2026)596). Euro-area industrial output was -1.5% y/y in Sep 2026 (Eurostat, 16 Nov). TTF at about 83 EUR/MWh favours coal: EU seaborne coal imports were 3.65 Mt in Oct 2026, against 2.3 Mt a year earlier (Kpler). For information, CIF ARA coal fell below $140/t in early Nov after nearly $150/t in late Oct (Kpler), and API2 Cal-27 was $133/t on 2 Sep (Belektron).",
+    "Positioning: on ICE COT data, investment-fund net length fell 26.7m to 23.1m in the week to about 20 Nov, the largest weekly cut on record. Dec-26 fell 7.8% that week to 81.26 EUR/t (EMBA Power, 23 and 26 Nov 2026), and positions stabilised in the week to 4 Dec. Light length limits further liquidation downside and leaves room to rebuild.",
+    "Carry: Dec-26 84.02 to Dec-27 87.17 is +3.75%, and Dec-27 to Dec-28 90.51 is +3.83%. The ECB deposit rate is 2.50% (29 Oct 2026), so the implied funding premium is about 1.3 pp, a normal cost of carry. I see no arbitrage or mispricing in the Dec-27/Dec-28 spread."
+   ],
+   "risks_up": [
+    "The trilogue locks in the Council's 24% MSR intake and 650m threshold, which tightens 2028 auctions",
+    "A cold late winter and gas priced above coal lift coal burn and 2027 compliance demand, including maritime at 100% surrender",
+    "Funds rebuild length from the low 23m net long, plus compliance buying ahead of the 30 Sep 2027 surrender"
+   ],
+   "risks_down": [
+    "Under energy-crisis pressure, the EU cuts or suspends the 190.5m MSR intake or adds a new price-containment tool; prices fell into the 60s in Feb-Mar 2026 on political risk",
+    "The final law follows the Commission: 12% intake, aviation TNAC adjustment and 400m Investment Booster supply in 2028-30",
+    "Industrial demand destruction from high power and gas prices, or a macro risk-off fund sell-off"
+   ],
+   "watch": [
+    "11 Dec 2026 Environment Council general approach and the Q1 2027 trilogue: a final deal at 24% intake and 650m threshold would lift the 2028 base by about 3-5 EUR/t, and 12% intake would lower it by a similar amount",
+    "Any formal move to cut or suspend the 2026-27 MSR intake, or a new price ceiling: this would lower the 2027 base by about 8-10 EUR/t",
+    "ICE Endex COT investment-fund net length: a rebuild above about 50m skews up, and a turn to net short skews down",
+    "TNAC 2026 publication (by 1 Jun 2027): below about 900m means a smaller Sep 2027-Aug 2028 intake (bearish for 2028), and above about 950m is bullish"
+   ],
+   "rating": 2.3,
+   "rating_reason": "EUAs at 84-87 EUR/t sit above the 76 two-year average, and 2027 auction supply falls about 12%.",
+   "summary": "Carbon permits cost about 84-87 EUR/t, above recent years, because EU auction supply shrinks in 2027. That adds roughly 5-7 EUR/MWh to Italy North prices; the main risk is political pressure to loosen supply.",
+   "changes": "Model v2: these EUA levels now feed the fundamental model directly (about 0.64 EUR/MWh per EUR/t), so the Dec-contract premium of about 1-2.5 EUR/t in Q1-Q3 levels now passes into prices; kept for consistency with the pack. Dec-26 base moved to 84.19 from 84.02 to match the pack's forward; rating, ranges, 2027-28 levels and research unchanged (no new evidence before the 11 Dec Environment Council).",
+   "sources": [
+    {
+     "title": "Publication of the total number of allowances in circulation in 2025 for the MSR (C/2026/2957)",
+     "publisher": "European Commission (OJ C)",
+     "date": "2026-06-01",
+     "url": "https://eur-lex.europa.eu/eli/C/2026/2957/oj"
+    },
+    {
+     "title": "Report on the functioning of the European carbon market in 2025 (COM(2026) 596)",
+     "publisher": "European Commission",
+     "date": "2026-11-09",
+     "url": "https://ec.europa.eu/transparency/documents-register/api/files/COM(2026)596_0/090166e53689632f"
+    },
+    {
+     "title": "Market Stability Reserve",
+     "publisher": "European Commission, DG CLIMA",
+     "date": "2026-11-03",
+     "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/market-stability-reserve_en"
+    },
+    {
+     "title": "Auctioning of allowances (Article 29a price monitoring, Oct 2026 update)",
+     "publisher": "European Commission, DG CLIMA",
+     "date": "2026-11-03",
+     "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/auctioning-allowances_en"
+    },
+    {
+     "title": "Questions and answers on the EU ETS review (QANDA/26/1598)",
+     "publisher": "European Commission",
+     "date": "2026-07-17",
+     "url": "https://europa.eu/newsroom/ecpc-failover/pdf/qanda-26-1598_en.pdf"
+    },
+    {
+     "title": "EU Commission publishes EU ETS review proposal",
+     "publisher": "ICAP",
+     "date": "2026-07-23",
+     "url": "https://icapcarbonaction.com/en/news/eu-commission-publishes-eu-ets-review-proposal"
+    },
+    {
+     "title": "Council doc 16375/26 ADD 1, ETS review general approach preparation (mirror copy)",
+     "publisher": "Council of the EU",
+     "date": "2026-11-28",
+     "url": "https://aeur.eu/f/oq9"
+    },
+    {
+     "title": "ETS revision: Irish Presidency's second compromise",
+     "publisher": "Agence Europe (news; Council text not public)",
+     "date": "2026-11-17",
+     "url": "https://agenceurope.eu/en/bulletin/article/13983/4/ets-revision-irish-presidencys-second-compromise-proposes-new-flexibilities-regarding-conditions-for-free-allowances"
+    },
+    {
+     "title": "EU ETS1 and ETS2 auction calendars 2027 (press release)",
+     "publisher": "EEX",
+     "date": "2026-09-30",
+     "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/20260930_EU_ETS1_ETS2_auction_calendars_final.pdf"
+    },
+    {
+     "title": "EEX ETS1 Auction Calendar 2027",
+     "publisher": "EEX",
+     "date": "2026-09-30",
+     "url": "https://www.eex.com/fileadmin/EEX/Downloads/Trading/Calendar/Auction_Calendar/EEX_ETS1_Auction_Calendar_2027_30.9.2026.pdf"
+    },
+    {
+     "title": "EEX revises EU ETS auction calendar as funding target partially hit",
+     "publisher": "S&P Global Commodity Insights (news)",
+     "date": "2026-06-22",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/062226-european-energy-exchange-revises-eu-ets-auction-calendar-as-funding-target-partially-hit"
+    },
+    {
+     "title": "EU leaders urge faster carbon market reform to curb price volatility",
+     "publisher": "S&P Global Commodity Insights (news)",
+     "date": "2026-10-16",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/101626-eu-leaders-urge-faster-carbon-market-reform-to-curb-price-volatility"
+    },
+    {
+     "title": "EU Council October 2026: what's at stake for the EU ETS (Italy-Czechia paper)",
+     "publisher": "ClimateTrade (news)",
+     "date": "2026-10-09",
+     "url": "https://www.climatetrade.com/en/eu-council-october-2026-eu-ets-carbon-costs/"
+    },
+    {
+     "title": "European carbon market posts its biggest weekly decline in 9 months",
+     "publisher": "EMBA Power (news)",
+     "date": "2026-11-23",
+     "url": "https://www.embapower.ro/2026/11/23/european-carbon-market-post-its-biggest-weekly-decline-in-9-months/"
+    },
+    {
+     "title": "Speculative traders slash bullish bets by 50% in a single week (ICE COT)",
+     "publisher": "EMBA Power (news)",
+     "date": "2026-11-26",
+     "url": "https://www.embapower.ro/2026/11/26/speculative-traders-slash-bullish-bets-by-a-massive-50-in-a-single-week/"
+    },
+    {
+     "title": "Industrial production up by 0.2% in the euro area and by 0.5% in the EU (September 2026)",
+     "publisher": "Eurostat",
+     "date": "2026-11-16",
+     "url": "https://ec.europa.eu/eurostat/product?code=4-16112026-AP"
+    },
+    {
+     "title": "Monetary policy decisions",
+     "publisher": "European Central Bank",
+     "date": "2026-10-29",
+     "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    {
+     "title": "Coal prices fall back after October overshoot (undated; covers first week of Nov 2026)",
+     "publisher": "Kpler",
+     "date": "2026-11-07",
+     "url": "https://www.kpler.com/blog/coal-prices-fall-back-after-october-overshoot"
+    },
+    {
+     "title": "Carbon weekly newsletter 484 (API2 Cal-27)",
+     "publisher": "Belektron (news)",
+     "date": "2026-09-02",
+     "url": "https://belektron.eu/carbon-weekly-newsletter-484/"
+    },
+    {
+     "title": "European carbon prices exceeded EUR 90/t in November",
+     "publisher": "GMK Center (news)",
+     "date": "2026-11-13",
+     "url": "https://gmk.center/en/news/european-carbon-prices-exceeded-e90-t-in-november/amp/"
+    }
+   ],
+   "shared": true
+  },
+  "hydro": {
+   "agent": "hydro",
+   "title": "Hydro",
+   "as_of": "2026-12-08",
+   "zone": "FI",
+   "kind": "physical",
+   "unit": "GW",
+   "periods": {
+    "2026-12": {
+     "rl_low": -0.2,
+     "rl_base": -0.1,
+     "rl_high": 0.05,
+     "adder_low": 0.0,
+     "adder_base": 1.0,
+     "adder_high": 4.0
+    },
+    "2027-Q1": {
+     "rl_low": -0.2,
+     "rl_base": -0.1,
+     "rl_high": 0.0,
+     "adder_low": 0.0,
+     "adder_base": 2.0,
+     "adder_high": 8.0
+    },
+    "2027-Q2": {
+     "rl_low": -0.15,
+     "rl_base": 0.0,
+     "rl_high": 0.2,
+     "adder_low": -1.0,
+     "adder_base": 1.0,
+     "adder_high": 5.0
+    },
+    "2027-Q3": {
+     "rl_low": -0.15,
+     "rl_base": 0.0,
+     "rl_high": 0.15,
+     "adder_low": -2.0,
+     "adder_base": 0.0,
+     "adder_high": 3.0
+    },
+    "2027-Q4": {
+     "rl_low": -0.2,
+     "rl_base": 0.0,
+     "rl_high": 0.2,
+     "adder_low": -2.0,
+     "adder_base": 0.0,
+     "adder_high": 3.0
+    },
+    "2028-Q1": {
+     "rl_low": -0.1,
+     "rl_base": 0.0,
+     "rl_high": 0.1,
+     "adder_low": -3.0,
+     "adder_base": 0.0,
+     "adder_high": 3.0
+    },
+    "2028-Q2": {
+     "rl_low": -0.15,
+     "rl_base": 0.0,
+     "rl_high": 0.15,
+     "adder_low": -2.0,
+     "adder_base": 0.0,
+     "adder_high": 2.0
+    },
+    "2028-Q3": {
+     "rl_low": -0.15,
+     "rl_base": 0.0,
+     "rl_high": 0.15,
+     "adder_low": -2.0,
+     "adder_base": 0.0,
+     "adder_high": 2.0
+    },
+    "2028-Q4": {
+     "rl_low": -0.2,
+     "rl_base": 0.0,
+     "rl_high": 0.2,
+     "adder_low": -2.0,
+     "adder_base": 0.0,
+     "adder_high": 2.0
+    }
+   },
+   "rating": 2.8,
+   "rating_reason": "Nordic reservoirs are at a 2015-25 low, but little reaches Finland, and Finnish rivers run above normal.",
+   "summary": "Nordic reservoirs are 11.6 TWh below the 2015-25 norm, almost all in southern Norway, while Finnish rivers run high. Net effect on Finland is small: a +2 EUR/MWh Q1 adder, offset by 0.1 GW of extra Finnish hydro.",
+   "changes": "First view.",
+   "direction": "flat",
+   "skew": "up",
+   "confidence": "low",
+   "headline": "Nordic reservoirs are at a 2015-25 low for late November, but the deficit sits in southern Norway; Finland feels little net effect.",
+   "base_reason": "Adder: the model has no hydro term, so its intercept carries the fit window's average hydro balance, about -1.0 TWh (recency-weighted 2023-01 to 2026-12, ENTSO-E). The week-48 deficit of -11.6 TWh historically carries into mid-April at about 0.7x, so Q1 2027 averages about -9.5 TWh, or -8.5 TWh against what the model knows. The FI model's monthly residuals give -0.15 to -0.37 EUR/MWh per TWh (not significant). At about -0.3 that is +2.5 EUR/MWh, and I round it down to +2 because the link is unstable: the statistician finds the wrong sign in 2023-24 and in 2026 out of sample, and the user's test made the out-of-sample error worse. Q2 +1 (April still in deficit; NVE expects low spring filling), then 0 from Q3 2027, because the week-48 position says nothing about midsummer (correlation about 0 in 2015-25). RL: Finnish reservoirs are +0.2 TWh above normal and Q4 2026 hydro is 1.86 GW against about 1.4 in 2024-25. After the similar Q4 2023 (1.87 GW), Q1 2024 ran 1.62 GW, +0.1 above the 1.52 Q1 normal, so Q1 rl_base is -0.1 GW (about -2 EUR/MWh). That nets the Q1 effect to about zero. Lower Nordic imports through the links belong to the flows agent: to avoid double counting, the hydro-balance price effect is only here.",
+   "key_points": [
+    "Nordic reservoirs (NO+SE+FI, ENTSO-E 16.1.D in data/fundamentals/reservoirs.csv) held 83.5 TWh in the week of 23 Nov 2026: 11.6 TWh below the 2015-25 mean for that week and below the 2015-25 minimum (86.1 TWh). Norway was 55.1 TWh (-10.2), Sweden 24.5 (-0.1) and Finland 3.84 (+0.2).",
+    "The deficit is southern Norwegian. Swedish reservoirs were 73.0% full against a 74.1% 1960-2025 average, with SE1 at 67.8% and SE2 at 80.3%; week-48 inflow was 70% of the median (Energiforetagen/SvK, week 48). NVE expects low reservoir filling this spring and will require weekly reports from NO1/NO2/NO5 producers from January 2027 (NVE, 2 Dec 2026). Year-to-date inflow to week 36 was 21.4 TWh below average (NVE week 36). Kpler sees NO4 in relative surplus (29 Oct 2026).",
+    "The price impact lands in the south, not in Finland: in Nov 2026 SE3 averaged 166.8 EUR/MWh, Finland 82.4 and SE1 48.6 (Spotrank). NO1 averaged 247 ore/kWh in week 48 (NVE weekly report, via news, 3 Dec 2026).",
+    "My regressions (monthly, 2023-01 to 2026-11, n=47): FI model residuals vs the Nordic deviation give -0.15 (full-sample fit) to -0.37 (pre-2026 fit) EUR/MWh per TWh, with a standard error of about 0.28; winter months alone give -0.25 to -0.50 (+/-0.45). SE1 itself does respond (-1.4 +/-0.3 EUR/MWh per TWh, controlling for TTF), but the FI-SE1 spread narrows by about 0.6 per TWh, so little reaches Finland. The statistician gets -0.21 over 2023-26, with the wrong sign in 2023-24 and in 2026 out of sample.",
+    "Persistence (2015-25): the week-48 deviation predicts week 16 (slope 0.7, correlation 0.68), so -11.6 TWh points to about -7.6 TWh in mid-April (+/-8). It does not predict week 26 (correlation about 0), so the effect fades after the spring melt.",
+    "Finnish hydro is wet: ENTSO-E FI hydro was 1.93 GW in Oct, 1.83 in Nov and 1.70 in Dec 1-7 2026, against 1.30-1.46 GW in Oct-Nov 2025. Lokka and Porttipahta were about 35 cm above their seasonal average on 1 Dec (vesi.fi), and western Finnish rivers hit their highest flows of 2026 in late November (Elinvoimakeskukset, 25 Nov 2026)."
+   ],
+   "risks_up": [
+    "A cold, dry, still January-February deepens the Nordic deficit past -15 TWh, while SE1/SE3 couple upward and Finnish imports in tight hours get expensive. At the raw FI price slope (-0.8 EUR/MWh per TWh) that is +8 to +12 EUR/MWh: the Q1 high case.",
+    "A thin Nordic snowpack (Kpler expects a winter 0.5-1 C above average) means a weak spring flood and slow refilling, so the deficit carries into H2 2027 as it did through summer-autumn 2026.",
+    "Norwegian producers hold water back under NVE's closer watch, which keeps southern prices high and pulls SE3 and the system price up. The deficit then reaches Finland through Fenno-Skan and Estlink exports."
+   ],
+   "risks_down": [
+    "A mild, wet westerly winter refills southern Norway. In winter 2019/20 a week-48 deficit of -8.3 TWh became +5.0 TWh by week 16 of 2020.",
+    "A large Lapland snowpack and spring flood (FI Q2 hydro was 1.85 GW in 2024) would mean about -0.15 to -0.2 GW of RL in Q2.",
+    "Finland stays decoupled from the south, priced on its own wind and nuclear with SE1 in surplus: then the deficit is irrelevant, which is what the residual tests show most of the time."
+   ],
+   "watch": [
+    "Nordic reservoir deviation (ENTSO-E 16.1.D, reservoirs.csv) at end-January 2027: below -15 TWh lifts the Q1 adder base to +4; above -5 TWh cuts it to 0.",
+    "Snow reservoir on 1 March 2027 (NVE seNorge, SMHI) for southern Norway and northern Sweden: below about 80% of normal lifts the Q2 adder base to +3; above normal cuts it to 0.",
+    "SE1 monthly price (Nord Pool): above about 80 EUR/MWh in January with the deficit intact means hydro scarcity is reaching the north; raise the Q1 adder.",
+    "Finnish hydro (ENTSO-E) January 2027 average: above 1.7 GW moves the Q1 rl_base to -0.2 GW; below 1.5 GW moves it to 0."
+   ],
+   "sources": [
+    {
+     "title": "Aggregated filling rate of water reservoirs and hydro storage plants (16.1.D), NO/SE/FI, weekly to the week of 23 Nov 2026 (data/fundamentals/reservoirs.csv)",
+     "publisher": "ENTSO-E Transparency Platform",
+     "date": "2026-11-23",
+     "url": "https://transparency.entsoe.eu/"
+    },
+    {
+     "title": "Aktuellt kraftlage Sverige, veckorapport vecka 48 (23-29 Nov 2026)",
+     "publisher": "Energiforetagen Sverige / Svenska kraftnat",
+     "date": "2026-11-29",
+     "url": "https://www.energiforetagen.se/globalassets/energiforetagen/statistik/kraftlaget/aktuellt-kraftlage-sverige-veckorapport.pdf"
+    },
+    {
+     "title": "NVE varsler rapporteringsordning for vannkraftprodusenter i sorlige Norge (press release)",
+     "publisher": "NVE (via NTB Kommunikasjon)",
+     "date": "2026-12-02",
+     "url": "https://kommunikasjon.ntb.no/pressemelding/19161939/nve-varsler-rapporteringsordning-for-vannkraftprodusenter-i-sorlige-norge?publisherId=89280"
+    },
+    {
+     "title": "Kraftsituasjonen veke 36 2026 (inflow and precipitation year to date; week ending 6 Sep, publication day not shown)",
+     "publisher": "NVE",
+     "date": "2026-09-06",
+     "url": "https://www.nve.no/media/20328/2026_36_kraftsituasjonen.pdf"
+    },
+    {
+     "title": "Stromprisen steg til 247 ore/kWh i NO1 (news; summarises NVE's week-48 Kraftsituasjonen report)",
+     "publisher": "Expert-Zoom",
+     "date": "2026-12-03",
+     "url": "https://expert-zoom.com/no/nyheter/kraftsituasjonen-uke-48-strømpriser-vinter-2026"
+    },
+    {
+     "title": "European winter power prices: has the market priced in too much risk? (analyst note)",
+     "publisher": "Kpler",
+     "date": "2026-10-29",
+     "url": "https://www.kpler.com/es/blog/european-winter-power-prices-has-the-market-priced-in-too-much-risk"
+    },
+    {
+     "title": "Regional water situation: Lapland (updated 1 Dec)",
+     "publisher": "vesi.fi (SYKE and the regional Centres)",
+     "date": "2026-12-01",
+     "url": "https://www.vesi.fi/en/water-situation/alueellinen-vesitilanne-lappi/"
+    },
+    {
+     "title": "Sateet nostivat jokien virtaamia vuoden korkeimpiin lukemiin pohjalaismaakunnissa (press release)",
+     "publisher": "Elinvoimakeskukset (via STT Info)",
+     "date": "2026-11-25",
+     "url": "https://www.sttinfo.fi/tiedote/72533497/sateet-nostivat-jokien-virtaamia-vuoden-korkeimpiin-lukemiin-pohjalaismaakunnissa?lang=fi"
+    },
+    {
+     "title": "Electricity market review autumn 2026 (Nordic reservoirs about 13 TWh below normal in August)",
+     "publisher": "Vaasan Sahko",
+     "date": "2026-08-26",
+     "url": "https://www.vaasansahko.fi/en/marketanalysis/electricity-market-review-autumn-2026/"
+    },
+    {
+     "title": "FI model fit and residuals, monthly hydro and prices (Spotcast FI context pack, fit.json, history_monthly.csv; own regressions)",
+     "publisher": "Spotcast / ENTSO-E via Spotrank",
+     "date": "2026-12-08",
+     "url": "https://transparency.entsoe.eu/"
+    }
+   ]
+  },
+  "weather": {
+   "agent": "weather",
+   "title": "Weather & renewables",
+   "as_of": "2026-12-08",
+   "zone": "FI",
+   "kind": "physical",
+   "unit": "GW",
+   "periods": {
+    "2026-12": {
+     "rl_low": -0.3,
+     "rl_base": 0.15,
+     "rl_high": 0.8
+    },
+    "2027-Q1": {
+     "rl_low": -0.35,
+     "rl_base": 0.45,
+     "rl_high": 1.45
+    },
+    "2027-Q2": {
+     "rl_low": -0.1,
+     "rl_base": 0.25,
+     "rl_high": 0.6
+    },
+    "2027-Q3": {
+     "rl_low": 0.0,
+     "rl_base": 0.3,
+     "rl_high": 0.6
+    },
+    "2027-Q4": {
+     "rl_low": -0.15,
+     "rl_base": 0.7,
+     "rl_high": 1.55
+    },
+    "2028-Q1": {
+     "rl_low": -0.15,
+     "rl_base": 0.8,
+     "rl_high": 1.85
+    },
+    "2028-Q2": {
+     "rl_low": 0.0,
+     "rl_base": 0.5,
+     "rl_high": 0.95
+    },
+    "2028-Q3": {
+     "rl_low": 0.1,
+     "rl_base": 0.5,
+     "rl_high": 0.9
+    },
+    "2028-Q4": {
+     "rl_low": 0.0,
+     "rl_base": 1.2,
+     "rl_high": 2.1
+    }
+   },
+   "rating": 2.4,
+   "rating_reason": "Model assumes 19%/yr wind growth but Finnish build-out stalled; overstated wind lifts expected RL and prices.",
+   "summary": "Finland added only 106 MW of wind in H1 2026, yet the model scales wind 19%/yr, overstating it ~17% in 2027 and 25-30% in 2028. Correcting adds 0.45-1.2 GW of RL (+5-13 EUR/MWh); cold-calm risk skews up.",
+   "changes": "First view.",
+   "direction": "up",
+   "skew": "up",
+   "confidence": "medium",
+   "headline": "Stalled Finnish wind build-out means the model's 19%/yr scaling overstates wind; base RL +0.45 GW in Q1-27 rising to +1.2 GW by Q4-28.",
+   "base_reason": "Base differs from 0 only for build-out. The model scales Finnish wind by 18.7%/yr (ENTSO-E 6.6 -> 9.3 GW, 2024 -> 2026), but additions collapsed after the 2023-25 wave: 9,433 MW at end-2025 (+1,023 MW in 2025), only +106 MW in H1 2026 (9,535 MW), and 901 MW under construction. Assuming ~9.6 GW at end-2026, ~10.35 GW at end-2027 (most of the 901 MW) and ~10.8 GW at end-2028, the analog-scaled wind is ~17-19% too high in Q1-Q3 2027, 21% in Q4-27 and 25-30% in 2028: +0.66 GW in Q1-27, +1.0 GW in Q4-27, +1.75 GW in Q4-28. I keep 70% (missing wind falls disproportionately on windy surplus days where price is flat; timing of the 901 MW): +0.45 GW Q1-27 (~+9 EUR/MWh at 19.7 EUR/MWh per GW) to +1.2 GW Q4-28 (~+12 EUR/MWh). Solar grows faster than the 20% cap (utility-scale 364 -> 842 MW in H1 2026), worth -0.05 to -0.08 GW in Q2-Q3, netted in. December: only 22-31 Dec are normal days; their wind is scaled 1.41x/1.19x from Dec 2024/2025 vs ~1.15x/1.02x actual capacity growth, +0.15 GW on the month. Temperature: 0. The 2024-26 analog set already holds the cold January 2024 and the cold, calm Jan-Feb 2026 (FMI: winter 2025/26 ~2 C below 1991-2020, Feb 3-6 C below), so the normal leans cold; late-winter signals (weaker Atlantic westerlies, risk of a second polar-vortex weakening) also lean cold. They offset.",
+   "key_points": [
+    "Wind capacity 9,433 MW at end-2025 after +1,023 MW in 2025 (Suomen Uusiutuvat, 8 Jan 2026); 9,535 MW at 30 Jun 2026, only +106 MW in H1 2026 (Suomen Uusiutuvat, 30 Jun 2026).",
+    "901 MW (9 onshore projects) under construction, out of a 52.6 GW onshore + 16.3 GW offshore planning pipeline (Suomen Uusiutuvat, 19-25 Aug 2026): ~5-8%/yr growth in 2027-28 vs the model's 18.7%/yr, so the model implies ~11.6 GW for Q1-27 vs ~9.7 GW real.",
+    "Fingrid (24 Sep 2026): wind and solar together grew only ~800 MW over the year; peak demand ~15,200 MW expected on a very cold, calm day in winter 2026/27.",
+    "FMI (6 Mar 2026): winter 2025/26 ~2 C colder than 1991-2020 in most of Finland, February 3-6 C below; Yle (23 Feb 2026, news) reported the longest windless frost spell in over 40 years. Spotrank 5-city Jan-Feb means were -7.3/-6.6 C over 2024-26 vs -3.1/-3.4 C in 2025.",
+    "FMI seasonal outlook (12 and 27 Nov 2026): whole-winter mean still warmer than average, December mild, but February easterly flow, weaker North Atlantic westerlies to late March, and a renewed polar-vortex weakening risk around the turn of Dec/Jan; C3S (10 Nov 2026) is least confident about mild conditions in north-eastern Europe.",
+    "Sensitivity (own calc, Spotrank 2023-26): winter load ~0.2 GW per C; Q1 wind capacity factor sd 0.058 (~0.56 GW at 9.7 GW). With cold and calm correlated, a 1-in-5 Q1 is about +1.0 / -0.8 GW RL around base (~+20 / -16 EUR/MWh)."
+   ],
+   "risks_up": [
+    "Cold, calm spell like Jan-Feb 2026 (RL 3.1-3.5 GW, FI 117-137 EUR/MWh): Q1 RL +1.5-2 GW, with the scarcity term above 3.1 GW adding more.",
+    "Second polar-vortex weakening around the turn of Dec/Jan (FMI, 27 Nov 2026) bringing a prolonged cold spell like late February 2018; turbine icing and cold cut-outs deepen it.",
+    "Under-construction projects slip into 2028 (financing stress in the sector): 2027 adjustment +0.1-0.2 GW."
+   ],
+   "risks_down": [
+    "Mild, wet, westerly winter as C3S and FMI's whole-winter mean suggest: Q1 RL -0.8 GW vs normal, prices flatten near the surplus threshold.",
+    "High winter 2026/27 prices revive investment decisions from the large pipeline: faster 2028 additions cut the 2028 adjustment by 0.3-0.4 GW.",
+    "Utility-scale solar keeps doubling: summer RL a further -0.05 to -0.1 GW."
+   ],
+   "watch": [
+    "Suomen Uusiutuvat year-end 2026 statistics (Jan 2027): 2026 additions above 400 MW or under-construction above 1.5 GW -> cut the 2027-28 base by 0.1-0.3 GW.",
+    "FMI/C3S updates (10 Dec 2026, 10 Jan 2027): below-normal Jan-Feb temperatures with blocking over Fennoscandia -> raise Q1-27 base by 0.2-0.3 GW.",
+    "Fingrid wind output in January 2027: monthly mean below 2.5 GW signals a calm winter; push the Q1 high side toward +1.8 GW.",
+    "A major sudden stratospheric warming in late Dec/early Jan: raises February cold risk; widen the Q1 high side."
+   ],
+   "sources": [
+    {
+     "title": "More than 1,000 megawatts of new wind power built in Finland - total capacity nearly 9,500 MW",
+     "publisher": "Suomen Uusiutuvat (Finnish Renewables)",
+     "date": "2026-01-08",
+     "url": "https://suomenuusiutuvat.fi/en/more-than-1000-megawatts-of-new-wind-power-built-in-finland-total-capacity-nearly-9500-mw/"
+    },
+    {
+     "title": "Tuulivoima Suomessa 2025 (annual statistics)",
+     "publisher": "Suomen Uusiutuvat",
+     "date": "2025-12-31",
+     "url": "https://suomenuusiutuvat.fi/media/tuulivoima_vuositilastot-2025.pdf"
+    },
+    {
+     "title": "Tuulivoima vuositilastot 6/2026 (wind statistics H1 2026)",
+     "publisher": "Suomen Uusiutuvat",
+     "date": "2026-06-30",
+     "url": "https://suomenuusiutuvat.fi/media/tuulivoima_vuositilastot-6_2026.pdf"
+    },
+    {
+     "title": "Tuulivoimahankkeet Suomessa, kesa 2026 (wind projects summer 2026)",
+     "publisher": "Suomen Uusiutuvat",
+     "date": "2026-08-19",
+     "url": "https://suomenuusiutuvat.fi/media/surf-tuulivoimahankkeet-suomessa-kesa-2026-1.pdf"
+    },
+    {
+     "title": "69 GW of new wind power planned - Finland ready to meet growing electricity demand",
+     "publisher": "Suomen Uusiutuvat",
+     "date": "2026-08-25",
+     "url": "https://suomenuusiutuvat.fi/?p=15270"
+    },
+    {
+     "title": "Solar power breaks records - Finland's utility-scale solar capacity doubled during the first half of the year",
+     "publisher": "Suomen Uusiutuvat",
+     "date": "2026-06-30",
+     "url": "https://suomenuusiutuvat.fi/?p=15059"
+    },
+    {
+     "title": "Sahkon arvioidaan riittavan talvella, jos kotimainen sahkontuotanto ja siirtoyhteydet toimivat luotettavasti",
+     "publisher": "Fingrid via STT Info",
+     "date": "2026-09-24",
+     "url": "https://www.sttinfo.fi/tiedote/72353664/sahkon-arvioidaan-riittavan-talvella-jos-kotimainen-sahkontuotanto-ja-siirtoyhteydet-toimivat-luotettavasti?lang=fi"
+    },
+    {
+     "title": "February was colder than usual (winter 2025/26 summary)",
+     "publisher": "Finnish Meteorological Institute",
+     "date": "2026-03-06",
+     "url": "https://en.ilmatieteenlaitos.fi/press-release/4F6yyGAh5v0SvznNJO5oti"
+    },
+    {
+     "title": "Kausiennusteessa viitteita kylmemmasta talvesta (seasonal outlook blog, H. Nyman)",
+     "publisher": "Ilmatieteen laitos (FMI) via STT Info",
+     "date": "2026-11-12",
+     "url": "https://www.sttinfo.fi/tiedote/72496645/kausiennusteessa-viitteita-kylmemmasta-talvesta?publisherId=69820042"
+    },
+    {
+     "title": "Kausiennusteissa nakynyt viileampi itainen ilmavirtaus ei nayta toteutuvan (blog, H. Nyman)",
+     "publisher": "Ilmatieteen laitos (FMI) via STT Info",
+     "date": "2026-11-27",
+     "url": "https://www.sttinfo.fi/tiedote/72543368/kausiennusteissa-nakynyt-viileampi-itainen-ilmavirtaus-ei-nayta-toteutuvan?publisherId=69820042"
+    },
+    {
+     "title": "Pitka pakkasjakso paattyi - tuulivoimalat palaavat tuotantoon (news; no primary source checked for the 40-year claim)",
+     "publisher": "Yle",
+     "date": "2026-02-23",
+     "url": "https://yle.fi/a/74-20211339"
+    },
+    {
+     "title": "Seasonal forecasts (November 2026 issue)",
+     "publisher": "Copernicus Climate Change Service (C3S)",
+     "date": "2026-11-10",
+     "url": "https://climate.copernicus.eu/seasonal-forecasts"
+    }
+   ]
+  },
+  "supply": {
+   "agent": "supply",
+   "title": "Nuclear & supply",
+   "as_of": "2026-12-08",
+   "zone": "FI",
+   "kind": "physical",
+   "unit": "GW",
+   "periods": {
+    "2026-12": {
+     "rl_low": -0.9,
+     "rl_base": -0.5,
+     "rl_high": 0.4,
+     "adder_low": 0.0,
+     "adder_base": 0.0,
+     "adder_high": 0.0
+    },
+    "2027-Q1": {
+     "rl_low": -0.35,
+     "rl_base": -0.2,
+     "rl_high": 0.4,
+     "adder_low": -3.0,
+     "adder_base": -1.0,
+     "adder_high": 0.0
+    },
+    "2027-Q2": {
+     "rl_low": -0.6,
+     "rl_base": -0.35,
+     "rl_high": 0.2,
+     "adder_low": 0.0,
+     "adder_base": 0.0,
+     "adder_high": 0.0
+    },
+    "2027-Q3": {
+     "rl_low": -0.3,
+     "rl_base": -0.1,
+     "rl_high": 0.4,
+     "adder_low": 0.0,
+     "adder_base": 0.0,
+     "adder_high": 0.0
+    },
+    "2027-Q4": {
+     "rl_low": -0.4,
+     "rl_base": -0.2,
+     "rl_high": 0.4,
+     "adder_low": 0.0,
+     "adder_base": 0.0,
+     "adder_high": 0.0
+    },
+    "2028-Q1": {
+     "rl_low": -0.4,
+     "rl_base": 0.0,
+     "rl_high": 0.5,
+     "adder_low": 0.0,
+     "adder_base": 0.0,
+     "adder_high": 0.0
+    },
+    "2028-Q2": {
+     "rl_low": -0.2,
+     "rl_base": 0.25,
+     "rl_high": 0.7,
+     "adder_low": 0.0,
+     "adder_base": 0.0,
+     "adder_high": 0.0
+    },
+    "2028-Q3": {
+     "rl_low": -0.3,
+     "rl_base": -0.1,
+     "rl_high": 0.4,
+     "adder_low": 0.0,
+     "adder_base": 0.0,
+     "adder_high": 0.0
+    },
+    "2028-Q4": {
+     "rl_low": -0.4,
+     "rl_base": -0.2,
+     "rl_high": 0.4,
+     "adder_low": 0.0,
+     "adder_base": 0.0,
+     "adder_high": 0.0
+    }
+   },
+   "rating": 3.6,
+   "rating_reason": "No OL3 annual outage in 2027 adds nuclear against normal; OL3's current faults and OL2's derate limit the gain.",
+   "summary": "OL3 is on an 18-month cycle, so after its Sep-Nov 2026 outage the next one is around spring 2028. That adds about 0.2-0.35 GW of nuclear in 2027 against the 2024-26 normal, about -4 €/MWh on Cal-27.",
+   "changes": "First view.",
+   "direction": "down",
+   "skew": "up",
+   "confidence": "medium",
+   "headline": "No OL3 annual outage in 2027 cuts Finnish RL by about 0.2 GW (-4 €/MWh Cal-27), but OL3's fault streak skews risk up.",
+   "base_reason": "The 2024-26 normal contains three OL3 annual outages: 2 Mar-19 May 2024, 1 Mar-30 Apr 2025 and 10 Sep-18 Nov 2026 (ENTSO-E daily data). That is about 0.36/0.46/0.13/0.28 GW of lost nuclear in Q1/Q2/Q3/Q4 of the normal. TVO runs OL3 on an 18-month cycle (TVO, 2 Apr 2026), so I expect no OL3 annual outage in 2027 and the next one around Mar-May 2028. OL2 runs at 735 MW instead of 890 MW through 2027 (no spare rotor), which the normal holds in only a third (Q1) to two-thirds (Q2-Q4) of its years, so I add back +0.05 to +0.10 GW. OL1/OL2 spring outages and Loviisa's autumn outages stay at normal. Net: Q1-27 -0.26, Q2-27 -0.39, Q3-27 -0.13, Q4-27 -0.23 GW, trimmed to -0.2/-0.35/-0.1/-0.2 for OL3's poor recent reliability. 2028: OL3's outage moves back into spring and adds +0.25 GW in Q2-28, against a Q1-28 that depends on whether it starts in March or April (base 0). Q1-27 adder -1 €/MWh: Fortum's 565 MW Meri-Pori coal plant is back on the market for Jan-Feb 2027, against NESA reserve in Jan-Feb 2025-26, which trims cold-spell spikes. December is set against the nowcast, which holds nuclear at the last two weeks (about 2.9 GW incl. the OL3 stop) for the forecast days to about 23 Dec. With OL3 back but limited since 7 Dec, I expect about 3.6-3.9 GW, so -0.5 GW on the remaining days. The model ignores rl_base in the current month, so the composer may want to carry this as about -8 €/MWh on the remaining days.",
+   "key_points": [
+    "TVO said OL3's 2026 outage would be in Sep-Oct 'following its 18-month operating cycle', and that OL1 and OL2 alternate short refuelling and long service outages (TVO, 2 Apr 2026). In 2026 OL1 had the long one (19 Apr-16 Jun, 57 days) and OL2 the short one (6-17 Apr) (TVO, 16 Jun 2026), so 2027 should be OL2 long, OL1 short.",
+    "ENTSO-E daily data show OL3 off from 10 Sep to about 18 Nov 2026, about 70 days after a two-week delay. The next 18-month slot is therefore about Mar-May 2028. Before the outage, OL3 ran at about 1,300 MW (84%) because of a fault in two main circulation pumps (dp.ru, 17 Aug 2026, news).",
+    "Now: OL3 stopped on 25 Nov and again on 28 Nov for a recurring valve fault (Kaleva, 28 Nov). It was back by about 7 Dec, but its output is limited by a turbine-plant fault (Yle, 7 Dec). OL1 ran at 465 MW on 30 Nov-1 Dec for a fuel-element fault (TVO, 28 Nov). Finnish nuclear averaged 2.64 GW on 1-7 Dec, against 4.07 GW in Dec 2024/25 and 4.22 GW with all units on (21-24 Nov) (ENTSO-E via Spotrank).",
+    "OL2 runs at 735 MW instead of 890 MW because there is no spare generator rotor, and will do so for all of 2027 (dp.ru, 17 Aug and 30 Nov 2026, news; TVO's own site could not be reached). Fingrid's OL3 system protection is contracted for Jan 2027-Mar 2028 (Fingrid, 9 Sep 2026), and a June 2026 court interim ruling allows OL3 above 1,300 MW (TVO H1 report, 17 Jul 2026).",
+    "Fossil: Meri-Pori (565 MW coal condensing; Fortum) returns to the market for Jan-Feb 2027 and closes on 1 Mar 2027 (Fortum, 24 Jun 2026). Fingrid expects a cold-calm-day peak of about 15,200 MW against up to 12,000 MW of domestic generation, leaving 3,200 MW from imports (Fingrid, 24 Sep 2026).",
+    "Price check (context-pack €/MWh per GW): Q1-27 -0.2 GW x 19.66 - 1.0 = -4.9 €/MWh; Q2-27 -0.35 x 20.84 = -7.3; Q4-27 -2.7; Cal-27 about -4.2 €/MWh (range -8.3 to +6.2). Q2-28 +4.4 when OL3's next outage falls (my calculation)."
+   ],
+   "risks_up": [
+    "OL3's valve, turbine or pump faults recur and keep it off for weeks in Q1-27 when RL is near the scarcity threshold. Four weeks offline is about +0.5 GW in the quarter, roughly +10 €/MWh.",
+    "OL2's 2027 service outage, with rotor work, runs to 8 weeks or more, or OL1's fuel problem needs an unplanned stop.",
+    "TVO brings OL3's next annual outage forward into autumn 2027, which would remove most of the Q3/Q4-27 credit (+0.2 to +0.3 GW).",
+    "Loviisa's 2027 autumn outages run long (each unit about 0.5 GW)."
+   ],
+   "risks_down": [
+    "OL3 returns to full 1,600 MW in December and runs cleanly through 2027 with no forced outages.",
+    "OL2 gets its new rotor at the 2027 outage and returns to 890 MW (-0.15 GW from mid-2027).",
+    "OL3's spring 2028 outage starts in April rather than March (Q1-28 about -0.35 GW)."
+   ],
+   "watch": [
+    "OL3 output: if it is not back above 1.5 GW by 20 Dec 2026, move Q1-27 rl_base to 0 and rl_high to +0.6.",
+    "TVO's 2027 outage plan (usually announced in March/April): if OL2's service outage exceeds 6 weeks, raise Q2-27 rl_base to -0.2. If any OL3 outage is set in 2027, reset that quarter to 0 or above.",
+    "OL3 forced-outage days: more than 20 days offline in Q1-27 means the fault streak is structural; then cut the 2027 credit by half.",
+    "Meri-Pori market availability in Jan-Feb 2027 (Nord Pool UMM): if it does not bid in, drop the Q1-27 adder to 0."
+   ],
+   "sources": [
+    {
+     "title": "Two plant units to undergo annual outages at Olkiluoto this spring",
+     "publisher": "TVO (via Cision)",
+     "date": "2026-04-02",
+     "url": "https://mb.cision.com/Main/1401/4330539/4021516.pdf"
+    },
+    {
+     "title": "Olkiluodon kevään vuosihuollot valmistuivat (OL1 and OL2 annual outages completed)",
+     "publisher": "TVO (via Cision)",
+     "date": "2026-06-16",
+     "url": "https://mb.cision.com/Main/1401/4364189/4154027.pdf"
+    },
+    {
+     "title": "Olkiluoto 1:llä tehdään tehonalennusta edellyttävä polttoaine-elementin vian paikantaminen",
+     "publisher": "TVO (via Cision)",
+     "date": "2026-11-28",
+     "url": "https://mb.cision.com/Main/1401/4430547/4395691.pdf"
+    },
+    {
+     "title": "Teollisuuden Voima Oyj's Interim Report 1 January-30 June (2026)",
+     "publisher": "TVO (via Cision)",
+     "date": "2026-07-17",
+     "url": "https://news.cision.com/teollisuuden-voima-oyj/r/teollisuuden-voima-oyj-s-interim-report-1-january-30-june-2025,c4375661"
+    },
+    {
+     "title": "Olkiluoto 3:n venttiilivika uusiutui - tuotanto jälleen tauolle (news)",
+     "publisher": "Kaleva",
+     "date": "2026-11-28",
+     "url": "https://www.kaleva.fi/olkiluoto-3n-venttiilivika-uusiutui-tuotanto-jalle/13779123"
+    },
+    {
+     "title": "Olkiluoto topic page: OL3 output limited again by turbine-plant fault (7 Dec item, news)",
+     "publisher": "Yle",
+     "date": "2026-12-07",
+     "url": "https://yle.fi/t/18-170689/fi"
+    },
+    {
+     "title": "Olkiluoto: OL3 annual outage from 10 Sep, pump fault limits OL3 to ~1,300 MW, OL2 at 735 MW through 2027 (news)",
+     "publisher": "Delovoy Peterburg (dp.ru)",
+     "date": "2026-08-17",
+     "url": "https://www.dp.ru/a/2026/08/17/na-krupnejshej-ajes-finljandii"
+    },
+    {
+     "title": "Finland lost half its nuclear generation after Olkiluoto faults (news)",
+     "publisher": "Delovoy Peterburg (dp.ru)",
+     "date": "2026-11-30",
+     "url": "https://www.dp.ru/a/2026/11/30/finljandija-poterjala-polovinu"
+    },
+    {
+     "title": "Fortum to end coal-fired power generation in Finland - Meri-Pori coal power plant to close in spring 2027",
+     "publisher": "Fortum",
+     "date": "2026-06-24",
+     "url": "https://news.cision.com/fortum/r/fortum-to-end-coal-fired-power-generation-in-finland---meri-pori-coal-power-plant-to-close-in-spring,c4366905"
+    },
+    {
+     "title": "Meri-Pori power plant (565 MW)",
+     "publisher": "Fortum",
+     "date": "2026-12-08",
+     "url": "https://www.fortum.com/energy-production/chp-combined-heat-and-power/plants/meri-pori"
+    },
+    {
+     "title": "Sähkön arvioidaan riittävän talvella, jos kotimainen sähköntuotanto ja siirtoyhteydet toimivat luotettavasti",
+     "publisher": "Fingrid",
+     "date": "2026-09-24",
+     "url": "https://www.sttinfo.fi/tiedote/72353664/sahkon-arvioidaan-riittavan-talvella-jos-kotimainen-sahkontuotanto-ja-siirtoyhteydet-toimivat-luotettavasti?lang=fi"
+    },
+    {
+     "title": "Olkiluoto 3:n järjestelmäsuojan kohteet valittu kaudelle 1/2027-3/2028",
+     "publisher": "Fingrid",
+     "date": "2026-09-09",
+     "url": "https://www.sttinfo.fi/tiedote/72307461/olkiluoto-3n-jarjestelmasuojan-kohteet-valittu-kaudelle-12027-32028?lang=fi"
+    },
+    {
+     "title": "ENTSO-E actual generation per type (FI nuclear, daily), via Spotrank data",
+     "publisher": "ENTSO-E Transparency Platform",
+     "date": "2026-12-08",
+     "url": "https://transparency.entsoe.eu/"
+    }
+   ]
+  },
+  "flows": {
+   "agent": "flows",
+   "title": "Cross-border flows",
+   "as_of": "2026-12-08",
+   "zone": "FI",
+   "kind": "physical",
+   "unit": "GW",
+   "periods": {
+    "2026-12": {
+     "rl_low": -0.3,
+     "rl_base": 0.15,
+     "rl_high": 0.6
+    },
+    "2027-Q1": {
+     "rl_low": -0.4,
+     "rl_base": 0.2,
+     "rl_high": 0.8
+    },
+    "2027-Q2": {
+     "rl_low": -0.4,
+     "rl_base": 0.0,
+     "rl_high": 0.5
+    },
+    "2027-Q3": {
+     "rl_low": -0.4,
+     "rl_base": 0.0,
+     "rl_high": 0.5
+    },
+    "2027-Q4": {
+     "rl_low": -0.4,
+     "rl_base": 0.1,
+     "rl_high": 0.6
+    },
+    "2028-Q1": {
+     "rl_low": -0.5,
+     "rl_base": 0.0,
+     "rl_high": 0.6
+    },
+    "2028-Q2": {
+     "rl_low": -0.4,
+     "rl_base": 0.0,
+     "rl_high": 0.4
+    },
+    "2028-Q3": {
+     "rl_low": -0.4,
+     "rl_base": 0.0,
+     "rl_high": 0.4
+    },
+    "2028-Q4": {
+     "rl_low": -0.4,
+     "rl_base": 0.0,
+     "rl_high": 0.5
+    }
+   },
+   "rating": 2.8,
+   "rating_reason": "Strong pull from SE3 and Estonia in winter, mostly offset by Aurora import capacity; no new links before 2028.",
+   "summary": "Finland still net imports about 5-6 TWh a year, now via the Aurora Line, while SE3 and Estonia trade 80+ EUR/MWh above it. Net, flows add about 0.2 GW (about 4 EUR/MWh) this winter and almost nothing after.",
+   "changes": "First view.",
+   "direction": "up",
+   "skew": "up",
+   "confidence": "low",
+   "headline": "SE3 and Estonia now price about 85 EUR/MWh above Finland; the export pull adds a little in winter, mostly offset by Aurora imports.",
+   "base_reason": "The model prices Finland on Finnish RL alone, so imports are inside its fitted curve. Finland's net imports were about 3.2 TWh in 2024 (my reading of the Energiateollisuus chart), 5.6 TWh in 2025, and 4.14 TWh in Jan-Jul 2026 (4.24 a year earlier). That is about 0.4-0.8 GW, and it follows Finnish RL: October 2026 swung to a 0.4 TWh net import with OL3 and Loviisa 1 offline. Three things differ from that fitted normal. (1) Export pull. SE3 and Estonia averaged 85 and 83 EUR/MWh above Finland from Oct to 7 Dec 2026, against 1-12 and 42-45 in Q4-24/Q4-25. Fenno-Skan (about 1.2 GW) now runs toward SE3 far more often, and the model missed Nov-26 by 31 EUR/MWh. I count only the gas-driven part, about +0.3 GW in Dec-Q1 with the user's TTF at 82, and leave the Nordic hydro deficit to the hydro agent's adder. (2) Aurora Line. It has added about 700 MW of SE1-to-FI capacity since 13 Nov 2025. 2026 is about 53% of the recency-weighted fit (my arithmetic), so about -0.15 GW of import support is not yet in the curve, and somewhat more in the spring flood. (3) Estlink. The normal includes EstLink 2's outage from Dec 2024 to mid-2025, so full availability adds about +0.05 GW of exports. Net: Dec-26 +0.15 (about +2.5 EUR/MWh at 16.9/GW; the first week is already actual and decoupled at 29 EUR/MWh in high wind), Q1-27 +0.2 (+3.9) and Q4-27 +0.1 (+1.3). Q2-Q3-27 are 0, because Baltic midday solar weakens the pull to Estonia and SE1 imports peak. 2028 is 0, because TTF falls to 43-59, close to the fitted normal, and the pull no longer outweighs Aurora.",
+   "key_points": [
+    "Finland's net imports were 5.6 TWh in 2025 (Energiateollisuus, 21 Jan 2026), and 4.14 TWh in Jan-Jul 2026 against 4.24 TWh a year earlier: 7.7 TWh came in from Sweden and 3.4 TWh went out to Estonia (Energiateollisuus, 13 Aug 2026). Oct-26 was a 0.4 TWh net import, against a 0.18 TWh net export in Oct-25, with OL3 and Loviisa 1 offline (Energiateollisuus, 19 Nov 2026). Imports track Finnish RL, which the model carries.",
+    "The Aurora Line has been in service since 13 Nov 2025. Northern FI-SE capacity is 1,900 MW in both directions, up from 1,200 MW SE-to-FI and 1,100 MW FI-to-SE (Fingrid, 24 Apr 2025 and 4 May 2026). The added capacity was used about 76% of the time up to 31 Mar 2026, imports sat near the new maximum in the Jan-Feb cold, and the FI-SE1 price gap narrowed (Fingrid, 4 May 2026).",
+    "Export pull: SE3 and Estonia averaged 85 and 83 EUR/MWh above Finland from Oct to 7 Dec 2026. In Q4-24 and Q4-25 the gaps were 1-12 and 42-45 (ENTSO-E day-ahead, Spotcast history). The model under-predicted Nov-26 by 31 EUR/MWh (82.4 actual vs 51.1 modelled; context pack). In the Q1-26 cold, by contrast, SE3 was 7.5 below Finland and Finland was the importer.",
+    "Estlink (350 + 650 MW): EstLink 2 was out from 25 Dec 2024, with repairs due to finish in mid-July 2025 (Fingrid, 16 Apr 2025). Both links tripped for about an hour on 20 Jan 2026 (dp.ru, news). Fingrid cut FI-EE yearly long-term rights from 350 to 200 MW (Fingrid, 4 May 2026). That is a financial hedging change with no effect on physical capacity.",
+    "Fenno-Skan (about 1,200 MW): FS1 was on planned maintenance when FS2 tripped briefly at the Rauma substation on 10 Mar 2026. Prices barely moved, because the northern links were carrying about 1,900 MW into Finland (Yle, news).",
+    "No new Finnish interconnector before 2028: Aurora Line 2 (+800 MW) is expected about 2036, and EstLink 3 (+700 MW) and Fenno-Skan 3 (+600-800 MW) by 2040 (Fingrid, 3 Feb 2026). EstLink 3 was reported pushed from 2035 to 2040 (dp.ru, 14 Apr 2026, news)."
+   ],
+   "risks_up": [
+    "Northern links running below 1,900 MW because of Swedish internal bottlenecks or heavier summer works (in 2025, works cut SE-to-FI capacity to 200 MW for weeks), especially during a cold, still spell",
+    "A Fenno-Skan or Aurora outage in Jan-Feb, when Finland imports, as in Q1-26 when it priced above SE3",
+    "The user's TTF high case (99 in Q1-27) or Baltic tightness keeping Estonia far above Finland, so the pull is felt in more hours"
+   ],
+   "risks_down": [
+    "An Estlink failure decoupling Finland downward in export hours: EstLink 2 alone was out about six months from Dec 2024 (Fingrid)",
+    "A Fenno-Skan outage while Finland is exporting to dearer SE3",
+    "Swedish grid investments in 2026-27 lifting Aurora's usable capacity above 1,900 MW, which Fingrid and Svenska kraftnat plan to assess",
+    "TTF falling faster than the user's path, closing the SE3 and Estonia premium"
+   ],
+   "watch": [
+    "SE3-FI and EE-FI monthly spreads: SE3-FI below 20 EUR/MWh in Jan-Feb 2027 means cutting the Q1-27 base to 0; above 60 with Finland not in surplus means raising it to +0.4",
+    "Estlink, Fenno-Skan and Aurora availability (Nord Pool UMM, Fingrid): an outage longer than two weeks in Q1-27 moves the quarter toward the low case if Finland is exporting, or the high case if it is importing",
+    "Finnish monthly net trade (Energiateollisuus): a Jan-27 net import above 1.0 TWh with OL3 running means imports are normal, so set Q1 to 0; a net export means raising it to +0.4",
+    "Aurora's available SE1-to-FI capacity: below 1,500 MW for a month means adding +0.2 GW to that period"
+   ],
+   "sources": [
+    {
+     "title": "Sahkovuosi 2025 (net imports 5.6 TWh in 2025; trade by country)",
+     "publisher": "Energiateollisuus",
+     "date": "2026-01-21",
+     "url": "https://energia.fi/wp-content/uploads/2026/01/Sahkovuosi-2025_v1.pdf"
+    },
+    {
+     "title": "Sahkon pikatilasto, July 2026 (net imports Jan-Jul 2026 by country)",
+     "publisher": "Energiateollisuus",
+     "date": "2026-08-13",
+     "url": "https://energia.fi/wp-content/uploads/2026/07/pikatilasto-July.pdf"
+    },
+    {
+     "title": "Ydinvoimalaitokset huollossa - sahkon hinta pohjalla (October 2026 statistics)",
+     "publisher": "Energiateollisuus (STT Info)",
+     "date": "2026-11-19",
+     "url": "https://www.sttinfo.fi/tiedote/72518391/ydinvoimalaitokset-huollossa-sahkon-hinta-pohjalla?lang=fi"
+    },
+    {
+     "title": "Katsaus markkinakehitykseen (Electricity Market Advisory Council, Aurora Line use, Estlink, FI-EE LTTR change)",
+     "publisher": "Fingrid",
+     "date": "2026-05-04",
+     "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/yhtio/toimikunnat/neuvottelukunta/ntk226-katsaus-markkinakehitykseen.pdf"
+    },
+    {
+     "title": "Aurora Line power transmission connection to be commissioned on November 13 (release date not shown; commissioning date used)",
+     "publisher": "Fingrid",
+     "date": "2025-11-13",
+     "url": "https://www.fingrid.fi/en/news/news/2025/aurora-line-power-transmission-connection-to-be-commissioned-on-november-13/"
+    },
+    {
+     "title": "Huolto- ja rakennustyot vaikuttavat sahkon rajasiirtokapasiteettiin (pre-Aurora northern capacities 1,100/1,200 MW)",
+     "publisher": "Fingrid (STT Info)",
+     "date": "2025-04-24",
+     "url": "https://www.sttinfo.fi/tiedote/71105389/huolto-ja-rakennustyot-vaikuttavat-sahkon-rajasiirtokapasiteettiin-ja-tuotannon-enimmaismaariin-lansirannikolla?publisherId=69819787"
+    },
+    {
+     "title": "Suomen ja Viron valisen sahkonsiirtoyhteyden korjaustyot alkavat toukokuussa (EstLink 2 repair)",
+     "publisher": "Fingrid (STT Info)",
+     "date": "2025-04-16",
+     "url": "https://www.sttinfo.fi/tiedote/71088489/suomen-ja-viron-valisen-sahkonsiirtoyhteyden-korjaustyot-alkavat-toukokuussa?publisherId=69819787"
+    },
+    {
+     "title": "Fingrid rajajohtohankkeet (cross-border projects: Aurora Line 2, Fenno-Skan 3, EstLink 3)",
+     "publisher": "Fingrid",
+     "date": "2026-02-03",
+     "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/yhtio/toimikunnat/markkinatoimikunta/smtk126_fingrid-rajajohtohankkeet-2026-02-03.pdf"
+    },
+    {
+     "title": "Fenno-Skan 2 -sahkokaapeliyhteys korjattu (news)",
+     "publisher": "Yle",
+     "date": "2026-03-10",
+     "url": "https://yle.fi/a/74-20214466"
+    },
+    {
+     "title": "EstLink 1 and 2 tripped on 20 Jan 2026 (news)",
+     "publisher": "Delovoy Peterburg (dp.ru)",
+     "date": "2026-01-20",
+     "url": "https://www.dp.ru/a/2026/01/20/v-finljandii-vnezapno-otkljuchilsja"
+    },
+    {
+     "title": "Finland postpones EstLink 3 to 2040 (news, citing Arileht)",
+     "publisher": "Delovoy Peterburg (dp.ru)",
+     "date": "2026-04-14",
+     "url": "https://www.dp.ru/a/2026/04/14/finljandija-otlozhila-stroitelstvo"
+    }
+   ]
+  },
+  "demand": {
+   "agent": "demand",
+   "title": "Demand & policy",
+   "as_of": "2026-12-08",
+   "zone": "FI",
+   "kind": "physical",
+   "unit": "GW",
+   "periods": {
+    "2026-12": {
+     "rl_low": 0.0,
+     "rl_base": 0.1,
+     "rl_high": 0.2
+    },
+    "2027-Q1": {
+     "rl_low": 0.0,
+     "rl_base": 0.3,
+     "rl_high": 0.6
+    },
+    "2027-Q2": {
+     "rl_low": 0.1,
+     "rl_base": 0.5,
+     "rl_high": 0.8
+    },
+    "2027-Q3": {
+     "rl_low": 0.1,
+     "rl_base": 0.6,
+     "rl_high": 1.0
+    },
+    "2027-Q4": {
+     "rl_low": 0.2,
+     "rl_base": 0.7,
+     "rl_high": 1.2
+    },
+    "2028-Q1": {
+     "rl_low": 0.1,
+     "rl_base": 0.6,
+     "rl_high": 1.1
+    },
+    "2028-Q2": {
+     "rl_low": 0.1,
+     "rl_base": 0.8,
+     "rl_high": 1.4
+    },
+    "2028-Q3": {
+     "rl_low": 0.1,
+     "rl_base": 0.9,
+     "rl_high": 1.5
+    },
+    "2028-Q4": {
+     "rl_low": 0.2,
+     "rl_base": 1.0,
+     "rl_high": 1.7
+    }
+   },
+   "rating": 2.3,
+   "rating_reason": "Structural demand growth near 3% a year lifts RL above the model's flat-load normal; policy is neutral.",
+   "summary": "Finnish consumption is growing about 3% a year on data centres and electric boilers, while the model holds load at 2024-26 levels. That adds about +6 EUR/MWh in Q1-27 and +9 to +14 EUR/MWh from Q2-27.",
+   "changes": "First view.",
+   "direction": "up",
+   "skew": "down",
+   "confidence": "medium",
+   "headline": "Finnish load grows 0.3 GW a year (data centres, e-boilers) against a flat 2024-26 normal: +0.3 GW in Q1-27, +1 GW by late 2028.",
+   "base_reason": "The model simulates future months with 2024-26 load unscaled, so its 2027 normal is about 84.4 TWh a year, the 2025 level. Weather-adjusted ENTSO-E load is already about +0.3 GW above that normal in Q2-Q4 2026 and has grown 0.3-0.4 GW a year since 2023. Base = the Q4-2026 level plus 0.3 GW a year, minus each quarter's normal: +0.3 GW in Q1-27 (the Q1 normal is lifted by the very cold Q1 2026), +0.5 to +0.7 GW for Q2-Q4 2027, +0.6 to +1.0 GW in 2028, i.e. about 89 TWh in 2027 and 92 TWh in 2028, below Fingrid's moderate path to 106 TWh by 2030. December +0.1 GW: the days after the 16-day forecast use December 2024-25 analogs, about 0.5 GW below today's level. Price effect at the context slopes: +1.7 EUR/MWh in December, +6 in Q1-27, +9 to +11 in Q2-Q4 2027, +10 to +14 in 2028.",
+   "key_points": [
+    "Finnish consumption was 64.8 TWh in Jan-Sep 2026, +5.0% y/y, helped by a cold early 2026; 2025 was 84.5 TWh (Fingrid, 29 Oct 2026). Finnish Energy put 2025 at 85 TWh, just under +3% on 2024 (21 Jan 2026).",
+    "Our weather-adjusted fit of ENTSO-E day-ahead load (2023 to 7 Dec 2026): structural level -0.18 GW in 2024, +0.22 in 2025, +0.54 in 2026; Q4-26 is +0.25 GW y/y. Growth shows on low-wind days too (+0.33 GW a year), so it is mostly steady load, not only boilers soaking up wind.",
+    "Fingrid (18 Aug 2026): electric-boiler projects built or under construction exceed 3 GW; data-centre connection agreements total nearly 5 GW; all agreements together would lift consumption about 40% above 2025, over at least five years.",
+    "Fingrid (30 Sep 2026): consumption is now just under 90 TWh a year and reaches 106-123 TWh by 2030; the moderate path implies about +0.5 GW a year, faster than our +0.3 GW base.",
+    "Data-centre pipeline: Microsoft's first phase (Espoo, Kirkkonummi, Vihti) finishes construction around the turn of 2026-27, with over 200 MW of PPAs (Microsoft, 28 Apr 2026); Google plans EUR 13bn at four Finnish sites over 2027-28 (TNW news, 9 Sep 2026).",
+    "Policy is neutral for price formation: data centres moved from tax class II (0.05 c/kWh) to class I (2.24 c/kWh) on 1 Jul 2026 (HE 156/2025), replaced by a 10-year relief capped at EUR 30m (Government, 5 Dec 2025); electric boilers stay in class II. October 2026 use was +0.8% y/y in a warm month, industry -0.3% (Finnish Energy, 19 Nov 2026)."
+   ],
+   "risks_up": [
+    "Data centres ramp faster (Microsoft phase 1 live in H1 2027, Google sites from 2027): growth at Fingrid's moderate pace (+0.5 GW a year) adds about +0.3 GW by 2028.",
+    "New steady demand pushes more cold, windless days into the model's scarcity range (RL above 3.1 GW), so the price effect is convex in Jan-Feb.",
+    "More e-boiler capacity (over 3 GW) lifts load on surplus-wind days, cutting the number of near-zero price days more than a uniform shift implies."
+   ],
+   "risks_down": [
+    "Growth stalls at today's level: weak industry (October -0.3% y/y), pulp or paper mill closures (0.1-0.2 GW each), or a slower economy.",
+    "Data centres are phased and do not draw their contracted capacity at once (Fingrid); delays push 2027 additions into 2028.",
+    "E-boilers are price-responsive and switch off when prices rise, so the growth adds less on tight days than the average shift suggests."
+   ],
+   "watch": [
+    "Monthly consumption (Finnish Energy, Fingrid): weather-adjusted growth below +1% y/y for three months would halve the 2027 base; above +5% would add +0.2 GW.",
+    "Microsoft's announcement of operations start in Finland: no start by mid-2027 would cut the Q2-Q4 2027 base by about 0.1 GW.",
+    "Fingrid's next consumption outlook (quarterly): a lower 2030 range than 106-123 TWh would trim 2028.",
+    "ENTSO-E FI day-ahead load, weather-adjusted vs 2025 (now about +0.3 GW): below +0.1 GW would move the base towards the low case."
+   ],
+   "sources": [
+    {
+     "title": "Fingrid Group management's review 1.1.-30.9.2026",
+     "publisher": "Fingrid (via STT Info)",
+     "date": "2026-10-29",
+     "url": "https://www.sttinfo.fi/tiedote/72456696/fingrid-group-managements-review-11-3092026?publisherId=69819787"
+    },
+    {
+     "title": "Sahkonkulutus on kaantymassa voimakkaaseen kasvuun - rinnalle tarvitaan lisaa saatovoimaa",
+     "publisher": "Fingrid (via STT Info)",
+     "date": "2026-08-18",
+     "url": "https://www.sttinfo.fi/tiedote/72239761/sahkonkulutus-on-kaantymassa-voimakkaaseen-kasvuun-rinnalle-tarvitaan-lisaa-saatovoimaa"
+    },
+    {
+     "title": "Sahkon tuotannon ja kulutuksen kehitysnakymat paivitetty - sahkonkulutuksen kasvu konkretisoituu",
+     "publisher": "Fingrid (via STT Info)",
+     "date": "2026-09-30",
+     "url": "https://www.sttinfo.fi/tiedote/72373063/sahkon-tuotannon-ja-kulutuksen-kehitysnakymat-paivitetty-sahkonkulutuksen-kasvu-konkretisoituu?lang=fi"
+    },
+    {
+     "title": "Ydinvoimalaitokset huollossa - sahkon hinta pohjalla (October 2026 statistics)",
+     "publisher": "Energiateollisuus (Finnish Energy)",
+     "date": "2026-11-19",
+     "url": "https://www.sttinfo.fi/tiedote/72518391/ydinvoimalaitokset-huollossa-sahkon-hinta-pohjalla?lang=fi"
+    },
+    {
+     "title": "Energiatilastot 2025: Kaukolammon paastot putosivat kolmanneksella, sahko lahes fossiilitonta ja Euroopan edullisinta",
+     "publisher": "Energiateollisuus (Finnish Energy)",
+     "date": "2026-01-21",
+     "url": "https://www.sttinfo.fi/tiedote/71751647/energiatilastot-2025-kaukolammon-paastot-putosivat-kolmanneksella-sahko-lahes-fossiilitonta-ja-euroopan-edullisinta"
+    },
+    {
+     "title": "Microsoft kaynnistaa paakaupunkiseudun datakeskusalueen toisen vaiheen rakentamisen",
+     "publisher": "Microsoft",
+     "date": "2026-04-28",
+     "url": "https://news.microsoft.com/source/emea/2026/04/microsoft-kaynnistaa-paakaupunkiseudun-datakeskusalueen-toisen-vaiheen-rakentamisen/?lang=fi"
+    },
+    {
+     "title": "Google will invest EUR 13bn in four Finnish data centre sites over two years (news; cites Google Cloud press release)",
+     "publisher": "The Next Web",
+     "date": "2026-09-09",
+     "url": "https://thenextweb.com/news/google-finland-13bn-data-centres-nuclear-wind"
+    },
+    {
+     "title": "HE 156/2025 vp: repeal of the reduced electricity tax for data centres (from 1 Jul 2026)",
+     "publisher": "Finnish Government / Eduskunta",
+     "date": "2025-10-23",
+     "url": "https://www.eduskunta.fi/pdf/HE+156/2025+vp?lang=fi"
+    },
+    {
+     "title": "Ministerial Committee on Economic Policy decides on state aid for data centres and registration obligation",
+     "publisher": "Finnish Government",
+     "date": "2025-12-05",
+     "url": "https://valtioneuvosto.fi/en/-/ministerial-committee-on-economic-policy-decides-on-state-aid-for-data-centres-and-registration-obligation"
+    },
+    {
+     "title": "Day-ahead total load forecast FI, daily (via Spotrank; weather-adjusted fit by this agent against Open-Meteo temperature)",
+     "publisher": "ENTSO-E Transparency Platform / Fingrid",
+     "date": "2026-12-08",
+     "url": "https://transparency.entsoe.eu/"
+    }
+   ]
+  },
+  "stats": {
+   "agent": "stats",
+   "title": "Statistician",
+   "as_of": "2026-12-08",
+   "zone": "FI",
+   "kind": "physical",
+   "unit": "GW",
+   "periods": {
+    "2026-12": {
+     "adder_low": -14,
+     "adder_base": 0,
+     "adder_high": 15
+    },
+    "2027-Q1": {
+     "adder_low": -16,
+     "adder_base": 0,
+     "adder_high": 24
+    },
+    "2027-Q2": {
+     "adder_low": -13,
+     "adder_base": 0,
+     "adder_high": 13
+    },
+    "2027-Q3": {
+     "adder_low": -13,
+     "adder_base": 0,
+     "adder_high": 14
+    },
+    "2027-Q4": {
+     "adder_low": -20,
+     "adder_base": 0,
+     "adder_high": 17
+    },
+    "2028-Q1": {
+     "adder_low": -16,
+     "adder_base": 0,
+     "adder_high": 22
+    },
+    "2028-Q2": {
+     "adder_low": -12,
+     "adder_base": 0,
+     "adder_high": 12
+    },
+    "2028-Q3": {
+     "adder_low": -14,
+     "adder_base": 0,
+     "adder_high": 13
+    },
+    "2028-Q4": {
+     "adder_low": -22,
+     "adder_base": 0,
+     "adder_high": 16
+    }
+   },
+   "rating": 2.0,
+   "rating_reason": "Strong winter seasonality: Q1 averaged 1.40x the annual mean in 2023-25; Dec-May is 1.38x Cal-27 in the model.",
+   "summary": "Finland's model errors are large (about 17-23 EUR/MWh a month) but change sign by season and year, and the hydro balance does not explain them consistently. Base stays 0, with Q1 skewed up and Q4-27/2028 skewed down.",
+   "changes": "First view.",
+   "direction": "flat",
+   "skew": "up",
+   "confidence": "low",
+   "headline": "No stable seasonal bias in Finland's model: base 0, Q1 skewed up (2026-type scarcity), Q4 skewed down (RL below the fitted range).",
+   "base_reason": "No season keeps the same sign across 2024-26: in sample Q1 -5.8/-13.8/+8.7, Q2 -3.1/-15.9/+9.3, Q3 +6.4/+5.8/-7.5, Q4 +14.4/-1.3/+3.7, and leaving each year out gives the same pattern. December is also 0: Dec 1-7 ran -22.6, but Finnish errors barely persist within a month (first 7 days to the rest, slope 0.14-0.16, giving -3). That is cancelled by the trailing 30 days (+17.6 at slope 0.18, giving +3), and past Decembers are mixed (-8.0/+7.2/-21.5 in 2023/24/25).",
+   "key_points": [
+    "The errors are large and unbiased by season: leave-one-year-out monthly RMSE for 2024-26 is Q1 22.7, Q2 16.6, Q3 16.8 and Q4 21.1 EUR/MWh (30-69% of price), and in-sample quarter means change sign every year. My bands are about 0.84 x these errors, close to the default band (0.84 x 21.5 = 18.0).",
+    "The Nordic hydro balance does not explain the residuals consistently. Reservoirs held 83.4 TWh in the week of 2026-11-23, -11.5 TWh against 2015-24 (NO -10.1, SE +0.1, FI +0.2; ENTSO-E 16.1.D). The monthly residual slope is -0.21 EUR/MWh per TWh over 2023-26 (r -0.11) and -0.63 in 2025-26 (r -0.42), but +1.23 in 2023-24 and +0.74 out of sample in 2026 (wrong sign).",
+    "For the hydro agent: the analog-year Q1 hydro position averaged about +3.9 TWh (2024 -7.7, 2025 +18.7, 2026 +0.8), so today is about 15 TWh tighter than the normal assumes. At the 2025-26 slope that is about +10 EUR/MWh, but the link is too unstable for me to use.",
+    "The scarcity term flattens rather than steepens: its coefficient is -5.2, so the slope above 3.1 GW falls from 27.3 to 22.0 EUR/MWh per GW, worth -1.2 in the Q1-27 normal (16% of days above 3.1 GW). Tight days were over-predicted in 2023-25 (-10.3/-6.0/-16.7) but under-predicted in 2026 (+29.8); since 2025-07, days at 3.1-4 GW ran +15.5 (n=18) and above 4 GW +40.3 (n=21).",
+    "2024-26 is fair on average (backtest mean RL gap 0.03 GW, mean error -1.5 EUR/MWh) but leans cold in Q1. Q1-27 is 85.4 on 2026 weather (the coldest Q1 in the model's index, -6.3 C, Jan-Feb load 12.9 GW), against 73.8 on 2024 and 53.2 on 2025.",
+    "The surplus term is extrapolated: 35% of simulated 2027-Q4 days and 50% of 2028-Q4 days fall below the lowest fitted RL (-1.91 GW; one day in history). The model prices RL below -1 GW at 16-19 EUR/MWh against 6.8 in history (EUA 86-90 vs 74 in sample through the 0.71 coefficient). Pricing those days at history would cut Q4-27 by 6.5, Q4-28 by 8.6 and Q3-28 by 4.6."
+   ],
+   "risks_up": [
+    "2026-type scarcity pricing: if tight winter days price as in Jan-Feb 2026 (out of sample +25/+44 for the month; days above 4 GW +40), Q1-27 runs +15 to +25 over the model.",
+    "The hydro deficit (-11.5 TWh) may matter more than the residuals show: at the 2025-26 slope it is worth about +10 EUR/MWh in winter.",
+    "Late-November 2026 spikes (Nov 24-30 residuals +15 to +208, Nov 26 at 264.6 EUR/MWh) show a fat upper tail that the monthly mean error understates."
+   ],
+   "risks_down": [
+    "Surplus days below the fitted RL range are likely priced too high (16-19 vs about 7 EUR/MWh historically): -5 to -9 in Q4-27, Q3-28 and Q4-28.",
+    "Q1 was over-predicted in 2023, 2024 and 2025 (-19.5/-5.8/-13.8); a mild, windy winter repeats this.",
+    "Dec 1-7 2026 ran -22.6 below the model on windy days at TTF about 80, so the 0.10 gas level coefficient may overstate prices when gas stays high."
+   ],
+   "watch": [
+    "Jan-Feb 2027 residuals on days above 3.1 GW: averaging more than +20 again means the scarcity regime has changed, so set Q1-27 and Q1-28 base to about +5.",
+    "Scarcity coefficient on the next refits: if it turns positive, the model captures the tail itself, so cut the Q1 upside to about +18.",
+    "Monthly residuals while the Nordic deficit stays beyond 10 TWh: three months in a row above +10 means hydro drives the residuals, so the hydro agent should take the full +10.",
+    "First autumn-2027 days below -2 GW: daily prices under 10 EUR/MWh against a model near 17 mean setting Q4-27 and Q4-28 base to about -5."
+   ],
+   "sources": []
+  },
+  "market": {
+   "agent": "market",
+   "title": "Market & positioning",
+   "as_of": "2026-12-08",
+   "zone": "FI",
+   "kind": "context",
+   "unit": "GW",
+   "rating": 2.6,
+   "rating_reason": "Curve prices 15-30 €/MWh above the model on hydro deficit and winter risk, though it eased since late November.",
+   "summary": "Finnish forwards price a cold, hydro-short winter (Q1-27 100 vs model 71) and stay 15-17 above the model for Cal-27/28, a gap gas cannot explain. EEX Finnish futures barely trade, so read them as Nordic system plus spread.",
+   "changes": "First view.",
+   "direction": "flat",
+   "skew": "up",
+   "confidence": "low",
+   "headline": "Finnish forwards sit 15-30 €/MWh above the model, pricing a 2026-style winter and Nordic hydro deficit on a near-untraded EEX curve.",
+   "base_reason": "Context only: no periods and no effect on the base. The gap is not gas (under 1-2 €/MWh); it is the Nordic hydro balance, which the model lacks and the hydro agent owns as an adder, the model's averaging of 2024-26 winters, and its wind-growth surplus in Q4. The EEX Finnish curve is too thin to treat as a price signal on its own.",
+   "key_points": [
+    "2026 (Dec): model − forward = −21.1 €/MWh (58.7 vs 79.8, EEX settle 7 Dec). FI averaged 29.4 on 1-8 Dec on 4.8 GW of wind while SE3 averaged 164 (decoupled). The forward implies 97.3 for 9-31 Dec; the model has 88.7 for the forecast cold spell (9-21 Dec) but reverts to 43.4 on normal days 22-31 Dec (forecast/zones/FI/latest.json nowcast).",
+    "2027: model − forward = −17.0 €/MWh (Cal-27 43.7 vs 60.6; Q1 −29.4 at 70.8 vs 100.2, of which Jan −42.4, Feb −46.7, Mar −0.9; Q2 −10.0, Q3 −2.7, Q4 −26.0). Gas explains under 1 €/MWh (fitted gas effect 0.1). The forward prices Jan-Feb near the 2026 outcome (117/137 realised); the model averages 2024-26 analogs (Q1 realised 72.9/49.3/92.6, mean 71.6) and its 19%/yr wind growth puts Q4 RL at −0.95 GW, inside the surplus term.",
+    "2028: model − forward = −15.2 €/MWh (Cal-28 37.8 vs 53.0). No FI 2028 quarter has open interest, so quarters are Cal-28 shaped. The FI − system spread narrows from −11.9 (Cal-27) to −0.6 (Cal-28): the market assumes Finland's wind-driven discount fades, while the model's wind growth deepens it (Q4-28 RL −1.88 GW).",
+    "Why the market sits higher: Norwegian reservoirs held 55.1 TWh in the week of 23 Nov vs a 2016-25 mean of 64.9 (−9.8 TWh, below the 2016-25 minimum of 56.6; Swedish and Finnish near normal), and EEX Nordic system Q1-27 is 118.0, Cal-27 72.6. FI follows the system day to day (corr 0.89; beta 0.68 for Q1-27, 0.77 for Cal-27) far more than Germany (beta 0.28), and its TTF beta (0.60) is six times the model's fitted gas effect (data/fundamentals/reservoirs.csv; EEX archive).",
+    "Liquidity: EEX FI open interest is 30 contracts in Cal-27 (DE: 131,542), 16 in Q1-27 and 0-1 from Q3-27 on, with no trades from Q3-27 onward in the last 21 sessions. Nordic liquidity sits on Euronext Nord Pool Power Futures, which took over 173 TWh of Nasdaq open interest in March 2026; EEX held about 6% of system open interest (Feb 2026). Fingrid's market-making scheme for Finnish hedges (up to €1.2m a year) starts late 2027 at the earliest. Weight: fair to Q1-27, weak beyond Q2-27.",
+    "Sentiment: FI Q1-27 rose from 109.6 (23 Oct) to 119.2 (23 Nov) and fell to 100.2 (7 Dec; −14.9 in the last week as the system fell 16.8); Cal-27 66.2 to 60.6, Cal-28 60.1 to 53.0. The winter premium is old: Q1-27 was about 98 in late August (Vaasan Sähkö), and the Finland discount to the system for Q1-27 has held −15 to −27 since 23 Oct (Comparify, 30 Oct: about −3 c/kWh incl. VAT, about −24 €/MWh)."
+   ],
+   "risks_up": [
+    "A cold, low-wind Jan-Feb like 2026 (117/137 €/MWh realised): the model under-predicted Jan-Feb 2026 by 25-44 €/MWh and Nov 2026 by 31 out of sample, so the forward's 118-122 is not an outlier.",
+    "Norwegian hydro deficit deepening: NVE week 48 had inflow at about 24% of normal and expects low filling by spring (via news); the system curve would rise and FI follows with a beta near 0.7.",
+    "Nordic nuclear availability was below expectations in week 48 (NVE via news), which keeps the system premium sticky until full output in late December."
+   ],
+   "risks_down": [
+    "Strong wind with saturated export links decouples Finland downward, as on 1-8 Dec (FI 29 vs SE3 164); the forward's −17.8 Q1-27 discount to the system could prove too small.",
+    "Thin-book repricing: FI Q1-27 fell 19 €/MWh from its 23 Nov peak while trading on only 6 of 21 sessions, so settlements can drop fast with the system curve.",
+    "A mild winter: Comparify puts a mild month below 8 c/kWh incl. VAT (about 64 €/MWh), well under the 100 priced for Q1-27."
+   ],
+   "watch": [
+    "EEX Nordic system Q1-27 (118.0 on 7 Dec): below 100 means the hydro premium is unwinding; above 135 (late-October level) means it is rebuilding.",
+    "FI − system Q1-27 spread (−17.8): wider than −25 means the market expects more Finnish decoupling (wind, links); toward −10 means Finnish tightness.",
+    "Norwegian reservoirs vs 2016-25 mean (−9.8 TWh in week 48): a deficit back inside −5 TWh would undermine the forward premium.",
+    "EEX FI open interest (Cal-27 30, Q1-27 16 contracts): a rise above about 100 would justify more weight on the EEX Finnish curve."
+   ],
+   "sources": [
+    {
+     "title": "EEX German, Finnish and Nordic system Power Base futures settlements, volume and open interest, 23 Oct to 7 Dec 2026 (Spotcast archive data/forwards/settlements_2026.csv)",
+     "publisher": "EEX",
+     "date": "2026-12-07",
+     "url": "https://www.eex.com/en/market-data/power/futures"
+    },
+    {
+     "title": "EEX TTF natural gas and EUA futures settlements (Spotcast archive)",
+     "publisher": "EEX",
+     "date": "2026-12-07",
+     "url": "https://www.eex.com/en/market-data/natural-gas/futures"
+    },
+    {
+     "title": "Hydro reservoir stored energy by country, weekly (Spotcast data/fundamentals/reservoirs.csv, week of 2026-11-23)",
+     "publisher": "ENTSO-E Transparency Platform (16.1.D)",
+     "date": "2026-11-23",
+     "url": "https://transparency.entsoe.eu/"
+    },
+    {
+     "title": "Euronext successfully launches Euronext Nord Pool Power Futures market",
+     "publisher": "Euronext",
+     "date": "2026-03-19",
+     "url": "https://www.euronext.com/en/about/media/euronext-press-releases/euronext-successfully-launches-euronext-nord-pool-power-futures"
+    },
+    {
+     "title": "EEX Nordic Power: volumes and open interest",
+     "publisher": "EEX",
+     "date": "2026-02-09",
+     "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/20260209_EEX_Nordic_Power_final.pdf"
+    },
+    {
+     "title": "Fingrid has submitted a proposal to the Energy Authority regarding hedging opportunities between Finland and Sweden",
+     "publisher": "Fingrid",
+     "date": "2026-06-01",
+     "url": "https://www.fingrid.fi/en/news/news/2026/fingrid-has-submitted-a-proposal-to-the-energy-authority-regarding-hedging-opportunities-between-finland-and-sweden/"
+    },
+    {
+     "title": "Electricity market review, autumn 2026",
+     "publisher": "Vaasan Sähkö",
+     "date": "2026-08-26",
+     "url": "https://www.vaasansahko.fi/en/marketanalysis/electricity-market-review-autumn-2026/"
+    },
+    {
+     "title": "Sähkön hintavertailussa talvi 2027 ja edelliset vuodet (news release)",
+     "publisher": "Comparify via STT Info",
+     "date": "2026-10-30",
+     "url": "https://www.sttinfo.fi/tiedote/72458834/sahkon-hintavertailussa-talvi-2027-ja-edelliset-vuodet?publisherId=69820569"
+    },
+    {
+     "title": "Kraftsituasjonen uke 48 (news summary of NVE report; NVE page itself not reachable)",
+     "publisher": "Expert Zoom (news)",
+     "date": "2026-12-03",
+     "url": "https://expert-zoom.com/no/nyheter/kraftsituasjonen-uke-48-strømpriser-vinter-2026"
+    },
+    {
+     "title": "EEX Group Monatsreport November 2026 (Nordic power futures +152% y/y; news on EEX release)",
+     "publisher": "pv magazine",
+     "date": "2026-12-04",
+     "url": "https://www.pv-magazine.de/?p=59314"
+    },
+    {
+     "title": "Day-ahead prices FI, SE3, monthly 2024-2026 and daily 1-8 Dec 2026 (via Spotcast history_monthly.csv)",
+     "publisher": "ENTSO-E Transparency Platform",
+     "date": "2026-12-08",
+     "url": "https://transparency.entsoe.eu/"
+    }
+   ]
+  }
+ }
+}

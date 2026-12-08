@@ -125,21 +125,22 @@ def design(df, gas, k):
     """k = (RL0, RL90, RL15, extra terms): centring point, the 90th percentile of residual load (scarcity above it), the 15th
     percentile (surplus below it) and the zone's extra terms (zones.py)."""
     rl0, rl_hi = k[0], k[1]
+    rl = df["rl"].clip(k[4], k[5]) if len(k) > 5 else df["rl"]   # never extrapolate beyond the residual load seen in the fit
     X = pd.DataFrame(index=df.index)
     X["const"] = 1.0
     X["gas"] = gas
     X["eua"] = df["eua"]
-    X["gas_rl"] = gas * (df["rl"] - rl0)
-    X["rl"] = df["rl"] - rl0
+    X["gas_rl"] = gas * (rl - rl0)
+    X["rl"] = rl - rl0
     X["solar_share"] = df["solar_share"]
     X["weekend"] = df["weekend"]
     X["holiday"] = df["holiday"]
-    X["gas_scarcity"] = gas * np.maximum(df["rl"] - rl_hi, 0)   # the merit order steepens on the tightest days
+    X["gas_scarcity"] = gas * np.maximum(rl - rl_hi, 0)   # the merit order steepens on the tightest days
     extra = k[3] if len(k) > 3 else ()
     if "scarcity" in extra:      # scarcity that does not scale with gas (hydro/nuclear systems)
-        X["scarcity"] = np.maximum(df["rl"] - rl_hi, 0)
+        X["scarcity"] = np.maximum(rl - rl_hi, 0)
     if "surplus" in extra:       # prices flatten towards zero when wind and nuclear exceed demand
-        X["surplus"] = np.minimum(df["rl"] - k[2], 0)
+        X["surplus"] = np.minimum(rl - k[2], 0)
     if "no_gas_rl" in extra:     # gas is rarely marginal: keep gas as a level, not as the slope of the merit order
         X = X.drop(columns=["gas_rl", "gas_scarcity"])
     return X
@@ -347,7 +348,8 @@ def run(z, today):
     df = load_daily(z, cfg, today)
     fitd = df.dropna(subset=["price", "rl"])
     rlf = fitd[fitd.index >= FIT_FROM]["rl"]
-    rl0 = (round(float(rlf.median()), 1), round(float(rlf.quantile(0.9)), 1), round(float(rlf.quantile(0.15)), 1), tuple(cfg.get("terms", ())))
+    rl0 = (round(float(rlf.median()), 1), round(float(rlf.quantile(0.9)), 1), round(float(rlf.quantile(0.15)), 1), tuple(cfg.get("terms", ())),
+           round(float(rlf.min()), 1), round(float(rlf.max()), 1))
     beta_test, _, _ = fit_price(df, rl0, until=TEST_FROM)
     oos = monthly_error(df[df.index >= TEST_FROM], beta_test, rl0)
     beta, resid, fitted = fit_price(df, rl0)
@@ -408,7 +410,9 @@ def run(z, today):
         adder = sum((expanded.get(n, {}).get(m) or {}).get("adder_base", 0.0) for n in agents)
         pr = lambda **kw: month_price(beta, rl0, cfg, days, kw.get("g", g_ba), kw.get("e", e_ba), kw.get("rl", rl_b))
         b0 = pr()
-        base = (now_mean if m == cur else b0) + adder * (left if m == cur else 1)
+        # current month: the panel's GW views and adders apply to the days not yet published (the nowcast holds nuclear,
+        # hydro and imports at their last two weeks, so e.g. a reactor returning from outage only enters through the panel)
+        base = (now_mean + (adder + b0 - pr(rl=0.0)) * left) if m == cur else b0 + adder
         per_gw = pr(rl=rl_b + 1.0) - b0
         contrib = {"gas": (0.0, max(pr(g=g_hi) - b0, 0), max(b0 - pr(g=g_lo), 0)),
                    "carbon": (0.0, max(pr(e=e_hi) - b0, 0), max(b0 - pr(e=e_lo), 0))}
@@ -424,7 +428,7 @@ def run(z, today):
                 up = math.hypot(up, max(v["adder_high"] - v.get("adder_base", 0), 0))
                 dn = math.hypot(dn, max(v.get("adder_base", 0) - v["adder_low"], 0))
             b_eff = (b0 - pr(rl=rl_b - v.get("rl_base", 0.0))) + v.get("adder_base", 0.0)
-            contrib[n] = (0.0 if m == cur else b_eff, up, dn)
+            contrib[n] = (b_eff, up, dn)
         sv = expanded.get("stats", {}).get(m) or {}
         if "adder_high" not in sv:   # the statistician's range already is the model's own error; don't count it twice
             contrib["model"] = (0.0, Z * model_sd, Z * model_sd)
@@ -467,7 +471,7 @@ def run(z, today):
     history = [{"month": m, "actual": round(hist[m][pc], 2), "ttf": round(hist[m]["ttf"], 2), "eua": round(hist[m]["eua"], 2),
                 "days": int(hist[m]["days"])} for m in sorted(hist) if m >= v1.month_add(cur, -36) and hist[m].get(pc) not in (None, "")]
     gr = {p: {k: round(growth(p, k), 3) for k in ("solar", "wind")} for p in cfg["parts"]}
-    fitinfo = {"coefficients": {k: round(float(v), 4) for k, v in beta.items()}, "rl0_gw": rl0[0], "rl_scarcity_gw": rl0[1], "rl_surplus_gw": rl0[2] if "surplus" in rl0[3] else None, "extra_terms": list(rl0[3]), "daily_r2": round(float(r2), 3),
+    fitinfo = {"coefficients": {k: round(float(v), 4) for k, v in beta.items()}, "rl0_gw": rl0[0], "rl_scarcity_gw": rl0[1], "rl_surplus_gw": rl0[2] if "surplus" in rl0[3] else None, "extra_terms": list(rl0[3]), "rl_range_gw": [rl0[4], rl0[5]], "daily_r2": round(float(r2), 3),
                "monthly_rmse_in_sample": round(month_rmse, 2), "in_sample_window": "last 12 full months", "monthly_rmse_out_of_sample": round(oos_rmse, 2) if oos_rmse else None,
                "band_model_sd": round(model_sd, 2), "test_from": TEST_FROM, "fit_from": FIT_FROM, "half_life_days": HALF_LIFE, "n_days": int(len(fitted)),
                "out_of_sample": [{"month": str(i), "actual": round(r.actual, 2), "model": round(r.pred, 2)} for i, r in oos.iterrows()],

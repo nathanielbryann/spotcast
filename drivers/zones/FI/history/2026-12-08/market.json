@@ -1,0 +1,109 @@
+{
+ "agent": "market",
+ "title": "Market & positioning",
+ "as_of": "2026-12-08",
+ "zone": "FI",
+ "kind": "context",
+ "unit": "GW",
+ "rating": 2.6,
+ "rating_reason": "Curve prices 15-30 €/MWh above the model on hydro deficit and winter risk, though it eased since late November.",
+ "summary": "Finnish forwards price a cold, hydro-short winter (Q1-27 100 vs model 71) and stay 15-17 above the model for Cal-27/28, a gap gas cannot explain. EEX Finnish futures barely trade, so read them as Nordic system plus spread.",
+ "changes": "First view.",
+ "direction": "flat",
+ "skew": "up",
+ "confidence": "low",
+ "headline": "Finnish forwards sit 15-30 €/MWh above the model, pricing a 2026-style winter and Nordic hydro deficit on a near-untraded EEX curve.",
+ "base_reason": "Context only: no periods and no effect on the base. The gap is not gas (under 1-2 €/MWh); it is the Nordic hydro balance, which the model lacks and the hydro agent owns as an adder, the model's averaging of 2024-26 winters, and its wind-growth surplus in Q4. The EEX Finnish curve is too thin to treat as a price signal on its own.",
+ "key_points": [
+  "2026 (Dec): model − forward = −21.1 €/MWh (58.7 vs 79.8, EEX settle 7 Dec). FI averaged 29.4 on 1-8 Dec on 4.8 GW of wind while SE3 averaged 164 (decoupled). The forward implies 97.3 for 9-31 Dec; the model has 88.7 for the forecast cold spell (9-21 Dec) but reverts to 43.4 on normal days 22-31 Dec (forecast/zones/FI/latest.json nowcast).",
+  "2027: model − forward = −17.0 €/MWh (Cal-27 43.7 vs 60.6; Q1 −29.4 at 70.8 vs 100.2, of which Jan −42.4, Feb −46.7, Mar −0.9; Q2 −10.0, Q3 −2.7, Q4 −26.0). Gas explains under 1 €/MWh (fitted gas effect 0.1). The forward prices Jan-Feb near the 2026 outcome (117/137 realised); the model averages 2024-26 analogs (Q1 realised 72.9/49.3/92.6, mean 71.6) and its 19%/yr wind growth puts Q4 RL at −0.95 GW, inside the surplus term.",
+  "2028: model − forward = −15.2 €/MWh (Cal-28 37.8 vs 53.0). No FI 2028 quarter has open interest, so quarters are Cal-28 shaped. The FI − system spread narrows from −11.9 (Cal-27) to −0.6 (Cal-28): the market assumes Finland's wind-driven discount fades, while the model's wind growth deepens it (Q4-28 RL −1.88 GW).",
+  "Why the market sits higher: Norwegian reservoirs held 55.1 TWh in the week of 23 Nov vs a 2016-25 mean of 64.9 (−9.8 TWh, below the 2016-25 minimum of 56.6; Swedish and Finnish near normal), and EEX Nordic system Q1-27 is 118.0, Cal-27 72.6. FI follows the system day to day (corr 0.89; beta 0.68 for Q1-27, 0.77 for Cal-27) far more than Germany (beta 0.28), and its TTF beta (0.60) is six times the model's fitted gas effect (data/fundamentals/reservoirs.csv; EEX archive).",
+  "Liquidity: EEX FI open interest is 30 contracts in Cal-27 (DE: 131,542), 16 in Q1-27 and 0-1 from Q3-27 on, with no trades from Q3-27 onward in the last 21 sessions. Nordic liquidity sits on Euronext Nord Pool Power Futures, which took over 173 TWh of Nasdaq open interest in March 2026; EEX held about 6% of system open interest (Feb 2026). Fingrid's market-making scheme for Finnish hedges (up to €1.2m a year) starts late 2027 at the earliest. Weight: fair to Q1-27, weak beyond Q2-27.",
+  "Sentiment: FI Q1-27 rose from 109.6 (23 Oct) to 119.2 (23 Nov) and fell to 100.2 (7 Dec; −14.9 in the last week as the system fell 16.8); Cal-27 66.2 to 60.6, Cal-28 60.1 to 53.0. The winter premium is old: Q1-27 was about 98 in late August (Vaasan Sähkö), and the Finland discount to the system for Q1-27 has held −15 to −27 since 23 Oct (Comparify, 30 Oct: about −3 c/kWh incl. VAT, about −24 €/MWh)."
+ ],
+ "risks_up": [
+  "A cold, low-wind Jan-Feb like 2026 (117/137 €/MWh realised): the model under-predicted Jan-Feb 2026 by 25-44 €/MWh and Nov 2026 by 31 out of sample, so the forward's 118-122 is not an outlier.",
+  "Norwegian hydro deficit deepening: NVE week 48 had inflow at about 24% of normal and expects low filling by spring (via news); the system curve would rise and FI follows with a beta near 0.7.",
+  "Nordic nuclear availability was below expectations in week 48 (NVE via news), which keeps the system premium sticky until full output in late December."
+ ],
+ "risks_down": [
+  "Strong wind with saturated export links decouples Finland downward, as on 1-8 Dec (FI 29 vs SE3 164); the forward's −17.8 Q1-27 discount to the system could prove too small.",
+  "Thin-book repricing: FI Q1-27 fell 19 €/MWh from its 23 Nov peak while trading on only 6 of 21 sessions, so settlements can drop fast with the system curve.",
+  "A mild winter: Comparify puts a mild month below 8 c/kWh incl. VAT (about 64 €/MWh), well under the 100 priced for Q1-27."
+ ],
+ "watch": [
+  "EEX Nordic system Q1-27 (118.0 on 7 Dec): below 100 means the hydro premium is unwinding; above 135 (late-October level) means it is rebuilding.",
+  "FI − system Q1-27 spread (−17.8): wider than −25 means the market expects more Finnish decoupling (wind, links); toward −10 means Finnish tightness.",
+  "Norwegian reservoirs vs 2016-25 mean (−9.8 TWh in week 48): a deficit back inside −5 TWh would undermine the forward premium.",
+  "EEX FI open interest (Cal-27 30, Q1-27 16 contracts): a rise above about 100 would justify more weight on the EEX Finnish curve."
+ ],
+ "sources": [
+  {
+   "title": "EEX German, Finnish and Nordic system Power Base futures settlements, volume and open interest, 23 Oct to 7 Dec 2026 (Spotcast archive data/forwards/settlements_2026.csv)",
+   "publisher": "EEX",
+   "date": "2026-12-07",
+   "url": "https://www.eex.com/en/market-data/power/futures"
+  },
+  {
+   "title": "EEX TTF natural gas and EUA futures settlements (Spotcast archive)",
+   "publisher": "EEX",
+   "date": "2026-12-07",
+   "url": "https://www.eex.com/en/market-data/natural-gas/futures"
+  },
+  {
+   "title": "Hydro reservoir stored energy by country, weekly (Spotcast data/fundamentals/reservoirs.csv, week of 2026-11-23)",
+   "publisher": "ENTSO-E Transparency Platform (16.1.D)",
+   "date": "2026-11-23",
+   "url": "https://transparency.entsoe.eu/"
+  },
+  {
+   "title": "Euronext successfully launches Euronext Nord Pool Power Futures market",
+   "publisher": "Euronext",
+   "date": "2026-03-19",
+   "url": "https://www.euronext.com/en/about/media/euronext-press-releases/euronext-successfully-launches-euronext-nord-pool-power-futures"
+  },
+  {
+   "title": "EEX Nordic Power: volumes and open interest",
+   "publisher": "EEX",
+   "date": "2026-02-09",
+   "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/20260209_EEX_Nordic_Power_final.pdf"
+  },
+  {
+   "title": "Fingrid has submitted a proposal to the Energy Authority regarding hedging opportunities between Finland and Sweden",
+   "publisher": "Fingrid",
+   "date": "2026-06-01",
+   "url": "https://www.fingrid.fi/en/news/news/2026/fingrid-has-submitted-a-proposal-to-the-energy-authority-regarding-hedging-opportunities-between-finland-and-sweden/"
+  },
+  {
+   "title": "Electricity market review, autumn 2026",
+   "publisher": "Vaasan Sähkö",
+   "date": "2026-08-26",
+   "url": "https://www.vaasansahko.fi/en/marketanalysis/electricity-market-review-autumn-2026/"
+  },
+  {
+   "title": "Sähkön hintavertailussa talvi 2027 ja edelliset vuodet (news release)",
+   "publisher": "Comparify via STT Info",
+   "date": "2026-10-30",
+   "url": "https://www.sttinfo.fi/tiedote/72458834/sahkon-hintavertailussa-talvi-2027-ja-edelliset-vuodet?publisherId=69820569"
+  },
+  {
+   "title": "Kraftsituasjonen uke 48 (news summary of NVE report; NVE page itself not reachable)",
+   "publisher": "Expert Zoom (news)",
+   "date": "2026-12-03",
+   "url": "https://expert-zoom.com/no/nyheter/kraftsituasjonen-uke-48-strømpriser-vinter-2026"
+  },
+  {
+   "title": "EEX Group Monatsreport November 2026 (Nordic power futures +152% y/y; news on EEX release)",
+   "publisher": "pv magazine",
+   "date": "2026-12-04",
+   "url": "https://www.pv-magazine.de/?p=59314"
+  },
+  {
+   "title": "Day-ahead prices FI, SE3, monthly 2024-2026 and daily 1-8 Dec 2026 (via Spotcast history_monthly.csv)",
+   "publisher": "ENTSO-E Transparency Platform",
+   "date": "2026-12-08",
+   "url": "https://transparency.entsoe.eu/"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "agent": "supply",
+  "title": "Nuclear & supply",
+  "as_of": "2026-12-08",
+  "zone": "DE",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.2, "adder_low": -0.5, "adder_base": 0.0, "adder_high": 2.0},
+    "2027-Q1": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.2, "adder_low": -1.5, "adder_base": 0.4, "adder_high": 3.0},
+    "2027-Q2": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.15, "adder_low": -0.5, "adder_base": 0.2, "adder_high": 1.5},
+    "2027-Q3": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.15, "adder_low": -0.5, "adder_base": 0.2, "adder_high": 1.5},
+    "2027-Q4": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.2, "adder_low": -1.0, "adder_base": 0.3, "adder_high": 2.5},
+    "2028-Q1": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.2, "adder_low": -1.0, "adder_base": 1.0, "adder_high": 3.0},
+    "2028-Q2": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.15, "adder_low": 0.0, "adder_base": 1.0, "adder_high": 2.0},
+    "2028-Q3": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.15, "adder_low": 0.0, "adder_base": 1.0, "adder_high": 2.0},
+    "2028-Q4": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.2, "adder_low": 0.0, "adder_base": 1.8, "adder_high": 3.5}
+  },
+  "rating": 2.9,
+  "rating_reason": "No German nuclear; 2027 supply is near normal, with lignite exits from end-2027 and winter outage risk tilting up.",
+  "summary": "Germany has no nuclear, and biomass is steady, so supply leaves RL at normal. Lignite exits (Jänschwalde B end-2027, Weisweiler G in 2028) tighten the merit order slightly: about +0.3 €/MWh in 2027 and +1-2 €/MWh in 2028.",
+  "changes": "First view.",
+  "direction": "up",
+  "skew": "up",
+  "confidence": "medium",
+  "headline": "German supply is near normal in 2027 (+0.3 €/MWh); scheduled lignite exits add about +1-2 €/MWh in 2028.",
+  "base_reason": "RL base is 0. Germany has no nuclear, and biomass, the only supply item in RL, was steady in 2024-26 (Q1 5.08-5.25 GW). I found no reports of unusual unplanned outages this winter. The adders cover lignite that leaves the market. Jänschwalde A (end-2025) and Weisweiler F (2025) are gone but sit in years that carry about half of the fit's weight (2026 is about 51% with the 365-day half-life, my calculation), so I add +0.2 to +0.4 €/MWh in 2027. Jänschwalde B (~465 MW net) goes at end-2027 and Weisweiler G (~650 MW net) in 2028 (KVBG schedule). At 2026 lignite load factors (40-66%), that is about 0.3 GW (Q1-28) to 0.7 GW (Q4-28) of lost output, priced at half the context-pack €/MWh per GW because coal, gas and imports partly replace it. New capacity under the StromVKG will not arrive before 2029.",
+  "key_points": [
+    "Germany has no nuclear, so supply's only RL item is biomass. It was steady: Q1 5.25/5.08/5.11 GW and Q4 5.17/5.15/5.16 GW in 2024/25/26 (ENTSO-E via Spotrank), so RL base is 0.",
+    "Coal exit: for the third time no coal-burning ban was needed, because capacity is already below the 2029 target (BNetzA, 1 Sep 2026). The next lignite exits are Jänschwalde B (535 MW gross) at end-2027, Weisweiler G (703 MW gross) in 2028, and Jänschwalde C/D (2 x 535 MW) at end-2028 (UBA/KVBG table, Nov 2024).",
+    "Availability now: on 3 Dec, when the day-ahead averaged 558 €/MWh with a 994 €/MWh peak, lignite supplied 12.2 GW and gas 19.2 GW (ZfK, 3 Dec 2026), against 14.8 GW of listed lignite capacity (ENTSO-E 2026). The price spike was a wind and solar lull plus cold, and I found no reports of major plant outages (Bloomberg via Energy Connects, 4 Dec).",
+    "Reserve: the TSOs hold 7,407 MW of Netzreserve for Apr 2026-Mar 2027 (BNetzA, 22 May, via ZfK, 1 Sep 2026), and the ministry is examining whether reserve hard-coal plants can serve the market. A draft Ersatzkraftwerke law would keep reserve coal and oil plants, and units due to close in 2026-27, ready to run until 31 Mar 2028, but only under a declared gas shortage (Handelsblatt via Apollo News, 12 Nov 2026).",
+    "New plants: the StromVKG auctions 11 GW of controllable capacity on 15-year contracts, with a focus on 2031 (BMWE, 13 May 2026). The Bundestag passed it on 9 Jul 2026, with the first bid date on 8 Sep 2026 (ZfK). No new gas plant arrives within this horizon.",
+    "Price check: the 2027 adders of +0.4/+0.2/+0.2/+0.3 give Cal-27 about +0.3 €/MWh (range about -1.6 to +2.8 with RL ±0.2 GW at 3.0-5.5 €/MWh per GW). 2028 is +1.0/+1.0/+1.0/+1.8 €/MWh (my calculation)."
+  ],
+  "risks_up": [
+    "Cold spells in Jan-Feb 2027 hit an older thermal fleet: 2-3 GW of extra lignite or hard-coal forced outages for several weeks is about +3 €/MWh in the quarter.",
+    "A declared gas shortage forces gas plants off faster than reserve coal and oil can replace them (draft law), which brings scarcity pricing in peak hours.",
+    "Weisweiler G or Jänschwalde C/D close earlier than scheduled, or operators move more hard coal into the reserve as running hours fall in 2028."
+  ],
+  "risks_down": [
+    "The ministry lets Netzreserve hard-coal plants bid into the market while gas stays near 80 €/MWh, so coal at about 120 €/MWh displaces gas in peak hours (about -1.5 €/MWh in Q1-27).",
+    "Jänschwalde B stays in the market or standby after end-2027 under the Ersatzkraftwerke law, which cuts the Q1-28 adder.",
+    "Biomass flexibilisation under the 2025 biomass package raises winter biomass output slightly."
+  ],
+  "watch": [
+    "Ersatzkraftwerke law: if adopted with market return before any gas shortage, set the Q1-27 adder base to 0 and the low side to -2.5.",
+    "German gas alert level (BMWE/BNetzA): a declared Alarmstufe triggers the reserve plants; then widen both sides for that quarter.",
+    "REMIT unavailability (EEX Transparency): lignite plus hard coal unplanned outages above 3 GW for more than a week in Q1-27 means raising the adder base to +1.5.",
+    "LEAG/RWE closure notices and BNetzA system-relevance decisions for Jänschwalde B and Weisweiler G: if either stays in the market through 2028, halve the 2028 adders."
+  ],
+  "sources": [
+    {"title": "Kohleausstieg: Erneut kein Kohleverfeuerungsverbot erforderlich", "publisher": "Bundesnetzagentur", "date": "2026-09-01", "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260901_Kohle.html"},
+    {"title": "Braunkohlekraftwerke gemäß Kohleausstiegsgesetz (lignite closure table, status 11/2024)", "publisher": "Umweltbundesamt", "date": "2024-12-17", "url": "https://umweltbundesamt.de/sites/default/files/medien/3630/bilder/dateien/4_tab_braunkohlekraftwerke-gem-kohleausstiegsgesetz_2024-12-17.pdf"},
+    {"title": "Kohlekraftwerke aus der Netzreserve: Ministerium prüft Einsatz am Strommarkt (news)", "publisher": "ZfK", "date": "2026-09-01", "url": "https://www.zfk.de/politik/deutschland/kohlekraftwerke-netzreserve-strompreis"},
+    {"title": "Trotz Ausstieg: Bundesregierung möchte bei möglichem Gasmangel Kohlekraftwerke nutzen (news, citing Handelsblatt)", "publisher": "Apollo News", "date": "2026-11-12", "url": "https://apollo-news.net/trotz-ausstieg-bundesregierung-moechte-bei-moeglichem-gasmangel-kohlekraftwerke-nutzen/"},
+    {"title": "Meilenstein für die Versorgungssicherheit Strom: Kapazitätsmarkt sichert zukünftig die Versorgung mit Strom ab", "publisher": "BMWE", "date": "2026-05-13", "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/05/20260513-meilenstein-fuer-die-versorgungssicherheit-strom-kapazitaetsmarkt-sichert-zukuenftig-die-versorgung-mit-strom-ab.html"},
+    {"title": "Spotpreis kratzt an der 1000-Euro-Marke (news)", "publisher": "ZfK", "date": "2026-12-03", "url": "https://www.zfk.de/unternehmen/beschaffung/spotpreis-kratzt-an-der-1000-euro-marke"},
+    {"title": "Europe's extreme power prices to last into next week on low wind (Bloomberg, news)", "publisher": "Energy Connects", "date": "2026-12-04", "url": "https://www.energyconnects.com/news/utilities/2026/december/europe-s-extreme-power-prices-to-last-into-next-week-on-low-wind/"},
+    {"title": "ENTSO-E actual generation and installed capacity per type (DE-LU biomass, lignite), via Spotrank data", "publisher": "ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "https://transparency.entsoe.eu/"}
+  ]
+}

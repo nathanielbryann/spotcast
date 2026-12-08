@@ -330,9 +330,9 @@ function render(d) {
   document.getElementById("showFair").onchange = () => drawMain(d);
 }
 
-function scaleY(lo, hi, top, bot) {
+function scaleY(lo, hi, top, bot, neg) {
   const step = niceStep((hi - lo) / 5);
-  lo = Math.max(0, Math.floor(lo / step) * step); hi = Math.ceil(hi / step) * step;
+  lo = neg ? Math.floor(lo / step) * step : Math.max(0, Math.floor(lo / step) * step); hi = Math.ceil(hi / step) * step;
   return {lo, hi, step, y: v => bot - (v - lo) / (hi - lo) * (bot - top)};
 }
 function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x))); const n = x / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
@@ -394,7 +394,8 @@ function drawRes(d, region) {
   const sc = scaleY(0, Math.max(...n.map(hiv)) * 1.1, T, H - B);
   const reg = d.LB.res_regions.find(r => r.key === region) || {};
   const rls = n.filter(x => x.rl_gw != null), showRl = reg.rl && rls.length;
-  const sr = showRl ? scaleY(Math.min(...rls.map(x => x.rl_gw)) * 0.9, Math.max(...rls.map(x => x.rl_gw)) * 1.05, T, H - B) : null;
+  const rlMin = Math.min(...rls.map(x => x.rl_gw)), rlMax = Math.max(...rls.map(x => x.rl_gw)), rlPad = (rlMax - rlMin) * 0.08 || 1;
+  const sr = showRl ? scaleY(rlMin - rlPad, rlMax + rlPad, T, H - B, true) : null;
   const op = {actual: 1, official: .85, forecast: .7, normal: .35};
   let g = "";
   for (let v = sc.lo; v <= sc.hi + 1e-9; v += sc.step) g += `<line x1="${L}" x2="${W - R}" y1="${sc.y(v)}" y2="${sc.y(v)}" stroke="${css("--line")}"/><text x="${L - 6}" y="${sc.y(v) + 4}" text-anchor="end">${+v.toFixed(2)}</text>`;
@@ -421,7 +422,7 @@ function drawNow(d) {
   if (!n.length) { el.innerHTML = ""; document.getElementById("nowNote").textContent = "Daily view of the current month appears with the fundamental model."; return; }
   const cnt = k => n.filter(x => x.source === k).length;
   const avg = n.reduce((a, x) => a + x.price, 0) / n.length;
-  document.getElementById("nowNote").innerHTML = `Daily day-ahead price, €/MWh. Month average <b>${fmt(avg, 1)}</b>: ${cnt("actual")} days actual, ${cnt("weather forecast")} days from the weather forecast (Open-Meteo, ECMWF) through the model, ${cnt("normal")} days at normal weather.${(() => { const r = d.forecast[0], a = r.drivers && r.drivers.adder; return a && Math.abs(a) >= 0.05 ? ` The driver panel adds ${a > 0 ? "+" : ""}${fmt(a, 1)} €/MWh to the days not yet published, so the month tile shows ${fmt(r.base, 1)}.` : ""; })()}`;
+  document.getElementById("nowNote").innerHTML = `Daily day-ahead price, €/MWh. Month average <b>${fmt(avg, 1)}</b>: ${cnt("actual")} days actual, ${cnt("weather forecast")} days from the weather forecast (Open-Meteo, ECMWF) through the model, ${cnt("normal")} days at normal weather.${(() => { const r = d.forecast[0], a = r.base - n.reduce((t, x) => t + x.price, 0) / n.length; return Math.abs(a) >= 0.05 ? ` The driver panel's views shift the days not yet published, so the month tile shows ${fmt(r.base, 1)}.` : ""; })()}`;
   const W = 1060, H = 240, L = 46, R = 14, T = 26, B = 30, bw = (W - L - R) / n.length;
   const sc = scaleY(Math.min(...n.map(x => x.price)) * 0.9, Math.max(...n.map(x => x.price)) * 1.05, T, H - B);
   const col = {actual: css("--ink"), "weather forecast": css("--accent"), normal: css("--line-strong")};

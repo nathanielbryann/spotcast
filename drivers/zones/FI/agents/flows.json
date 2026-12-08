@@ -1,0 +1,68 @@
+{
+  "agent": "flows",
+  "title": "Cross-border flows",
+  "as_of": "2026-12-08",
+  "zone": "FI",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -0.3, "rl_base": 0.15, "rl_high": 0.6},
+    "2027-Q1": {"rl_low": -0.4, "rl_base": 0.2, "rl_high": 0.8},
+    "2027-Q2": {"rl_low": -0.4, "rl_base": 0.0, "rl_high": 0.5},
+    "2027-Q3": {"rl_low": -0.4, "rl_base": 0.0, "rl_high": 0.5},
+    "2027-Q4": {"rl_low": -0.4, "rl_base": 0.1, "rl_high": 0.6},
+    "2028-Q1": {"rl_low": -0.5, "rl_base": 0.0, "rl_high": 0.6},
+    "2028-Q2": {"rl_low": -0.4, "rl_base": 0.0, "rl_high": 0.4},
+    "2028-Q3": {"rl_low": -0.4, "rl_base": 0.0, "rl_high": 0.4},
+    "2028-Q4": {"rl_low": -0.4, "rl_base": 0.0, "rl_high": 0.5}
+  },
+  "rating": 2.8,
+  "rating_reason": "Strong pull from SE3 and Estonia in winter, mostly offset by Aurora import capacity; no new links before 2028.",
+  "summary": "Finland still net imports about 5-6 TWh a year, now via the Aurora Line, while SE3 and Estonia trade 80+ EUR/MWh above it. Net, flows add about 0.2 GW (about 4 EUR/MWh) this winter and almost nothing after.",
+  "changes": "First view.",
+  "direction": "up",
+  "skew": "up",
+  "confidence": "low",
+  "headline": "SE3 and Estonia now price about 85 EUR/MWh above Finland; the export pull adds a little in winter, mostly offset by Aurora imports.",
+  "base_reason": "The model prices Finland on Finnish RL alone, so imports are inside its fitted curve. Finland's net imports were about 3.2 TWh in 2024 (my reading of the Energiateollisuus chart), 5.6 TWh in 2025, and 4.14 TWh in Jan-Jul 2026 (4.24 a year earlier). That is about 0.4-0.8 GW, and it follows Finnish RL: October 2026 swung to a 0.4 TWh net import with OL3 and Loviisa 1 offline. Three things differ from that fitted normal. (1) Export pull. SE3 and Estonia averaged 85 and 83 EUR/MWh above Finland from Oct to 7 Dec 2026, against 1-12 and 42-45 in Q4-24/Q4-25. Fenno-Skan (about 1.2 GW) now runs toward SE3 far more often, and the model missed Nov-26 by 31 EUR/MWh. I count only the gas-driven part, about +0.3 GW in Dec-Q1 with the user's TTF at 82, and leave the Nordic hydro deficit to the hydro agent's adder. (2) Aurora Line. It has added about 700 MW of SE1-to-FI capacity since 13 Nov 2025. 2026 is about 53% of the recency-weighted fit (my arithmetic), so about -0.15 GW of import support is not yet in the curve, and somewhat more in the spring flood. (3) Estlink. The normal includes EstLink 2's outage from Dec 2024 to mid-2025, so full availability adds about +0.05 GW of exports. Net: Dec-26 +0.15 (about +2.5 EUR/MWh at 16.9/GW; the first week is already actual and decoupled at 29 EUR/MWh in high wind), Q1-27 +0.2 (+3.9) and Q4-27 +0.1 (+1.3). Q2-Q3-27 are 0, because Baltic midday solar weakens the pull to Estonia and SE1 imports peak. 2028 is 0, because TTF falls to 43-59, close to the fitted normal, and the pull no longer outweighs Aurora.",
+  "key_points": [
+    "Finland's net imports were 5.6 TWh in 2025 (Energiateollisuus, 21 Jan 2026), and 4.14 TWh in Jan-Jul 2026 against 4.24 TWh a year earlier: 7.7 TWh came in from Sweden and 3.4 TWh went out to Estonia (Energiateollisuus, 13 Aug 2026). Oct-26 was a 0.4 TWh net import, against a 0.18 TWh net export in Oct-25, with OL3 and Loviisa 1 offline (Energiateollisuus, 19 Nov 2026). Imports track Finnish RL, which the model carries.",
+    "The Aurora Line has been in service since 13 Nov 2025. Northern FI-SE capacity is 1,900 MW in both directions, up from 1,200 MW SE-to-FI and 1,100 MW FI-to-SE (Fingrid, 24 Apr 2025 and 4 May 2026). The added capacity was used about 76% of the time up to 31 Mar 2026, imports sat near the new maximum in the Jan-Feb cold, and the FI-SE1 price gap narrowed (Fingrid, 4 May 2026).",
+    "Export pull: SE3 and Estonia averaged 85 and 83 EUR/MWh above Finland from Oct to 7 Dec 2026. In Q4-24 and Q4-25 the gaps were 1-12 and 42-45 (ENTSO-E day-ahead, Spotcast history). The model under-predicted Nov-26 by 31 EUR/MWh (82.4 actual vs 51.1 modelled; context pack). In the Q1-26 cold, by contrast, SE3 was 7.5 below Finland and Finland was the importer.",
+    "Estlink (350 + 650 MW): EstLink 2 was out from 25 Dec 2024, with repairs due to finish in mid-July 2025 (Fingrid, 16 Apr 2025). Both links tripped for about an hour on 20 Jan 2026 (dp.ru, news). Fingrid cut FI-EE yearly long-term rights from 350 to 200 MW (Fingrid, 4 May 2026). That is a financial hedging change with no effect on physical capacity.",
+    "Fenno-Skan (about 1,200 MW): FS1 was on planned maintenance when FS2 tripped briefly at the Rauma substation on 10 Mar 2026. Prices barely moved, because the northern links were carrying about 1,900 MW into Finland (Yle, news).",
+    "No new Finnish interconnector before 2028: Aurora Line 2 (+800 MW) is expected about 2036, and EstLink 3 (+700 MW) and Fenno-Skan 3 (+600-800 MW) by 2040 (Fingrid, 3 Feb 2026). EstLink 3 was reported pushed from 2035 to 2040 (dp.ru, 14 Apr 2026, news)."
+  ],
+  "risks_up": [
+    "Northern links running below 1,900 MW because of Swedish internal bottlenecks or heavier summer works (in 2025, works cut SE-to-FI capacity to 200 MW for weeks), especially during a cold, still spell",
+    "A Fenno-Skan or Aurora outage in Jan-Feb, when Finland imports, as in Q1-26 when it priced above SE3",
+    "The user's TTF high case (99 in Q1-27) or Baltic tightness keeping Estonia far above Finland, so the pull is felt in more hours"
+  ],
+  "risks_down": [
+    "An Estlink failure decoupling Finland downward in export hours: EstLink 2 alone was out about six months from Dec 2024 (Fingrid)",
+    "A Fenno-Skan outage while Finland is exporting to dearer SE3",
+    "Swedish grid investments in 2026-27 lifting Aurora's usable capacity above 1,900 MW, which Fingrid and Svenska kraftnat plan to assess",
+    "TTF falling faster than the user's path, closing the SE3 and Estonia premium"
+  ],
+  "watch": [
+    "SE3-FI and EE-FI monthly spreads: SE3-FI below 20 EUR/MWh in Jan-Feb 2027 means cutting the Q1-27 base to 0; above 60 with Finland not in surplus means raising it to +0.4",
+    "Estlink, Fenno-Skan and Aurora availability (Nord Pool UMM, Fingrid): an outage longer than two weeks in Q1-27 moves the quarter toward the low case if Finland is exporting, or the high case if it is importing",
+    "Finnish monthly net trade (Energiateollisuus): a Jan-27 net import above 1.0 TWh with OL3 running means imports are normal, so set Q1 to 0; a net export means raising it to +0.4",
+    "Aurora's available SE1-to-FI capacity: below 1,500 MW for a month means adding +0.2 GW to that period"
+  ],
+  "sources": [
+    {"title": "Sahkovuosi 2025 (net imports 5.6 TWh in 2025; trade by country)", "publisher": "Energiateollisuus", "date": "2026-01-21", "url": "https://energia.fi/wp-content/uploads/2026/01/Sahkovuosi-2025_v1.pdf"},
+    {"title": "Sahkon pikatilasto, July 2026 (net imports Jan-Jul 2026 by country)", "publisher": "Energiateollisuus", "date": "2026-08-13", "url": "https://energia.fi/wp-content/uploads/2026/07/pikatilasto-July.pdf"},
+    {"title": "Ydinvoimalaitokset huollossa - sahkon hinta pohjalla (October 2026 statistics)", "publisher": "Energiateollisuus (STT Info)", "date": "2026-11-19", "url": "https://www.sttinfo.fi/tiedote/72518391/ydinvoimalaitokset-huollossa-sahkon-hinta-pohjalla?lang=fi"},
+    {"title": "Katsaus markkinakehitykseen (Electricity Market Advisory Council, Aurora Line use, Estlink, FI-EE LTTR change)", "publisher": "Fingrid", "date": "2026-05-04", "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/yhtio/toimikunnat/neuvottelukunta/ntk226-katsaus-markkinakehitykseen.pdf"},
+    {"title": "Aurora Line power transmission connection to be commissioned on November 13 (release date not shown; commissioning date used)", "publisher": "Fingrid", "date": "2025-11-13", "url": "https://www.fingrid.fi/en/news/news/2025/aurora-line-power-transmission-connection-to-be-commissioned-on-november-13/"},
+    {"title": "Huolto- ja rakennustyot vaikuttavat sahkon rajasiirtokapasiteettiin (pre-Aurora northern capacities 1,100/1,200 MW)", "publisher": "Fingrid (STT Info)", "date": "2025-04-24", "url": "https://www.sttinfo.fi/tiedote/71105389/huolto-ja-rakennustyot-vaikuttavat-sahkon-rajasiirtokapasiteettiin-ja-tuotannon-enimmaismaariin-lansirannikolla?publisherId=69819787"},
+    {"title": "Suomen ja Viron valisen sahkonsiirtoyhteyden korjaustyot alkavat toukokuussa (EstLink 2 repair)", "publisher": "Fingrid (STT Info)", "date": "2025-04-16", "url": "https://www.sttinfo.fi/tiedote/71088489/suomen-ja-viron-valisen-sahkonsiirtoyhteyden-korjaustyot-alkavat-toukokuussa?publisherId=69819787"},
+    {"title": "Fingrid rajajohtohankkeet (cross-border projects: Aurora Line 2, Fenno-Skan 3, EstLink 3)", "publisher": "Fingrid", "date": "2026-02-03", "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/yhtio/toimikunnat/markkinatoimikunta/smtk126_fingrid-rajajohtohankkeet-2026-02-03.pdf"},
+    {"title": "Fenno-Skan 2 -sahkokaapeliyhteys korjattu (news)", "publisher": "Yle", "date": "2026-03-10", "url": "https://yle.fi/a/74-20214466"},
+    {"title": "EstLink 1 and 2 tripped on 20 Jan 2026 (news)", "publisher": "Delovoy Peterburg (dp.ru)", "date": "2026-01-20", "url": "https://www.dp.ru/a/2026/01/20/v-finljandii-vnezapno-otkljuchilsja"},
+    {"title": "Finland postpones EstLink 3 to 2040 (news, citing Arileht)", "publisher": "Delovoy Peterburg (dp.ru)", "date": "2026-04-14", "url": "https://www.dp.ru/a/2026/04/14/finljandija-otlozhila-stroitelstvo"},
+    {"title": "Monthly day-ahead prices FI, SE1, SE3, EE (history_monthly.csv)", "publisher": "Spotcast / ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "file:///home/claude/spotcast/data/history_monthly.csv"},
+    {"title": "Context pack FI (model normal, RL by period, EUR/MWh per GW, out-of-sample fit)", "publisher": "Spotcast", "date": "2026-12-08", "url": "file:///home/claude/spotcast/drivers/zones/FI/context.md"}
+  ]
+}

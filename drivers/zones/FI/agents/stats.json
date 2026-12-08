@@ -1,0 +1,62 @@
+{
+  "agent": "stats",
+  "title": "Statistician",
+  "as_of": "2026-12-08",
+  "zone": "FI",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"adder_low": -14, "adder_base": 0, "adder_high": 15},
+    "2027-Q1": {"adder_low": -16, "adder_base": 0, "adder_high": 24},
+    "2027-Q2": {"adder_low": -13, "adder_base": 0, "adder_high": 13},
+    "2027-Q3": {"adder_low": -13, "adder_base": 0, "adder_high": 14},
+    "2027-Q4": {"adder_low": -20, "adder_base": 0, "adder_high": 17},
+    "2028-Q1": {"adder_low": -16, "adder_base": 0, "adder_high": 22},
+    "2028-Q2": {"adder_low": -12, "adder_base": 0, "adder_high": 12},
+    "2028-Q3": {"adder_low": -14, "adder_base": 0, "adder_high": 13},
+    "2028-Q4": {"adder_low": -22, "adder_base": 0, "adder_high": 16}
+  },
+  "rating": 2.0,
+  "rating_reason": "Strong winter seasonality: Q1 averaged 1.40x the annual mean in 2023-25; Dec-May is 1.38x Cal-27 in the model.",
+  "summary": "Finland's model errors are large (about 17-23 EUR/MWh a month) but change sign by season and year, and the hydro balance does not explain them consistently. Base stays 0, with Q1 skewed up and Q4-27/2028 skewed down.",
+  "changes": "First view.",
+  "direction": "flat",
+  "skew": "up",
+  "confidence": "low",
+  "headline": "No stable seasonal bias in Finland's model: base 0, Q1 skewed up (2026-type scarcity), Q4 skewed down (RL below the fitted range).",
+  "base_reason": "No season keeps the same sign across 2024-26: in sample Q1 -5.8/-13.8/+8.7, Q2 -3.1/-15.9/+9.3, Q3 +6.4/+5.8/-7.5, Q4 +14.4/-1.3/+3.7, and leaving each year out gives the same pattern. December is also 0: Dec 1-7 ran -22.6, but Finnish errors barely persist within a month (first 7 days to the rest, slope 0.14-0.16, giving -3). That is cancelled by the trailing 30 days (+17.6 at slope 0.18, giving +3), and past Decembers are mixed (-8.0/+7.2/-21.5 in 2023/24/25).",
+  "key_points": [
+    "The errors are large and unbiased by season: leave-one-year-out monthly RMSE for 2024-26 is Q1 22.7, Q2 16.6, Q3 16.8 and Q4 21.1 EUR/MWh (30-69% of price), and in-sample quarter means change sign every year. My bands are about 0.84 x these errors, close to the default band (0.84 x 21.5 = 18.0).",
+    "The Nordic hydro balance does not explain the residuals consistently. Reservoirs held 83.4 TWh in the week of 2026-11-23, -11.5 TWh against 2015-24 (NO -10.1, SE +0.1, FI +0.2; ENTSO-E 16.1.D). The monthly residual slope is -0.21 EUR/MWh per TWh over 2023-26 (r -0.11) and -0.63 in 2025-26 (r -0.42), but +1.23 in 2023-24 and +0.74 out of sample in 2026 (wrong sign).",
+    "For the hydro agent: the analog-year Q1 hydro position averaged about +3.9 TWh (2024 -7.7, 2025 +18.7, 2026 +0.8), so today is about 15 TWh tighter than the normal assumes. At the 2025-26 slope that is about +10 EUR/MWh, but the link is too unstable for me to use.",
+    "The scarcity term flattens rather than steepens: its coefficient is -5.2, so the slope above 3.1 GW falls from 27.3 to 22.0 EUR/MWh per GW, worth -1.2 in the Q1-27 normal (16% of days above 3.1 GW). Tight days were over-predicted in 2023-25 (-10.3/-6.0/-16.7) but under-predicted in 2026 (+29.8); since 2025-07, days at 3.1-4 GW ran +15.5 (n=18) and above 4 GW +40.3 (n=21).",
+    "2024-26 is fair on average (backtest mean RL gap 0.03 GW, mean error -1.5 EUR/MWh) but leans cold in Q1. Q1-27 is 85.4 on 2026 weather (the coldest Q1 in the model's index, -6.3 C, Jan-Feb load 12.9 GW), against 73.8 on 2024 and 53.2 on 2025.",
+    "The surplus term is extrapolated: 35% of simulated 2027-Q4 days and 50% of 2028-Q4 days fall below the lowest fitted RL (-1.91 GW; one day in history). The model prices RL below -1 GW at 16-19 EUR/MWh against 6.8 in history (EUA 86-90 vs 74 in sample through the 0.71 coefficient). Pricing those days at history would cut Q4-27 by 6.5, Q4-28 by 8.6 and Q3-28 by 4.6."
+  ],
+  "risks_up": [
+    "2026-type scarcity pricing: if tight winter days price as in Jan-Feb 2026 (out of sample +25/+44 for the month; days above 4 GW +40), Q1-27 runs +15 to +25 over the model.",
+    "The hydro deficit (-11.5 TWh) may matter more than the residuals show: at the 2025-26 slope it is worth about +10 EUR/MWh in winter.",
+    "Late-November 2026 spikes (Nov 24-30 residuals +15 to +208, Nov 26 at 264.6 EUR/MWh) show a fat upper tail that the monthly mean error understates."
+  ],
+  "risks_down": [
+    "Surplus days below the fitted RL range are likely priced too high (16-19 vs about 7 EUR/MWh historically): -5 to -9 in Q4-27, Q3-28 and Q4-28.",
+    "Q1 was over-predicted in 2023, 2024 and 2025 (-19.5/-5.8/-13.8); a mild, windy winter repeats this.",
+    "Dec 1-7 2026 ran -22.6 below the model on windy days at TTF about 80, so the 0.10 gas level coefficient may overstate prices when gas stays high."
+  ],
+  "watch": [
+    "Jan-Feb 2027 residuals on days above 3.1 GW: averaging more than +20 again means the scarcity regime has changed, so set Q1-27 and Q1-28 base to about +5.",
+    "Scarcity coefficient on the next refits: if it turns positive, the model captures the tail itself, so cut the Q1 upside to about +18.",
+    "Monthly residuals while the Nordic deficit stays beyond 10 TWh: three months in a row above +10 means hydro drives the residuals, so the hydro agent should take the full +10.",
+    "First autumn-2027 days below -2 GW: daily prices under 10 EUR/MWh against a model near 17 mean setting Q4-27 and Q4-28 base to about -5."
+  ],
+  "sources": [
+    {"title": "FI model fit, coefficients and out-of-sample test (fit before 2026-01-01)", "publisher": "Spotcast (internal analysis of repo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/forecast/zones/FI/fit.json"},
+    {"title": "FI context pack (model normal, EUR/MWh per GW, recent drivers)", "publisher": "Spotcast (internal analysis of repo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/drivers/zones/FI/context.md"},
+    {"title": "FI forecast output and December nowcast", "publisher": "Spotcast (internal analysis of repo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/forecast/zones/FI/latest.json"},
+    {"title": "Daily model inputs (ENTSO-E day-ahead prices, load forecast and generation for FI; TTF; EUA) via model_zone.load_daily", "publisher": "Spotcast / Spotrank (ENTSO-E data)", "date": "2026-12-08", "url": "/home/claude/nathanielbryann/spotrank/site/data"},
+    {"title": "Nordic hydro reservoirs, weekly stored energy NO/SE/FI (ENTSO-E 16.1.D), to week of 2026-11-23", "publisher": "ENTSO-E Transparency Platform via Spotcast", "date": "2026-11-23", "url": "/home/claude/spotcast/data/fundamentals/reservoirs.csv"},
+    {"title": "Monthly price history (FI day-ahead), seasonal ratios 2023-25", "publisher": "Spotcast (internal analysis of repo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/data/history_monthly.csv"},
+    {"title": "Model temperature index for Finland (5 cities, Open-Meteo)", "publisher": "Spotcast (Open-Meteo data)", "date": "2026-12-08", "url": "/home/claude/spotcast/data/zones/FI/weather.csv"},
+    {"title": "Zone model code (fit, analog-year simulation, surplus and scarcity terms, band combination)", "publisher": "Spotcast", "date": "2026-12-08", "url": "/home/claude/spotcast/scripts/model_zone.py"}
+  ]
+}

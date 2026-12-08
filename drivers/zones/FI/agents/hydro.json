@@ -1,0 +1,64 @@
+{
+  "agent": "hydro",
+  "title": "Hydro",
+  "as_of": "2026-12-08",
+  "zone": "FI",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -0.2, "rl_base": -0.1, "rl_high": 0.05, "adder_low": 0.0, "adder_base": 1.0, "adder_high": 4.0},
+    "2027-Q1": {"rl_low": -0.2, "rl_base": -0.1, "rl_high": 0.0, "adder_low": 0.0, "adder_base": 2.0, "adder_high": 8.0},
+    "2027-Q2": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.2, "adder_low": -1.0, "adder_base": 1.0, "adder_high": 5.0},
+    "2027-Q3": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.15, "adder_low": -2.0, "adder_base": 0.0, "adder_high": 3.0},
+    "2027-Q4": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.2, "adder_low": -2.0, "adder_base": 0.0, "adder_high": 3.0},
+    "2028-Q1": {"rl_low": -0.1, "rl_base": 0.0, "rl_high": 0.1, "adder_low": -3.0, "adder_base": 0.0, "adder_high": 3.0},
+    "2028-Q2": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.15, "adder_low": -2.0, "adder_base": 0.0, "adder_high": 2.0},
+    "2028-Q3": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.15, "adder_low": -2.0, "adder_base": 0.0, "adder_high": 2.0},
+    "2028-Q4": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.2, "adder_low": -2.0, "adder_base": 0.0, "adder_high": 2.0}
+  },
+  "rating": 2.8,
+  "rating_reason": "Nordic reservoirs are at a 2015-25 low, but little reaches Finland, and Finnish rivers run above normal.",
+  "summary": "Nordic reservoirs are 11.6 TWh below the 2015-25 norm, almost all in southern Norway, while Finnish rivers run high. Net effect on Finland is small: a +2 EUR/MWh Q1 adder, offset by 0.1 GW of extra Finnish hydro.",
+  "changes": "First view.",
+  "direction": "flat",
+  "skew": "up",
+  "confidence": "low",
+  "headline": "Nordic reservoirs are at a 2015-25 low for late November, but the deficit sits in southern Norway; Finland feels little net effect.",
+  "base_reason": "Adder: the model has no hydro term, so its intercept carries the fit window's average hydro balance, about -1.0 TWh (recency-weighted 2023-01 to 2026-12, ENTSO-E). The week-48 deficit of -11.6 TWh historically carries into mid-April at about 0.7x, so Q1 2027 averages about -9.5 TWh, or -8.5 TWh against what the model knows. The FI model's monthly residuals give -0.15 to -0.37 EUR/MWh per TWh (not significant). At about -0.3 that is +2.5 EUR/MWh, and I round it down to +2 because the link is unstable: the statistician finds the wrong sign in 2023-24 and in 2026 out of sample, and the user's test made the out-of-sample error worse. Q2 +1 (April still in deficit; NVE expects low spring filling), then 0 from Q3 2027, because the week-48 position says nothing about midsummer (correlation about 0 in 2015-25). RL: Finnish reservoirs are +0.2 TWh above normal and Q4 2026 hydro is 1.86 GW against about 1.4 in 2024-25. After the similar Q4 2023 (1.87 GW), Q1 2024 ran 1.62 GW, +0.1 above the 1.52 Q1 normal, so Q1 rl_base is -0.1 GW (about -2 EUR/MWh). That nets the Q1 effect to about zero. Lower Nordic imports through the links belong to the flows agent: to avoid double counting, the hydro-balance price effect is only here.",
+  "key_points": [
+    "Nordic reservoirs (NO+SE+FI, ENTSO-E 16.1.D in data/fundamentals/reservoirs.csv) held 83.5 TWh in the week of 23 Nov 2026: 11.6 TWh below the 2015-25 mean for that week and below the 2015-25 minimum (86.1 TWh). Norway was 55.1 TWh (-10.2), Sweden 24.5 (-0.1) and Finland 3.84 (+0.2).",
+    "The deficit is southern Norwegian. Swedish reservoirs were 73.0% full against a 74.1% 1960-2025 average, with SE1 at 67.8% and SE2 at 80.3%; week-48 inflow was 70% of the median (Energiforetagen/SvK, week 48). NVE expects low reservoir filling this spring and will require weekly reports from NO1/NO2/NO5 producers from January 2027 (NVE, 2 Dec 2026). Year-to-date inflow to week 36 was 21.4 TWh below average (NVE week 36). Kpler sees NO4 in relative surplus (29 Oct 2026).",
+    "The price impact lands in the south, not in Finland: in Nov 2026 SE3 averaged 166.8 EUR/MWh, Finland 82.4 and SE1 48.6 (Spotrank). NO1 averaged 247 ore/kWh in week 48 (NVE weekly report, via news, 3 Dec 2026).",
+    "My regressions (monthly, 2023-01 to 2026-11, n=47): FI model residuals vs the Nordic deviation give -0.15 (full-sample fit) to -0.37 (pre-2026 fit) EUR/MWh per TWh, with a standard error of about 0.28; winter months alone give -0.25 to -0.50 (+/-0.45). SE1 itself does respond (-1.4 +/-0.3 EUR/MWh per TWh, controlling for TTF), but the FI-SE1 spread narrows by about 0.6 per TWh, so little reaches Finland. The statistician gets -0.21 over 2023-26, with the wrong sign in 2023-24 and in 2026 out of sample.",
+    "Persistence (2015-25): the week-48 deviation predicts week 16 (slope 0.7, correlation 0.68), so -11.6 TWh points to about -7.6 TWh in mid-April (+/-8). It does not predict week 26 (correlation about 0), so the effect fades after the spring melt.",
+    "Finnish hydro is wet: ENTSO-E FI hydro was 1.93 GW in Oct, 1.83 in Nov and 1.70 in Dec 1-7 2026, against 1.30-1.46 GW in Oct-Nov 2025. Lokka and Porttipahta were about 35 cm above their seasonal average on 1 Dec (vesi.fi), and western Finnish rivers hit their highest flows of 2026 in late November (Elinvoimakeskukset, 25 Nov 2026)."
+  ],
+  "risks_up": [
+    "A cold, dry, still January-February deepens the Nordic deficit past -15 TWh, while SE1/SE3 couple upward and Finnish imports in tight hours get expensive. At the raw FI price slope (-0.8 EUR/MWh per TWh) that is +8 to +12 EUR/MWh: the Q1 high case.",
+    "A thin Nordic snowpack (Kpler expects a winter 0.5-1 C above average) means a weak spring flood and slow refilling, so the deficit carries into H2 2027 as it did through summer-autumn 2026.",
+    "Norwegian producers hold water back under NVE's closer watch, which keeps southern prices high and pulls SE3 and the system price up. The deficit then reaches Finland through Fenno-Skan and Estlink exports."
+  ],
+  "risks_down": [
+    "A mild, wet westerly winter refills southern Norway. In winter 2019/20 a week-48 deficit of -8.3 TWh became +5.0 TWh by week 16 of 2020.",
+    "A large Lapland snowpack and spring flood (FI Q2 hydro was 1.85 GW in 2024) would mean about -0.15 to -0.2 GW of RL in Q2.",
+    "Finland stays decoupled from the south, priced on its own wind and nuclear with SE1 in surplus: then the deficit is irrelevant, which is what the residual tests show most of the time."
+  ],
+  "watch": [
+    "Nordic reservoir deviation (ENTSO-E 16.1.D, reservoirs.csv) at end-January 2027: below -15 TWh lifts the Q1 adder base to +4; above -5 TWh cuts it to 0.",
+    "Snow reservoir on 1 March 2027 (NVE seNorge, SMHI) for southern Norway and northern Sweden: below about 80% of normal lifts the Q2 adder base to +3; above normal cuts it to 0.",
+    "SE1 monthly price (Nord Pool): above about 80 EUR/MWh in January with the deficit intact means hydro scarcity is reaching the north; raise the Q1 adder.",
+    "Finnish hydro (ENTSO-E) January 2027 average: above 1.7 GW moves the Q1 rl_base to -0.2 GW; below 1.5 GW moves it to 0."
+  ],
+  "sources": [
+    {"title": "Aggregated filling rate of water reservoirs and hydro storage plants (16.1.D), NO/SE/FI, weekly to the week of 23 Nov 2026 (data/fundamentals/reservoirs.csv)", "publisher": "ENTSO-E Transparency Platform", "date": "2026-11-23", "url": "https://transparency.entsoe.eu/"},
+    {"title": "Aktuellt kraftlage Sverige, veckorapport vecka 48 (23-29 Nov 2026)", "publisher": "Energiforetagen Sverige / Svenska kraftnat", "date": "2026-11-29", "url": "https://www.energiforetagen.se/globalassets/energiforetagen/statistik/kraftlaget/aktuellt-kraftlage-sverige-veckorapport.pdf"},
+    {"title": "NVE varsler rapporteringsordning for vannkraftprodusenter i sorlige Norge (press release)", "publisher": "NVE (via NTB Kommunikasjon)", "date": "2026-12-02", "url": "https://kommunikasjon.ntb.no/pressemelding/19161939/nve-varsler-rapporteringsordning-for-vannkraftprodusenter-i-sorlige-norge?publisherId=89280"},
+    {"title": "Kraftsituasjonen veke 36 2026 (inflow and precipitation year to date; week ending 6 Sep, publication day not shown)", "publisher": "NVE", "date": "2026-09-06", "url": "https://www.nve.no/media/20328/2026_36_kraftsituasjonen.pdf"},
+    {"title": "Stromprisen steg til 247 ore/kWh i NO1 (news; summarises NVE's week-48 Kraftsituasjonen report)", "publisher": "Expert-Zoom", "date": "2026-12-03", "url": "https://expert-zoom.com/no/nyheter/kraftsituasjonen-uke-48-strømpriser-vinter-2026"},
+    {"title": "European winter power prices: has the market priced in too much risk? (analyst note)", "publisher": "Kpler", "date": "2026-10-29", "url": "https://www.kpler.com/es/blog/european-winter-power-prices-has-the-market-priced-in-too-much-risk"},
+    {"title": "Regional water situation: Lapland (updated 1 Dec)", "publisher": "vesi.fi (SYKE and the regional Centres)", "date": "2026-12-01", "url": "https://www.vesi.fi/en/water-situation/alueellinen-vesitilanne-lappi/"},
+    {"title": "Sateet nostivat jokien virtaamia vuoden korkeimpiin lukemiin pohjalaismaakunnissa (press release)", "publisher": "Elinvoimakeskukset (via STT Info)", "date": "2026-11-25", "url": "https://www.sttinfo.fi/tiedote/72533497/sateet-nostivat-jokien-virtaamia-vuoden-korkeimpiin-lukemiin-pohjalaismaakunnissa?lang=fi"},
+    {"title": "Electricity market review autumn 2026 (Nordic reservoirs about 13 TWh below normal in August)", "publisher": "Vaasan Sahko", "date": "2026-08-26", "url": "https://www.vaasansahko.fi/en/marketanalysis/electricity-market-review-autumn-2026/"},
+    {"title": "FI model fit and residuals, monthly hydro and prices (Spotcast FI context pack, fit.json, history_monthly.csv; own regressions)", "publisher": "Spotcast / ENTSO-E via Spotrank", "date": "2026-12-08", "url": "https://transparency.entsoe.eu/"}
+  ]
+}

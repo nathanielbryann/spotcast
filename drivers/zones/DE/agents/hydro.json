@@ -1,0 +1,61 @@
+{
+  "agent": "hydro",
+  "title": "Hydro",
+  "as_of": "2026-12-08",
+  "zone": "DE",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -0.15, "rl_base": 0.0, "rl_high": 0.25, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 1.5},
+    "2027-Q1": {"rl_low": 0.0, "rl_base": 0.3, "rl_high": 0.55, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 1.5},
+    "2027-Q2": {"rl_low": -0.15, "rl_base": 0.2, "rl_high": 0.45},
+    "2027-Q3": {"rl_low": -0.25, "rl_base": 0.1, "rl_high": 0.45},
+    "2027-Q4": {"rl_low": -0.3, "rl_base": 0.0, "rl_high": 0.25},
+    "2028-Q1": {"rl_low": -0.2, "rl_base": 0.0, "rl_high": 0.4},
+    "2028-Q2": {"rl_low": -0.25, "rl_base": 0.0, "rl_high": 0.35},
+    "2028-Q3": {"rl_low": -0.3, "rl_base": 0.0, "rl_high": 0.35},
+    "2028-Q4": {"rl_low": -0.3, "rl_base": 0.0, "rl_high": 0.3}
+  },
+  "rating": 2.7,
+  "rating_reason": "German run-of-river about 0.3 GW below normal into Q1 2027 after the 2026 drought: roughly +1.6 EUR/MWh.",
+  "summary": "The 2026 drought left German hydro at its lowest autumn output of 2021-26 and the Rhine near low-water marks. Hydro likely stays about 0.3 GW short in Q1 2027, adding roughly 1.6 EUR/MWh, then fades.",
+  "changes": "First view.",
+  "direction": "up",
+  "skew": "up",
+  "confidence": "medium",
+  "headline": "German hydro sits near 2021-26 lows after the 2026 drought: about 0.3 GW short into Q1 2027, fading by late 2027.",
+  "base_reason": "Hydro is persistent and the deficit is in baseflow. DE-LU hydro ran 2.14-2.17 GW in Sep-Nov 2026, against a Q1 normal of 2.75 GW that the wet 2024 (3.07) lifts above the 2021-26 Q1 average of 2.59. In 2021-26, Q1 hydro ended within -0.23/+0.19 GW of the preceding Q4 (mean -0.03), and Jan 2026 came in at 2.26 GW after a less dry autumn. That points to Q1 2027 at about 2.45 GW, so base is +0.3 GW (5.45 EUR/MWh per GW, about +1.6 EUR/MWh). Q2 is +0.2 (Q2 after the dry winters of 2022 and 2026 ran 2.74 and 2.88 against a 3.09 normal), Q3 +0.1, then 0 from Q4 2027. December base stays 0 because the nowcast already carries recent hydro. The coal-barge adder is in the high case only: Kaub is near its low-water mark, but I found no report of German coal plants cutting output for lack of barge coal in 2026. Lower Nordic or Alpine exports to Germany belong to the flows agent and are not counted here.",
+  "key_points": [
+    "DE-LU hydro (run-of-river + reservoir, ENTSO-E via Spotrank) averaged 2.17, 2.14 and 2.17 GW in Sep, Oct and Nov 2026, the lowest of 2021-26 for each month (Oct ties 2021). Q3 2026 was 2.41 GW against 2.93 in 2025 and 3.41 in 2024. Dec 1-7 was 2.69 GW against 2.81-3.17 GW in the same week of 2023-25 (Spotcast DE context pack, 8 Dec 2026).",
+    "The Rhine at Kaub read 82 cm on 8 Dec 2026 (05:00), down 7 cm in a day and 5 cm above the equivalent low-water mark (GlW 77 cm). Mannheim was already below its mark (143 vs 155 cm) and Koeln close to it (147 vs 139 cm) (ELWIS/GDWS, 8 Dec 2026).",
+    "Summer-autumn 2026 was extreme: Kaub fell to about 5 cm in mid-August (not officially confirmed as a record) and was about 22 cm on 12 Sep, against the official record of 25 cm in Oct 2018 (Meteored, citing PEGELONLINE, 13 Sep 2026).",
+    "Verbund's hydro coefficient for Q1-3/2026 was 0.61 against 0.79 a year earlier (1.0 = long-term average): a very weak year for the Danube/Inn run-of-river fleet that shares the Bavarian border rivers (VERBUND IR).",
+    "Snow is mixed for the spring 2027 melt: on 3 Dec 2026 the Bavarian Alps had about average snow, the Austrian main ridge rather below average, and the western Swiss Alps (Aare/High Rhine catchment) about 150% of normal (DAV Bergbericht, 3 Dec 2026). Kpler expects a warm winter with a thinner Alpine snowpack (29 Oct 2026)."
+  ],
+  "risks_up": [
+    "A dry, cold January-February that locks precipitation in snow and keeps baseflow low: a Q1 like 2022 (2.26 GW) would mean about +0.5 GW RL, about +2.7 EUR/MWh.",
+    "A thin Austrian/Bavarian snowpack by March means a weak Q2 melt on the Inn, Lech, Isar and Danube: a Q2 like 2022 (2.74 GW) means +0.35 GW.",
+    "Kaub below its 77 cm low-water mark for weeks during a tight winter (Dec 2026 RL is running 42.7 GW): barges load partly, and if Upper Rhine coal plants run short of coal the price effect is far larger than the hydro loss. High-case adder +1.5 EUR/MWh in Dec and Q1.",
+    "A repeat of the 2026 summer (Q3 2.41 GW) would put Q3 2027 at about +0.5 GW."
+  ],
+  "risks_down": [
+    "A wet, mild Atlantic winter with rain-on-snow events, as in Dec 2023 to Q1 2024 (Q1 3.07 GW), would close the gap within weeks.",
+    "The western Swiss snowpack (about 150% of normal) feeds the High Rhine and Upper Rhine run-of-river plants in May-July if it holds.",
+    "Heavy rain on dry soils can still lift run-of-river output quickly for a few days, as in the first week of December (2.69 GW)."
+  ],
+  "watch": [
+    "DE-LU hydro (ENTSO-E) January 2027 average: below 2.3 GW lifts the Q1 base to +0.45 GW; above 2.7 GW cuts it to 0.",
+    "Rhine at Kaub (ELWIS, BfG 6-week forecast): below 77 cm for more than two weeks in Jan-Feb adds a +1 EUR/MWh coal-barge adder to the Q1 base; a sustained level above about 200 cm cuts the Q1 base to +0.1 GW.",
+    "Alpine snow water equivalent on 1 March 2027 (SLF, LWD Bayern, GeoSphere Austria): below about 70% of normal lifts the Q2 base to +0.35 GW; above 120% cuts it to 0.",
+    "Verbund FY2026 and Q1 2027 hydro coefficients: still below 0.8 in Q1 2027 confirms the deficit."
+  ],
+  "sources": [
+    {"title": "Wasserstaende Rheingebiet (Kaub, Maxau, Mannheim, Koeln, Ruhrort, Basel)", "publisher": "GDWS / ELWIS", "date": "2026-12-08", "url": "https://www.elwis.de/DE/dynamisch/Wasserstaende/SetDaysListe:1:all:RHEINGEBIET"},
+    {"title": "6-Wochen-Vorhersage Abfluss Rhein/Kaub (issued 7 Dec 2026)", "publisher": "Bundesanstalt fuer Gewaesserkunde (BfG)", "date": "2026-12-07", "url": "https://vorhersage.bafg.de/6-Wochen-Vorhersage/Rhein-Kaub_6Wochen_Abfluss.pdf"},
+    {"title": "Latest financial results Q1-3/2026 (hydro coefficient 0.61 vs 0.79; the page shows no date, so this is the date given in the Spotcast CZ hydro view)", "publisher": "VERBUND AG", "date": "2026-11-05", "url": "https://www.verbund.com/en/group/investor-relations/latest-financial-results-and-5-year-comparison/latest-financial-results"},
+    {"title": "Bergbericht 4. bis 6. Dezember 2026 (Alpine snow conditions)", "publisher": "Deutscher Alpenverein", "date": "2026-12-03", "url": "https://www.alpenverein.de/artikel/bergbericht-4-bis-6-dezember-2026_2dbc034c-f054-4adf-a448-a56d83f6b945"},
+    {"title": "Niedrigwasser Rhein: Kaub nah am Rekordtief (news; cites PEGELONLINE and BfG)", "publisher": "Meteored / daswetter.com", "date": "2026-09-13", "url": "https://www.daswetter.com/nachrichten/aktuelles/niedrigwasser-rhein-kaub-nah-am-rekordtief-folgen-fur-heizol.html"},
+    {"title": "European winter power prices: has the market priced in too much risk? (analyst note)", "publisher": "Kpler", "date": "2026-10-29", "url": "https://www.kpler.com/es/blog/european-winter-power-prices-has-the-market-priced-in-too-much-risk"},
+    {"title": "Actual generation per production type, hydro run-of-river and reservoir, DE-LU (via Spotrank; Spotcast DE context pack)", "publisher": "ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "https://transparency.entsoe.eu/"}
+  ]
+}

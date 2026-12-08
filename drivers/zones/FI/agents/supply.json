@@ -1,0 +1,68 @@
+{
+  "agent": "supply",
+  "title": "Nuclear & supply",
+  "as_of": "2026-12-08",
+  "zone": "FI",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -0.9, "rl_base": -0.5, "rl_high": 0.4, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0},
+    "2027-Q1": {"rl_low": -0.35, "rl_base": -0.2, "rl_high": 0.4, "adder_low": -3.0, "adder_base": -1.0, "adder_high": 0.0},
+    "2027-Q2": {"rl_low": -0.6, "rl_base": -0.35, "rl_high": 0.2, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0},
+    "2027-Q3": {"rl_low": -0.3, "rl_base": -0.1, "rl_high": 0.4, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0},
+    "2027-Q4": {"rl_low": -0.4, "rl_base": -0.2, "rl_high": 0.4, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0},
+    "2028-Q1": {"rl_low": -0.4, "rl_base": 0.0, "rl_high": 0.5, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0},
+    "2028-Q2": {"rl_low": -0.2, "rl_base": 0.25, "rl_high": 0.7, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0},
+    "2028-Q3": {"rl_low": -0.3, "rl_base": -0.1, "rl_high": 0.4, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0},
+    "2028-Q4": {"rl_low": -0.4, "rl_base": -0.2, "rl_high": 0.4, "adder_low": 0.0, "adder_base": 0.0, "adder_high": 0.0}
+  },
+  "rating": 3.6,
+  "rating_reason": "No OL3 annual outage in 2027 adds nuclear against normal; OL3's current faults and OL2's derate limit the gain.",
+  "summary": "OL3 is on an 18-month cycle, so after its Sep-Nov 2026 outage the next one is around spring 2028. That adds about 0.2-0.35 GW of nuclear in 2027 against the 2024-26 normal, about -4 €/MWh on Cal-27.",
+  "changes": "First view.",
+  "direction": "down",
+  "skew": "up",
+  "confidence": "medium",
+  "headline": "No OL3 annual outage in 2027 cuts Finnish RL by about 0.2 GW (-4 €/MWh Cal-27), but OL3's fault streak skews risk up.",
+  "base_reason": "The 2024-26 normal contains three OL3 annual outages: 2 Mar-19 May 2024, 1 Mar-30 Apr 2025 and 10 Sep-18 Nov 2026 (ENTSO-E daily data). That is about 0.36/0.46/0.13/0.28 GW of lost nuclear in Q1/Q2/Q3/Q4 of the normal. TVO runs OL3 on an 18-month cycle (TVO, 2 Apr 2026), so I expect no OL3 annual outage in 2027 and the next one around Mar-May 2028. OL2 runs at 735 MW instead of 890 MW through 2027 (no spare rotor), which the normal holds in only a third (Q1) to two-thirds (Q2-Q4) of its years, so I add back +0.05 to +0.10 GW. OL1/OL2 spring outages and Loviisa's autumn outages stay at normal. Net: Q1-27 -0.26, Q2-27 -0.39, Q3-27 -0.13, Q4-27 -0.23 GW, trimmed to -0.2/-0.35/-0.1/-0.2 for OL3's poor recent reliability. 2028: OL3's outage moves back into spring and adds +0.25 GW in Q2-28, against a Q1-28 that depends on whether it starts in March or April (base 0). Q1-27 adder -1 €/MWh: Fortum's 565 MW Meri-Pori coal plant is back on the market for Jan-Feb 2027, against NESA reserve in Jan-Feb 2025-26, which trims cold-spell spikes. December is set against the nowcast, which holds nuclear at the last two weeks (about 2.9 GW incl. the OL3 stop) for the forecast days to about 23 Dec. With OL3 back but limited since 7 Dec, I expect about 3.6-3.9 GW, so -0.5 GW on the remaining days. The model ignores rl_base in the current month, so the composer may want to carry this as about -8 €/MWh on the remaining days.",
+  "key_points": [
+    "TVO said OL3's 2026 outage would be in Sep-Oct 'following its 18-month operating cycle', and that OL1 and OL2 alternate short refuelling and long service outages (TVO, 2 Apr 2026). In 2026 OL1 had the long one (19 Apr-16 Jun, 57 days) and OL2 the short one (6-17 Apr) (TVO, 16 Jun 2026), so 2027 should be OL2 long, OL1 short.",
+    "ENTSO-E daily data show OL3 off from 10 Sep to about 18 Nov 2026, about 70 days after a two-week delay. The next 18-month slot is therefore about Mar-May 2028. Before the outage, OL3 ran at about 1,300 MW (84%) because of a fault in two main circulation pumps (dp.ru, 17 Aug 2026, news).",
+    "Now: OL3 stopped on 25 Nov and again on 28 Nov for a recurring valve fault (Kaleva, 28 Nov). It was back by about 7 Dec, but its output is limited by a turbine-plant fault (Yle, 7 Dec). OL1 ran at 465 MW on 30 Nov-1 Dec for a fuel-element fault (TVO, 28 Nov). Finnish nuclear averaged 2.64 GW on 1-7 Dec, against 4.07 GW in Dec 2024/25 and 4.22 GW with all units on (21-24 Nov) (ENTSO-E via Spotrank).",
+    "OL2 runs at 735 MW instead of 890 MW because there is no spare generator rotor, and will do so for all of 2027 (dp.ru, 17 Aug and 30 Nov 2026, news; TVO's own site could not be reached). Fingrid's OL3 system protection is contracted for Jan 2027-Mar 2028 (Fingrid, 9 Sep 2026), and a June 2026 court interim ruling allows OL3 above 1,300 MW (TVO H1 report, 17 Jul 2026).",
+    "Fossil: Meri-Pori (565 MW coal condensing; Fortum) returns to the market for Jan-Feb 2027 and closes on 1 Mar 2027 (Fortum, 24 Jun 2026). Fingrid expects a cold-calm-day peak of about 15,200 MW against up to 12,000 MW of domestic generation, leaving 3,200 MW from imports (Fingrid, 24 Sep 2026).",
+    "Price check (context-pack €/MWh per GW): Q1-27 -0.2 GW x 19.66 - 1.0 = -4.9 €/MWh; Q2-27 -0.35 x 20.84 = -7.3; Q4-27 -2.7; Cal-27 about -4.2 €/MWh (range -8.3 to +6.2). Q2-28 +4.4 when OL3's next outage falls (my calculation)."
+  ],
+  "risks_up": [
+    "OL3's valve, turbine or pump faults recur and keep it off for weeks in Q1-27 when RL is near the scarcity threshold. Four weeks offline is about +0.5 GW in the quarter, roughly +10 €/MWh.",
+    "OL2's 2027 service outage, with rotor work, runs to 8 weeks or more, or OL1's fuel problem needs an unplanned stop.",
+    "TVO brings OL3's next annual outage forward into autumn 2027, which would remove most of the Q3/Q4-27 credit (+0.2 to +0.3 GW).",
+    "Loviisa's 2027 autumn outages run long (each unit about 0.5 GW)."
+  ],
+  "risks_down": [
+    "OL3 returns to full 1,600 MW in December and runs cleanly through 2027 with no forced outages.",
+    "OL2 gets its new rotor at the 2027 outage and returns to 890 MW (-0.15 GW from mid-2027).",
+    "OL3's spring 2028 outage starts in April rather than March (Q1-28 about -0.35 GW)."
+  ],
+  "watch": [
+    "OL3 output: if it is not back above 1.5 GW by 20 Dec 2026, move Q1-27 rl_base to 0 and rl_high to +0.6.",
+    "TVO's 2027 outage plan (usually announced in March/April): if OL2's service outage exceeds 6 weeks, raise Q2-27 rl_base to -0.2. If any OL3 outage is set in 2027, reset that quarter to 0 or above.",
+    "OL3 forced-outage days: more than 20 days offline in Q1-27 means the fault streak is structural; then cut the 2027 credit by half.",
+    "Meri-Pori market availability in Jan-Feb 2027 (Nord Pool UMM): if it does not bid in, drop the Q1-27 adder to 0."
+  ],
+  "sources": [
+    {"title": "Two plant units to undergo annual outages at Olkiluoto this spring", "publisher": "TVO (via Cision)", "date": "2026-04-02", "url": "https://mb.cision.com/Main/1401/4330539/4021516.pdf"},
+    {"title": "Olkiluodon kevään vuosihuollot valmistuivat (OL1 and OL2 annual outages completed)", "publisher": "TVO (via Cision)", "date": "2026-06-16", "url": "https://mb.cision.com/Main/1401/4364189/4154027.pdf"},
+    {"title": "Olkiluoto 1:llä tehdään tehonalennusta edellyttävä polttoaine-elementin vian paikantaminen", "publisher": "TVO (via Cision)", "date": "2026-11-28", "url": "https://mb.cision.com/Main/1401/4430547/4395691.pdf"},
+    {"title": "Teollisuuden Voima Oyj's Interim Report 1 January-30 June (2026)", "publisher": "TVO (via Cision)", "date": "2026-07-17", "url": "https://news.cision.com/teollisuuden-voima-oyj/r/teollisuuden-voima-oyj-s-interim-report-1-january-30-june-2025,c4375661"},
+    {"title": "Olkiluoto 3:n venttiilivika uusiutui - tuotanto jälleen tauolle (news)", "publisher": "Kaleva", "date": "2026-11-28", "url": "https://www.kaleva.fi/olkiluoto-3n-venttiilivika-uusiutui-tuotanto-jalle/13779123"},
+    {"title": "Olkiluoto topic page: OL3 output limited again by turbine-plant fault (7 Dec item, news)", "publisher": "Yle", "date": "2026-12-07", "url": "https://yle.fi/t/18-170689/fi"},
+    {"title": "Olkiluoto: OL3 annual outage from 10 Sep, pump fault limits OL3 to ~1,300 MW, OL2 at 735 MW through 2027 (news)", "publisher": "Delovoy Peterburg (dp.ru)", "date": "2026-08-17", "url": "https://www.dp.ru/a/2026/08/17/na-krupnejshej-ajes-finljandii"},
+    {"title": "Finland lost half its nuclear generation after Olkiluoto faults (news)", "publisher": "Delovoy Peterburg (dp.ru)", "date": "2026-11-30", "url": "https://www.dp.ru/a/2026/11/30/finljandija-poterjala-polovinu"},
+    {"title": "Fortum to end coal-fired power generation in Finland - Meri-Pori coal power plant to close in spring 2027", "publisher": "Fortum", "date": "2026-06-24", "url": "https://news.cision.com/fortum/r/fortum-to-end-coal-fired-power-generation-in-finland---meri-pori-coal-power-plant-to-close-in-spring,c4366905"},
+    {"title": "Meri-Pori power plant (565 MW)", "publisher": "Fortum", "date": "2026-12-08", "url": "https://www.fortum.com/energy-production/chp-combined-heat-and-power/plants/meri-pori"},
+    {"title": "Sähkön arvioidaan riittävän talvella, jos kotimainen sähköntuotanto ja siirtoyhteydet toimivat luotettavasti", "publisher": "Fingrid", "date": "2026-09-24", "url": "https://www.sttinfo.fi/tiedote/72353664/sahkon-arvioidaan-riittavan-talvella-jos-kotimainen-sahkontuotanto-ja-siirtoyhteydet-toimivat-luotettavasti?lang=fi"},
+    {"title": "Olkiluoto 3:n järjestelmäsuojan kohteet valittu kaudelle 1/2027-3/2028", "publisher": "Fingrid", "date": "2026-09-09", "url": "https://www.sttinfo.fi/tiedote/72307461/olkiluoto-3n-jarjestelmasuojan-kohteet-valittu-kaudelle-12027-32028?lang=fi"},
+    {"title": "ENTSO-E actual generation per type (FI nuclear, daily), via Spotrank data", "publisher": "ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "https://transparency.entsoe.eu/"}
+  ]
+}

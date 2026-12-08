@@ -1,0 +1,150 @@
+{
+ "agent": "demand",
+ "title": "Demand & policy",
+ "as_of": "2026-12-08",
+ "zone": "FI",
+ "kind": "physical",
+ "unit": "GW",
+ "periods": {
+  "2026-12": {
+   "rl_low": 0.0,
+   "rl_base": 0.1,
+   "rl_high": 0.2
+  },
+  "2027-Q1": {
+   "rl_low": 0.0,
+   "rl_base": 0.3,
+   "rl_high": 0.6
+  },
+  "2027-Q2": {
+   "rl_low": 0.1,
+   "rl_base": 0.5,
+   "rl_high": 0.8
+  },
+  "2027-Q3": {
+   "rl_low": 0.1,
+   "rl_base": 0.6,
+   "rl_high": 1.0
+  },
+  "2027-Q4": {
+   "rl_low": 0.2,
+   "rl_base": 0.7,
+   "rl_high": 1.2
+  },
+  "2028-Q1": {
+   "rl_low": 0.1,
+   "rl_base": 0.6,
+   "rl_high": 1.1
+  },
+  "2028-Q2": {
+   "rl_low": 0.1,
+   "rl_base": 0.8,
+   "rl_high": 1.4
+  },
+  "2028-Q3": {
+   "rl_low": 0.1,
+   "rl_base": 0.9,
+   "rl_high": 1.5
+  },
+  "2028-Q4": {
+   "rl_low": 0.2,
+   "rl_base": 1.0,
+   "rl_high": 1.7
+  }
+ },
+ "rating": 2.3,
+ "rating_reason": "Structural demand growth near 3% a year lifts RL above the model's flat-load normal; policy is neutral.",
+ "summary": "Finnish consumption is growing about 3% a year on data centres and electric boilers, while the model holds load at 2024-26 levels. That adds about +6 EUR/MWh in Q1-27 and +9 to +14 EUR/MWh from Q2-27.",
+ "changes": "First view.",
+ "direction": "up",
+ "skew": "down",
+ "confidence": "medium",
+ "headline": "Finnish load grows 0.3 GW a year (data centres, e-boilers) against a flat 2024-26 normal: +0.3 GW in Q1-27, +1 GW by late 2028.",
+ "base_reason": "The model simulates future months with 2024-26 load unscaled, so its 2027 normal is about 84.4 TWh a year, the 2025 level. Weather-adjusted ENTSO-E load is already about +0.3 GW above that normal in Q2-Q4 2026 and has grown 0.3-0.4 GW a year since 2023. Base = the Q4-2026 level plus 0.3 GW a year, minus each quarter's normal: +0.3 GW in Q1-27 (the Q1 normal is lifted by the very cold Q1 2026), +0.5 to +0.7 GW for Q2-Q4 2027, +0.6 to +1.0 GW in 2028, i.e. about 89 TWh in 2027 and 92 TWh in 2028, below Fingrid's moderate path to 106 TWh by 2030. December +0.1 GW: the days after the 16-day forecast use December 2024-25 analogs, about 0.5 GW below today's level. Price effect at the context slopes: +1.7 EUR/MWh in December, +6 in Q1-27, +9 to +11 in Q2-Q4 2027, +10 to +14 in 2028.",
+ "key_points": [
+  "Finnish consumption was 64.8 TWh in Jan-Sep 2026, +5.0% y/y, helped by a cold early 2026; 2025 was 84.5 TWh (Fingrid, 29 Oct 2026). Finnish Energy put 2025 at 85 TWh, just under +3% on 2024 (21 Jan 2026).",
+  "Our weather-adjusted fit of ENTSO-E day-ahead load (2023 to 7 Dec 2026): structural level -0.18 GW in 2024, +0.22 in 2025, +0.54 in 2026; Q4-26 is +0.25 GW y/y. Growth shows on low-wind days too (+0.33 GW a year), so it is mostly steady load, not only boilers soaking up wind.",
+  "Fingrid (18 Aug 2026): electric-boiler projects built or under construction exceed 3 GW; data-centre connection agreements total nearly 5 GW; all agreements together would lift consumption about 40% above 2025, over at least five years.",
+  "Fingrid (30 Sep 2026): consumption is now just under 90 TWh a year and reaches 106-123 TWh by 2030; the moderate path implies about +0.5 GW a year, faster than our +0.3 GW base.",
+  "Data-centre pipeline: Microsoft's first phase (Espoo, Kirkkonummi, Vihti) finishes construction around the turn of 2026-27, with over 200 MW of PPAs (Microsoft, 28 Apr 2026); Google plans EUR 13bn at four Finnish sites over 2027-28 (TNW news, 9 Sep 2026).",
+  "Policy is neutral for price formation: data centres moved from tax class II (0.05 c/kWh) to class I (2.24 c/kWh) on 1 Jul 2026 (HE 156/2025), replaced by a 10-year relief capped at EUR 30m (Government, 5 Dec 2025); electric boilers stay in class II. October 2026 use was +0.8% y/y in a warm month, industry -0.3% (Finnish Energy, 19 Nov 2026)."
+ ],
+ "risks_up": [
+  "Data centres ramp faster (Microsoft phase 1 live in H1 2027, Google sites from 2027): growth at Fingrid's moderate pace (+0.5 GW a year) adds about +0.3 GW by 2028.",
+  "New steady demand pushes more cold, windless days into the model's scarcity range (RL above 3.1 GW), so the price effect is convex in Jan-Feb.",
+  "More e-boiler capacity (over 3 GW) lifts load on surplus-wind days, cutting the number of near-zero price days more than a uniform shift implies."
+ ],
+ "risks_down": [
+  "Growth stalls at today's level: weak industry (October -0.3% y/y), pulp or paper mill closures (0.1-0.2 GW each), or a slower economy.",
+  "Data centres are phased and do not draw their contracted capacity at once (Fingrid); delays push 2027 additions into 2028.",
+  "E-boilers are price-responsive and switch off when prices rise, so the growth adds less on tight days than the average shift suggests."
+ ],
+ "watch": [
+  "Monthly consumption (Finnish Energy, Fingrid): weather-adjusted growth below +1% y/y for three months would halve the 2027 base; above +5% would add +0.2 GW.",
+  "Microsoft's announcement of operations start in Finland: no start by mid-2027 would cut the Q2-Q4 2027 base by about 0.1 GW.",
+  "Fingrid's next consumption outlook (quarterly): a lower 2030 range than 106-123 TWh would trim 2028.",
+  "ENTSO-E FI day-ahead load, weather-adjusted vs 2025 (now about +0.3 GW): below +0.1 GW would move the base towards the low case."
+ ],
+ "sources": [
+  {
+   "title": "Fingrid Group management's review 1.1.-30.9.2026",
+   "publisher": "Fingrid (via STT Info)",
+   "date": "2026-10-29",
+   "url": "https://www.sttinfo.fi/tiedote/72456696/fingrid-group-managements-review-11-3092026?publisherId=69819787"
+  },
+  {
+   "title": "Sahkonkulutus on kaantymassa voimakkaaseen kasvuun - rinnalle tarvitaan lisaa saatovoimaa",
+   "publisher": "Fingrid (via STT Info)",
+   "date": "2026-08-18",
+   "url": "https://www.sttinfo.fi/tiedote/72239761/sahkonkulutus-on-kaantymassa-voimakkaaseen-kasvuun-rinnalle-tarvitaan-lisaa-saatovoimaa"
+  },
+  {
+   "title": "Sahkon tuotannon ja kulutuksen kehitysnakymat paivitetty - sahkonkulutuksen kasvu konkretisoituu",
+   "publisher": "Fingrid (via STT Info)",
+   "date": "2026-09-30",
+   "url": "https://www.sttinfo.fi/tiedote/72373063/sahkon-tuotannon-ja-kulutuksen-kehitysnakymat-paivitetty-sahkonkulutuksen-kasvu-konkretisoituu?lang=fi"
+  },
+  {
+   "title": "Ydinvoimalaitokset huollossa - sahkon hinta pohjalla (October 2026 statistics)",
+   "publisher": "Energiateollisuus (Finnish Energy)",
+   "date": "2026-11-19",
+   "url": "https://www.sttinfo.fi/tiedote/72518391/ydinvoimalaitokset-huollossa-sahkon-hinta-pohjalla?lang=fi"
+  },
+  {
+   "title": "Energiatilastot 2025: Kaukolammon paastot putosivat kolmanneksella, sahko lahes fossiilitonta ja Euroopan edullisinta",
+   "publisher": "Energiateollisuus (Finnish Energy)",
+   "date": "2026-01-21",
+   "url": "https://www.sttinfo.fi/tiedote/71751647/energiatilastot-2025-kaukolammon-paastot-putosivat-kolmanneksella-sahko-lahes-fossiilitonta-ja-euroopan-edullisinta"
+  },
+  {
+   "title": "Microsoft kaynnistaa paakaupunkiseudun datakeskusalueen toisen vaiheen rakentamisen",
+   "publisher": "Microsoft",
+   "date": "2026-04-28",
+   "url": "https://news.microsoft.com/source/emea/2026/04/microsoft-kaynnistaa-paakaupunkiseudun-datakeskusalueen-toisen-vaiheen-rakentamisen/?lang=fi"
+  },
+  {
+   "title": "Google will invest EUR 13bn in four Finnish data centre sites over two years (news; cites Google Cloud press release)",
+   "publisher": "The Next Web",
+   "date": "2026-09-09",
+   "url": "https://thenextweb.com/news/google-finland-13bn-data-centres-nuclear-wind"
+  },
+  {
+   "title": "HE 156/2025 vp: repeal of the reduced electricity tax for data centres (from 1 Jul 2026)",
+   "publisher": "Finnish Government / Eduskunta",
+   "date": "2025-10-23",
+   "url": "https://www.eduskunta.fi/pdf/HE+156/2025+vp?lang=fi"
+  },
+  {
+   "title": "Ministerial Committee on Economic Policy decides on state aid for data centres and registration obligation",
+   "publisher": "Finnish Government",
+   "date": "2025-12-05",
+   "url": "https://valtioneuvosto.fi/en/-/ministerial-committee-on-economic-policy-decides-on-state-aid-for-data-centres-and-registration-obligation"
+  },
+  {
+   "title": "Day-ahead total load forecast FI, daily (via Spotrank; weather-adjusted fit by this agent against Open-Meteo temperature)",
+   "publisher": "ENTSO-E Transparency Platform / Fingrid",
+   "date": "2026-12-08",
+   "url": "https://transparency.entsoe.eu/"
+  }
+ ]
+}

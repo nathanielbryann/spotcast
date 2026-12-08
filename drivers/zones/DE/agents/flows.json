@@ -1,0 +1,70 @@
+{
+  "agent": "flows",
+  "title": "Cross-border flows",
+  "as_of": "2026-12-08",
+  "zone": "DE",
+  "kind": "physical",
+  "unit": "GW",
+  "periods": {
+    "2026-12": {"rl_low": -0.3, "rl_base": 0.5, "rl_high": 1.5},
+    "2027-Q1": {"rl_low": -0.4, "rl_base": 0.8, "rl_high": 2.3},
+    "2027-Q2": {"rl_low": -0.5, "rl_base": 0.4, "rl_high": 1.4},
+    "2027-Q3": {"rl_low": -0.4, "rl_base": 0.5, "rl_high": 1.6},
+    "2027-Q4": {"rl_low": -0.5, "rl_base": 0.5, "rl_high": 1.7},
+    "2028-Q1": {"rl_low": -0.8, "rl_base": 0.3, "rl_high": 1.6},
+    "2028-Q2": {"rl_low": -0.8, "rl_base": 0.2, "rl_high": 1.1},
+    "2028-Q3": {"rl_low": -0.7, "rl_base": 0.2, "rl_high": 1.2},
+    "2028-Q4": {"rl_low": -0.7, "rl_base": 0.3, "rl_high": 1.5}
+  },
+  "rating": 2.6,
+  "rating_reason": "Germany now exports at the margin; scarce Norwegian and French supply and dear gas keep imports below normal.",
+  "summary": "Germany's net imports fell from 21.9 TWh in 2025 to about 0.4 TWh in Jan-Sep 2026. I expect 0.4-0.8 GW less import support than the model's normal in 2027, adding roughly 1.4-4.4 EUR/MWh.",
+  "changes": "First view.",
+  "direction": "up",
+  "skew": "up",
+  "confidence": "medium",
+  "headline": "Germany swung from 22-28 TWh net imports to near balance in 2026; dear gas and short Nordic and French supply keep imports below normal.",
+  "base_reason": "Germany's net imports were about 3.2 GW in 2024 (28.3 TWh) and 2.5 GW in 2025 (21.9 TWh; BNetzA), and about 0.05 GW in Jan-Sep 2026 (0.4 TWh; Destatis). The model weights 2026 at about 53% of its fit (half-life 365 days; my arithmetic). Allowing for some net import in Q4-26's Dunkelflaute, the fitted normal therefore holds about 1.4 GW of net imports, against about 0.4 GW under 2026-like conditions. Between a third and a half of that 1 GW gap is lower German RL, which the model already carries (Q1-26 and Q3-26 RL were 2.6 and 4.5 GW below 2025). The rest is a genuine shift: at equal RL (Q2-26 17.8 GW vs Q2-25 17.6 GW), net imports still fell by about 0.8 GW. I hold 0.4-0.8 GW of it through 2027. Coal-heavy Germany is cheaper than gas-heavy AT, CH and CZ while the user's TTF stays at 56-82. Norway's reservoirs are below their 2015-25 minimum. France has 2 GW less nuclear this winter, and Flamanville 3 is out until Sep 2027. Q1-27 is +0.8 (about +4.4 EUR/MWh at 5.45/GW). Q2-27 is +0.4 (+1.4), with French and Nordic spring surplus. Q3-27 and Q4-27 are +0.5 (+1.5 and +2.0). Dec-26 is +0.5 (+2.6), since its first week is already actual. In 2028 the shift fades to +0.2/+0.3 (+0.5 to +1.2) as TTF falls to 43-59. NeuConnect (1.4 GW to GB, due 2028) adds export room, partly reflected in Q4-28. The Nordic and Alpine hydro effect on imports is counted here, because the hydro agent covers only water inside Germany.",
+  "key_points": [
+    "Germany's net imports fell from 28.3 TWh (2024) and 21.9 TWh (2025) (BNetzA, 5 Jan 2026) to about 0.4 TWh in Jan-Sep 2026. Exports were 48.8 TWh (+25.5%) and imports 49.2 TWh (-13.3%) (Destatis, 20 Nov 2026). Q1-26 was a 2.6 TWh net export (BNetzA via dpa, 18 May 2026). Q2-26 was a 3.9 TWh net import, against 5.6 TWh in Q2-25 (SMARD, 3 Aug 2026).",
+    "At equal RL the shift is real. Q2-26 RL was 17.8 GW against 17.6 GW in Q2-25 (context pack), yet net imports fell 1.7 TWh, about 0.8 GW. 2026 carries about 53% of the model's recency-weighted fit (my arithmetic), so roughly half of the 2026 change is already in the fitted curve.",
+    "Neighbours price above Germany. AT traded 51, 22 and 32 EUR/MWh above DE in Oct, Nov and 1-7 Dec 2026, and CZ 14-20 above in Nov-Dec. France was only 1.5-10 below DE in Jul-Oct 2026, against 20-28 below on average in 2024-25 (ENTSO-E day-ahead, Spotcast history). In Q1-26, Germany's largest net exports went to AT (3.85 TWh), CZ (1.5) and CH (1.4) (ZfK citing BNetzA/Energy-Charts, 10 Apr 2026).",
+    "France: nuclear availability is 48.5 GW for Nov-Mar, against 50.5 GW last winter. Flamanville 3 is offline until Sep 2027, and hydro stocks are below 50% against about 70% normal. Cal-27 France is about 35 EUR/MWh below Germany (RTE, Nov 2026). The FR-DE border should still run full toward Germany in spring and summer, but winter support is thinner. EDF guides 350-370 TWh for 2027 (EDF, 18 Dec 2025).",
+    "Norway: net exports were 3.8 TWh in weeks 1-36 of 2026, against 16.0 TWh in 2025, with reservoirs 17.4 points below median (NVE, week 36). In the week of 23 Nov, Norwegian reservoirs held 55.1 TWh. That is below the 2015-25 minimum of 56.7 TWh and 9.7 TWh under the median (Spotcast reservoirs.csv), so NordLink support stays weak into spring 2027.",
+    "Capacity: I found no new import line into Germany before 2028. NeuConnect (1.4 GW DE-GB) was half built in July 2026 and is due in 2028 (IWR, 24 Jul 2026). GB is gas-priced and usually dearer, so the link adds export room."
+  ],
+  "risks_up": [
+    "French nuclear below RTE's 48.5 GW, or a cold spell that turns France into a net importer, cutting the FR-DE border at peak",
+    "Norway near zero net exports into Q2-27 if snowpack or the spring melt disappoints, with reservoirs already below the 2015-25 minimum",
+    "Scarcity in AT, CH, CZ or PL widening spreads further and pulling more German output abroad (AT was already 51 EUR/MWh above DE in Oct-26)",
+    "Higher Core flow-based export capacity, or NeuConnect arriving early in 2028, adding export room into dearer neighbours"
+  ],
+  "risks_down": [
+    "A mild, windy winter in which Germany returns to heavy imports, as in Nov-25 (record net import of about 2.5 TWh per ZfK/Energy-Charts)",
+    "TTF falling faster than the user's path, which erodes coal's edge over neighbours' gas plants",
+    "A strong Nordic spring flood and French recovery (Flamanville 3 back from Sep 2027), restoring 2024-25 style imports; Q2-26 was still a 3.9 TWh net import when France was 43 EUR/MWh cheaper",
+    "Neighbours adding their own flexible supply (Belgian nuclear extensions, Polish and Dutch solar) and exporting more to Germany"
+  ],
+  "watch": [
+    "German monthly net trade (SMARD/Energy-Charts): a net import above 2.5 TWh in Jan-27 means cutting the Q1 base to 0; a net export means raising it to +1.5",
+    "Norwegian reservoir fill (NVE/ENTSO-E): still below the 2015-25 minimum in Feb-27 keeps Q2-27 at or above +0.4; back within 5 TWh of the median by May means cutting Q2/Q3-27 to +0.2",
+    "RTE weekly nuclear availability: below 46 GW in Jan-27 moves Q1-27 toward the high case",
+    "FR-DE monthly spread: France more than 30 EUR/MWh below Germany for two months outside winter means French imports are back to normal, so trim Q3/Q4-27 by 0.2"
+  ],
+  "sources": [
+    {"title": "Electricity worth 4.3 billion euros exported in the first to third quarters of 2026 (press release 406)", "publisher": "Destatis", "date": "2026-11-20", "url": "https://www.destatis.de/EN/Press/2026/11/PE26_406_51.html"},
+    {"title": "Bundesnetzagentur publishes 2025 electricity market data (imports 76.2 TWh, exports 54.3 TWh, net imports 21.9 TWh)", "publisher": "Bundesnetzagentur", "date": "2026-01-05", "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260104_SMARD.html"},
+    {"title": "Slight increase in generation and consumption (Q2 2026: cross-border trade by country, neighbour prices)", "publisher": "Bundesnetzagentur / SMARD", "date": "2026-08-03", "url": "https://www.smard.de/page/en/topic-article/5892/221078/slight-increase-in-generation-and-consumption"},
+    {"title": "Deutschland erstmals seit 2023 wieder Strom-Nettoexporteur (Q1 2026; BNetzA data via dpa; news)", "publisher": "t-online / dpa", "date": "2026-05-18", "url": "https://www.t-online.de/finanzen/aktuelles/id_101258658/deutschland-erstmals-seit-2023-wieder-strom-nettoexporteur.html"},
+    {"title": "Ist Deutschland zurueck als Stromexportnation? (Q1 2026 net trade by country; BNetzA/Energy-Charts data; news)", "publisher": "ZfK", "date": "2026-04-10", "url": "https://www.zfk.de/energie/strom/stromhandel-deutschland-export-2026"},
+    {"title": "Spotpreis kratzt an der 1000-Euro-Marke (Dunkelflaute, 3 Dec 2026; news)", "publisher": "ZfK", "date": "2026-12-03", "url": "https://www.zfk.de/unternehmen/beschaffung/spotpreis-kratzt-an-der-1000-euro-marke"},
+    {"title": "Perspectives pour le systeme electrique pour l'hiver 2026-2027", "publisher": "RTE", "date": "2026-11-18", "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-18-synthese-passage-hiver-2026-2027.pdf"},
+    {"title": "Estimated nuclear generation in France (2026 and 2027: 350-370 TWh; 2028: 345-375 TWh)", "publisher": "EDF", "date": "2025-12-18", "url": "https://www.edf.fr/en/the-edf-group/dedicated-sections/journalists/all-press-releases/estimated-nuclear-generation-in-france"},
+    {"title": "Kraftsituasjonen veke 36 2026 (tables to about 6 Sep 2026)", "publisher": "NVE", "date": "2026-09-06", "url": "https://www.nve.no/media/20328/2026_36_kraftsituasjonen.pdf"},
+    {"title": "NeuConnect on track: first 1.4 GW power link between Germany and UK reaches construction halfway point (news)", "publisher": "IWR / renewable-energy-industry.com", "date": "2026-07-24", "url": "https://www.renewable-energy-industry.com/news/world/article-7572-neuconnect-on-track-first-14-gw-power-link-between-germany-and-uk-reaches-construction-halfway-point"},
+    {"title": "Weekly reservoir storage by country (NO 55.1 TWh in week of 23 Nov 2026 vs 2015-25 median 64.8, min 56.7)", "publisher": "Spotcast (reservoirs.csv)", "date": "2026-11-23", "url": "file:///home/claude/spotcast/data/fundamentals/reservoirs.csv"},
+    {"title": "Monthly day-ahead prices DE-LU, FR, AT, CH, CZ (history_monthly.csv)", "publisher": "Spotcast / ENTSO-E Transparency Platform", "date": "2026-12-08", "url": "file:///home/claude/spotcast/data/history_monthly.csv"},
+    {"title": "Context pack DE (model normal, RL by period, EUR/MWh per GW, recent actuals)", "publisher": "Spotcast", "date": "2026-12-08", "url": "file:///home/claude/spotcast/drivers/zones/DE/context.md"},
+    {"title": "Cross-border flows view, Czech panel (German trade evidence, reused after checking)", "publisher": "Spotcast", "date": "2026-12-08", "url": "file:///home/claude/spotcast/drivers/zones/CZ/agents/flows.json"}
+  ]
+}

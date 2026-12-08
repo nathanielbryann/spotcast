@@ -1,0 +1,97 @@
+{
+ "agent": "market",
+ "title": "Market & positioning",
+ "as_of": "2026-12-08",
+ "zone": "DE",
+ "kind": "context",
+ "unit": "GW",
+ "rating": 3.3,
+ "rating_reason": "Curve fell 10% with gas and is steeply backwardated, but power holds a scarcity premium over the model.",
+ "summary": "German forwards fell ~10% since late October, half as much as TTF, so spark spreads widened while open interest rose 50%. The model's near-match to the curve rests on the user's above-market gas; at EEX TTF it sits 8-14 below.",
+ "changes": "First view.",
+ "direction": "flat",
+ "skew": "balanced",
+ "confidence": "medium",
+ "headline": "German forwards match the model only because the user's gas sits above TTF; at market gas the model is 8-14 €/MWh below the curve.",
+ "base_reason": "Context only: no periods and no effect on the base. The German curve is liquid and the gap decomposes cleanly: the user's TTF file (owned by the gas input) adds +7 to +16 €/MWh, and the rest is a power premium over gas that the model, with no in-sample bias over the last 12 months, does not reproduce. That premium is a market risk premium after the November-December spikes, not evidence the model misses a physical driver, so nothing to move here.",
+ "key_points": [
+  "2026 (Dec): model − forward = +2.0 €/MWh (209.7 vs 207.7, EEX settle 7 Dec). 1-8 Dec averaged 331.4 (Dunkelflaute: wind 1.3-3.6 GW on 3-6 Dec, peak day 558); the forward implies 164.6 for 9-31 Dec against the model's 167.3, so both see the spike fading as wind returns (forecast/zones/DE/latest.json nowcast; ENTSO-E prices).",
+  "2027: model − forward = −3.4 €/MWh (Cal-27 135.9 vs 139.3; Q1 +0.3, Q2 +0.6, Q3 −14.5, Q4 +0.2). The user's TTF (Cal-27 65.3, Q1 82.0) is 4.4 and 8.7 above EEX (60.9, 73.4), worth +7.1 (+14.6 in Q1). Repriced at EEX TTF the model is 10.4 below the curve (Q1 −14.3: Jan −34.9, Feb −20.5, Mar +11.8; Q3 −13.9): the market keeps a Jan-Feb scarcity premium and prices summer 2027 off Aug-Sep 2026 (127-145 realised) rather than the model's 16%/yr solar growth (my repricing with scripts/model_zone.py).",
+  "2028: model − forward = +8.7 €/MWh (Cal-28 110.9 vs 102.2). Gas alone is +16.5: the user's TTF averages 50.5 vs 38.3 on EEX, and Q4-28 (53.3 vs 33.4) drives a +20.8 gap there; at EEX TTF the model is 7.8 below the curve. 2028 quarters are thin (open interest 1,059-4,839 contracts) but trade on 16-21 of the last 21 sessions, so the benchmark is usable.",
+  "Sentiment (EEX, 23 Oct to 7 Dec): DE Cal-27 154.4 to 139.3 (−9.8%), Q1-27 200.6 to 177.1 (−11.7%; −22.7 in the last week), Cal-28 113.9 to 102.2, while TTF Cal-27 fell 20.1% (76.3 to 60.9). Power fell about half as much as gas: the Q1-27 clean spark spread (P − TTF/0.5 − 0.365·EUA) rose from −16.5 to −1.1 and Cal-27 from −30.8 to −14.1.",
+  "Positioning and liquidity: German open interest excluding Nov/Dec-26 rose 50% (318k to 476k contracts; Q1-27 +41% to 111.0k, Cal-27 +12% to 131.5k) while prices fell, which reads as new hedge sales rather than long liquidation. German power futures traded 684.6 TWh in Oct-26 (+26% y/y, EEX) and 668.5 TWh in Nov (+29%, EEX via pv magazine). DE Q1-27 moves 2.0 €/MWh per €/MWh of TTF Q1 day to day (corr 0.97; Cal-27 1.5): full weight on the curve through Cal-28.",
+  "Model record: in-sample monthly error ±7.5 over the last 12 months with a mean bias of +0.5 €/MWh (actual − model), so the 8-14 €/MWh premium at equal fuels is mostly market premium; the version fitted before 2026 under-predicted May-Nov 2026 by 13-67, the run that set today's risk appetite (forecast/zones/DE/fit.json)."
+ ],
+ "risks_up": [
+  "Another Dunkelflaute in Jan-Feb like 3-7 Dec (German day-ahead 259-558 €/MWh) would force short cover in Jan-27 and Q1-27; Bloomberg (21 Nov) quoted a severe case of 300 €/MWh monthly contracts if gas rallies into a cold spell.",
+  "A gas rebound: Q1-27 power moves about 2 €/MWh per 1 €/MWh of TTF Q1, and open interest built during the fall is exposed to a squeeze.",
+  "Open interest up 50% on falling prices means hedgers sold into the decline; if the January fundamentals tighten, the unwind is upward and fast."
+ ],
+ "risks_down": [
+  "The gas premium keeps unwinding toward the TTF curve (38.3 for 2028); then the model at forward gas (Cal-27 128.8, Cal-28 94.4) is the lower anchor and the curve has 8-10 €/MWh of premium to give back.",
+  "Kpler (29 Oct) saw growing downside risk to German and French Q1-27 forwards, with a mild winter cutting German gas burn by 16 TWh (30%) in its base case.",
+  "Germany is preparing to return coal and oil units from the grid reserve (Bloomberg, 21 Nov), capping scarcity hours; the nowcast already shows 172 €/MWh for 9-23 Dec as wind returns."
+ ],
+ "watch": [
+  "DE Q1-27 vs the model at EEX TTF (−14.3 €/MWh): narrowing inside −5 means the market dropped its scarcity premium; wider than −20 means it is building.",
+  "DE Q1-27 clean spark spread (−1.1 €/MWh on 7 Dec): back below −10 means the winter premium is gone; above +10 means scarcity pricing.",
+  "German open interest excluding the front month (476k contracts): falling while prices rise would signal short covering and upside momentum.",
+  "EEX TTF Q1-27 (73.4): below 70 leaves the user's 82 more than 12 above the market and the model's Q1 base more than 15 above a gas-consistent value."
+ ],
+ "sources": [
+  {
+   "title": "EEX German, Finnish and Nordic system Power Base futures settlements, volume and open interest, 23 Oct to 7 Dec 2026 (Spotcast archive data/forwards/settlements_2026.csv)",
+   "publisher": "EEX",
+   "date": "2026-12-07",
+   "url": "https://www.eex.com/en/market-data/power/futures"
+  },
+  {
+   "title": "EEX TTF natural gas and EUA futures settlements (Spotcast archive)",
+   "publisher": "EEX",
+   "date": "2026-12-07",
+   "url": "https://www.eex.com/en/market-data/natural-gas/futures"
+  },
+  {
+   "title": "Spotcast forecast/zones/DE/latest.json and fit.json (model base, EEX forward, ttf_fwd, nowcast, fit record)",
+   "publisher": "Spotcast",
+   "date": "2026-12-08",
+   "url": "file:///home/claude/spotcast/forecast/zones/DE/latest.json"
+  },
+  {
+   "title": "EEX Group monthly volumes, October 2026",
+   "publisher": "EEX Group",
+   "date": "2026-11-06",
+   "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Press_Release/2026/261106_EEX_Group_Volumes_Oct_2026.pdf"
+  },
+  {
+   "title": "EEX Group Monatsreport November 2026 (news on EEX release; no primary PDF found)",
+   "publisher": "pv magazine",
+   "date": "2026-12-04",
+   "url": "https://www.pv-magazine.de/?p=59314"
+  },
+  {
+   "title": "European winter power prices: has the market priced in too much risk?",
+   "publisher": "Kpler",
+   "date": "2026-10-29",
+   "url": "https://www.kpler.com/blog/european-winter-power-prices-has-the-market-priced-in-too-much-risk"
+  },
+  {
+   "title": "Europe's extreme power prices to last into next week on low wind (Bloomberg)",
+   "publisher": "Energy Connects (news)",
+   "date": "2026-12-04",
+   "url": "https://www.energyconnects.com/news/utilities/2026/december/europe-s-extreme-power-prices-to-last-into-next-week-on-low-wind/"
+  },
+  {
+   "title": "Europe's power market is flashing a warning to its economy (Bloomberg)",
+   "publisher": "Energy Connects (news)",
+   "date": "2026-11-21",
+   "url": "https://www.energyconnects.com/news/utilities/2026/november/europe-s-power-market-is-flashing-a-warning-to-its-economy/"
+  },
+  {
+   "title": "Day-ahead prices DE-LU, monthly 2024-2026 and daily 1-8 Dec 2026 (via Spotcast history_monthly.csv)",
+   "publisher": "ENTSO-E Transparency Platform",
+   "date": "2026-12-08",
+   "url": "https://transparency.entsoe.eu/"
+  }
+ ]
+}
