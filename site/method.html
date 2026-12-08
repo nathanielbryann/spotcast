@@ -128,9 +128,9 @@ th { color: var(--ink-2); font-weight: 600; }
   <p>On top of the model and the driver panel you can adjust each country with the sliders under the tiles: one set for the rest of
   the current month, and one for each calendar year (2027, 2028).</p>
   <p class="m">adjusted base = base × (1 + level %) + level €/MWh<br>
-  optimistic = adjusted base − (base − optimistic) × range width · conservative = adjusted base + (conservative − base) × range width</p>
+  optimistic = adjusted base − (base − optimistic) × optimistic range · conservative = adjusted base + (conservative − base) × conservative range</p>
   <p>Moving a slider is a what-if in your browser. <b>Save</b> commits the values to <code>drivers/adjustments.csv</code> (zone, period,
-  level %, level €/MWh, range width, note, time saved) and appends the same to <code>drivers/adjustments_log.csv</code>, so every
+  level %, level €/MWh, optimistic range, conservative range, note, time saved) and appends the same to <code>drivers/adjustments_log.csv</code>, so every
   adjustment and when it was made stays on record; the last ones show under the sliders. A save starts a short run that reprices the
   published forecast and CSV with the adjustment (about 3 minutes). The <b>Show</b> menu switches the page between the saved adjustment
   in use, the model only (model and driver panel), and any earlier save, rebuilt from the log; picking one only changes what you see,

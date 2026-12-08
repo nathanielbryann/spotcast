@@ -50,7 +50,7 @@ header { display: flex; align-items: flex-end; justify-content: space-between; g
 .adj { margin-top: 12px; }
 .adj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .adj-head h3 { margin: 0; font-size: 15px; }
-.adj-grid { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 6px 22px; margin: 10px 0 8px; align-items: end; }
+.adj-grid { display: grid; grid-template-columns: 140px repeat(4, minmax(0, 1fr)); gap: 6px 22px; margin: 10px 0 8px; align-items: end; }
 .adj-grid .grp { font-weight: 700; font-size: 13px; padding-bottom: 4px; }
 .adj-grid .grp small { display: block; font-weight: 500; color: var(--muted); font: 500 11px var(--f-mono); }
 .adj-grid label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
@@ -159,7 +159,7 @@ footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; }
       <button class="tab" id="adjTokenSet">Connect</button>
       <span class="sub">One-time: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create a fine-grained token</a>, repository access <b>only spotcast</b>, permission <b>Contents: Read and write</b>. It stays in this browser.</span>
     </div>
-    <div class="sub" style="margin-top:6px">base × (1 + %) + €/MWh; the range around the new base × width. The current month's sliders act only on the days not yet published. Saving commits to the repo; the published forecast and CSV follow in about 3 minutes. <a href="#" id="adjForget">Forget token</a></div>
+    <div class="sub" style="margin-top:6px">base × (1 + %) + €/MWh; the distance from the new base down to the optimistic case × its width, and up to the conservative case × its width. The current month's sliders act only on the days not yet published. Saving commits to the repo; the published forecast and CSV follow in about 3 minutes. <a href="#" id="adjForget">Forget token</a></div>
     <div class="adj-hist" id="adjHist"></div>
   </section>
 
@@ -372,12 +372,12 @@ function renderTiles(d) {
 
 // ---- your adjustment: saved in drivers/adjustments.csv (+ a timestamped log) from the Save button; sliders are a what-if until saved
 const GH = {owner: "nathanielbryann", repo: "spotcast", branch: "main", csv: "drivers/adjustments.csv", log: "drivers/adjustments_log.csv"};
-const ADJ_FIELDS = ["zone", "period", "level_pct", "level_eur", "range_scale", "note", "saved_at"];
-const LOG_FIELDS = ["saved_at", "zone", "period", "level_pct", "level_eur", "range_scale", "note"];
+const ADJ_FIELDS = ["zone", "period", "level_pct", "level_eur", "range_opt", "range_cons", "note", "saved_at"];
+const LOG_FIELDS = ["saved_at", "zone", "period", "level_pct", "level_eur", "range_opt", "range_cons", "note"];
 const hoursIn = m => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo, 0).getDate() * 24; };
-const ZERO = {pct: 0, eur: 0, s: 1};
-const isZero = a => !a || (a.pct === 0 && a.eur === 0 && Math.abs(a.s - 1) < 1e-9);
-const sameA = (a, b) => (isZero(a) && isZero(b)) || (a && b && a.pct === b.pct && a.eur === b.eur && Math.abs(a.s - b.s) < 1e-9);
+const ZERO = {pct: 0, eur: 0, so: 1, sc: 1};   // so / sc: width of the optimistic / conservative side of the range
+const isZero = a => !a || (a.pct === 0 && a.eur === 0 && Math.abs(a.so - 1) < 1e-9 && Math.abs(a.sc - 1) < 1e-9);
+const sameA = (a, b) => (isZero(a) && isZero(b)) || (a && b && a.pct === b.pct && a.eur === b.eur && Math.abs(a.so - b.so) < 1e-9 && Math.abs(a.sc - b.sc) < 1e-9);
 const tok = () => { try { return localStorage.getItem("spotcast_gh_token") || ""; } catch (e) { return ""; } };
 function parseCSV(text) {
   const rows = []; let row = [], f = "", q = false;
@@ -409,7 +409,9 @@ async function ghPut(path, text, sha, message) {
     body: JSON.stringify({message, content: b64e(text), sha: sha || undefined, branch: GH.branch})});
   if (!r.ok) { const e = new Error(`GitHub ${r.status}`); e.status = r.status; throw e; }
 }
-const entryA = e => e ? {pct: +e.level_pct || 0, eur: +e.level_eur || 0, s: e.range_scale === "" || e.range_scale == null ? 1 : +e.range_scale} : null;
+const num1 = (v, d) => v === "" || v == null ? d : +v;
+const entryA = e => { if (!e) return null; const one = num1(e.range_scale, 1);
+  return {pct: +e.level_pct || 0, eur: +e.level_eur || 0, so: num1(e.range_opt, one), sc: num1(e.range_cons, one)}; };
 function groupKey(d, m) { const cur = (d.adjustment || {}).current_month; return m === cur ? cur : m.slice(0, 4); }
 function defaultGroups(d) {
   const cur = (d.adjustment || {}).current_month || d.forecast[0].month, ms = d.forecast.map(r => r.month);
@@ -423,7 +425,7 @@ function applyAdj(d, vals) {
     const nb = r.month === cur && left < 1 && am != null
       ? b + left * ((left > 0 ? (b - am * (1 - left)) / left : b) * a.pct / 100 + a.eur)
       : b * (1 + a.pct / 100) + a.eur;
-    r.base = nb; r.optimistic = Math.max(nb - (b - m.optimistic) * a.s, 0); r.conservative = nb + (m.conservative - b) * a.s;
+    r.base = nb; r.optimistic = Math.max(nb - (b - m.optimistic) * a.so, 0); r.conservative = nb + (m.conservative - b) * a.sc;
   });
   d.tiles.forEach(t => {
     const rs = (t.months || []).map(m => d.forecast.find(r => r.month === m));
@@ -446,16 +448,16 @@ function setupAdj(d) {
     : linked ? `unpublished days · follows ${esc(groups[yi].key)}` : `unpublished days · own setting · <a href="#" id="adjRelink">follow ${esc(groups[yi].key)}</a>`;
     const rl = document.getElementById("adjRelink"); if (rl) rl.onclick = e => { e.preventDefault(); linked = true; set(ci, read(yi)); linkNote(); setView("whatif"); refresh(); }; };
   el("adjGrid").innerHTML = groups.map((g, i) => `<div class="grp">${esc(g.label)}<small${g.key === cur ? ' id="adjLink"' : ""}>${g.key === cur ? "unpublished days" : ""}</small></div>` +
-    [["pct", "Level, %", -30, 30, 1], ["eur", "Level, €/MWh", -50, 50, 1], ["s", "Range width, ×", 0.5, 2, 0.05]].map(([k, lab, lo, hi, st]) =>
+    [["pct", "Level, %", -30, 30, 1], ["eur", "Level, €/MWh", -50, 50, 1], ["so", "Optimistic range, ×", 0.5, 2, 0.05], ["sc", "Conservative range, ×", 0.5, 2, 0.05]].map(([k, lab, lo, hi, st]) =>
       `<label>${lab} <output id="adjO_${i}_${k}"></output><input type="range" id="adjI_${i}_${k}" min="${lo}" max="${hi}" step="${st}"></label>`).join("")).join("");
-  const read = i => ({pct: +el(`adjI_${i}_pct`).value, eur: +el(`adjI_${i}_eur`).value, s: +el(`adjI_${i}_s`).value});
-  const set = (i, a) => { a = a || ZERO; el(`adjI_${i}_pct`).value = a.pct; el(`adjI_${i}_eur`).value = a.eur; el(`adjI_${i}_s`).value = a.s; };
+  const read = i => ({pct: +el(`adjI_${i}_pct`).value, eur: +el(`adjI_${i}_eur`).value, so: +el(`adjI_${i}_so`).value, sc: +el(`adjI_${i}_sc`).value});
+  const set = (i, a) => { a = a || ZERO; el(`adjI_${i}_pct`).value = a.pct; el(`adjI_${i}_eur`).value = a.eur; el(`adjI_${i}_so`).value = a.so; el(`adjI_${i}_sc`).value = a.sc; };
   const fmtT = t => t ? new Date(t.length === 17 ? t.replace(/Z$/, ":00Z") : t).toLocaleString(undefined, {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : "";
   const pLabel = p => p.length === 7 ? new Date(+p.slice(0, 4), +p.slice(5) - 1, 1).toLocaleString("en", {month: "short"}) + "-" + p.slice(2, 4) : p;
   const sameState = (x, y) => { const k = Object.keys(x).sort(), j = Object.keys(y).sort();
     return k.length === j.length && k.every((p, n) => p === j[n] && sameA(x[p], y[p])); };
   const summary = st => { const ks = Object.keys(st).sort(); return ks.length ? ks.map(p => { const a = st[p];
-    const parts = [a.pct ? sign(a.pct) + "%" : "", a.eur ? sign(a.eur) + " €/MWh" : "", Math.abs(a.s - 1) > 1e-9 ? "range ×" + a.s.toFixed(2) : ""].filter(Boolean);
+    const parts = [a.pct ? sign(a.pct) + "%" : "", a.eur ? sign(a.eur) + " €/MWh" : "", Math.abs(a.so - 1) > 1e-9 ? "opt range ×" + a.so.toFixed(2) : "", Math.abs(a.sc - 1) > 1e-9 ? "cons range ×" + a.sc.toFixed(2) : ""].filter(Boolean);
     return `${pLabel(p)}: ${parts.length ? parts.join(", ") : "none"}`; }).join(" · ") : "model only (adjustment removed)"; };
   // every save, from the log: the full setting of this country right after that save (newest first)
   const snapshots = () => {
@@ -493,8 +495,8 @@ function setupAdj(d) {
     const vals = {}; let dirty = false, any = false;
     groups.forEach((g, i) => {
       const a = read(i); vals[g.key] = a;
-      el(`adjO_${i}_pct`).textContent = sign(a.pct) + "%"; el(`adjO_${i}_eur`).textContent = sign(a.eur); el(`adjO_${i}_s`).textContent = "×" + a.s.toFixed(2);
-      ["pct", "eur", "s"].forEach(k => el(`adjO_${i}_${k}`).classList.toggle("mod", k === "s" ? Math.abs(a.s - 1) > 1e-9 : a[k] !== 0));
+      el(`adjO_${i}_pct`).textContent = sign(a.pct) + "%"; el(`adjO_${i}_eur`).textContent = sign(a.eur); el(`adjO_${i}_so`).textContent = "×" + a.so.toFixed(2); el(`adjO_${i}_sc`).textContent = "×" + a.sc.toFixed(2);
+      ["pct", "eur", "so", "sc"].forEach(k => el(`adjO_${i}_${k}`).classList.toggle("mod", k === "so" || k === "sc" ? Math.abs(a[k] - 1) > 1e-9 : a[k] !== 0));
       if (!(i === ci && linked) && !sameA(a, savedFor(g))) dirty = true;
       if (i === ci && linked && saved[cur]) dirty = true;   // relinking removes the month's own setting
       if (!isZero(a)) any = true;
@@ -512,7 +514,7 @@ function setupAdj(d) {
     el("adjDel").disabled = !(view.startsWith("snap:") || (view === "saved" && Object.keys(saved).length));
     el("adjDel").textContent = view.startsWith("snap:") ? "Delete this save" : "Remove adjustment in use";
   };
-  groups.forEach((g, i) => { set(i, savedFor(g)); ["pct", "eur", "s"].forEach(k => el(`adjI_${i}_${k}`).oninput = () => {
+  groups.forEach((g, i) => { set(i, savedFor(g)); ["pct", "eur", "so", "sc"].forEach(k => el(`adjI_${i}_${k}`).oninput = () => {
     if (i === ci) linked = false;                    // moving the month's own slider gives it its own setting
     if (i === yi && linked) set(ci, read(yi));       // a linked month moves with its year
     setView("whatif"); linkNote(); refresh();
@@ -553,8 +555,8 @@ function setupAdj(d) {
     }
   };
   const snapshotRows = (state, at, note) => { const ks = Object.keys(state);
-    return ks.length ? ks.map(p => ({saved_at: at, zone: d.zone, period: p, level_pct: state[p].pct, level_eur: state[p].eur, range_scale: state[p].s, note}))
-      : [{saved_at: at, zone: d.zone, period: "none", level_pct: "", level_eur: "", range_scale: "", note}]; };
+    return ks.length ? ks.map(p => ({saved_at: at, zone: d.zone, period: p, level_pct: state[p].pct, level_eur: state[p].eur, range_opt: state[p].so, range_cons: state[p].sc, note}))
+      : [{saved_at: at, zone: d.zone, period: "none", level_pct: "", level_eur: "", range_opt: "", range_cons: "", note}]; };
   el("adjSave").onclick = () => {
     const now = new Date().toISOString().slice(0, 19) + "Z", note = el("adjNote").value.trim();
     commit((rows, logRows) => {
@@ -567,7 +569,7 @@ function setupAdj(d) {
         if (isZero(a) && i === ci && yi < 0) return;  // ...unless there is no year for it to fall back to
         state[g.key] = a;
       });
-      Object.entries(state).forEach(([p, a]) => rows.push({zone: d.zone, period: p, level_pct: a.pct, level_eur: a.eur, range_scale: a.s, note, saved_at: now}));
+      Object.entries(state).forEach(([p, a]) => rows.push({zone: d.zone, period: p, level_pct: a.pct, level_eur: a.eur, range_opt: a.so, range_cons: a.sc, note, saved_at: now}));
       return {rows, logRows: [...logRows, ...snapshotRows(state, now, note)], msg: `Adjustment ${d.zone}: ${summary(state)} (saved from the site)`};
     }, `Saved ${fmtT(now)}. The published forecast and CSV update in 2–3 minutes.`, "Saving…");
   };
