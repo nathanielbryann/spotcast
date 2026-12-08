@@ -437,7 +437,13 @@ function setupAdj(d) {
   const fromEntries = es => Object.fromEntries(Object.entries(es || {}).map(([k, e]) => [k, {...entryA(e), note: e.note, saved_at: e.saved_at}]));
   saved = fromEntries(A.entries);
   const savedFor = g => saved[g.key] || (g.key === cur ? saved[cur.slice(0, 4)] : null) || null;
-  el("adjGrid").innerHTML = groups.map((g, i) => `<div class="grp">${esc(g.label)}<small>${g.key === cur ? "unpublished days" : ""}</small></div>` +
+  // the current month follows its year's row (e.g. Jan-27 follows 2027) until you give it a setting of its own
+  const ci = groups.findIndex(g => g.key === cur), yi = groups.findIndex(g => cur && g.key === cur.slice(0, 4));
+  let linked = yi >= 0 && !saved[cur];
+  const linkNote = () => { if (ci < 0) return; el("adjLink").innerHTML = yi < 0 ? "unpublished days"
+    : linked ? `unpublished days · follows ${esc(groups[yi].key)}` : `unpublished days · own setting · <a href="#" id="adjRelink">follow ${esc(groups[yi].key)}</a>`;
+    const rl = document.getElementById("adjRelink"); if (rl) rl.onclick = e => { e.preventDefault(); linked = true; set(ci, read(yi)); linkNote(); refresh(); }; };
+  el("adjGrid").innerHTML = groups.map((g, i) => `<div class="grp">${esc(g.label)}<small${g.key === cur ? ' id="adjLink"' : ""}>${g.key === cur ? "unpublished days" : ""}</small></div>` +
     [["pct", "Level, %", -30, 30, 1], ["eur", "Level, €/MWh", -50, 50, 1], ["s", "Range width, ×", 0.5, 2, 0.05]].map(([k, lab, lo, hi, st]) =>
       `<label>${lab} <output id="adjO_${i}_${k}"></output><input type="range" id="adjI_${i}_${k}" min="${lo}" max="${hi}" step="${st}"></label>`).join("")).join("");
   const read = i => ({pct: +el(`adjI_${i}_pct`).value, eur: +el(`adjI_${i}_eur`).value, s: +el(`adjI_${i}_s`).value});
@@ -446,7 +452,7 @@ function setupAdj(d) {
   const histHTML = () => {
     const mine = log.filter(r => r.zone === d.zone).slice(-12).reverse();
     el("adjHist").innerHTML = mine.length ? `<div class="sub">Saved adjustments for ${esc(d.LB.zone)} (your local time)</div><div class="scroll"><table><tr><th>Saved</th><th>Period</th><th>Level %</th><th>€/MWh</th><th>Range ×</th><th style="text-align:left">Note</th></tr>${
-      mine.map(r => `<tr><td>${fmtT(r.saved_at)}</td><td>${esc(r.period)}</td><td class="num">${sign(+r.level_pct)}</td><td class="num">${sign(+r.level_eur)}</td><td class="num">${(+r.range_scale).toFixed(2)}</td><td class="src">${esc(r.note || "")}</td></tr>`).join("")}</table></div>`
+      mine.map(r => `<tr><td>${fmtT(r.saved_at)}</td><td>${esc(r.period)}</td>${r.range_scale === "" ? `<td class="num">–</td><td class="num">–</td><td class="num">–</td>` : `<td class="num">${sign(+r.level_pct)}</td><td class="num">${sign(+r.level_eur)}</td><td class="num">${(+r.range_scale).toFixed(2)}</td>`}<td class="src">${esc(r.note || "")}</td></tr>`).join("")}</table></div>`
       : `<div class="sub">No saved adjustments for ${esc(d.LB.zone)} yet.</div>`;
   };
   const refresh = () => {
@@ -455,7 +461,8 @@ function setupAdj(d) {
       const a = read(i); vals[g.key] = a;
       el(`adjO_${i}_pct`).textContent = sign(a.pct) + "%"; el(`adjO_${i}_eur`).textContent = sign(a.eur); el(`adjO_${i}_s`).textContent = "×" + a.s.toFixed(2);
       ["pct", "eur", "s"].forEach(k => el(`adjO_${i}_${k}`).classList.toggle("mod", k === "s" ? Math.abs(a.s - 1) > 1e-9 : a[k] !== 0));
-      if (!sameA(a, savedFor(g))) dirty = true;
+      if (!(i === ci && linked) && !sameA(a, savedFor(g))) dirty = true;
+      if (i === ci && linked && saved[cur]) dirty = true;   // relinking removes the month's own setting
       if (!isZero(a)) any = true;
     });
     applyAdj(d, vals);
@@ -465,8 +472,12 @@ function setupAdj(d) {
       : any ? `<span class="pill">saved ${fmtT(last)}</span>` : `<span class="pill">model and driver panel, no adjustment</span>`;
     el("adjSave").disabled = !dirty;
   };
-  groups.forEach((g, i) => { set(i, savedFor(g)); ["pct", "eur", "s"].forEach(k => el(`adjI_${i}_${k}`).oninput = refresh); });
-  el("adjModel").onclick = () => { groups.forEach((g, i) => set(i, ZERO)); refresh(); };
+  groups.forEach((g, i) => { set(i, savedFor(g)); ["pct", "eur", "s"].forEach(k => el(`adjI_${i}_${k}`).oninput = () => {
+    if (i === ci) linked = false;                    // moving the month's own slider gives it its own setting
+    if (i === yi && linked) set(ci, read(yi));       // a linked month moves with its year
+    linkNote(); refresh();
+  }); });
+  el("adjModel").onclick = () => { groups.forEach((g, i) => set(i, ZERO)); refresh(); };   // keeps the month linked or not as it was
   el("adjForget").onclick = e => { e.preventDefault(); try { localStorage.removeItem("spotcast_gh_token"); } catch (x) {} el("adjMsg").textContent = "Token removed from this browser."; };
   el("adjTokenSet").onclick = () => { try { localStorage.setItem("spotcast_gh_token", el("adjTokenIn").value.trim()); } catch (x) {} el("adjTokenIn").value = ""; el("adjToken").hidden = true; el("adjSave").click(); };
   el("adjSave").onclick = async () => {
@@ -479,10 +490,17 @@ function setupAdj(d) {
           const [fc, fl] = [await ghFile(GH.csv), await ghFile(GH.log)];
           let rows = parseCSV(fc.text), logRows = parseCSV(fl.text), changed = [];
           groups.forEach((g, i) => {
-            const a = read(i); if (sameA(a, savedFor(g))) return;
+            const a = read(i);
+            if (i === ci && linked) {                        // follows its year: no row of its own
+              if (saved[cur]) { rows = rows.filter(r => !(r.zone === d.zone && r.period === g.key)); changed.push(g.key);
+                logRows.push({saved_at: now, zone: d.zone, period: g.key, level_pct: "", level_eur: "", range_scale: "", note: `follows ${groups[yi].key}` + (note ? "; " + note : "")}); }
+              return;
+            }
+            if (sameA(a, savedFor(g)) && !(i === ci && yi >= 0 && !saved[cur])) return;
             changed.push(g.key);
             rows = rows.filter(r => !(r.zone === d.zone && r.period === g.key));
-            if (!isZero(a)) rows.push({zone: d.zone, period: g.key, level_pct: a.pct, level_eur: a.eur, range_scale: a.s, note, saved_at: now});
+            // a month with its own setting keeps a row even at zero, so it does not fall back to its year
+            if (!isZero(a) || i === ci) rows.push({zone: d.zone, period: g.key, level_pct: a.pct, level_eur: a.eur, range_scale: a.s, note, saved_at: now});
             logRows.push({saved_at: now, zone: d.zone, period: g.key, level_pct: a.pct, level_eur: a.eur, range_scale: a.s, note});
           });
           if (!changed.length) { el("adjMsg").textContent = "Nothing to save."; return; }
@@ -491,7 +509,7 @@ function setupAdj(d) {
           await ghPut(GH.log, toCSV(LOG_FIELDS, logRows), fl.sha, msg + ": log");
           await ghPut(GH.csv, toCSV(ADJ_FIELDS, rows), fc.sha, msg);
           saved = fromEntries(Object.fromEntries(rows.filter(r => r.zone === d.zone).map(r => [r.period, r])));
-          log = logRows; histHTML(); refresh();
+          log = logRows; linked = yi >= 0 && !saved[cur]; linkNote(); histHTML(); refresh();
           el("adjNote").value = "";
           el("adjMsg").textContent = `Saved ${fmtT(now)}. The published forecast and CSV update in about 3 minutes.`;
           return;
@@ -503,14 +521,15 @@ function setupAdj(d) {
       el("adjSave").disabled = false;
     }
   };
-  groups.forEach((g, i) => set(i, savedFor(g))); refresh(); histHTML();
+  groups.forEach((g, i) => set(i, savedFor(g))); linkNote(); refresh(); histHTML();
   // the published JSON can lag a save by a few minutes: read the saved file and the log straight from the repo
   Promise.all([ghFile(GH.csv), ghFile(GH.log)]).then(([fc, fl]) => {
     if (d.zone !== ZONE) return;
     const mine = parseCSV(fc.text).filter(r => r.zone === d.zone);
     saved = fromEntries(Object.fromEntries(mine.map(r => [r.period, r])));
     log = parseCSV(fl.text);
-    groups.forEach((g, i) => set(i, savedFor(g))); refresh(); histHTML();
+    linked = yi >= 0 && !saved[cur];
+    groups.forEach((g, i) => set(i, savedFor(g))); linkNote(); refresh(); histHTML();
   }).catch(() => {});
 }
 

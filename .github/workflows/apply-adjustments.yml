@@ -1,11 +1,11 @@
 name: Apply adjustment
 
-# Runs when you save the sliders on the site (a commit to drivers/adjustments.csv): reruns the models with the
-# saved adjustment and republishes the site, without fetching new market data (about 3 minutes).
+# Runs when you save the sliders on the site (a commit to drivers/adjustments.csv), or when the page itself changes:
+# reruns the models with the saved adjustment and republishes the site, without fetching new market data (2-3 minutes).
 on:
   push:
     branches: [main]
-    paths: ["drivers/adjustments.csv"]
+    paths: ["drivers/adjustments.csv", "site/*.html"]   # a saved adjustment, or a change to the page itself
   workflow_dispatch:
 
 permissions:
