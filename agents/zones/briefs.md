@@ -1,4 +1,4 @@
-# Driver briefs · Czechia and Greece
+# Driver briefs · zone agents (Czechia, Greece, Germany, Finland)
 
 ## hydro · Hydro
 Kind `physical` (GW of regional RL; less hydro = positive). Title "Hydro".
@@ -10,6 +10,11 @@ Kind `physical` (GW of regional RL; less hydro = positive). Title "Hydro".
   European Drought Observatory).
 - Most of the range sits in spring (Q2); beyond 2027 approach climatology, base 0.
 - Rating: water availability vs normal for each zone's region.
+- DE: Alpine/Rhine run-of-river and pumped storage; low Rhine levels also restrict coal barges.
+- FI: the **Nordic hydro balance** (Norwegian, Swedish and Finnish reservoirs vs normal, snow pack, inflow forecasts: NVE, SMHI,
+  Energiföretagen, Nord Pool, ENTSO-E 16.1.D). Data: `data/fundamentals/reservoirs.csv` (weekly MWh by country, since 2015) if
+  present. Express the effect on Finnish prices as an `adder_*` in €/MWh with your reasoning; Finnish hydro itself can go in RL.
+
 
 ## weather · Weather & renewables
 Kind `physical`. Title "Weather & renewables".
@@ -20,6 +25,10 @@ Kind `physical`. Title "Weather & renewables".
   capped at 20%/yr). Germany (Bundesnetzagentur Marktstammdatenregister), Czechia (ERÚ, Solární asociace), Greece (HELAPCO,
   RAAEY), Bulgaria (ESO). Greek solar curtailment matters for spring/summer.
 - Rating: weather and renewables pressure on each zone's prices vs a normal year.
+- DE: same as the Czech region (German wind and solar build-out vs the model; Dunkelflaute risk; heating demand).
+- FI: heating demand (Finland is very temperature-sensitive: electric heating), wind build-out (Finnish wind grew fast; check
+  Suomen Tuulivoimayhdistys / Fingrid connection queue vs the model's growth), cold-snap risk in Jan–Feb.
+
 
 ## supply · Nuclear & supply
 Kind `physical`. Title "Nuclear & supply".
@@ -31,6 +40,9 @@ Kind `physical`. Title "Nuclear & supply".
 - Express outages and closures as GW of RL (lost non-fossil generation = positive; extra must-run = negative); fossil plant
   availability that tightens the merit order can go in as a small €/MWh adder if it is not a quantity of energy.
 - Rating: supply-side pressure on each zone's prices.
+- DE: coal and lignite closures (KVBG list, BNetzA reserve decisions), gas plant availability, new gas plants, winter reserve.
+- FI: Olkiluoto 3 (1.6 GW) and OL1/2, Loviisa outage schedules (TVO, Fortum, Nord Pool UMM), CHP availability, peak load reserve.
+
 
 ## flows · Cross-border flows
 Kind `physical`. Title "Cross-border flows".
@@ -41,6 +53,10 @@ Kind `physical`. Title "Cross-border flows".
 - GR region (GR+BG): imports from Romania, Türkiye, North Macedonia, Albania, Italy (GR–IT cable, ~0.5 GW), new interconnectors
   (e.g. GR–Cyprus GSI, Bulgaria–Romania upgrades), SEE price coupling, Ukraine/Moldova demand pulling power north-east.
 - Rating: flow pressure on each zone's prices.
+- DE: imports from France (nuclear availability), Nordics, Alps, Poland, Netherlands; flow-based capacity; new links.
+- FI: links with SE1/SE3 (Fenno-Skan, Aurora line from late 2025) and Estonia (Estlink 1–2, outages and repairs), Russian imports
+  gone. Exports to Estonia/Baltics lift FI prices when links are open; outages decouple FI.
+
 
 ## demand · Demand & policy
 Kind `physical` (GW) and optional `adder_*` (€/MWh). Title "Demand & policy".
@@ -50,6 +66,10 @@ Kind `physical` (GW) and optional `adder_*` (€/MWh). Title "Demand & policy".
   measures, Greek interventions (windfall levies, retail support, the Greek "mechanism" for wholesale caps), SEE market
   coupling changes, 15-minute products.
 - Rating: demand and policy pressure on each zone's prices.
+- DE: industrial demand under high gas prices, grid-fee subsidies, industrial power price, heat pumps, EVs, data centres.
+- FI: electric boilers and heat pumps in district heating (flexible demand that soaks up surplus wind), data centres, hydrogen
+  projects, industry (forest, steel), electricity tax changes.
+
 
 ## stats · Statistician
 Kind `physical` with **adders only** (€/MWh bias corrections); leave `rl_*` out. Title "Statistician".
@@ -61,6 +81,8 @@ Kind `physical` with **adders only** (€/MWh bias corrections); leave `rl_*` ou
 - Are 2024–2026 a fair normal for each period? Is the scarcity term reasonable?
 - `adder_low`/`adder_high` = the model's own monthly uncertainty (about ±1 monthly error).
 - Rating: seasonal pressure on each zone's prices over the next 6–12 months vs the annual average. No web needed.
+- For FI, check whether the hydro balance (`data/fundamentals/reservoirs.csv`) explains the model's residuals; report it in key points.
+
 
 ## market · Market & positioning
 Kind `context` (no periods; never moves the base). Title "Market & positioning".
@@ -70,3 +92,5 @@ Kind `context` (no periods; never moves the base). Title "Market & positioning".
   inconsistent, implying a Q4-28 near 66 €/MWh). For CZ, compare with German futures (CZ–DE spread).
 - Rating: market sentiment for each zone over the next 6–12 months (1 = pricing strong upside, 5 = strong downside).
 - Add a key point per year with "model − forward" in €/MWh and a one-line explanation. Leave `periods` out.
+- DE: German futures are liquid; the gap is mostly the user's gas vs the TTF forward and model bias.
+- FI: EEX Finnish futures (FNB*) vs Nordic system; explain the gap (hydro balance, nuclear, links) and liquidity.

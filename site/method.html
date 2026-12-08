@@ -27,7 +27,7 @@ th { color: var(--ink-2); font-weight: 600; }
 <div class="wrap">
   <p><a href="./">← Forecast</a></p>
   <h1>How Spotcast works</h1>
-  <p>Monthly baseload day-ahead price forecast for 24 months ahead, in three scenarios, from a fundamental model. Italy North (IT-NORD), Czechia (CZ) and Greece (GR); Germany and Finland follow.</p>
+  <p>Monthly baseload day-ahead price forecast for 24 months ahead, in three scenarios, from a fundamental model. Italy North (IT-NORD), Czechia (CZ), Greece (GR), Germany (DE-LU) and Finland (FI).</p>
 
   <h2>1. A fundamental model, with the market as benchmark</h2>
   <p>The forecast is built from fundamentals; EEX forwards are shown only as a benchmark. A daily model of Italy North's day-ahead price is fitted on
@@ -107,6 +107,22 @@ th { color: var(--ink-2); font-weight: 600; }
   2–4 €/MWh (large region) and the Greek price by roughly 15–25 €/MWh (small region).</p>
   <p><b>Forwards.</b> EEX Czech and Greek base futures are the benchmark. Both are thinly traded; Greek quarter and year settlements are
   sometimes inconsistent with each other (the Cal-28 settlement implies an unusually low Q4-28), so the benchmark is shown as settled.</p>
+
+  <h2>8. Germany and Finland</h2>
+  <p>Both use the zone model of section 7, each priced on its own residual load: adding neighbours (Czechia, Austria, Poland, the
+  Netherlands and Belgium for Germany; SE1, the other Swedish zones or Estonia for Finland) did not reduce the error.</p>
+  <p><b>Germany.</b> Gas sets the price most hours, and the model fits well: monthly error about ±8 €/MWh over the last 12 months and
+  ±6 on 2025 out of sample. Fitted before 2026 and tested on 2026, it under-predicts the high-gas months from August (±30), which the
+  recency weighting then absorbs. The scarcity term carries the early-December 2026 wind drought (daily prices above 500 €/MWh).</p>
+  <p><b>Finland.</b> Wind, nuclear (Olkiluoto 3) and links to Sweden and Estonia set the price; gas barely matters (about 0.1 €/MWh
+  per €/MWh of TTF). The Finnish model therefore keeps gas only as a level, with no gas × residual-load slope, and adds two terms:
+  scarcity on the tightest 10% of days and surplus on the loosest 15%, when wind and nuclear exceed demand and prices flatten near zero.
+  It is the weakest of the five models: daily R² about 0.5 and a monthly error of about ±17 (last 12 months) to ±21 €/MWh (2026 out of
+  sample); out of sample, January–February and November 2026 came in 25–45 €/MWh above it. The Nordic hydro balance (ENTSO-E reservoir filling for
+  Norway, Sweden and Finland, weekly since 2015) did not explain the gap, so it is left to the hydro agent rather than built into the
+  model. Interconnector outages and nuclear events, which a daily residual-load model cannot see in advance, are the likely cause.</p>
+  <p><b>Panel.</b> As for Czechia and Greece: gas and carbon shared, the other seven agents per country. EEX German and Finnish base futures
+  are the benchmarks; German futures are liquid, Finnish ones much less so.</p>
 
   <h2>Sources</h2>
   <ul>
