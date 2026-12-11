@@ -1,14 +1,14 @@
 {
  "coefficients": {
-  "const": -40.3092,
-  "gas": 1.8565,
-  "eua": 0.9028,
-  "gas_rl": 0.328,
-  "rl": 1.0909,
-  "solar_share": 51.7975,
-  "weekend": -18.8707,
-  "holiday": -7.7116,
-  "gas_scarcity": 0.0249
+  "const": -42.0289,
+  "gas": 1.8606,
+  "eua": 0.9208,
+  "gas_rl": 0.3525,
+  "rl": -0.553,
+  "solar_share": 51.0849,
+  "weekend": -18.937,
+  "holiday": -7.8264,
+  "gas_scarcity": 0.1911
  },
  "rl0_gw": 3.9,
  "rl_scarcity_gw": 6.1,
@@ -18,15 +18,15 @@
   -0.1,
   8.5
  ],
- "daily_r2": 0.761,
- "monthly_rmse_in_sample": 9.65,
+ "daily_r2": 0.76,
+ "monthly_rmse_in_sample": 9.75,
  "in_sample_window": "last 12 full months",
  "monthly_rmse_out_of_sample": 18.98,
  "band_model_sd": 18.98,
  "test_from": "2026-01-01",
  "fit_from": "2023-01-01",
  "half_life_days": 365,
- "n_days": 1435,
+ "n_days": 1436,
  "out_of_sample": [
   {
    "month": "2026-01",
@@ -88,62 +88,62 @@
   {
    "month": "2025-12",
    "actual": 110.03,
-   "model": 105.1
+   "model": 104.32
   },
   {
    "month": "2026-01",
    "actual": 108.67,
-   "model": 117.29
+   "model": 117.84
   },
   {
    "month": "2026-02",
    "actual": 78.35,
-   "model": 85.69
+   "model": 85.67
   },
   {
    "month": "2026-03",
    "actual": 94.77,
-   "model": 112.2
+   "model": 112.0
   },
   {
    "month": "2026-04",
    "actual": 88.72,
-   "model": 98.31
+   "model": 98.54
   },
   {
    "month": "2026-05",
    "actual": 89.12,
-   "model": 92.03
+   "model": 92.58
   },
   {
    "month": "2026-06",
    "actual": 92.93,
-   "model": 96.7
+   "model": 97.35
   },
   {
    "month": "2026-07",
    "actual": 109.95,
-   "model": 129.75
+   "model": 129.69
   },
   {
    "month": "2026-08",
    "actual": 133.41,
-   "model": 132.83
+   "model": 132.81
   },
   {
    "month": "2026-09",
    "actual": 156.31,
-   "model": 149.57
+   "model": 149.11
   },
   {
    "month": "2026-10",
    "actual": 197.03,
-   "model": 196.99
+   "model": 197.01
   },
   {
    "month": "2026-11",
    "actual": 228.17,
-   "model": 217.71
+   "model": 218.03
   }
  ],
  "capacity_growth": {
