@@ -1,29 +1,29 @@
-# Forwards fetch · 2026-12-13T20:04:25Z · window 2026-12-01 to 2026-12-14
+# Forwards fetch · 2026-12-14T22:56:49Z · window 2026-12-02 to 2026-12-15
 - DE: product 'Base', 40 contracts (DEBM, DEBQ, DEBY)
-  - 360 settlement rows in 27s
+  - 360 settlement rows in 20s
 - IT: product 'Base', 22 contracts (FDBM, FDBQ, FDBY)
-  - 198 settlement rows in 59s
+  - 198 settlement rows in 57s
 - FI: product 'Base', 18 contracts (FNBM, FNBQ, FNBY)
-  - 162 settlement rows in 9s
+  - 162 settlement rows in 8s
 - NORDIC: product 'Base', 22 contracts (FBBM, FBBQ, FBBY)
-  - 198 settlement rows in 11s
+  - 198 settlement rows in 10s
 - CZ: product 'Base', 18 contracts (FXBM, FXBQ, FXBY)
   - 162 settlement rows in 24s
 - GR: product 'Base', 18 contracts (FFBM, FFBQ, FFBY)
-  - 162 settlement rows in 8s
+  - 162 settlement rows in 10s
 - TTF: product 'Physical', 56 contracts (G3BM, G3BQ, G3BY)
-  - 495 settlement rows in 71s
+  - 474 settlement rows in 74s
 - PSV: product 'Physical', 56 contracts (GCBM, GCBQ, GCBY)
-  - 495 settlement rows in 44s
+  - 440 settlement rows in 40s
 - EUA: product 'EUA', 4 contracts (FEUA)
-  - 36 settlement rows in 2s
-- archive rows: 8543 -> 8543
-- DE: latest trade date 2026-12-11, 40 contracts
-- IT: latest trade date 2026-12-11, 22 contracts
-- FI: latest trade date 2026-12-11, 18 contracts
-- NORDIC: latest trade date 2026-12-11, 22 contracts
-- CZ: latest trade date 2026-12-11, 18 contracts
-- GR: latest trade date 2026-12-11, 18 contracts
-- TTF: latest trade date 2026-12-11, 55 contracts
+  - 32 settlement rows in 2s
+- archive rows: 8543 -> 8715
+- DE: latest trade date 2026-12-14, 40 contracts
+- IT: latest trade date 2026-12-14, 22 contracts
+- FI: latest trade date 2026-12-14, 18 contracts
+- NORDIC: latest trade date 2026-12-14, 22 contracts
+- CZ: latest trade date 2026-12-14, 18 contracts
+- GR: latest trade date 2026-12-14, 18 contracts
+- TTF: latest trade date 2026-12-14, 34 contracts
 - PSV: latest trade date 2026-12-11, 55 contracts
 - EUA: latest trade date 2026-12-11, 4 contracts
