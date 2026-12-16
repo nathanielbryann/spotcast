@@ -1,4 +1,4 @@
-# Context pack · Italy North (IT-NORD) · 2026-12-15 · model v2 (fundamental)
+# Context pack · Italy North (IT-NORD) · 2026-12-16 · model v2 (fundamental)
 
 The forecast is a daily fundamental model: price = f(gas, EUA, residual load, solar share, weekday). Residual load (RL) = load − solar − wind − hydro − net imports (foreign borders + Centre-North), GW. Each future month is simulated from the same month in 2024–2026 (solar grown 12%/yr). EEX forwards are only a benchmark. Your physical views shift RL against the **normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.
 
@@ -6,15 +6,15 @@ The forecast is a daily fundamental model: price = f(gas, EUA, residual load, so
 
 | Period | Model base | Opt–Cons | EEX fwd Nord | TTF used (src) | TTF low–high | EUA | Load | Solar | Hydro | Net imports | RL | €/MWh per GW |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12 | **252.94** | 242.1–297.38 | 220.94 | 69.58 (view) | 74.5–87.5 | 80.86 | 17.57 | 0.61 | 2.11 | 4.04 | 12.53 | 5.5 |
-| 2027-Q1 | **195.3** | 159.33–229.1 | 183.23 | 82.0 (user) | 62.25–99.31 | 87.17 | 18.55 | 1.01 | 2.42 | 5.22 | 10.99 | 5.68 |
-| 2027-Q2 | **149.34** | 112.97–168.62 | 142.78 | 64.01 (user) | 47.54–72.96 | 87.17 | 16.89 | 2.34 | 4.79 | 3.72 | 6.41 | 5.07 |
-| 2027-Q3 | **152.2** | 125.03–175.57 | 150.1 | 56.0 (user) | 47.0–64.47 | 87.17 | 18.34 | 2.43 | 4.15 | 3.35 | 8.64 | 4.73 |
-| 2027-Q4 | **165.67** | 144.05–196.27 | 157.21 | 59.65 (user) | 53.63–73.32 | 87.17 | 17.86 | 0.93 | 2.82 | 3.97 | 10.44 | 4.93 |
-| 2028-Q1 | **149.72** | 127.77–186.09 | 152.92 | 59.0 (user) | 51.92–76.79 | 90.51 | 18.56 | 1.13 | 2.42 | 5.23 | 10.07 | 4.88 |
-| 2028-Q2 | **112.72** | 96.25–147.52 | 107.27 | 47.0 (user) | 43.36–64.13 | 90.51 | 16.89 | 2.62 | 4.79 | 3.72 | 5.98 | 4.22 |
-| 2028-Q3 | **116.76** | 100.17–153.46 | 115.63 | 42.63 (user) | 39.33–58.17 | 90.51 | 18.34 | 2.72 | 4.15 | 3.35 | 8.3 | 3.97 |
-| 2028-Q4 | **141.4** | 123.49–187.92 | 121.31 | 53.32 (user) | 49.19–72.75 | 90.51 | 17.86 | 1.04 | 2.82 | 3.97 | 10.38 | 4.58 |
+| 2026-12 | **251.22** | 241.08–292.92 | 223.19 | 69.58 (view) | 74.5–87.5 | 80.86 | 17.57 | 0.61 | 2.11 | 4.04 | 12.53 | 5.43 |
+| 2027-Q1 | **195.52** | 159.51–229.32 | 186.41 | 82.0 (user) | 62.25–99.31 | 87.17 | 18.55 | 1.01 | 2.42 | 5.22 | 10.99 | 5.61 |
+| 2027-Q2 | **149.55** | 113.07–168.82 | 143.23 | 64.01 (user) | 47.54–72.96 | 87.17 | 16.89 | 2.34 | 4.79 | 3.72 | 6.41 | 5.0 |
+| 2027-Q3 | **152.24** | 125.02–175.64 | 151.05 | 56.0 (user) | 47.0–64.47 | 87.17 | 18.34 | 2.43 | 4.15 | 3.35 | 8.64 | 4.67 |
+| 2027-Q4 | **165.87** | 144.2–196.52 | 156.92 | 59.65 (user) | 53.63–73.32 | 87.17 | 17.86 | 0.93 | 2.82 | 3.97 | 10.44 | 4.86 |
+| 2028-Q1 | **149.9** | 127.89–186.35 | 152.34 | 59.0 (user) | 51.92–76.79 | 90.51 | 18.56 | 1.13 | 2.42 | 5.23 | 10.07 | 4.82 |
+| 2028-Q2 | **112.79** | 96.27–147.73 | 106.2 | 47.0 (user) | 43.36–64.13 | 90.51 | 16.89 | 2.62 | 4.79 | 3.72 | 5.98 | 4.16 |
+| 2028-Q3 | **116.72** | 100.08–153.53 | 114.38 | 42.63 (user) | 39.33–58.17 | 90.51 | 18.34 | 2.72 | 4.15 | 3.35 | 8.3 | 3.91 |
+| 2028-Q4 | **141.56** | 123.59–188.19 | 121.28 | 53.32 (user) | 49.19–72.75 | 90.51 | 17.86 | 1.04 | 2.82 | 3.97 | 10.38 | 4.52 |
 
 Gas: from 2027-01 the model uses the user's own TTF forecast (`drivers/gas_input.csv`; base, optimistic, conservative).
 Gas cap: Italy's 58.9 €/MWh cap on gas for power from Jan-27 is applied (share of TTF above it kept out of prices per drivers/composer.json).
@@ -47,9 +47,9 @@ Gas cap: Italy's 58.9 €/MWh cap on gas for power from Jan-27 is applied (share
 | 2026-09 | 18.54 | 1.71 | 2.52 | 5.44 | -0.97 | 4.46 |
 | 2026-10 | 17.48 | 1.17 | 1.99 | 5.01 | -0.6 | 4.42 |
 | 2026-11 | 19.12 | 0.62 | 1.77 | 3.4 | 0.35 | 3.75 |
-| 2026-12 | 19.82 | 0.83 | 1.64 | 1.47 | 0.42 | 1.89 |
+| 2026-12 | 19.42 | 0.75 | 1.59 | 1.62 | 0.29 | 1.9 |
 
-Model fit: daily R² 0.945, monthly error ±3.95 in sample and ±13.81 €/MWh out of sample (fit before 2026-01-01, tested after). Details: `forecast/model_v2_fit.json`.
+Model fit: daily R² 0.944, monthly error ±3.97 in sample and ±13.81 €/MWh out of sample (fit before 2026-01-01, tested after). Details: `forecast/model_v2_fit.json`.
 Note: ENTSO-E solar for Italy North covers only part of the fleet (small rooftop PV shows up as lower load), so its GW look low; the model is consistent with that definition.
 
 Current month: actual days, then the 16-day Open-Meteo forecast through the model, then normal days (`nowcast` in the JSON).
