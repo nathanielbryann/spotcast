@@ -1,29 +1,29 @@
-# Forwards fetch · 2026-12-16T16:07:15Z · window 2026-12-04 to 2026-12-17
+# Forwards fetch · 2026-12-17T00:37:04Z · window 2026-12-05 to 2026-12-18
 - DE: product 'Base', 40 contracts (DEBM, DEBQ, DEBY)
-  - 320 settlement rows in 22s
+  - 320 settlement rows in 17s
 - IT: product 'Base', 22 contracts (FDBM, FDBQ, FDBY)
-  - 176 settlement rows in 58s
+  - 176 settlement rows in 56s
 - FI: product 'Base', 18 contracts (FNBM, FNBQ, FNBY)
-  - 144 settlement rows in 9s
+  - 144 settlement rows in 7s
 - NORDIC: product 'Base', 22 contracts (FBBM, FBBQ, FBBY)
-  - 176 settlement rows in 10s
+  - 176 settlement rows in 9s
 - CZ: product 'Base', 18 contracts (FXBM, FXBQ, FXBY)
-  - 144 settlement rows in 24s
+  - 144 settlement rows in 54s
 - GR: product 'Base', 18 contracts (FFBM, FFBQ, FFBY)
   - 144 settlement rows in 8s
 - TTF: product 'Physical', 56 contracts (G3BM, G3BQ, G3BY)
-  - 440 settlement rows in 72s
+  - 440 settlement rows in 39s
 - PSV: product 'Physical', 56 contracts (GCBM, GCBQ, GCBY)
-  - 440 settlement rows in 42s
+  - 440 settlement rows in 69s
 - EUA: product 'EUA', 4 contracts (FEUA)
-  - 31 settlement rows in 3s
-- archive rows: 9046 -> 9046
-- DE: latest trade date 2026-12-15, 40 contracts
-- IT: latest trade date 2026-12-15, 22 contracts
-- FI: latest trade date 2026-12-15, 18 contracts
-- NORDIC: latest trade date 2026-12-15, 22 contracts
-- CZ: latest trade date 2026-12-15, 18 contracts
-- GR: latest trade date 2026-12-15, 18 contracts
-- TTF: latest trade date 2026-12-15, 55 contracts
-- PSV: latest trade date 2026-12-15, 55 contracts
-- EUA: latest trade date 2026-12-15, 3 contracts
+  - 30 settlement rows in 2s
+- archive rows: 9046 -> 9297
+- DE: latest trade date 2026-12-16, 40 contracts
+- IT: latest trade date 2026-12-16, 22 contracts
+- FI: latest trade date 2026-12-16, 18 contracts
+- NORDIC: latest trade date 2026-12-16, 22 contracts
+- CZ: latest trade date 2026-12-16, 18 contracts
+- GR: latest trade date 2026-12-16, 18 contracts
+- TTF: latest trade date 2026-12-16, 55 contracts
+- PSV: latest trade date 2026-12-16, 55 contracts
+- EUA: latest trade date 2026-12-16, 3 contracts
