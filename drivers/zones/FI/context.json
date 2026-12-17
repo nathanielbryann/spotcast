@@ -9,11 +9,11 @@
  "periods": [
   {
    "period": "2026-12",
-   "model_base": 63.93,
-   "optimistic": 56.1,
-   "conservative": 76.1,
-   "eex_forward": 84.51,
-   "ttf_used": 66.81,
+   "model_base": 59.86,
+   "optimistic": 52.58,
+   "conservative": 71.12,
+   "eex_forward": 83.46,
+   "ttf_used": 69.21,
    "ttf_source": "view",
    "ttf_low": 74.5,
    "ttf_high": 87.5,
@@ -34,7 +34,7 @@
    "model_base": 87.28,
    "optimistic": 58.71,
    "conservative": 128.14,
-   "eex_forward": 96.65,
+   "eex_forward": 97.55,
    "ttf_used": 82.0,
    "ttf_source": "user",
    "ttf_low": 62.25,
@@ -56,7 +56,7 @@
    "model_base": 47.6,
    "optimistic": 25.16,
    "conservative": 74.28,
-   "eex_forward": 45.75,
+   "eex_forward": 47.57,
    "ttf_used": 64.01,
    "ttf_source": "user",
    "ttf_low": 47.54,
@@ -78,7 +78,7 @@
    "model_base": 45.26,
    "optimistic": 22.65,
    "conservative": 71.84,
-   "eex_forward": 32.1,
+   "eex_forward": 34.01,
    "ttf_used": 56.0,
    "ttf_source": "user",
    "ttf_low": 47.0,
@@ -100,7 +100,7 @@
    "model_base": 55.63,
    "optimistic": 26.08,
    "conservative": 88.16,
-   "eex_forward": 62.21,
+   "eex_forward": 61.94,
    "ttf_used": 59.65,
    "ttf_source": "user",
    "ttf_low": 53.63,
@@ -122,7 +122,7 @@
    "model_base": 88.44,
    "optimistic": 56.11,
    "conservative": 128.08,
-   "eex_forward": 82.86,
+   "eex_forward": 84.19,
    "ttf_used": 59.0,
    "ttf_source": "user",
    "ttf_low": 51.92,
@@ -144,7 +144,7 @@
    "model_base": 59.1,
    "optimistic": 29.26,
    "conservative": 88.97,
-   "eex_forward": 43.62,
+   "eex_forward": 44.47,
    "ttf_used": 47.0,
    "ttf_source": "user",
    "ttf_low": 43.36,
@@ -166,7 +166,7 @@
    "model_base": 45.73,
    "optimistic": 18.68,
    "conservative": 74.56,
-   "eex_forward": 34.37,
+   "eex_forward": 35.02,
    "ttf_used": 42.63,
    "ttf_source": "user",
    "ttf_low": 39.33,
@@ -188,7 +188,7 @@
    "model_base": 57.3,
    "optimistic": 23.73,
    "conservative": 90.3,
-   "eex_forward": 54.0,
+   "eex_forward": 53.34,
    "ttf_used": 53.32,
    "ttf_source": "user",
    "ttf_low": 49.19,
@@ -883,71 +883,67 @@
    "date": "2026-12-17",
    "price": 156.88,
    "source": "actual",
-   "t_mean": 1.7,
+   "t_mean": 1.6,
    "rl_gw": 4.05,
    "res": {
     "zone_solar": {
      "v": 0.001,
-     "src": "official",
-     "lo": 0.001,
-     "hi": 0.006
+     "src": "official"
     },
     "zone_wind": {
      "v": 0.713,
-     "src": "official",
-     "lo": 0.713,
-     "hi": 2.528
+     "src": "official"
     }
    }
   },
   {
    "date": "2026-12-18",
-   "price": 85.17,
-   "source": "weather forecast",
+   "price": 64.55,
+   "source": "actual",
    "t_mean": 1.0,
-   "rl_gw": 1.84,
+   "rl_gw": 2.07,
    "res": {
     "zone_solar": {
-     "v": 0.005,
-     "src": "forecast",
-     "lo": 0.004,
-     "hi": 0.007
+     "v": 0.002,
+     "src": "official",
+     "lo": 0.002,
+     "hi": 0.008
     },
     "zone_wind": {
-     "v": 2.952,
-     "src": "forecast",
-     "lo": 2.85,
-     "hi": 3.293
+     "v": 2.708,
+     "src": "official",
+     "lo": 2.708,
+     "hi": 3.246
     }
    }
   },
   {
    "date": "2026-12-19",
-   "price": 37.23,
+   "price": 41.44,
    "source": "weather forecast",
    "t_mean": 1.2,
-   "rl_gw": 0.76,
+   "rl_gw": 0.9,
    "res": {
     "zone_solar": {
      "v": 0.004,
      "src": "forecast",
-     "lo": 0.002,
+     "lo": 0.003,
      "hi": 0.005
     },
     "zone_wind": {
-     "v": 3.601,
+     "v": 3.46,
      "src": "forecast",
-     "lo": 3.25,
-     "hi": 4.752
+     "lo": 3.227,
+     "hi": 4.578
     }
    }
   },
   {
    "date": "2026-12-20",
-   "price": 59.29,
+   "price": 59.77,
    "source": "weather forecast",
-   "t_mean": 1.2,
-   "rl_gw": 1.56,
+   "t_mean": 1.5,
+   "rl_gw": 1.57,
    "res": {
     "zone_solar": {
      "v": 0.003,
@@ -956,166 +952,166 @@
      "hi": 0.005
     },
     "zone_wind": {
-     "v": 2.658,
+     "v": 2.602,
      "src": "forecast",
-     "lo": 2.577,
-     "hi": 3.019
+     "lo": 2.589,
+     "hi": 2.939
     }
    }
   },
   {
    "date": "2026-12-21",
-   "price": 91.82,
+   "price": 89.47,
    "source": "weather forecast",
-   "t_mean": 1.5,
-   "rl_gw": 2.08,
+   "t_mean": 1.8,
+   "rl_gw": 1.98,
    "res": {
     "zone_solar": {
-     "v": 0.003,
+     "v": 0.002,
      "src": "forecast",
      "lo": 0.001,
      "hi": 0.005
     },
     "zone_wind": {
-     "v": 2.574,
+     "v": 2.616,
      "src": "forecast",
-     "lo": 2.531,
-     "hi": 3.08
+     "lo": 2.58,
+     "hi": 3.126
     }
    }
   },
   {
    "date": "2026-12-22",
-   "price": 92.07,
+   "price": 89.92,
    "source": "weather forecast",
-   "t_mean": 1.8,
-   "rl_gw": 2.09,
+   "t_mean": 1.9,
+   "rl_gw": 2.0,
    "res": {
     "zone_solar": {
-     "v": 0.005,
+     "v": 0.004,
      "src": "forecast",
      "lo": 0.003,
      "hi": 0.006
     },
     "zone_wind": {
-     "v": 2.511,
+     "v": 2.576,
      "src": "forecast",
-     "lo": 2.485,
-     "hi": 2.736
+     "lo": 2.497,
+     "hi": 2.677
     }
    }
   },
   {
    "date": "2026-12-23",
-   "price": 94.17,
+   "price": 88.54,
    "source": "weather forecast",
-   "t_mean": 1.5,
-   "rl_gw": 2.16,
+   "t_mean": 1.8,
+   "rl_gw": 1.95,
    "res": {
     "zone_solar": {
-     "v": 0.003,
+     "v": 0.004,
      "src": "forecast",
      "lo": 0.002,
      "hi": 0.006
     },
     "zone_wind": {
-     "v": 2.492,
+     "v": 2.657,
      "src": "forecast",
-     "lo": 2.484,
-     "hi": 2.859
+     "lo": 2.494,
+     "hi": 3.114
     }
    }
   },
   {
    "date": "2026-12-24",
-   "price": 57.15,
+   "price": 1.42,
    "source": "weather forecast",
-   "t_mean": 0.3,
-   "rl_gw": 1.71,
+   "t_mean": 2.2,
+   "rl_gw": -0.64,
    "res": {
     "zone_solar": {
-     "v": 0.0,
+     "v": 0.004,
      "src": "forecast",
-     "lo": 0.0,
+     "lo": 0.002,
      "hi": 0.011
     },
     "zone_wind": {
-     "v": 2.489,
+     "v": 4.502,
      "src": "forecast",
-     "lo": 2.488,
-     "hi": 3.656
+     "lo": 2.555,
+     "hi": 4.502
     }
    }
   },
   {
    "date": "2026-12-25",
-   "price": 58.13,
+   "price": 39.78,
    "source": "weather forecast",
-   "t_mean": -0.0,
-   "rl_gw": 1.75,
+   "t_mean": 1.7,
+   "rl_gw": 1.07,
    "res": {
     "zone_solar": {
-     "v": 0.009,
+     "v": 0.006,
      "src": "forecast",
      "lo": 0.002,
      "hi": 0.013
     },
     "zone_wind": {
-     "v": 2.49,
+     "v": 2.884,
      "src": "forecast",
-     "lo": 2.49,
-     "hi": 5.792
+     "lo": 2.63,
+     "hi": 5.949
     }
    }
   },
   {
    "date": "2026-12-26",
-   "price": 33.9,
+   "price": 17.82,
    "source": "weather forecast",
-   "t_mean": -2.4,
-   "rl_gw": 1.54,
+   "t_mean": -2.0,
+   "rl_gw": 0.94,
    "res": {
     "zone_solar": {
-     "v": 0.004,
+     "v": 0.013,
      "src": "forecast",
      "lo": 0.0,
-     "hi": 0.011
+     "hi": 0.013
     },
     "zone_wind": {
-     "v": 2.769,
+     "v": 3.292,
      "src": "forecast",
-     "lo": 2.769,
-     "hi": 7.7
+     "lo": 2.825,
+     "hi": 8.136
     }
    }
   },
   {
    "date": "2026-12-27",
-   "price": 18.28,
+   "price": 5.0,
    "source": "weather forecast",
-   "t_mean": -0.7,
-   "rl_gw": 0.07,
+   "t_mean": 1.7,
+   "rl_gw": -3.14,
    "res": {
     "zone_solar": {
-     "v": 0.004,
+     "v": 0.002,
      "src": "forecast",
      "lo": 0.002,
      "hi": 0.011
     },
     "zone_wind": {
-     "v": 4.473,
+     "v": 7.27,
      "src": "forecast",
-     "lo": 3.022,
-     "hi": 7.589
+     "lo": 3.111,
+     "hi": 8.033
     }
    }
   },
   {
    "date": "2026-12-28",
-   "price": 26.43,
+   "price": 24.75,
    "source": "weather forecast",
-   "t_mean": -0.3,
-   "rl_gw": -0.33,
+   "t_mean": 3.0,
+   "rl_gw": -1.23,
    "res": {
     "zone_solar": {
      "v": 0.009,
@@ -1124,61 +1120,61 @@
      "hi": 0.011
     },
     "zone_wind": {
-     "v": 5.275,
+     "v": 5.613,
      "src": "forecast",
-     "lo": 2.942,
-     "hi": 8.145
+     "lo": 2.699,
+     "hi": 7.796
     }
    }
   },
   {
    "date": "2026-12-29",
-   "price": 23.95,
+   "price": 32.38,
    "source": "weather forecast",
-   "t_mean": 0.0,
-   "rl_gw": -1.47,
+   "t_mean": 1.9,
+   "rl_gw": -0.1,
    "res": {
     "zone_solar": {
-     "v": 0.004,
+     "v": 0.011,
      "src": "forecast",
      "lo": 0.002,
      "hi": 0.015
     },
     "zone_wind": {
-     "v": 6.375,
+     "v": 4.662,
      "src": "forecast",
-     "lo": 2.761,
-     "hi": 7.275
+     "lo": 2.552,
+     "hi": 6.339
     }
    }
   },
   {
    "date": "2026-12-30",
-   "price": 23.1,
+   "price": 38.36,
    "source": "weather forecast",
-   "t_mean": 1.9,
-   "rl_gw": -1.88,
+   "t_mean": 0.6,
+   "rl_gw": 0.12,
    "res": {
     "zone_solar": {
-     "v": 0.0,
+     "v": 0.006,
      "src": "forecast",
      "lo": 0.0,
      "hi": 0.013
     },
     "zone_wind": {
-     "v": 6.466,
+     "v": 4.686,
      "src": "forecast",
-     "lo": 2.692,
-     "hi": 6.466
+     "lo": 2.626,
+     "hi": 5.428
     }
    }
   },
   {
    "date": "2026-12-31",
-   "price": 46.6,
+   "price": 26.09,
    "source": "weather forecast",
-   "t_mean": 2.3,
-   "rl_gw": 0.43,
+   "t_mean": 3.2,
+   "rl_gw": -0.67,
    "res": {
     "zone_solar": {
      "v": 0.004,
@@ -1187,10 +1183,10 @@
      "hi": 0.013
     },
     "zone_wind": {
-     "v": 4.078,
+     "v": 5.028,
      "src": "forecast",
-     "lo": 2.667,
-     "hi": 5.685
+     "lo": 2.599,
+     "hi": 5.738
     }
    }
   }
