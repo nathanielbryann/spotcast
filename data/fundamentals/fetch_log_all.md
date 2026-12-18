@@ -1,15 +1,15 @@
-# Fundamentals fetch · 2026-12-17 22:32 UTC · from 2026-11-26 · all
-- generation: 22 days fetched, 1082 stored
-- load: 22 days fetched, 1447 stored
-- CH>IT_NORD: 22 days fetched, 1447 stored
-- IT_NORD>CH: 22 days fetched, 1447 stored
-- FR>IT_NORD: 22 days fetched, 1447 stored
-- IT_NORD>FR: 22 days fetched, 1447 stored
-- AT>IT_NORD: 22 days fetched, 1447 stored
-- IT_NORD>AT: 22 days fetched, 1447 stored
-- SI>IT_NORD: 22 days fetched, 1447 stored
-- IT_NORD>SI: 22 days fetched, 1447 stored
-- IT_CNOR>IT_NORD: 22 days fetched, 1447 stored
-- IT_NORD>IT_CNOR: 22 days fetched, 1447 stored
-- weather rows: 1462
-- combined days: 1447
+# Fundamentals fetch · 2026-12-18 11:33 UTC · from 2026-11-27 · all
+- generation: 22 days fetched, 1083 stored
+- load: 22 days fetched, 1448 stored
+- CH>IT_NORD: 22 days fetched, 1448 stored
+- IT_NORD>CH: 22 days fetched, 1448 stored
+- FR>IT_NORD: 22 days fetched, 1448 stored
+- IT_NORD>FR: 22 days fetched, 1448 stored
+- AT>IT_NORD: 22 days fetched, 1448 stored
+- IT_NORD>AT: 22 days fetched, 1448 stored
+- SI>IT_NORD: 22 days fetched, 1448 stored
+- IT_NORD>SI: 22 days fetched, 1448 stored
+- IT_CNOR>IT_NORD: 22 days fetched, 1448 stored
+- IT_NORD>IT_CNOR: 22 days fetched, 1448 stored
+- weather rows: 1463
+- combined days: 1448

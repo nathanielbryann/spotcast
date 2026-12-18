@@ -1,4 +1,4 @@
-# Context pack · Italy North (IT-NORD) · 2026-12-17 · model v2 (fundamental)
+# Context pack · Italy North (IT-NORD) · 2026-12-18 · model v2 (fundamental)
 
 The forecast is a daily fundamental model: price = f(gas, EUA, residual load, solar share, weekday). Residual load (RL) = load − solar − wind − hydro − net imports (foreign borders + Centre-North), GW. Each future month is simulated from the same month in 2024–2026 (solar grown 12%/yr). EEX forwards are only a benchmark. Your physical views shift RL against the **normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.
 
@@ -6,15 +6,15 @@ The forecast is a daily fundamental model: price = f(gas, EUA, residual load, so
 
 | Period | Model base | Opt–Cons | EEX fwd Nord | TTF used (src) | TTF low–high | EUA | Load | Solar | Hydro | Net imports | RL | €/MWh per GW |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12 | **248.89** | 240.07–285.63 | 219.07 | 69.21 (view) | 74.5–87.5 | 80.86 | 17.57 | 0.61 | 2.11 | 4.04 | 12.53 | 5.49 |
-| 2027-Q1 | **195.3** | 159.33–229.1 | 185.65 | 82.0 (user) | 62.25–99.31 | 87.17 | 18.55 | 1.01 | 2.42 | 5.22 | 10.99 | 5.7 |
-| 2027-Q2 | **149.3** | 112.95–168.58 | 142.09 | 64.01 (user) | 47.54–72.96 | 87.17 | 16.89 | 2.34 | 4.79 | 3.72 | 6.41 | 5.08 |
-| 2027-Q3 | **152.19** | 125.02–175.56 | 150.92 | 56.0 (user) | 47.0–64.47 | 87.17 | 18.34 | 2.43 | 4.15 | 3.35 | 8.64 | 4.74 |
-| 2027-Q4 | **165.66** | 144.04–196.26 | 156.1 | 59.65 (user) | 53.63–73.32 | 87.17 | 17.86 | 0.93 | 2.82 | 3.97 | 10.44 | 4.94 |
-| 2028-Q1 | **149.71** | 127.76–186.07 | 151.52 | 59.0 (user) | 51.92–76.79 | 90.51 | 18.56 | 1.13 | 2.42 | 5.23 | 10.07 | 4.89 |
+| 2026-12 | **248.87** | 240.05–285.59 | 219.07 | 69.21 (view) | 74.5–87.5 | 80.86 | 17.57 | 0.61 | 2.11 | 4.04 | 12.53 | 5.49 |
+| 2027-Q1 | **195.28** | 159.31–229.08 | 185.65 | 82.0 (user) | 62.25–99.31 | 87.17 | 18.55 | 1.01 | 2.42 | 5.22 | 10.99 | 5.7 |
+| 2027-Q2 | **149.3** | 112.96–168.58 | 142.09 | 64.01 (user) | 47.54–72.96 | 87.17 | 16.89 | 2.34 | 4.79 | 3.72 | 6.41 | 5.08 |
+| 2027-Q3 | **152.19** | 125.03–175.55 | 150.92 | 56.0 (user) | 47.0–64.47 | 87.17 | 18.34 | 2.43 | 4.15 | 3.35 | 8.64 | 4.74 |
+| 2027-Q4 | **165.65** | 144.04–196.24 | 156.1 | 59.65 (user) | 53.63–73.32 | 87.17 | 17.86 | 0.93 | 2.82 | 3.97 | 10.44 | 4.94 |
+| 2028-Q1 | **149.7** | 127.75–186.05 | 151.52 | 59.0 (user) | 51.92–76.79 | 90.51 | 18.56 | 1.13 | 2.42 | 5.23 | 10.07 | 4.89 |
 | 2028-Q2 | **112.7** | 96.22–147.49 | 106.96 | 47.0 (user) | 43.36–64.13 | 90.51 | 16.89 | 2.62 | 4.79 | 3.72 | 5.98 | 4.22 |
-| 2028-Q3 | **116.76** | 100.16–153.44 | 115.43 | 42.63 (user) | 39.33–58.17 | 90.51 | 18.34 | 2.72 | 4.15 | 3.35 | 8.3 | 3.98 |
-| 2028-Q4 | **141.4** | 123.48–187.9 | 121.77 | 53.32 (user) | 49.19–72.75 | 90.51 | 17.86 | 1.04 | 2.82 | 3.97 | 10.38 | 4.59 |
+| 2028-Q3 | **116.77** | 100.17–153.44 | 115.43 | 42.63 (user) | 39.33–58.17 | 90.51 | 18.34 | 2.72 | 4.15 | 3.35 | 8.3 | 3.98 |
+| 2028-Q4 | **141.39** | 123.48–187.89 | 121.77 | 53.32 (user) | 49.19–72.75 | 90.51 | 17.86 | 1.04 | 2.82 | 3.97 | 10.38 | 4.59 |
 
 Gas: from 2027-01 the model uses the user's own TTF forecast (`drivers/gas_input.csv`; base, optimistic, conservative).
 Gas cap: Italy's 58.9 €/MWh cap on gas for power from Jan-27 is applied (share of TTF above it kept out of prices per drivers/composer.json).
@@ -47,7 +47,7 @@ Gas cap: Italy's 58.9 €/MWh cap on gas for power from Jan-27 is applied (share
 | 2026-09 | 18.54 | 1.71 | 2.52 | 5.44 | -0.97 | 4.46 |
 | 2026-10 | 17.48 | 1.17 | 1.99 | 5.01 | -0.6 | 4.42 |
 | 2026-11 | 19.12 | 0.62 | 1.77 | 3.4 | 0.35 | 3.75 |
-| 2026-12 | 20.17 | 0.76 | 1.65 | 1.89 | 0.22 | 2.11 |
+| 2026-12 | 20.14 | 0.73 | 1.63 | 2.11 | 0.2 | 2.31 |
 
 Model fit: daily R² 0.945, monthly error ±3.95 in sample and ±13.81 €/MWh out of sample (fit before 2026-01-01, tested after). Details: `forecast/model_v2_fit.json`.
 Note: ENTSO-E solar for Italy North covers only part of the fleet (small rooftop PV shows up as lower load), so its GW look low; the model is consistent with that definition.
