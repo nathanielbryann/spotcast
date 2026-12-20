@@ -1,20 +1,20 @@
-# Context pack · Czechia (CZ) · 2026-12-19 · daily fundamental model
+# Context pack · Czechia (CZ) · 2026-12-20 · daily fundamental model
 
-Price region: **Czechia + Germany** (CZ is coupled to DE-LU most hours, so the price follows the region's supply and demand). Residual load (RL) = Σ over the region (load − solar − wind − hydro − nuclear − biomass), GW: the demand left for fossil plants and imports from outside the region. Model: price = f(gas, EUA, RL, gas×RL, solar share, weekday, holiday, gas×scarcity above RL 38.8 GW), fitted daily from 2023-01 with recent days weighted more (half-life 365 days). Each future month is simulated from the same month in 2024–2026 with solar and wind scaled by capacity growth (CZ solar 20%/yr, wind 6%/yr, DE-LU solar 16%/yr, wind 6%/yr). EEX forwards are only a benchmark. Your physical views shift **regional RL** against the **normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.
+Price region: **Czechia + Germany** (CZ is coupled to DE-LU most hours, so the price follows the region's supply and demand). Residual load (RL) = Σ over the region (load − solar − wind − hydro − nuclear − biomass), GW: the demand left for fossil plants and imports from outside the region. Model: price = f(gas, EUA, RL, gas×RL, solar share, weekday, holiday, gas×scarcity above RL 38.7 GW), fitted daily from 2023-01 with recent days weighted more (half-life 365 days). Each future month is simulated from the same month in 2024–2026 with solar and wind scaled by capacity growth (CZ solar 20%/yr, wind 6%/yr, DE-LU solar 16%/yr, wind 6%/yr). EEX forwards are only a benchmark. Your physical views shift **regional RL** against the **normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.
 
 ## Model normal and outputs per period (hour-weighted; GW, €/MWh, €/t)
 
 | Period | Model base | Opt–Cons | EEX fwd | TTF used (src) | TTF low–high | EUA | Region load | Region solar | Region wind | Region hydro | Nuclear+biomass | CZ load | CZ solar | CZ wind | RL | €/MWh per GW |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12 | **258.58** | 252.82–275.65 | 226.7 | 70.33 (view) | 74.5–87.5 | 80.86 | 63.26 | 2.28 | 23.75 | 2.92 | 9.47 | 7.57 | 0.16 | 0.09 | 25.44 | 3.57 |
-| 2027-Q1 | **199.3** | 152.32–237.62 | 183.21 | 82.0 (user) | 62.25–99.31 | 87.17 | 65.56 | 7.02 | 21.76 | 3.16 | 9.13 | 7.96 | 0.47 | 0.1 | 24.84 | 4.36 |
-| 2027-Q2 | **128.11** | 95.96–146.37 | 121.87 | 64.01 (user) | 47.54–72.96 | 87.17 | 58.31 | 19.0 | 13.67 | 3.4 | 8.57 | 6.64 | 1.12 | 0.07 | 13.87 | 2.26 |
-| 2027-Q3 | **121.6** | 96.83–140.67 | 130.51 | 56.0 (user) | 47.0–64.47 | 87.17 | 57.2 | 17.57 | 14.1 | 3.21 | 8.57 | 6.34 | 1.08 | 0.07 | 14.65 | 1.97 |
-| 2027-Q4 | **162.55** | 133.67–195.32 | 149.9 | 59.65 (user) | 53.63–73.32 | 87.17 | 62.78 | 4.92 | 22.19 | 2.86 | 9.14 | 7.48 | 0.35 | 0.11 | 23.47 | 2.95 |
-| 2028-Q1 | **139.02** | 112.4–179.02 | 142.7 | 59.0 (user) | 51.92–76.79 | 90.51 | 65.57 | 8.16 | 23.1 | 3.16 | 9.13 | 7.96 | 0.56 | 0.11 | 21.72 | 2.72 |
-| 2028-Q2 | **86.35** | 65.03–116.34 | 94.72 | 47.0 (user) | 43.36–64.13 | 90.51 | 58.31 | 22.14 | 14.51 | 3.4 | 8.57 | 6.64 | 1.35 | 0.07 | 10.71 | 1.61 |
-| 2028-Q3 | **83.56** | 62.59–112.66 | 102.9 | 42.63 (user) | 39.33–58.17 | 90.51 | 57.2 | 20.46 | 14.97 | 3.21 | 8.57 | 6.34 | 1.29 | 0.08 | 10.48 | 1.46 |
-| 2028-Q4 | **133.37** | 108.27–175.9 | 121.31 | 53.32 (user) | 49.19–72.75 | 90.51 | 62.78 | 5.73 | 23.56 | 2.86 | 9.14 | 7.48 | 0.42 | 0.11 | 20.8 | 2.43 |
+| 2026-12 | **255.46** | 250.18–271.11 | 226.7 | 70.33 (view) | 74.5–87.5 | 80.86 | 63.26 | 2.28 | 23.75 | 2.92 | 9.47 | 7.57 | 0.16 | 0.09 | 25.44 | 3.56 |
+| 2027-Q1 | **199.29** | 152.3–237.6 | 183.21 | 82.0 (user) | 62.25–99.31 | 87.17 | 65.56 | 7.02 | 21.76 | 3.16 | 9.13 | 7.96 | 0.47 | 0.1 | 24.84 | 4.35 |
+| 2027-Q2 | **128.12** | 95.98–146.37 | 121.87 | 64.01 (user) | 47.54–72.96 | 87.17 | 58.31 | 19.0 | 13.67 | 3.4 | 8.57 | 6.64 | 1.12 | 0.07 | 13.87 | 2.26 |
+| 2027-Q3 | **121.62** | 96.84–140.68 | 130.51 | 56.0 (user) | 47.0–64.47 | 87.17 | 57.2 | 17.57 | 14.1 | 3.21 | 8.57 | 6.34 | 1.08 | 0.07 | 14.65 | 1.97 |
+| 2027-Q4 | **162.52** | 133.63–195.29 | 149.9 | 59.65 (user) | 53.63–73.32 | 87.17 | 62.78 | 4.92 | 22.19 | 2.86 | 9.14 | 7.48 | 0.35 | 0.11 | 23.47 | 2.95 |
+| 2028-Q1 | **139.0** | 112.38–179.0 | 142.7 | 59.0 (user) | 51.92–76.79 | 90.51 | 65.57 | 8.16 | 23.1 | 3.16 | 9.13 | 7.96 | 0.56 | 0.11 | 21.72 | 2.72 |
+| 2028-Q2 | **86.39** | 65.08–116.37 | 94.72 | 47.0 (user) | 43.36–64.13 | 90.51 | 58.31 | 22.14 | 14.51 | 3.4 | 8.57 | 6.64 | 1.35 | 0.07 | 10.71 | 1.61 |
+| 2028-Q3 | **83.6** | 62.63–112.7 | 102.9 | 42.63 (user) | 39.33–58.17 | 90.51 | 57.2 | 20.46 | 14.97 | 3.21 | 8.57 | 6.34 | 1.29 | 0.08 | 10.48 | 1.46 |
+| 2028-Q4 | **133.34** | 108.24–175.86 | 121.31 | 53.32 (user) | 49.19–72.75 | 90.51 | 62.78 | 5.73 | 23.56 | 2.86 | 9.14 | 7.48 | 0.42 | 0.11 | 20.8 | 2.44 |
 
 Gas: from 2027-01 the model uses the user's own TTF forecast (`drivers/gas_input.csv`), shared with every zone.
 No gas cap applies here (the Italian cap is Italy only).
@@ -47,9 +47,9 @@ No gas cap applies here (the Italian cap is Italy only).
 | 2026-09 | 150.12 | 6.66 | 0.74 | 0.08 | 0.29 | 4.14 | 51.31 | 11.97 | 16.04 | 2.17 | 4.71 | 17.84 |
 | 2026-10 | 181.09 | 7.08 | 0.5 | 0.09 | 0.24 | 4.01 | 53.1 | 6.91 | 19.48 | 2.14 | 4.99 | 21.82 |
 | 2026-11 | 252.64 | 8.02 | 0.22 | 0.11 | 0.24 | 3.47 | 57.9 | 3.33 | 18.56 | 2.17 | 5.25 | 32.58 |
-| 2026-12 | 275.76 | 8.82 | 0.09 | 0.1 | 0.24 | 3.58 | 61.41 | 1.51 | 20.32 | 2.39 | 5.48 | 36.75 |
+| 2026-12 | 269.29 | 8.73 | 0.09 | 0.1 | 0.24 | 3.59 | 60.94 | 1.51 | 20.54 | 2.34 | 5.48 | 36.34 |
 
-Model fit: daily R² 0.799; monthly error ±8.45 €/MWh over the last 12 full months (in sample) and ±24.47 out of sample on 2026 (fit before 2026-01-01). Out-of-sample months: 2026-01 130.92/118.53, 2026-02 107.4/105.76, 2026-03 109.88/108.91, 2026-04 81.82/94.25, 2026-05 97.88/93.63, 2026-06 108.11/93.98, 2026-07 109.93/103.12, 2026-08 138.21/116.82, 2026-09 150.12/141.38, 2026-10 181.09/163.23, 2026-11 252.64/180.81 (actual/model).
+Model fit: daily R² 0.799; monthly error ±8.45 €/MWh over the last 12 full months (in sample) and ±24.47 out of sample on 2026 (fit before 2026-01-01). Out-of-sample months: 2026-01 130.92/118.56, 2026-02 107.4/105.79, 2026-03 109.88/108.9, 2026-04 81.82/94.24, 2026-05 97.88/93.62, 2026-06 108.11/93.97, 2026-07 109.93/103.1, 2026-08 138.21/116.8, 2026-09 150.12/141.36, 2026-10 181.09/163.24, 2026-11 252.64/180.82 (actual/model).
 Load is ENTSO-E's day-ahead load forecast (actual load is not in Spotrank); solar is grid-visible ENTSO-E generation.
 
 Current month: actual days, ENTSO-E day-ahead for tomorrow, then the 16-day Open-Meteo forecast through the model, then normal days (`nowcast` in the JSON).
