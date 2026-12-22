@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T13:12:08Z",
+ "generated": "2026-12-22T23:54:19Z",
  "vintage": "2026-12-22",
  "model_version": 2,
  "zone": "FI",
@@ -34,15 +34,15 @@
  },
  "fit": {
   "coefficients": {
-   "const": -2.9677,
-   "gas": 0.1396,
-   "eua": 0.691,
-   "rl": 27.5295,
-   "solar_share": -168.8094,
-   "weekend": -18.3524,
-   "holiday": -24.7276,
-   "scarcity": -5.9501,
-   "surplus": -25.481
+   "const": -2.942,
+   "gas": 0.1408,
+   "eua": 0.6908,
+   "rl": 27.5408,
+   "solar_share": -170.0861,
+   "weekend": -18.3853,
+   "holiday": -24.7554,
+   "scarcity": -5.9879,
+   "surplus": -25.4732
   },
   "rl0_gw": 1.0,
   "rl_scarcity_gw": 3.1,
@@ -64,7 +64,7 @@
   "test_from": "2026-01-01",
   "fit_from": "2023-01-01",
   "half_life_days": 365,
-  "n_days": 1450,
+  "n_days": 1451,
   "out_of_sample": [
    {
     "month": "2026-01",
@@ -126,62 +126,62 @@
    {
     "month": "2025-12",
     "actual": 36.03,
-    "model": 57.61
+    "model": 57.63
    },
    {
     "month": "2026-01",
     "actual": 117.27,
-    "model": 110.07
+    "model": 110.1
    },
    {
     "month": "2026-02",
     "actual": 137.16,
-    "model": 110.9
+    "model": 110.93
    },
    {
     "month": "2026-03",
     "actual": 27.77,
-    "model": 37.85
+    "model": 37.89
    },
    {
     "month": "2026-04",
     "actual": 49.46,
-    "model": 55.59
+    "model": 55.61
    },
    {
     "month": "2026-05",
     "actual": 52.93,
-    "model": 35.11
+    "model": 35.1
    },
    {
     "month": "2026-06",
     "actual": 45.27,
-    "model": 28.66
+    "model": 28.63
    },
    {
     "month": "2026-07",
     "actual": 15.37,
-    "model": 40.16
+    "model": 40.15
    },
    {
     "month": "2026-08",
     "actual": 41.3,
-    "model": 38.35
+    "model": 38.36
    },
    {
     "month": "2026-09",
     "actual": 56.99,
-    "model": 59.46
+    "model": 59.51
    },
    {
     "month": "2026-10",
     "actual": 38.05,
-    "model": 58.41
+    "model": 58.49
    },
    {
     "month": "2026-11",
     "actual": 82.43,
-    "model": 59.88
+    "model": 59.97
    }
   ],
   "capacity_growth": {
@@ -545,15 +545,15 @@
    "price": 95.89,
    "source": "actual",
    "t_mean": 2.6,
-   "rl_gw": 1.92,
+   "rl_gw": 1.77,
    "res": {
     "zone_solar": {
-     "v": 0.0,
-     "src": "official"
+     "v": 0.003,
+     "src": "actual"
     },
     "zone_wind": {
-     "v": 2.042,
-     "src": "official"
+     "v": 1.996,
+     "src": "actual"
     }
    }
   },
@@ -561,233 +561,229 @@
    "date": "2026-12-22",
    "price": 114.82,
    "source": "actual",
-   "t_mean": 2.2,
-   "rl_gw": 2.57,
+   "t_mean": 2.1,
+   "rl_gw": 2.45,
    "res": {
     "zone_solar": {
      "v": 0.001,
-     "src": "official",
-     "lo": 0.001,
-     "hi": 0.007
+     "src": "official"
     },
     "zone_wind": {
      "v": 0.772,
-     "src": "official",
-     "lo": 0.772,
-     "hi": 2.295
+     "src": "official"
     }
    }
   },
   {
    "date": "2026-12-23",
-   "price": 52.58,
-   "source": "weather forecast",
-   "t_mean": 1.6,
-   "rl_gw": 0.65,
+   "price": 39.8,
+   "source": "actual",
+   "t_mean": 1.4,
+   "rl_gw": 0.99,
    "res": {
     "zone_solar": {
-     "v": 0.005,
-     "src": "forecast",
-     "lo": 0.003,
-     "hi": 0.006
+     "v": 0.001,
+     "src": "official",
+     "lo": 0.001,
+     "hi": 0.004
     },
     "zone_wind": {
-     "v": 2.741,
-     "src": "forecast",
-     "lo": 2.589,
-     "hi": 3.256
+     "v": 2.268,
+     "src": "official",
+     "lo": 2.268,
+     "hi": 2.908
     }
    }
   },
   {
    "date": "2026-12-24",
-   "price": 37.63,
+   "price": 38.64,
    "source": "weather forecast",
-   "t_mean": 1.1,
-   "rl_gw": 1.0,
+   "t_mean": 1.4,
+   "rl_gw": 1.03,
    "res": {
     "zone_solar": {
-     "v": 0.004,
+     "v": 0.007,
      "src": "forecast",
-     "lo": 0.003,
+     "lo": 0.004,
      "hi": 0.007
     },
     "zone_wind": {
-     "v": 2.515,
+     "v": 2.311,
      "src": "forecast",
-     "lo": 2.324,
-     "hi": 2.948
+     "lo": 2.243,
+     "hi": 2.56
     }
    }
   },
   {
    "date": "2026-12-25",
-   "price": 0.7,
+   "price": 0.07,
    "source": "weather forecast",
-   "t_mean": 1.3,
-   "rl_gw": -0.84,
+   "t_mean": 1.7,
+   "rl_gw": -1.21,
    "res": {
     "zone_solar": {
      "v": 0.005,
      "src": "forecast",
-     "lo": 0.002,
+     "lo": 0.003,
      "hi": 0.006
     },
     "zone_wind": {
-     "v": 4.319,
+     "v": 4.509,
      "src": "forecast",
-     "lo": 2.517,
-     "hi": 5.441
+     "lo": 3.212,
+     "hi": 5.94
     }
    }
   },
   {
    "date": "2026-12-26",
-   "price": -19.08,
+   "price": -17.59,
    "source": "weather forecast",
-   "t_mean": 3.8,
-   "rl_gw": -1.56,
+   "t_mean": 3.4,
+   "rl_gw": -0.9,
    "res": {
     "zone_solar": {
-     "v": 0.002,
+     "v": 0.0,
      "src": "forecast",
-     "lo": 0.001,
-     "hi": 0.005
+     "lo": 0.0,
+     "hi": 0.004
     },
     "zone_wind": {
-     "v": 4.271,
+     "v": 3.58,
      "src": "forecast",
-     "lo": 3.165,
-     "hi": 7.461
+     "lo": 2.969,
+     "hi": 6.451
     }
    }
   },
   {
    "date": "2026-12-27",
-   "price": 19.97,
+   "price": 4.94,
    "source": "weather forecast",
-   "t_mean": 2.3,
-   "rl_gw": 0.13,
+   "t_mean": 3.6,
+   "rl_gw": -1.93,
    "res": {
     "zone_solar": {
-     "v": 0.008,
+     "v": 0.01,
      "src": "forecast",
      "lo": 0.003,
-     "hi": 0.011
+     "hi": 0.01
     },
     "zone_wind": {
-     "v": 3.357,
+     "v": 5.081,
      "src": "forecast",
-     "lo": 2.606,
-     "hi": 5.516
+     "lo": 2.597,
+     "hi": 6.822
     }
    }
   },
   {
    "date": "2026-12-28",
-   "price": 26.08,
+   "price": 70.43,
    "source": "weather forecast",
-   "t_mean": 2.1,
-   "rl_gw": -0.47,
+   "t_mean": 1.7,
+   "rl_gw": 1.29,
    "res": {
     "zone_solar": {
-     "v": 0.012,
+     "v": 0.004,
      "src": "forecast",
-     "lo": 0.003,
-     "hi": 0.013
+     "lo": 0.002,
+     "hi": 0.011
     },
     "zone_wind": {
-     "v": 4.466,
+     "v": 2.673,
      "src": "forecast",
-     "lo": 2.341,
-     "hi": 7.111
+     "lo": 2.423,
+     "hi": 6.349
     }
    }
   },
   {
    "date": "2026-12-29",
-   "price": 72.99,
+   "price": 84.69,
    "source": "weather forecast",
-   "t_mean": 0.8,
-   "rl_gw": 1.39,
+   "t_mean": -0.6,
+   "rl_gw": 1.81,
    "res": {
     "zone_solar": {
-     "v": 0.008,
+     "v": 0.009,
      "src": "forecast",
      "lo": 0.004,
-     "hi": 0.014
+     "hi": 0.013
     },
     "zone_wind": {
-     "v": 2.837,
+     "v": 2.528,
      "src": "forecast",
-     "lo": 2.294,
-     "hi": 4.171
+     "lo": 2.237,
+     "hi": 3.843
     }
    }
   },
   {
    "date": "2026-12-30",
-   "price": 75.28,
+   "price": 99.12,
    "source": "weather forecast",
-   "t_mean": 1.0,
-   "rl_gw": 1.47,
+   "t_mean": -1.5,
+   "rl_gw": 2.33,
    "res": {
     "zone_solar": {
-     "v": 0.012,
+     "v": 0.002,
      "src": "forecast",
-     "lo": 0.004,
-     "hi": 0.012
+     "lo": 0.002,
+     "hi": 0.01
     },
     "zone_wind": {
-     "v": 2.707,
+     "v": 2.181,
      "src": "forecast",
-     "lo": 2.237,
-     "hi": 3.654
+     "lo": 2.181,
+     "hi": 3.428
     }
    }
   },
   {
    "date": "2026-12-31",
-   "price": 86.71,
+   "price": 103.03,
    "source": "weather forecast",
-   "t_mean": 0.1,
-   "rl_gw": 1.89,
+   "t_mean": -2.5,
+   "rl_gw": 2.47,
    "res": {
     "zone_solar": {
-     "v": 0.01,
+     "v": 0.007,
      "src": "forecast",
-     "lo": 0.004,
-     "hi": 0.012
+     "lo": 0.002,
+     "hi": 0.01
     },
     "zone_wind": {
-     "v": 2.461,
+     "v": 2.191,
      "src": "forecast",
-     "lo": 2.262,
-     "hi": 3.753
+     "lo": 2.191,
+     "hi": 2.983
     }
    }
   }
  ],
  "renewables_fit": {
   "zone_solar": {
-   "slope": 1.57,
+   "slope": 1.46,
    "intercept": 0.0,
    "days": 45,
-   "rmse_mw": 4.5
+   "rmse_mw": 3.5
   },
   "zone_wind": {
-   "slope": 7720.93,
-   "intercept": 2213.3,
+   "slope": 7833.37,
+   "intercept": 2164.9,
    "days": 45,
-   "rmse_mw": 966.6
+   "rmse_mw": 966.0
   }
  },
  "sensitivities": {
-  "ttf": 0.14,
+  "ttf": 0.141,
   "eua": 0.691,
   "rmse": 21.46,
   "r2": 0.472,
-  "n": 1450,
+  "n": 1451,
   "window": "2023-01 to 2026-12"
  },
  "settings": {
@@ -2323,8 +2319,8 @@
   "active": false,
   "last_saved": null,
   "current_month": "2026-12",
-  "current_left": 0.2903,
-  "current_actual_mean": 76.01
+  "current_left": 0.2581,
+  "current_actual_mean": 74.44
  },
  "tiles": [
   {
@@ -2332,9 +2328,9 @@
    "months": [
     "2026-12"
    ],
-   "base": 64.7,
-   "optimistic": 59.25,
-   "conservative": 73.33,
+   "base": 67.02,
+   "optimistic": 62.16,
+   "conservative": 74.73,
    "forward": 82.19
   },
   {
@@ -2342,9 +2338,9 @@
    "months": [
     "2027-01"
    ],
-   "base": 93.02,
-   "optimistic": 64.62,
-   "conservative": 133.12,
+   "base": 93.1,
+   "optimistic": 64.69,
+   "conservative": 133.2,
    "forward": 107.82
   },
   {
@@ -2354,9 +2350,9 @@
     "2027-02",
     "2027-03"
    ],
-   "base": 87.31,
-   "optimistic": 58.74,
-   "conservative": 128.18,
+   "base": 87.38,
+   "optimistic": 58.8,
+   "conservative": 128.25,
    "forward": 97.33
   },
   {
@@ -2375,9 +2371,9 @@
     "2027-11",
     "2027-12"
    ],
-   "base": 59.44,
-   "optimistic": 33.49,
-   "conservative": 91.28,
+   "base": 59.52,
+   "optimistic": 33.54,
+   "conservative": 91.38,
    "forward": 62.0
   },
   {
@@ -2396,9 +2392,9 @@
     "2028-11",
     "2028-12"
    ],
-   "base": 63.19,
-   "optimistic": 32.32,
-   "conservative": 96.26,
+   "base": 63.25,
+   "optimistic": 32.36,
+   "conservative": 96.33,
    "forward": 55.26
   }
  ],
@@ -2657,26 +2653,26 @@
   },
   {
    "month": "2026-12",
-   "actual": 76.01,
-   "ttf": 75.45,
+   "actual": 74.44,
+   "ttf": 75.15,
    "eua": 82.0,
-   "days": 22
+   "days": 23
   }
  ],
  "forecast": [
   {
    "month": "2026-12",
-   "base": 64.7,
-   "optimistic": 59.25,
-   "conservative": 73.33,
+   "base": 67.02,
+   "optimistic": 62.16,
+   "conservative": 74.73,
    "forward": 82.19,
    "forward_source": "month contract",
-   "ttf_fwd": 75.45,
+   "ttf_fwd": 75.15,
    "eua_fwd": 94.63,
-   "fair_value": 43.53,
+   "fair_value": 44.12,
    "ttf_scen": [
     74.5,
-    67.95,
+    68.81,
     87.5,
     "view"
    ],
@@ -2687,17 +2683,17 @@
     "view"
    ],
    "drivers": {
-    "load_gw": 11.03,
+    "load_gw": 11.04,
     "solar_gw": 0.01,
-    "wind_gw": 4.23,
+    "wind_gw": 4.2,
     "hydro_gw": 1.54,
     "mustrun_gw": 5.08,
-    "zone_load_gw": 11.03,
+    "zone_load_gw": 11.04,
     "zone_solar_gw": 0.01,
-    "zone_wind_gw": 4.23,
-    "rl_gw": -0.02,
+    "zone_wind_gw": 4.2,
+    "rl_gw": 0.0,
     "rl_shift_gw": -0.2,
-    "eur_per_gw": 18.22,
+    "eur_per_gw": 18.34,
     "adder": 1.0
    },
    "gas_cap": null,
@@ -2705,43 +2701,43 @@
    "contributions": {
     "gas": [
      0.0,
-     0.79,
+     0.68,
      0.0
     ],
     "carbon": [
      0.0,
-     1.23,
+     1.09,
      0.0
     ],
     "hydro": [
-     -0.15,
-     1.1,
-     0.53
+     -0.14,
+     0.98,
+     0.47
     ],
     "weather": [
-     0.66,
-     3.31,
-     1.9
-    ],
-    "supply": [
-     -2.49,
-     4.71,
+     0.59,
+     2.97,
      1.7
     ],
+    "supply": [
+     -2.23,
+     4.22,
+     1.53
+    ],
     "flows": [
-     0.66,
-     2.22,
-     1.9
+     0.59,
+     1.99,
+     1.7
     ],
     "demand": [
-     0.44,
-     0.44,
-     0.44
+     0.4,
+     0.4,
+     0.4
     ],
     "stats": [
      0.0,
-     4.35,
-     4.06
+     3.87,
+     3.61
     ],
     "market": [
      0.0,
@@ -2750,21 +2746,21 @@
     ]
    },
    "model": {
-    "base": 64.7,
-    "optimistic": 59.25,
-    "conservative": 73.33
+    "base": 67.02,
+    "optimistic": 62.16,
+    "conservative": 74.73
    }
   },
   {
    "month": "2027-01",
-   "base": 93.02,
-   "optimistic": 64.62,
-   "conservative": 133.12,
+   "base": 93.1,
+   "optimistic": 64.69,
+   "conservative": 133.2,
    "forward": 107.82,
    "forward_source": "month contract",
    "ttf_fwd": 68.42,
    "eua_fwd": 89.01,
-   "fair_value": 92.02,
+   "fair_value": 92.1,
    "ttf_scen": [
     70.0,
     87.0,
@@ -2796,8 +2792,8 @@
    "contributions": {
     "gas": [
      0.0,
-     2.51,
-     2.37
+     2.53,
+     2.39
     ],
     "carbon": [
      0.0,
@@ -2841,21 +2837,21 @@
     ]
    },
    "model": {
-    "base": 93.02,
-    "optimistic": 64.62,
-    "conservative": 133.12
+    "base": 93.1,
+    "optimistic": 64.69,
+    "conservative": 133.2
    }
   },
   {
    "month": "2027-02",
-   "base": 91.53,
-   "optimistic": 63.12,
-   "conservative": 132.33,
+   "base": 91.6,
+   "optimistic": 63.18,
+   "conservative": 132.4,
    "forward": 123.17,
    "forward_source": "month contract",
    "ttf_fwd": 68.31,
    "eua_fwd": 89.01,
-   "fair_value": 90.53,
+   "fair_value": 90.6,
    "ttf_scen": [
     60.0,
     82.0,
@@ -2887,8 +2883,8 @@
    "contributions": {
     "gas": [
      0.0,
-     2.51,
-     3.07
+     2.53,
+     3.1
     ],
     "carbon": [
      0.0,
@@ -2907,18 +2903,18 @@
     ],
     "supply": [
      -4.93,
-     12.18,
+     12.17,
      3.51
     ],
     "flows": [
      3.85,
-     12.14,
-     11.51
+     12.13,
+     11.5
     ],
     "demand": [
-     5.77,
+     5.76,
      5.94,
-     5.77
+     5.76
     ],
     "stats": [
      0.0,
@@ -2932,21 +2928,21 @@
     ]
    },
    "model": {
-    "base": 91.53,
-    "optimistic": 63.12,
-    "conservative": 132.33
+    "base": 91.6,
+    "optimistic": 63.18,
+    "conservative": 132.4
    }
   },
   {
    "month": "2027-03",
-   "base": 77.79,
-   "optimistic": 48.9,
-   "conservative": 119.48,
+   "base": 77.84,
+   "optimistic": 48.95,
+   "conservative": 119.54,
    "forward": 63.51,
    "forward_source": "month contract",
    "ttf_fwd": 66.88,
    "eua_fwd": 89.01,
-   "fair_value": 76.79,
+   "fair_value": 76.84,
    "ttf_scen": [
     56.54,
     77.0,
@@ -2978,8 +2974,8 @@
    "contributions": {
     "gas": [
      0.0,
-     2.23,
-     2.86
+     2.25,
+     2.88
     ],
     "carbon": [
      0.0,
@@ -2987,7 +2983,7 @@
      5.3
     ],
     "hydro": [
-     -0.06,
+     -0.07,
      6.35,
      2.86
     ],
@@ -3023,21 +3019,21 @@
     ]
    },
    "model": {
-    "base": 77.79,
-    "optimistic": 48.9,
-    "conservative": 119.48
+    "base": 77.84,
+    "optimistic": 48.95,
+    "conservative": 119.54
    }
   },
   {
    "month": "2027-04",
-   "base": 67.02,
-   "optimistic": 42.83,
-   "conservative": 96.15,
+   "base": 67.05,
+   "optimistic": 42.85,
+   "conservative": 96.19,
    "forward": 69.01,
    "forward_source": "month contract",
    "ttf_fwd": 60.98,
    "eua_fwd": 89.01,
-   "fair_value": 66.02,
+   "fair_value": 66.05,
    "ttf_scen": [
     51.5,
     67.0,
@@ -3061,7 +3057,7 @@
     "zone_wind_gw": 3.12,
     "rl_gw": 1.28,
     "rl_shift_gw": 0.4,
-    "eur_per_gw": 24.51,
+    "eur_per_gw": 24.52,
     "adder": 1.0
    },
    "gas_cap": null,
@@ -3069,8 +3065,8 @@
    "contributions": {
     "gas": [
      0.0,
-     2.07,
-     2.16
+     2.08,
+     2.18
     ],
     "carbon": [
      0.0,
@@ -3079,8 +3075,8 @@
     ],
     "hydro": [
      1.0,
-     6.34,
-     4.1
+     6.35,
+     4.11
     ],
     "weather": [
      5.88,
@@ -3089,18 +3085,18 @@
     ],
     "supply": [
      -8.64,
-     13.52,
+     13.53,
      5.88
     ],
     "flows": [
      0.0,
      12.31,
-     9.2
+     9.21
     ],
     "demand": [
-     11.33,
-     7.4,
-     9.2
+     11.34,
+     7.41,
+     9.21
     ],
     "stats": [
      0.0,
@@ -3114,21 +3110,21 @@
     ]
    },
    "model": {
-    "base": 67.02,
-    "optimistic": 42.83,
-    "conservative": 96.15
+    "base": 67.05,
+    "optimistic": 42.85,
+    "conservative": 96.19
    }
   },
   {
    "month": "2027-05",
-   "base": 44.28,
-   "optimistic": 22.3,
+   "base": 44.27,
+   "optimistic": 22.27,
    "conservative": 70.43,
    "forward": 50.75,
    "forward_source": "month contract",
    "ttf_fwd": 58.45,
    "eua_fwd": 89.01,
-   "fair_value": 43.28,
+   "fair_value": 43.27,
    "ttf_scen": [
     44.9,
     65.0,
@@ -3152,7 +3148,7 @@
     "zone_wind_gw": 2.55,
     "rl_gw": 0.52,
     "rl_shift_gw": 0.4,
-    "eur_per_gw": 22.07,
+    "eur_per_gw": 22.08,
     "adder": 1.0
    },
    "gas_cap": null,
@@ -3160,8 +3156,8 @@
    "contributions": {
     "gas": [
      0.0,
-     0.98,
-     2.81
+     0.99,
+     2.83
     ],
     "carbon": [
      0.0,
@@ -3176,21 +3172,21 @@
     "weather": [
      4.8,
      7.41,
-     6.63
+     6.64
     ],
     "supply": [
      -7.41,
-     11.77,
+     11.78,
      4.8
     ],
     "flows": [
      0.0,
-     10.68,
+     10.69,
      7.54
     ],
     "demand": [
      9.32,
-     6.31,
+     6.32,
      7.54
     ],
     "stats": [
@@ -3205,21 +3201,21 @@
     ]
    },
    "model": {
-    "base": 44.28,
-    "optimistic": 22.3,
+    "base": 44.27,
+    "optimistic": 22.27,
     "conservative": 70.43
    }
   },
   {
    "month": "2027-06",
-   "base": 31.77,
-   "optimistic": 10.56,
-   "conservative": 56.63,
+   "base": 31.74,
+   "optimistic": 10.52,
+   "conservative": 56.61,
    "forward": 27.73,
    "forward_source": "month contract",
    "ttf_fwd": 56.81,
    "eua_fwd": 89.01,
-   "fair_value": 30.77,
+   "fair_value": 30.74,
    "ttf_scen": [
     46.3,
     60.0,
@@ -3243,7 +3239,7 @@
     "zone_wind_gw": 2.08,
     "rl_gw": 0.04,
     "rl_shift_gw": 0.4,
-    "eur_per_gw": 21.29,
+    "eur_per_gw": 21.3,
     "adder": 1.0
    },
    "gas_cap": null,
@@ -3251,8 +3247,8 @@
    "contributions": {
     "gas": [
      0.0,
-     0.71,
-     1.91
+     0.72,
+     1.93
     ],
     "carbon": [
      0.0,
@@ -3267,22 +3263,22 @@
     "weather": [
      4.67,
      6.8,
-     6.32
+     6.33
     ],
     "supply": [
      -6.8,
-     10.95,
+     10.96,
      4.67
     ],
     "flows": [
      0.0,
      9.9,
-     7.09
+     7.1
     ],
     "demand": [
-     8.57,
+     8.58,
      5.8,
-     7.09
+     7.1
     ],
     "stats": [
      0.0,
@@ -3296,21 +3292,21 @@
     ]
    },
    "model": {
-    "base": 31.77,
-    "optimistic": 10.56,
-    "conservative": 56.63
+    "base": 31.74,
+    "optimistic": 10.52,
+    "conservative": 56.61
    }
   },
   {
    "month": "2027-07",
-   "base": 40.46,
-   "optimistic": 17.39,
-   "conservative": 67.62,
+   "base": 40.43,
+   "optimistic": 17.36,
+   "conservative": 67.6,
    "forward": 24.06,
    "forward_source": "quarter 2027-Q3, shaped",
    "ttf_fwd": 56.79,
    "eua_fwd": 89.01,
-   "fair_value": 40.46,
+   "fair_value": 40.43,
    "ttf_scen": [
     43.3,
     55.0,
@@ -3334,7 +3330,7 @@
     "zone_wind_gw": 1.76,
     "rl_gw": 0.46,
     "rl_shift_gw": 0.8,
-    "eur_per_gw": 23.59,
+    "eur_per_gw": 23.6,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -3342,8 +3338,8 @@
    "contributions": {
     "gas": [
      0.0,
-     0.96,
-     1.63
+     0.97,
+     1.65
     ],
     "carbon": [
      0.0,
@@ -3356,23 +3352,23 @@
      3.74
     ],
     "weather": [
-     6.13,
+     6.14,
      6.63,
-     6.13
+     6.14
     ],
     "supply": [
-     -2.16,
+     -2.17,
      11.25,
      4.18
     ],
     "flows": [
      0.0,
      11.25,
-     8.05
+     8.06
     ],
     "demand": [
-     11.73,
-     8.91,
+     11.74,
+     8.92,
      9.92
     ],
     "stats": [
@@ -3387,21 +3383,21 @@
     ]
    },
    "model": {
-    "base": 40.46,
-    "optimistic": 17.39,
-    "conservative": 67.62
+    "base": 40.43,
+    "optimistic": 17.36,
+    "conservative": 67.6
    }
   },
   {
    "month": "2027-08",
-   "base": 46.36,
-   "optimistic": 23.26,
+   "base": 46.35,
+   "optimistic": 23.24,
    "conservative": 73.09,
    "forward": 43.83,
    "forward_source": "quarter 2027-Q3, shaped",
    "ttf_fwd": 56.22,
    "eua_fwd": 89.01,
-   "fair_value": 46.36,
+   "fair_value": 46.35,
    "ttf_scen": [
     47.7,
     57.0,
@@ -3425,7 +3421,7 @@
     "zone_wind_gw": 2.6,
     "rl_gw": 0.6,
     "rl_shift_gw": 0.8,
-    "eur_per_gw": 23.11,
+    "eur_per_gw": 23.12,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -3433,8 +3429,8 @@
    "contributions": {
     "gas": [
      0.0,
-     1.06,
-     1.3
+     1.07,
+     1.31
     ],
     "carbon": [
      0.0,
@@ -3443,8 +3439,8 @@
     ],
     "hydro": [
      0.0,
-     4.37,
-     3.71
+     4.38,
+     3.72
     ],
     "weather": [
      6.22,
@@ -3453,18 +3449,18 @@
     ],
     "supply": [
      -2.11,
-     10.95,
+     10.96,
      4.17
     ],
     "flows": [
      0.0,
-     10.95,
+     10.96,
      8.18
     ],
     "demand": [
-     11.91,
+     11.92,
      8.66,
-     10.07
+     10.08
     ],
     "stats": [
      0.0,
@@ -3478,21 +3474,21 @@
     ]
    },
    "model": {
-    "base": 46.36,
-    "optimistic": 23.26,
+    "base": 46.35,
+    "optimistic": 23.24,
     "conservative": 73.09
    }
   },
   {
    "month": "2027-09",
-   "base": 49.24,
-   "optimistic": 27.55,
-   "conservative": 75.12,
+   "base": 49.26,
+   "optimistic": 27.56,
+   "conservative": 75.14,
    "forward": 44.2,
    "forward_source": "quarter 2027-Q3, shaped",
    "ttf_fwd": 55.82,
    "eua_fwd": 89.01,
-   "fair_value": 49.24,
+   "fair_value": 49.26,
    "ttf_scen": [
     50.1,
     56.0,
@@ -3516,7 +3512,7 @@
     "zone_wind_gw": 3.3,
     "rl_gw": 0.48,
     "rl_shift_gw": 0.8,
-    "eur_per_gw": 21.4,
+    "eur_per_gw": 21.41,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -3524,8 +3520,8 @@
    "contributions": {
     "gas": [
      0.0,
-     1.54,
-     0.82
+     1.55,
+     0.83
     ],
     "carbon": [
      0.0,
@@ -3543,9 +3539,9 @@
      5.53
     ],
     "supply": [
-     -1.99,
+     -2.0,
      10.26,
-     3.77
+     3.78
     ],
     "flows": [
      0.0,
@@ -3555,7 +3551,7 @@
     "demand": [
      10.36,
      8.14,
-     8.79
+     8.8
     ],
     "stats": [
      0.0,
@@ -3569,21 +3565,21 @@
     ]
    },
    "model": {
-    "base": 49.24,
-    "optimistic": 27.55,
-    "conservative": 75.12
+    "base": 49.26,
+    "optimistic": 27.56,
+    "conservative": 75.14
    }
   },
   {
    "month": "2027-10",
-   "base": 51.06,
-   "optimistic": 21.94,
-   "conservative": 83.8,
+   "base": 51.1,
+   "optimistic": 21.97,
+   "conservative": 83.85,
    "forward": 58.15,
    "forward_source": "quarter 2027-Q4, shaped",
    "ttf_fwd": 55.91,
    "eua_fwd": 89.01,
-   "fair_value": 51.06,
+   "fair_value": 51.1,
    "ttf_scen": [
     53.3,
     59.0,
@@ -3615,7 +3611,7 @@
    "contributions": {
     "gas": [
      0.0,
-     1.68,
+     1.69,
      0.8
     ],
     "carbon": [
@@ -3629,14 +3625,14 @@
      3.82
     ],
     "weather": [
-     10.02,
+     10.03,
      15.23,
-     11.81
+     11.82
     ],
     "supply": [
-     -3.4,
-     10.58,
-     3.25
+     -3.41,
+     10.59,
+     3.26
     ],
     "flows": [
      1.67,
@@ -3644,7 +3640,7 @@
      7.47
     ],
     "demand": [
-     10.02,
+     10.03,
      8.75,
      7.47
     ],
@@ -3660,21 +3656,21 @@
     ]
    },
    "model": {
-    "base": 51.06,
-    "optimistic": 21.94,
-    "conservative": 83.8
+    "base": 51.1,
+    "optimistic": 21.97,
+    "conservative": 83.85
    }
   },
   {
    "month": "2027-11",
-   "base": 60.94,
-   "optimistic": 30.35,
-   "conservative": 94.26,
+   "base": 60.99,
+   "optimistic": 30.39,
+   "conservative": 94.32,
    "forward": 71.63,
    "forward_source": "quarter 2027-Q4, shaped",
    "ttf_fwd": 55.63,
    "eua_fwd": 89.01,
-   "fair_value": 60.94,
+   "fair_value": 60.99,
    "ttf_scen": [
     54.1,
     61.0,
@@ -3698,7 +3694,7 @@
     "zone_wind_gw": 4.83,
     "rl_gw": 0.57,
     "rl_shift_gw": 1.3,
-    "eur_per_gw": 18.67,
+    "eur_per_gw": 18.68,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -3706,8 +3702,8 @@
    "contributions": {
     "gas": [
      0.0,
-     1.95,
-     0.96
+     1.97,
+     0.97
     ],
     "carbon": [
      0.0,
@@ -3716,28 +3712,28 @@
     ],
     "hydro": [
      0.0,
-     4.58,
+     4.59,
      3.9
     ],
     "weather": [
-     11.42,
+     11.43,
      15.65,
      13.71
     ],
     "supply": [
      -3.47,
-     10.81,
+     10.82,
      3.35
     ],
     "flows": [
      1.68,
-     8.95,
-     8.26
+     8.96,
+     8.27
     ],
     "demand": [
-     11.42,
-     8.95,
-     8.26
+     11.43,
+     8.96,
+     8.27
     ],
     "stats": [
      0.0,
@@ -3751,21 +3747,21 @@
     ]
    },
    "model": {
-    "base": 60.94,
-    "optimistic": 30.35,
-    "conservative": 94.26
+    "base": 60.99,
+    "optimistic": 30.39,
+    "conservative": 94.32
    }
   },
   {
    "month": "2027-12",
-   "base": 61.96,
-   "optimistic": 31.15,
-   "conservative": 95.97,
+   "base": 62.62,
+   "optimistic": 31.69,
+   "conservative": 96.72,
    "forward": 64.9,
    "forward_source": "quarter 2027-Q4, shaped",
    "ttf_fwd": 55.54,
    "eua_fwd": 89.01,
-   "fair_value": 61.96,
+   "fair_value": 62.62,
    "ttf_scen": [
     53.5,
     59.0,
@@ -3779,17 +3775,17 @@
     "view"
    ],
    "drivers": {
-    "load_gw": 11.03,
+    "load_gw": 11.04,
     "solar_gw": 0.01,
-    "wind_gw": 5.02,
+    "wind_gw": 4.99,
     "hydro_gw": 1.54,
     "mustrun_gw": 5.08,
-    "zone_load_gw": 11.03,
+    "zone_load_gw": 11.04,
     "zone_solar_gw": 0.01,
-    "zone_wind_gw": 5.02,
-    "rl_gw": 0.69,
+    "zone_wind_gw": 4.99,
+    "rl_gw": 0.71,
     "rl_shift_gw": 1.3,
-    "eur_per_gw": 18.98,
+    "eur_per_gw": 19.05,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -3797,7 +3793,7 @@
    "contributions": {
     "gas": [
      0.0,
-     2.09,
+     2.11,
      0.77
     ],
     "carbon": [
@@ -3807,28 +3803,28 @@
     ],
     "hydro": [
      0.0,
-     4.74,
-     4.1
+     4.76,
+     4.12
     ],
     "weather": [
-     11.55,
-     16.03,
-     13.73
+     11.65,
+     16.09,
+     13.85
     ],
     "supply": [
-     -3.67,
-     11.2,
-     3.58
+     -3.69,
+     11.25,
+     3.6
     ],
     "flows": [
-     1.8,
-     9.28,
-     8.54
+     1.81,
+     9.33,
+     8.61
     ],
     "demand": [
-     11.55,
-     9.28,
-     8.54
+     11.65,
+     9.33,
+     8.61
     ],
     "stats": [
      0.0,
@@ -3842,21 +3838,21 @@
     ]
    },
    "model": {
-    "base": 61.96,
-    "optimistic": 31.15,
-    "conservative": 95.97
+    "base": 62.62,
+    "optimistic": 31.69,
+    "conservative": 96.72
    }
   },
   {
    "month": "2028-01",
-   "base": 94.64,
-   "optimistic": 62.16,
-   "conservative": 133.5,
+   "base": 94.69,
+   "optimistic": 62.21,
+   "conservative": 133.54,
    "forward": 101.27,
    "forward_source": "quarter 2028-Q1, shaped",
    "ttf_fwd": 54.55,
    "eua_fwd": 92.35,
-   "fair_value": 94.64,
+   "fair_value": 94.69,
    "ttf_scen": [
     50.74,
     63.0,
@@ -3888,8 +3884,8 @@
    "contributions": {
     "gas": [
      0.0,
-     1.68,
-     1.71
+     1.7,
+     1.73
     ],
     "carbon": [
      0.0,
@@ -3903,7 +3899,7 @@
     ],
     "weather": [
      14.28,
-     19.94,
+     19.93,
      16.81
     ],
     "supply": [
@@ -3933,21 +3929,21 @@
     ]
    },
    "model": {
-    "base": 94.64,
-    "optimistic": 62.16,
-    "conservative": 133.5
+    "base": 94.69,
+    "optimistic": 62.21,
+    "conservative": 133.54
    }
   },
   {
    "month": "2028-02",
-   "base": 93.56,
-   "optimistic": 60.96,
-   "conservative": 133.24,
+   "base": 93.6,
+   "optimistic": 61.0,
+   "conservative": 133.28,
    "forward": 74.86,
    "forward_source": "quarter 2028-Q1, shaped",
    "ttf_fwd": 52.6,
    "eua_fwd": 92.35,
-   "fair_value": 93.56,
+   "fair_value": 93.6,
    "ttf_scen": [
     54.43,
     59.0,
@@ -3979,7 +3975,7 @@
    "contributions": {
     "gas": [
      0.0,
-     3.0,
+     3.03,
      0.64
     ],
     "carbon": [
@@ -3994,7 +3990,7 @@
     ],
     "weather": [
      14.68,
-     20.42,
+     20.41,
      17.3
     ],
     "supply": [
@@ -4024,21 +4020,21 @@
     ]
    },
    "model": {
-    "base": 93.56,
-    "optimistic": 60.96,
-    "conservative": 133.24
+    "base": 93.6,
+    "optimistic": 61.0,
+    "conservative": 133.28
    }
   },
   {
    "month": "2028-03",
-   "base": 77.62,
-   "optimistic": 45.68,
-   "conservative": 118.04,
+   "base": 77.64,
+   "optimistic": 45.7,
+   "conservative": 118.06,
    "forward": 76.28,
    "forward_source": "quarter 2028-Q1, shaped",
    "ttf_fwd": 51.72,
    "eua_fwd": 92.35,
-   "fair_value": 77.62,
+   "fair_value": 77.64,
    "ttf_scen": [
     50.74,
     55.0,
@@ -4070,8 +4066,8 @@
    "contributions": {
     "gas": [
      0.0,
-     2.8,
-     0.59
+     2.82,
+     0.6
     ],
     "carbon": [
      0.0,
@@ -4115,21 +4111,21 @@
     ]
    },
    "model": {
-    "base": 77.62,
-    "optimistic": 45.68,
-    "conservative": 118.04
+    "base": 77.64,
+    "optimistic": 45.7,
+    "conservative": 118.06
    }
   },
   {
    "month": "2028-04",
-   "base": 78.81,
+   "base": 78.82,
    "optimistic": 47.41,
-   "conservative": 109.56,
+   "conservative": 109.58,
    "forward": 62.88,
    "forward_source": "quarter 2028-Q2, shaped",
    "ttf_fwd": 42.23,
    "eua_fwd": 92.35,
-   "fair_value": 78.81,
+   "fair_value": 78.82,
    "ttf_scen": [
     47.98,
     52.0,
@@ -4153,7 +4149,7 @@
     "zone_wind_gw": 3.7,
     "rl_gw": 1.78,
     "rl_shift_gw": 1.55,
-    "eur_per_gw": 23.23,
+    "eur_per_gw": 23.22,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -4161,13 +4157,13 @@
    "contributions": {
     "gas": [
      0.0,
-     2.65,
-     0.56
+     2.67,
+     0.57
     ],
     "carbon": [
      0.0,
      11.74,
-     12.45
+     12.44
     ],
     "hydro": [
      0.0,
@@ -4190,7 +4186,7 @@
      9.16
     ],
     "demand": [
-     17.77,
+     17.78,
      14.03,
      15.68
     ],
@@ -4206,21 +4202,21 @@
     ]
    },
    "model": {
-    "base": 78.81,
+    "base": 78.82,
     "optimistic": 47.41,
-    "conservative": 109.56
+    "conservative": 109.58
    }
   },
   {
    "month": "2028-05",
-   "base": 55.57,
-   "optimistic": 26.25,
-   "conservative": 84.75,
+   "base": 55.53,
+   "optimistic": 26.2,
+   "conservative": 84.72,
    "forward": 31.96,
    "forward_source": "quarter 2028-Q2, shaped",
    "ttf_fwd": 37.87,
    "eua_fwd": 92.35,
-   "fair_value": 55.57,
+   "fair_value": 55.53,
    "ttf_scen": [
     43.36,
     47.0,
@@ -4244,7 +4240,7 @@
     "zone_wind_gw": 3.02,
     "rl_gw": 1.1,
     "rl_shift_gw": 1.55,
-    "eur_per_gw": 22.54,
+    "eur_per_gw": 22.55,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -4252,13 +4248,13 @@
    "contributions": {
     "gas": [
      0.0,
-     2.39,
+     2.41,
      0.51
     ],
     "carbon": [
      0.0,
      11.74,
-     12.45
+     12.44
     ],
     "hydro": [
      0.0,
@@ -4266,24 +4262,24 @@
      3.76
     ],
     "weather": [
-     10.27,
+     10.28,
      9.74,
-     10.27
+     10.28
     ],
     "supply": [
      5.28,
      9.74,
-     9.31
+     9.32
     ],
     "flows": [
      0.0,
      8.63,
-     8.34
+     8.35
     ],
     "demand": [
-     15.87,
+     15.88,
      13.17,
-     14.03
+     14.04
     ],
     "stats": [
      0.0,
@@ -4297,21 +4293,21 @@
     ]
    },
    "model": {
-    "base": 55.57,
-    "optimistic": 26.25,
-    "conservative": 84.75
+    "base": 55.53,
+    "optimistic": 26.2,
+    "conservative": 84.72
    }
   },
   {
    "month": "2028-06",
-   "base": 43.38,
-   "optimistic": 14.48,
-   "conservative": 73.19,
+   "base": 43.32,
+   "optimistic": 14.41,
+   "conservative": 73.15,
    "forward": 38.17,
    "forward_source": "quarter 2028-Q2, shaped",
    "ttf_fwd": 36.57,
    "eua_fwd": 92.35,
-   "fair_value": 43.38,
+   "fair_value": 43.32,
    "ttf_scen": [
     38.75,
     42.0,
@@ -4335,7 +4331,7 @@
     "zone_wind_gw": 2.47,
     "rl_gw": 0.7,
     "rl_shift_gw": 1.55,
-    "eur_per_gw": 23.3,
+    "eur_per_gw": 23.31,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -4343,36 +4339,36 @@
    "contributions": {
     "gas": [
      0.0,
-     2.14,
-     0.45
+     2.16,
+     0.46
     ],
     "carbon": [
      0.0,
      11.74,
-     12.45
+     12.44
     ],
     "hydro": [
      0.0,
-     3.82,
+     3.83,
      3.75
     ],
     "weather": [
      10.03,
-     10.13,
+     10.14,
      10.03
     ],
     "supply": [
      5.2,
-     10.13,
+     10.14,
      9.07
     ],
     "flows": [
      0.0,
-     8.94,
-     8.1
+     8.95,
+     8.11
     ],
     "demand": [
-     15.63,
+     15.64,
      13.72,
      13.8
     ],
@@ -4388,21 +4384,21 @@
     ]
    },
    "model": {
-    "base": 43.38,
-    "optimistic": 14.48,
-    "conservative": 73.19
+    "base": 43.32,
+    "optimistic": 14.41,
+    "conservative": 73.15
    }
   },
   {
    "month": "2028-07",
-   "base": 41.71,
-   "optimistic": 13.56,
-   "conservative": 71.91,
+   "base": 41.65,
+   "optimistic": 13.5,
+   "conservative": 71.86,
    "forward": 23.44,
    "forward_source": "quarter 2028-Q3, shaped",
    "ttf_fwd": 36.26,
    "eua_fwd": 92.35,
-   "fair_value": 41.71,
+   "fair_value": 41.65,
    "ttf_scen": [
     35.98,
     39.0,
@@ -4426,7 +4422,7 @@
     "zone_wind_gw": 2.09,
     "rl_gw": 0.53,
     "rl_shift_gw": 1.3,
-    "eur_per_gw": 23.02,
+    "eur_per_gw": 23.03,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -4434,8 +4430,8 @@
    "contributions": {
     "gas": [
      0.0,
-     1.99,
-     0.42
+     2.0,
+     0.43
     ],
     "carbon": [
      0.0,
@@ -4463,9 +4459,9 @@
      8.0
     ],
     "demand": [
-     16.73,
-     13.47,
-     15.19
+     16.75,
+     13.48,
+     15.2
     ],
     "stats": [
      0.0,
@@ -4479,21 +4475,21 @@
     ]
    },
    "model": {
-    "base": 41.71,
-    "optimistic": 13.56,
-    "conservative": 71.91
+    "base": 41.65,
+    "optimistic": 13.5,
+    "conservative": 71.86
    }
   },
   {
    "month": "2028-08",
-   "base": 46.56,
-   "optimistic": 18.94,
-   "conservative": 75.55,
+   "base": 46.52,
+   "optimistic": 18.89,
+   "conservative": 75.53,
    "forward": 42.7,
    "forward_source": "quarter 2028-Q3, shaped",
    "ttf_fwd": 35.59,
    "eua_fwd": 92.35,
-   "fair_value": 46.56,
+   "fair_value": 46.52,
    "ttf_scen": [
     39.67,
     43.0,
@@ -4525,7 +4521,7 @@
    "contributions": {
     "gas": [
      0.0,
-     2.19,
+     2.21,
      0.47
     ],
     "carbon": [
@@ -4539,9 +4535,9 @@
      3.59
     ],
     "weather": [
-     9.53,
+     9.54,
      8.27,
-     7.73
+     7.74
     ],
     "supply": [
      -2.03,
@@ -4551,12 +4547,12 @@
     "flows": [
      0.0,
      8.27,
-     7.73
+     7.74
     ],
     "demand": [
-     16.23,
-     12.49,
-     14.63
+     16.24,
+     12.5,
+     14.64
     ],
     "stats": [
      0.0,
@@ -4570,21 +4566,21 @@
     ]
    },
    "model": {
-    "base": 46.56,
-    "optimistic": 18.94,
-    "conservative": 75.55
+    "base": 46.52,
+    "optimistic": 18.89,
+    "conservative": 75.53
    }
   },
   {
    "month": "2028-09",
-   "base": 49.31,
-   "optimistic": 23.93,
+   "base": 49.3,
+   "optimistic": 23.92,
    "conservative": 76.65,
    "forward": 43.06,
    "forward_source": "quarter 2028-Q3, shaped",
    "ttf_fwd": 35.68,
    "eua_fwd": 92.35,
-   "fair_value": 49.31,
+   "fair_value": 49.3,
    "ttf_scen": [
     42.44,
     46.0,
@@ -4608,7 +4604,7 @@
     "zone_wind_gw": 3.92,
     "rl_gw": 0.31,
     "rl_shift_gw": 1.3,
-    "eur_per_gw": 19.44,
+    "eur_per_gw": 19.45,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -4616,7 +4612,7 @@
    "contributions": {
     "gas": [
      0.0,
-     2.34,
+     2.36,
      0.5
     ],
     "carbon": [
@@ -4632,22 +4628,22 @@
     "weather": [
      7.91,
      7.38,
-     6.37
+     6.38
     ],
     "supply": [
      -1.74,
      9.32,
-     3.26
+     3.27
     ],
     "flows": [
      0.0,
      7.38,
-     6.37
+     6.38
     ],
     "demand": [
-     13.63,
-     11.26,
-     12.3
+     13.64,
+     11.27,
+     12.31
     ],
     "stats": [
      0.0,
@@ -4661,21 +4657,21 @@
     ]
    },
    "model": {
-    "base": 49.31,
-    "optimistic": 23.93,
+    "base": 49.3,
+    "optimistic": 23.92,
     "conservative": 76.65
    }
   },
   {
    "month": "2028-10",
-   "base": 52.74,
-   "optimistic": 19.81,
-   "conservative": 86.07,
+   "base": 52.76,
+   "optimistic": 19.82,
+   "conservative": 86.11,
    "forward": 50.56,
    "forward_source": "year 2028, shaped",
    "ttf_fwd": 35.99,
    "eua_fwd": 92.35,
-   "fair_value": 52.74,
+   "fair_value": 52.76,
    "ttf_scen": [
     48.9,
     53.0,
@@ -4707,13 +4703,13 @@
    "contributions": {
     "gas": [
      0.0,
-     2.7,
-     0.57
+     2.72,
+     0.58
     ],
     "carbon": [
      0.0,
      13.12,
-     13.14
+     13.13
     ],
     "hydro": [
      0.0,
@@ -4721,13 +4717,13 @@
      3.45
     ],
     "weather": [
-     14.54,
+     14.55,
      14.64,
-     14.54
+     14.55
     ],
     "supply": [
      -3.1,
-     9.63,
+     9.64,
      2.81
     ],
     "flows": [
@@ -4736,9 +4732,9 @@
      5.36
     ],
     "demand": [
-     12.39,
+     12.4,
      11.31,
-     10.15
+     10.16
     ],
     "stats": [
      0.0,
@@ -4752,21 +4748,21 @@
     ]
    },
    "model": {
-    "base": 52.74,
-    "optimistic": 19.81,
-    "conservative": 86.07
+    "base": 52.76,
+    "optimistic": 19.82,
+    "conservative": 86.11
    }
   },
   {
    "month": "2028-11",
-   "base": 63.12,
-   "optimistic": 27.65,
-   "conservative": 96.72,
+   "base": 63.16,
+   "optimistic": 27.68,
+   "conservative": 96.77,
    "forward": 62.29,
    "forward_source": "year 2028, shaped",
    "ttf_fwd": 36.08,
    "eua_fwd": 92.35,
-   "fair_value": 63.12,
+   "fair_value": 63.16,
    "ttf_scen": [
     50.74,
     55.0,
@@ -4798,13 +4794,13 @@
    "contributions": {
     "gas": [
      0.0,
-     2.8,
-     0.59
+     2.82,
+     0.6
     ],
     "carbon": [
      0.0,
      13.12,
-     13.14
+     13.13
     ],
     "hydro": [
      0.0,
@@ -4827,7 +4823,7 @@
      6.26
     ],
     "demand": [
-     14.97,
+     14.98,
      11.37,
      12.21
     ],
@@ -4843,21 +4839,21 @@
     ]
    },
    "model": {
-    "base": 63.12,
-    "optimistic": 27.65,
-    "conservative": 96.72
+    "base": 63.16,
+    "optimistic": 27.68,
+    "conservative": 96.77
    }
   },
   {
    "month": "2028-12",
-   "base": 62.61,
-   "optimistic": 28.35,
-   "conservative": 97.35,
+   "base": 63.34,
+   "optimistic": 28.9,
+   "conservative": 98.17,
    "forward": 56.43,
    "forward_source": "year 2028, shaped",
    "ttf_fwd": 36.37,
    "eua_fwd": 92.35,
-   "fair_value": 62.61,
+   "fair_value": 63.34,
    "ttf_scen": [
     47.98,
     52.0,
@@ -4871,17 +4867,17 @@
     "view"
    ],
    "drivers": {
-    "load_gw": 11.03,
+    "load_gw": 11.04,
     "solar_gw": 0.01,
-    "wind_gw": 5.96,
+    "wind_gw": 5.92,
     "hydro_gw": 1.54,
     "mustrun_gw": 5.08,
-    "zone_load_gw": 11.03,
+    "zone_load_gw": 11.04,
     "zone_solar_gw": 0.01,
-    "zone_wind_gw": 5.96,
-    "rl_gw": 0.45,
+    "zone_wind_gw": 5.92,
+    "rl_gw": 0.48,
     "rl_shift_gw": 2.0,
-    "eur_per_gw": 17.51,
+    "eur_per_gw": 17.57,
     "adder": 0.0
    },
    "gas_cap": null,
@@ -4889,38 +4885,38 @@
    "contributions": {
     "gas": [
      0.0,
-     2.65,
-     0.56
+     2.67,
+     0.57
     ],
     "carbon": [
      0.0,
      13.12,
-     13.14
+     13.13
     ],
     "hydro": [
      0.0,
-     3.85,
-     3.59
+     3.87,
+     3.62
     ],
     "weather": [
-     16.16,
-     15.7,
-     16.16
+     16.37,
+     15.76,
+     16.37
     ],
     "supply": [
-     -3.29,
-     10.36,
-     2.99
+     -3.32,
+     10.41,
+     3.02
     ],
     "flows": [
      0.0,
-     8.58,
-     5.88
+     8.62,
+     5.94
     ],
     "demand": [
-     13.67,
-     12.14,
-     11.18
+     13.84,
+     12.19,
+     11.32
     ],
     "stats": [
      0.0,
@@ -4934,9 +4930,9 @@
     ]
    },
    "model": {
-    "base": 62.61,
-    "optimistic": 28.35,
-    "conservative": 97.35
+    "base": 63.34,
+    "optimistic": 28.9,
+    "conservative": 98.17
    }
   }
  ],
@@ -4945,17 +4941,17 @@
   "items": [
    {
     "month": "2026-12",
-    "base_change": -2.99,
+    "base_change": -0.67,
     "from_adjustment": 0.0,
     "from_forward": 0.63,
     "from_spread": 0.0,
     "from_views": 0.0,
-    "ttf_change": -2.38,
+    "ttf_change": -1.52,
     "by_agent": {}
    },
    {
     "month": "2027-01",
-    "base_change": 0.16,
+    "base_change": 0.24,
     "from_adjustment": 0.0,
     "from_forward": -1.11,
     "from_spread": 0.0,
@@ -4965,7 +4961,7 @@
    },
    {
     "month": "2027-02",
-    "base_change": 0.14,
+    "base_change": 0.21,
     "from_adjustment": 0.0,
     "from_forward": 1.3,
     "from_spread": 0.0,
@@ -4975,7 +4971,7 @@
    },
    {
     "month": "2027-03",
-    "base_change": 0.11,
+    "base_change": 0.16,
     "from_adjustment": 0.0,
     "from_forward": 1.3,
     "from_spread": 0.0,
@@ -4985,7 +4981,7 @@
    },
    {
     "month": "2027-04",
-    "base_change": 0.08,
+    "base_change": 0.11,
     "from_adjustment": 0.0,
     "from_forward": -0.52,
     "from_spread": 0.0,
@@ -4995,7 +4991,7 @@
    },
    {
     "month": "2027-05",
-    "base_change": 0.01,
+    "base_change": 0.0,
     "from_adjustment": 0.0,
     "from_forward": -1.36,
     "from_spread": 0.0,
@@ -5005,7 +5001,7 @@
    },
    {
     "month": "2027-06",
-    "base_change": -0.03,
+    "base_change": -0.06,
     "from_adjustment": 0.0,
     "from_forward": -1.44,
     "from_spread": 0.0,
@@ -5015,7 +5011,7 @@
    },
    {
     "month": "2027-07",
-    "base_change": -0.03,
+    "base_change": -0.06,
     "from_adjustment": 0.0,
     "from_forward": 0.27,
     "from_spread": 0.0,
@@ -5025,7 +5021,7 @@
    },
    {
     "month": "2027-08",
-    "base_change": 0.01,
+    "base_change": 0.0,
     "from_adjustment": 0.0,
     "from_forward": 0.5,
     "from_spread": 0.0,
@@ -5035,7 +5031,7 @@
    },
    {
     "month": "2027-09",
-    "base_change": 0.02,
+    "base_change": 0.04,
     "from_adjustment": 0.0,
     "from_forward": 0.51,
     "from_spread": 0.0,
@@ -5045,7 +5041,7 @@
    },
    {
     "month": "2027-10",
-    "base_change": 0.05,
+    "base_change": 0.09,
     "from_adjustment": 0.0,
     "from_forward": 0.47,
     "from_spread": 0.0,
@@ -5055,7 +5051,7 @@
    },
    {
     "month": "2027-11",
-    "base_change": 0.08,
+    "base_change": 0.13,
     "from_adjustment": 0.0,
     "from_forward": 0.57,
     "from_spread": 0.0,
@@ -5065,7 +5061,7 @@
    },
    {
     "month": "2027-12",
-    "base_change": 6.93,
+    "base_change": 7.59,
     "from_adjustment": 0.0,
     "from_forward": 0.52,
     "from_spread": 0.0,
@@ -5075,7 +5071,7 @@
    },
    {
     "month": "2028-01",
-    "base_change": 0.09,
+    "base_change": 0.14,
     "from_adjustment": 0.0,
     "from_forward": -0.09,
     "from_spread": 0.0,
@@ -5085,7 +5081,7 @@
    },
    {
     "month": "2028-02",
-    "base_change": 0.07,
+    "base_change": 0.11,
     "from_adjustment": 0.0,
     "from_forward": -0.07,
     "from_spread": 0.0,
@@ -5095,7 +5091,7 @@
    },
    {
     "month": "2028-03",
-    "base_change": 0.05,
+    "base_change": 0.07,
     "from_adjustment": 0.0,
     "from_forward": -0.08,
     "from_spread": 0.0,
@@ -5105,7 +5101,7 @@
    },
    {
     "month": "2028-04",
-    "base_change": 0.04,
+    "base_change": 0.05,
     "from_adjustment": 0.0,
     "from_forward": -1.31,
     "from_spread": 0.0,
@@ -5115,7 +5111,7 @@
    },
    {
     "month": "2028-05",
-    "base_change": -0.03,
+    "base_change": -0.07,
     "from_adjustment": 0.0,
     "from_forward": -0.66,
     "from_spread": 0.0,
@@ -5125,7 +5121,7 @@
    },
    {
     "month": "2028-06",
-    "base_change": -0.07,
+    "base_change": -0.13,
     "from_adjustment": 0.0,
     "from_forward": -0.8,
     "from_spread": 0.0,
@@ -5135,7 +5131,7 @@
    },
    {
     "month": "2028-07",
-    "base_change": -0.08,
+    "base_change": -0.14,
     "from_adjustment": 0.0,
     "from_forward": 0.48,
     "from_spread": 0.0,
@@ -5145,7 +5141,7 @@
    },
    {
     "month": "2028-08",
-    "base_change": -0.03,
+    "base_change": -0.07,
     "from_adjustment": 0.0,
     "from_forward": 0.88,
     "from_spread": 0.0,
@@ -5155,7 +5151,7 @@
    },
    {
     "month": "2028-09",
-    "base_change": 0.0,
+    "base_change": -0.01,
     "from_adjustment": 0.0,
     "from_forward": 0.89,
     "from_spread": 0.0,
@@ -5165,7 +5161,7 @@
    },
    {
     "month": "2028-10",
-    "base_change": 0.04,
+    "base_change": 0.06,
     "from_adjustment": 0.0,
     "from_forward": 1.03,
     "from_spread": 0.0,
@@ -5175,7 +5171,7 @@
    },
    {
     "month": "2028-11",
-    "base_change": 0.06,
+    "base_change": 0.1,
     "from_adjustment": 0.0,
     "from_forward": 1.27,
     "from_spread": 0.0,
@@ -5185,7 +5181,7 @@
    },
    {
     "month": "2028-12",
-    "base_change": 6.3,
+    "base_change": 7.03,
     "from_adjustment": 0.0,
     "from_forward": 1.15,
     "from_spread": 0.0,
