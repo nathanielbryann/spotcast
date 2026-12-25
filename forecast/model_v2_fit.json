@@ -1,21 +1,21 @@
 {
  "coefficients": {
-  "const": 18.4195,
-  "gas": 2.3325,
-  "eua": 0.5089,
-  "gas_rl": 0.0562,
-  "rl": 1.5595,
-  "solar_share": -20.5194,
-  "weekend": -1.1863,
-  "holiday": 3.911
+  "const": 18.3514,
+  "gas": 2.3321,
+  "eua": 0.51,
+  "gas_rl": 0.0559,
+  "rl": 1.5607,
+  "solar_share": -21.176,
+  "weekend": -1.2234,
+  "holiday": 4.093
  },
  "rl0_gw": 15.0,
- "daily_r2": 0.945,
- "monthly_rmse_in_sample": 3.95,
- "monthly_rmse_out_of_sample": 13.81,
+ "daily_r2": 0.946,
+ "monthly_rmse_in_sample": 3.96,
+ "monthly_rmse_out_of_sample": 15.96,
  "test_from": "2026-01-01",
  "fit_from": "2023-01-01",
- "n_days": 1087,
+ "n_days": 1088,
  "out_of_sample": [
   {
    "month": "2026-01",
@@ -71,6 +71,11 @@
    "month": "2026-11",
    "actual": 254.61,
    "model": 221.61
+  },
+  {
+   "month": "2026-12",
+   "actual": 229.79,
+   "model": 198.83
   }
  ],
  "solar_growth": 0.12,
