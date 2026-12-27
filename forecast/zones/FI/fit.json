@@ -1,14 +1,14 @@
 {
  "coefficients": {
-  "const": -2.9467,
-  "gas": 0.1384,
-  "eua": 0.6897,
-  "rl": 27.4622,
-  "solar_share": -166.2791,
-  "weekend": -18.2779,
-  "holiday": -24.1364,
-  "scarcity": -5.7823,
-  "surplus": -25.3727
+  "const": -2.9892,
+  "gas": 0.1397,
+  "eua": 0.6896,
+  "rl": 27.4392,
+  "solar_share": -167.7094,
+  "weekend": -18.3127,
+  "holiday": -22.9953,
+  "scarcity": -5.7427,
+  "surplus": -25.6031
  },
  "rl0_gw": 1.0,
  "rl_scarcity_gw": 3.1,
@@ -22,15 +22,15 @@
   -1.9,
   12.4
  ],
- "daily_r2": 0.472,
- "monthly_rmse_in_sample": 17.07,
+ "daily_r2": 0.473,
+ "monthly_rmse_in_sample": 15.96,
  "in_sample_window": "last 12 full months",
- "monthly_rmse_out_of_sample": 21.46,
- "band_model_sd": 21.46,
+ "monthly_rmse_out_of_sample": 20.87,
+ "band_model_sd": 20.87,
  "test_from": "2026-01-01",
  "fit_from": "2023-01-01",
  "half_life_days": 365,
- "n_days": 1454,
+ "n_days": 1455,
  "out_of_sample": [
   {
    "month": "2026-01",
@@ -86,48 +86,48 @@
    "month": "2026-11",
    "actual": 82.43,
    "model": 51.07
+  },
+  {
+   "month": "2026-12",
+   "actual": 71.93,
+   "model": 59.22
   }
  ],
  "in_sample_recent": [
   {
-   "month": "2025-12",
-   "actual": 36.03,
-   "model": 57.61
-  },
-  {
    "month": "2026-01",
    "actual": 117.27,
-   "model": 109.94
+   "model": 109.98
   },
   {
    "month": "2026-02",
    "actual": 137.16,
-   "model": 110.77
+   "model": 110.72
   },
   {
    "month": "2026-03",
    "actual": 27.77,
-   "model": 37.78
+   "model": 37.83
   },
   {
    "month": "2026-04",
    "actual": 49.46,
-   "model": 55.56
+   "model": 55.59
   },
   {
    "month": "2026-05",
    "actual": 52.93,
-   "model": 35.15
+   "model": 35.2
   },
   {
    "month": "2026-06",
    "actual": 45.27,
-   "model": 28.71
+   "model": 28.75
   },
   {
    "month": "2026-07",
    "actual": 15.37,
-   "model": 40.16
+   "model": 40.14
   },
   {
    "month": "2026-08",
@@ -137,17 +137,22 @@
   {
    "month": "2026-09",
    "actual": 56.99,
-   "model": 59.36
+   "model": 59.38
   },
   {
    "month": "2026-10",
    "actual": 38.05,
-   "model": 58.27
+   "model": 58.33
   },
   {
    "month": "2026-11",
    "actual": 82.43,
-   "model": 59.72
+   "model": 59.81
+  },
+  {
+   "month": "2026-12",
+   "actual": 71.93,
+   "model": 66.9
   }
  ],
  "capacity_growth": {
