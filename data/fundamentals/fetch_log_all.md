@@ -1,4 +1,4 @@
-# Fundamentals fetch · 2026-12-29 02:10 UTC · from 2026-12-08 · all
+# Fundamentals fetch · 2026-12-29 13:47 UTC · from 2026-12-08 · all
 - generation: 22 days fetched, 1094 stored
 - load: 22 days fetched, 1459 stored
 - CH>IT_NORD: 22 days fetched, 1459 stored
@@ -11,5 +11,5 @@
 - IT_NORD>SI: 22 days fetched, 1459 stored
 - IT_CNOR>IT_NORD: 22 days fetched, 1459 stored
 - IT_NORD>IT_CNOR: 22 days fetched, 1459 stored
-- weather rows: 1473
+- weather rows: 1474
 - combined days: 1459
