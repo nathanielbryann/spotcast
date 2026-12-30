@@ -9,10 +9,10 @@
  "periods": [
   {
    "period": "2026-12",
-   "model_base": 189.53,
-   "optimistic": 189.02,
-   "conservative": 191.34,
-   "eex_forward": 186.57,
+   "model_base": 188.66,
+   "optimistic": 188.16,
+   "conservative": 190.47,
+   "eex_forward": 186.96,
    "ttf_used": 63.33,
    "ttf_source": "view",
    "ttf_low": 74.5,
@@ -34,7 +34,7 @@
    "model_base": 181.72,
    "optimistic": 130.92,
    "conservative": 231.72,
-   "eex_forward": 163.82,
+   "eex_forward": 155.88,
    "ttf_used": 82.0,
    "ttf_source": "user",
    "ttf_low": 62.25,
@@ -56,7 +56,7 @@
    "model_base": 121.39,
    "optimistic": 90.29,
    "conservative": 144.14,
-   "eex_forward": 116.39,
+   "eex_forward": 114.01,
    "ttf_used": 64.01,
    "ttf_source": "user",
    "ttf_low": 47.54,
@@ -78,7 +78,7 @@
    "model_base": 113.03,
    "optimistic": 88.6,
    "conservative": 136.78,
-   "eex_forward": 123.69,
+   "eex_forward": 121.44,
    "ttf_used": 56.0,
    "ttf_source": "user",
    "ttf_low": 47.0,
@@ -100,7 +100,7 @@
    "model_base": 146.13,
    "optimistic": 116.17,
    "conservative": 186.33,
-   "eex_forward": 136.8,
+   "eex_forward": 135.64,
    "ttf_used": 59.65,
    "ttf_source": "user",
    "ttf_low": 53.63,
@@ -122,7 +122,7 @@
    "model_base": 136.88,
    "optimistic": 101.78,
    "conservative": 185.09,
-   "eex_forward": 127.9,
+   "eex_forward": 127.63,
    "ttf_used": 59.0,
    "ttf_source": "user",
    "ttf_low": 51.92,
@@ -144,7 +144,7 @@
    "model_base": 96.27,
    "optimistic": 71.53,
    "conservative": 129.03,
-   "eex_forward": 90.94,
+   "eex_forward": 90.43,
    "ttf_used": 47.0,
    "ttf_source": "user",
    "ttf_low": 43.36,
@@ -166,7 +166,7 @@
    "model_base": 93.21,
    "optimistic": 69.01,
    "conservative": 125.67,
-   "eex_forward": 97.07,
+   "eex_forward": 96.5,
    "ttf_used": 42.63,
    "ttf_source": "user",
    "ttf_low": 39.33,
@@ -188,7 +188,7 @@
    "model_base": 133.55,
    "optimistic": 103.47,
    "conservative": 182.12,
-   "eex_forward": 112.58,
+   "eex_forward": 110.39,
    "ttf_used": 53.32,
    "ttf_source": "user",
    "ttf_low": 49.19,
@@ -1111,35 +1111,35 @@
     "zone_solar": {
      "v": 1.329,
      "src": "official",
-     "lo": 1.089,
-     "hi": 1.598
+     "lo": 1.314,
+     "hi": 1.832
     },
     "zone_wind": {
      "v": 40.648,
      "src": "official",
-     "lo": 28.604,
+     "lo": 30.884,
      "hi": 40.648
     }
    }
   },
   {
    "date": "2026-12-31",
-   "price": 148.16,
+   "price": 121.34,
    "source": "weather forecast",
    "t_mean": 6.1,
-   "rl_gw": 24.21,
+   "rl_gw": 16.09,
    "res": {
     "zone_solar": {
-     "v": 2.211,
+     "v": 2.021,
      "src": "forecast",
-     "lo": 1.731,
-     "hi": 2.274
+     "lo": 1.602,
+     "hi": 2.251
     },
     "zone_wind": {
-     "v": 26.57,
+     "v": 27.311,
      "src": "forecast",
-     "lo": 23.247,
-     "hi": 34.984
+     "lo": 24.721,
+     "hi": 33.554
     }
    }
   }
