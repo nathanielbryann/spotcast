@@ -1,7 +1,7 @@
 {
  "zone": "FI",
  "label": "Finland (FI)",
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "model": "daily fundamental (zone model)",
  "region": [
   "FI"
@@ -9,11 +9,11 @@
  "periods": [
   {
    "period": "2026-12",
-   "model_base": 65.26,
-   "optimistic": 64.04,
-   "conservative": 67.2,
+   "model_base": 65.57,
+   "optimistic": 64.97,
+   "conservative": 66.54,
    "eex_forward": 66.71,
-   "ttf_used": 63.47,
+   "ttf_used": 63.33,
    "ttf_source": "view",
    "ttf_low": 74.5,
    "ttf_high": 87.5,
@@ -403,7 +403,7 @@
    "FI:hydro": 1.79,
    "FI:mustrun": 3.17,
    "rl": 1.02,
-   "price": 56.99
+   "price": 56.98
   },
   "2026-10": {
    "FI:load": 9.52,
@@ -424,13 +424,13 @@
    "price": 82.43
   },
   "2026-12": {
-   "FI:load": 11.31,
+   "FI:load": 11.3,
    "FI:solar": 0.01,
    "FI:wind": 3.35,
    "FI:hydro": 1.79,
    "FI:mustrun": 5.04,
    "rl": 1.12,
-   "price": 65.55
+   "price": 64.6
   }
  },
  "fit": {
@@ -1007,7 +1007,7 @@
    "date": "2026-12-24",
    "price": 69.28,
    "source": "actual",
-   "t_mean": 1.5,
+   "t_mean": 0.8,
    "rl_gw": 1.93,
    "res": {
     "zone_solar": {
@@ -1092,62 +1092,58 @@
    "date": "2026-12-29",
    "price": 38.11,
    "source": "actual",
-   "t_mean": 2.4,
+   "t_mean": 2.3,
    "rl_gw": 1.47,
    "res": {
     "zone_solar": {
      "v": 0.001,
-     "src": "official",
-     "lo": 0.001,
-     "hi": 0.004
+     "src": "official"
     },
     "zone_wind": {
      "v": 2.182,
-     "src": "official",
-     "lo": 2.08,
-     "hi": 2.277
+     "src": "official"
     }
    }
   },
   {
    "date": "2026-12-30",
-   "price": 78.79,
-   "source": "weather forecast",
-   "t_mean": 1.6,
-   "rl_gw": 1.63,
+   "price": 82.39,
+   "source": "actual",
+   "t_mean": 1.5,
+   "rl_gw": 2.8,
    "res": {
     "zone_solar": {
-     "v": 0.006,
-     "src": "forecast",
+     "v": 0.005,
+     "src": "official",
      "lo": 0.005,
      "hi": 0.008
     },
     "zone_wind": {
-     "v": 1.996,
-     "src": "forecast",
-     "lo": 1.989,
-     "hi": 2.056
+     "v": 0.791,
+     "src": "official",
+     "lo": 0.791,
+     "hi": 2.054
     }
    }
   },
   {
    "date": "2026-12-31",
-   "price": 75.41,
+   "price": 79.26,
    "source": "weather forecast",
-   "t_mean": 1.9,
-   "rl_gw": 1.5,
+   "t_mean": 1.6,
+   "rl_gw": 1.65,
    "res": {
     "zone_solar": {
      "v": 0.003,
      "src": "forecast",
-     "lo": 0.002,
-     "hi": 0.005
+     "lo": 0.003,
+     "hi": 0.006
     },
     "zone_wind": {
-     "v": 2.445,
+     "v": 2.331,
      "src": "forecast",
-     "lo": 2.195,
-     "hi": 2.748
+     "lo": 2.179,
+     "hi": 2.723
     }
    }
   }
