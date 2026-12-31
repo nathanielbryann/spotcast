@@ -1,4 +1,4 @@
-# Context pack · Greece (GR) · 2026-12-30 · daily fundamental model
+# Context pack · Greece (GR) · 2026-12-31 · daily fundamental model
 
 Price region: **Greece + Bulgaria** (GR is coupled to BG most hours, so the price follows the region's supply and demand). Residual load (RL) = Σ over the region (load − solar − wind − hydro − nuclear − biomass), GW: the demand left for fossil plants and imports from outside the region. Model: price = f(gas, EUA, RL, gas×RL, solar share, weekday, holiday, gas×scarcity above RL 6.2 GW), fitted daily from 2023-01 with recent days weighted more (half-life 365 days). Each future month is simulated from the same month in 2024–2026 with solar and wind scaled by capacity growth (GR solar 20%/yr, wind 4%/yr, BG solar 20%/yr, wind 0%/yr). EEX forwards are only a benchmark. Your physical views shift **regional RL** against the **normal** below; `€/MWh per GW` tells you what 1 GW does to the price in that period.
 
@@ -6,15 +6,15 @@ Price region: **Greece + Bulgaria** (GR is coupled to BG most hours, so the pric
 
 | Period | Model base | Opt–Cons | EEX fwd | TTF used (src) | TTF low–high | EUA | Region load | Region solar | Region wind | Region hydro | Nuclear+biomass | GR load | GR solar | GR wind | RL | €/MWh per GW |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12 | **240.32** | 239.62–243.16 | 239.82 | 63.33 (view) | 74.5–87.5 | 80.86 | 11.41 | 1.53 | 1.79 | 0.74 | 1.88 | 5.98 | 1.06 | 1.56 | 5.68 | 27.29 |
-| 2027-Q1 | **190.9** | 153.85–228.38 | 172.45 | 82.0 (user) | 62.25–99.31 | 87.17 | 10.82 | 2.15 | 1.75 | 1.04 | 2.0 | 5.71 | 1.49 | 1.56 | 4.08 | 31.61 |
-| 2027-Q2 | **114.2** | 92.18–132.16 | 112.27 | 64.01 (user) | 47.54–72.96 | 87.17 | 9.0 | 3.42 | 1.32 | 1.02 | 1.5 | 5.35 | 2.17 | 1.2 | 1.95 | 22.02 |
-| 2027-Q3 | **116.9** | 98.54–139.22 | 126.04 | 56.0 (user) | 47.0–64.47 | 87.17 | 10.5 | 4.23 | 1.43 | 0.83 | 1.84 | 6.7 | 2.74 | 1.31 | 2.47 | 19.55 |
-| 2027-Q4 | **153.24** | 133.15–183.91 | 137.38 | 59.65 (user) | 53.63–73.32 | 87.17 | 10.22 | 2.27 | 1.79 | 0.64 | 1.53 | 5.49 | 1.5 | 1.59 | 4.14 | 22.73 |
-| 2028-Q1 | **145.37** | 121.48–179.18 | 148.6 | 59.0 (user) | 51.92–76.79 | 90.51 | 10.82 | 2.58 | 1.81 | 1.04 | 2.0 | 5.71 | 1.79 | 1.61 | 3.64 | 22.05 |
-| 2028-Q2 | **95.87** | 80.11–117.35 | 98.81 | 47.0 (user) | 43.36–64.13 | 90.51 | 9.0 | 4.1 | 1.36 | 1.02 | 1.5 | 5.35 | 2.61 | 1.24 | 1.36 | 15.36 |
-| 2028-Q3 | **98.41** | 82.37–122.29 | 108.22 | 42.63 (user) | 39.33–58.17 | 90.51 | 10.5 | 5.08 | 1.48 | 0.83 | 1.84 | 6.7 | 3.29 | 1.37 | 1.78 | 14.38 |
-| 2028-Q4 | **141.73** | 122.24–177.62 | 71.94 | 53.32 (user) | 49.19–72.75 | 90.51 | 10.22 | 2.72 | 1.85 | 0.64 | 1.53 | 5.49 | 1.8 | 1.65 | 3.78 | 19.75 |
+| 2026-12 | **238.7** | 238.7–238.7 | 238.7 | 62.41 (view) | 74.5–87.5 | 80.86 | 11.41 | 1.54 | 1.78 | 0.73 | 1.89 | 5.98 | 1.06 | 1.56 | 5.67 | 26.84 |
+| 2027-Q1 | **190.81** | 153.78–228.25 | 170.24 | 82.0 (user) | 62.25–99.31 | 87.17 | 10.82 | 2.15 | 1.75 | 1.04 | 2.0 | 5.71 | 1.49 | 1.56 | 4.08 | 31.58 |
+| 2027-Q2 | **114.17** | 92.16–132.1 | 110.82 | 64.01 (user) | 47.54–72.96 | 87.17 | 9.0 | 3.42 | 1.32 | 1.02 | 1.5 | 5.35 | 2.17 | 1.2 | 1.95 | 21.97 |
+| 2027-Q3 | **116.83** | 98.49–139.12 | 125.2 | 56.0 (user) | 47.0–64.47 | 87.17 | 10.5 | 4.23 | 1.43 | 0.83 | 1.84 | 6.7 | 2.74 | 1.31 | 2.47 | 19.5 |
+| 2027-Q4 | **153.13** | 133.07–183.77 | 136.75 | 59.65 (user) | 53.63–73.32 | 87.17 | 10.22 | 2.27 | 1.79 | 0.64 | 1.54 | 5.49 | 1.5 | 1.59 | 4.14 | 22.69 |
+| 2028-Q1 | **145.3** | 121.45–179.09 | 147.14 | 59.0 (user) | 51.92–76.79 | 90.51 | 10.82 | 2.58 | 1.81 | 1.04 | 2.0 | 5.71 | 1.79 | 1.61 | 3.64 | 22.02 |
+| 2028-Q2 | **95.82** | 80.07–117.29 | 98.67 | 47.0 (user) | 43.36–64.13 | 90.51 | 9.0 | 4.1 | 1.36 | 1.02 | 1.5 | 5.35 | 2.61 | 1.24 | 1.36 | 15.32 |
+| 2028-Q3 | **98.34** | 82.3–122.2 | 108.33 | 42.63 (user) | 39.33–58.17 | 90.51 | 10.5 | 5.08 | 1.48 | 0.83 | 1.84 | 6.7 | 3.29 | 1.37 | 1.78 | 14.35 |
+| 2028-Q4 | **141.62** | 122.16–177.47 | 73.09 | 53.32 (user) | 49.19–72.75 | 90.51 | 10.22 | 2.73 | 1.85 | 0.64 | 1.54 | 5.49 | 1.8 | 1.65 | 3.78 | 19.72 |
 
 Gas: from 2027-01 the model uses the user's own TTF forecast (`drivers/gas_input.csv`), shared with every zone.
 No gas cap applies here (the Italian cap is Italy only).
@@ -47,9 +47,9 @@ No gas cap applies here (the Italian cap is Italy only).
 | 2026-09 | 156.31 | 5.92 | 1.91 | 1.35 | 0.48 | 0.0 | 3.71 | 1.29 | 0.14 | 0.25 | 1.84 | 2.37 |
 | 2026-10 | 197.03 | 5.14 | 1.41 | 1.35 | 0.48 | 0.0 | 4.08 | 0.98 | 0.2 | 0.25 | 1.12 | 3.43 |
 | 2026-11 | 228.17 | 5.44 | 0.9 | 2.03 | 0.34 | 0.0 | 4.82 | 0.63 | 0.28 | 0.4 | 1.4 | 4.29 |
-| 2026-12 | 244.16 | 6.57 | 1.08 | 1.95 | 0.41 | 0.0 | 6.01 | 0.56 | 0.27 | 0.41 | 1.96 | 5.96 |
+| 2026-12 | 241.73 | 6.55 | 1.11 | 1.93 | 0.41 | 0.0 | 5.98 | 0.57 | 0.27 | 0.41 | 1.96 | 5.92 |
 
-Model fit: daily R² 0.773; monthly error ±10.87 €/MWh over the last 12 full months (in sample) and ±25.03 out of sample on 2026 (fit before 2026-01-01). Out-of-sample months: 2026-01 108.67/117.42, 2026-02 78.35/90.24, 2026-03 94.77/109.38, 2026-04 88.72/97.68, 2026-05 89.12/92.03, 2026-06 92.93/95.24, 2026-07 109.95/122.4, 2026-08 133.41/124.27, 2026-09 156.31/138.5, 2026-10 197.03/169.44, 2026-11 228.17/182.35, 2026-12 247.06/187.24 (actual/model).
+Model fit: daily R² 0.773; monthly error ±10.7 €/MWh over the last 12 full months (in sample) and ±24.63 out of sample on 2026 (fit before 2026-01-01). Out-of-sample months: 2026-01 108.67/117.42, 2026-02 78.35/90.24, 2026-03 94.77/109.38, 2026-04 88.72/97.68, 2026-05 89.12/92.03, 2026-06 92.93/95.24, 2026-07 109.95/122.4, 2026-08 133.41/124.27, 2026-09 156.31/138.5, 2026-10 197.03/169.44, 2026-11 228.17/182.35, 2026-12 244.16/186.38 (actual/model).
 Load is ENTSO-E's day-ahead load forecast (actual load is not in Spotrank); solar is grid-visible ENTSO-E generation.
 
 Current month: actual days, ENTSO-E day-ahead for tomorrow, then the 16-day Open-Meteo forecast through the model, then normal days (`nowcast` in the JSON).
