@@ -1,4 +1,4 @@
-# Fundamentals fetch · 2026-12-31 13:21 UTC · from 2026-12-10 · all
+# Fundamentals fetch · 2026-12-31 23:58 UTC · from 2026-12-10 · all
 - generation: 22 days fetched, 1096 stored
 - load: 22 days fetched, 1461 stored
 - CH>IT_NORD: 22 days fetched, 1461 stored
