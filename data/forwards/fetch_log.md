@@ -1,22 +1,22 @@
-# Forwards fetch · 2027-01-02T00:08:23Z · window 2026-12-21 to 2027-01-03
+# Forwards fetch · 2027-01-02T12:25:09Z · window 2026-12-21 to 2027-01-03
 - DE: product 'Base', 41 contracts (DEBM, DEBQ, DEBY)
-  - 233 settlement rows in 22s
+  - 233 settlement rows in 18s
 - IT: product 'Base', 23 contracts (FDBM, FDBQ, FDBY)
   - 125 settlement rows in 57s
 - FI: product 'Base', 19 contracts (FNBM, FNBQ, FNBY)
-  - 101 settlement rows in 11s
+  - 101 settlement rows in 7s
 - NORDIC: product 'Base', 23 contracts (FBBM, FBBQ, FBBY)
-  - 125 settlement rows in 12s
+  - 125 settlement rows in 9s
 - CZ: product 'Base', 19 contracts (FXBM, FXBQ, FXBY)
-  - 101 settlement rows in 25s
+  - 101 settlement rows in 55s
 - GR: product 'Base', 19 contracts (FFBM, FFBQ, FFBY)
-  - 101 settlement rows in 9s
+  - 101 settlement rows in 8s
 - TTF: product 'Physical', 56 contracts (G3BM, G3BQ, G3BY)
-  - 444 settlement rows in 71s
+  - 444 settlement rows in 39s
 - PSV: product 'Physical', 56 contracts (GCBM, GCBQ, GCBY)
-  - 444 settlement rows in 40s
+  - 444 settlement rows in 69s
 - EUA: product 'EUA', 3 contracts (FEUA)
-  - 18 settlement rows in 2s
+  - 18 settlement rows in 1s
 - archive rows: 11527 -> 11527
 - DE: latest trade date 2026-12-30, 39 contracts
 - IT: latest trade date 2026-12-30, 21 contracts
